@@ -1,0 +1,317 @@
+{
+  "id": "memory",
+  "level": 3,
+  "order": 7,
+  "minutes": 5,
+  "rubric": "Did the learner decide sensibly what Claude should and should not remember? Look for: concrete, durable facts and preferences worth remembering, items deliberately kept out (sensitive or temporary), awareness that Project memory is separate, and knowing how to view, edit or turn memory off or use an incognito chat. Penalise 'remember everything' or vague preferences.",
+  "locales": {
+    "uz": {
+      "title": "Xotira: Claude sizni qanday eslab qoladi",
+      "goal": "Claude’ning xotirasi qanday ishlashini, uni qanday boshqarishni va nimani eslab qolishga arziydi ekanini bilib olasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Xotira qanday ishlaydi"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Suhbat",
+              "note": "siz ishlaysiz"
+            },
+            {
+              "title": "Mavzular saqlanadi",
+              "note": "rol, loyihalar, odatlar"
+            },
+            {
+              "title": "Keyingi chat",
+              "note": "Claude buni hisobga oladi"
+            },
+            {
+              "title": "Siz boshqarasiz",
+              "note": "ko‘rish, tahrir, o‘chirish"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Xotira yoqilgan bo‘lsa, Claude suhbat davomida muhim mavzularni saqlab boradi: rolingiz, loyihalaringiz, ishingizdagi odamlar, uslub va texnik afzalliklaringiz. “Buni eslab qol” deb to‘g‘ridan-to‘g‘ri so‘rashingiz ham mumkin. Har bir Project’ning xotirasi alohida: boshqa Project’dagi narsa aralashmaydi."
+        },
+        {
+          "type": "heading",
+          "text": "Nimani eslab qolishga arziydi"
+        },
+        {
+          "type": "compare",
+          "weak": "Hamma narsani eslab qol.",
+          "strong": "Eslab qol: men tijorat takliflarini o‘zbek tilida, 1 sahifadan oshirmay yozaman; mijozga “siz” deb murojaat qilaman; narxlarni so‘mda, QQS bilan ko‘rsataman; jadvalni matndan afzal ko‘raman."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Eslab qolsin: ishlash uslubingiz, doimiy loyihalar, formatga oid afzalliklar, atamalar.",
+            "Eslab qolmasin: vaqtinchalik ma’lumotlar, bir martalik raqamlar, boshqalarning shaxsiy ma’lumotlari.",
+            "Sog‘liq, din, siyosat kabi nozik mavzular standart holatda saqlanmaydi. Pasport, hisob raqami kabi ma’lumotlar hech qachon saqlanmaydi."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Boshqaruv"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ko‘rish va tahrirlash: Settings → Your Claude → “Your memory” yonidagi Manage.",
+            "Pauza: Claude xotiradan foydalanmaydi, lekin mavjudlari saqlanadi.",
+            "Bitta chatda o‘chirish: yangi chatda “+” orqali Memory’ni o‘chiring.",
+            "Inkognito chat: arvoh belgisi. Tarixga ham, xotiraga ham tushmaydi.",
+            "Chatda: “buni unut” yoki “buni o‘zgartir” deb ayting."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Har oy bir marta xotirangizni ochib ko‘ring. Eskirgan narsani o‘chirsangiz, javoblar aniqroq bo‘ladi."
+        }
+      ],
+      "practice": "Claude siz haqingizda eslab qolishi kerak bo‘lgan 5 ta aniq narsani va eslab qolmasligi kerak bo‘lgan 3 ta narsani yozing. Har biri uchun sababini qisqa izohlang.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu darsda Claude sizni qanday eslab qolishini ko‘ramiz. Xotira qanday ishlaydi, uni qanday boshqarasiz va nimani eslab qolishga arziydi.",
+          "focus": -1
+        },
+        {
+          "say": "Xotira yoqilgan bo‘lsa, Claude suhbatlardan muhim narsalarni saqlab boradi: rolingiz, loyihalaringiz, uslubingiz. “Buni eslab qol” deb to‘g‘ridan-to‘g‘ri so‘rashingiz ham mumkin. Keyingi chatda bularni qayta aytishingiz shart emas.",
+          "focus": 2
+        },
+        {
+          "say": "Farqqa qarang. “Hamma narsani eslab qol” foydasiz. Kuchli variantda aniq qoidalar bor: qaysi tilda, qancha hajmda, mijozga qanday murojaat, narx qanday ko‘rinishda. Mana shular har kuni vaqt tejaydi.",
+          "focus": 4
+        },
+        {
+          "say": "Nimani eslab qolsin? Ishlash uslubingiz, doimiy loyihalar, format afzalliklari. Nimani eslab qolmasin? Bir martalik raqamlar va boshqalarning shaxsiy ma’lumotlari. Nozik mavzularni esa xotiraga qo‘ymagan ma’qul.",
+          "focus": 5
+        },
+        {
+          "say": "Boshqaruv sizning qo‘lingizda. Sozlamalarda xotirani ko‘rib, tahrirlay olasiz. Pauza qilishingiz mumkin. Bitta chatda o‘chirib qo‘yish yoki inkognito chat ochish ham bor. Tugmalar joylashuvi o‘zgarishi mumkin, shuning uchun sozlamalardan “memory” so‘zini izlang.",
+          "focus": 7
+        },
+        {
+          "say": "Kichik odat: oyda bir marta xotirangizni ochib, eskirganini o‘chiring. Javoblar aniqroq bo‘ladi. Endi mashqda Claude eslab qolishi kerak bo‘lgan qoidalaringizni yozing.",
+          "focus": 8
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "Claude nimalarni eslab qolgani foydali?",
+          "options": [
+            "Takliflarni qanday formatda yozishingizni",
+            "Davom etayotgan loyihalaringizni",
+            "Kompaniyangiz atamalarini",
+            "Bugungi bir martalik raqamni",
+            "Hamkasbingizning shaxsiy sog‘liq ma’lumotlarini"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Qanday ishlashingiz, davom etayotgan loyihalar va atamalaringizni eslab qolsin. Bir martalik tafsilotlar va boshqalarning shaxsiy ma’lumoti xotiraga kerak emas."
+        },
+        {
+          "kind": "choice",
+          "q": "Tarixga ham, xotiraga ham saqlanmaydigan chat kerak. Nimadan foydalanasiz?",
+          "options": [
+            "Project",
+            "Inkognito chat",
+            "Uzunroq topshiriq",
+            "Eng tez model"
+          ],
+          "answer": 1,
+          "why": "Inkognito chat (arvoh belgisi) tarixga ham, xotiraga ham saqlanmaydi."
+        },
+        {
+          "kind": "choice",
+          "q": "Bitta Project xotirasi boshqasiga o‘tadimi?",
+          "options": [
+            "Ha, barcha xotira umumiy",
+            "Yo‘q, har bir Project’ning o‘z xotirasi bor",
+            "Faqat dam olish kunlari",
+            "Faqat chat nomlari bir xil bo‘lsa"
+          ],
+          "answer": 1,
+          "why": "Har bir Project o‘z xotirasini saqlaydi, shuning uchun Project’lar orasida hech narsa aralashmaydi."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude xotirasidagi ma’lumot eskirgan. Eng tez yechim qaysi?",
+          "options": [
+            "E’tibor bermaslik",
+            "Claude’ga “buni unut” yoki “buni o‘zgartir” deyish yoki sozlamalardan tahrirlash",
+            "Akkauntni o‘chirish",
+            "Boshqa tilda yozishni boshlash"
+          ],
+          "answer": 1,
+          "why": "Xotira sizning nazoratingizda: chatda “buni unut” yoki “buni o‘zgartir” deng yoki Sozlamalarda ko‘rib tahrirlang."
+        }
+      ]
+    },
+    "en": {
+      "title": "Memory: how Claude remembers you",
+      "goal": "Learn how Claude’s memory works, how to manage it and what is actually worth remembering.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "How memory works"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Chat",
+              "note": "you work"
+            },
+            {
+              "title": "Topics saved",
+              "note": "role, projects, habits"
+            },
+            {
+              "title": "Next chat",
+              "note": "Claude takes them into account"
+            },
+            {
+              "title": "You’re in control",
+              "note": "view, edit, delete"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "With memory on, Claude saves important topics as you chat: your role, your projects, the people in your work, your style and technical preferences. You can also ask directly: “remember this”. Each Project has its own memory, so nothing leaks between Projects."
+        },
+        {
+          "type": "heading",
+          "text": "What’s worth remembering"
+        },
+        {
+          "type": "compare",
+          "weak": "Remember everything.",
+          "strong": "Remember: I keep sales proposals to one page; I address clients formally; I show prices in local currency including VAT; I prefer tables to prose."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Worth remembering: how you work, ongoing projects, format preferences, your terminology.",
+            "Not worth it: temporary details, one-off numbers, other people’s private information.",
+            "Sensitive topics such as health, religion and politics aren’t stored by default. ID numbers and account numbers are never stored."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Managing it"
+        },
+        {
+          "type": "list",
+          "items": [
+            "View and edit: Settings → Your Claude → Manage next to “Your memory”.",
+            "Pause: Claude stops using memory but keeps what it has.",
+            "Off for one chat: in a new chat, turn Memory off from the “+” menu.",
+            "Incognito chat: the ghost icon. Not saved to history or memory.",
+            "In chat: say “forget this” or “change this”."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Open your memory once a month. Removing what’s out of date makes answers sharper."
+        }
+      ],
+      "practice": "Write 5 specific things Claude should remember about you and 3 things it shouldn’t. Give a short reason for each.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "In this lesson we'll see how Claude remembers you. How memory works, how you control it, and what's worth remembering.",
+          "focus": -1
+        },
+        {
+          "say": "With memory on, Claude keeps the important things from your chats: your role, your projects, your style. You can also say “remember this” directly. Then you don't have to repeat it in the next chat.",
+          "focus": 2
+        },
+        {
+          "say": "See the difference. “Remember everything” is useless. The strong version gives clear rules: which language, how long, how to address clients, how to show prices. Those save time every day.",
+          "focus": 4
+        },
+        {
+          "say": "What should it remember? How you work, ongoing projects, format preferences. What shouldn't it? One-off numbers and other people's personal details. And sensitive topics are best kept out of memory.",
+          "focus": 5
+        },
+        {
+          "say": "You stay in control. In settings you can view and edit memory. You can pause it. You can switch it off for one chat or use an incognito chat. Menus move around, so search settings for “memory”.",
+          "focus": 7
+        },
+        {
+          "say": "A small habit: once a month, open your memory and delete what's out of date. Answers get sharper. Now write the rules Claude should remember in the practice.",
+          "focus": 8
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "What is worth having Claude remember?",
+          "options": [
+            "How you like proposals formatted",
+            "Your ongoing projects",
+            "Your company’s terminology",
+            "A one-off number from today",
+            "A colleague’s private health details"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Remember how you work, ongoing projects and your terms. One-off details and other people’s private information don’t belong in memory."
+        },
+        {
+          "kind": "choice",
+          "q": "You want a chat that isn’t saved to history or memory. What do you use?",
+          "options": [
+            "A Project",
+            "An incognito chat",
+            "A longer prompt",
+            "The fastest model"
+          ],
+          "answer": 1,
+          "why": "An incognito chat (the ghost icon) isn’t saved to history or memory."
+        },
+        {
+          "kind": "choice",
+          "q": "Does memory from one Project leak into another?",
+          "options": [
+            "Yes, all memory is shared",
+            "No, each Project has its own memory",
+            "Only on weekends",
+            "Only if the chats have the same title"
+          ],
+          "answer": 1,
+          "why": "Each Project keeps its own memory, so nothing leaks between Projects."
+        },
+        {
+          "kind": "choice",
+          "q": "A detail in Claude’s memory is out of date. What is the quickest fix?",
+          "options": [
+            "Ignore it",
+            "Tell Claude “forget this” or “change this”, or edit it in settings",
+            "Delete your account",
+            "Start writing in another language"
+          ],
+          "answer": 1,
+          "why": "You control memory: say “forget this” or “change this” in chat, or view and edit it in Settings."
+        }
+      ]
+    }
+  }
+}

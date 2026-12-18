@@ -1,0 +1,363 @@
+{
+  "id": "t-dev",
+  "level": 6,
+  "order": 20,
+  "minutes": 15,
+  "rubric": "Did the learner set up a development workflow with Claude that keeps quality? Look for: project context (stack, CLAUDE.md), a scoped task with acceptance criteria, tests as the check, plan-before-code for larger changes, review of diffs, and security care (no secrets in prompts or repos, review dependencies). Penalise one-shot 'build the whole app' prompts with no checks.",
+  "locales": {
+    "uz": {
+      "title": "Yo‘nalish: dasturlash",
+      "goal": "Dasturchi yoki vibecoder sifatida Claude bilan tez, lekin sifatini yo‘qotmasdan ishlash tartibini o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Ish sikli"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Kontekst",
+              "note": "CLAUDE.md, stek, qoidalar"
+            },
+            {
+              "title": "Kichik vazifa",
+              "note": "qabul mezonlari bilan"
+            },
+            {
+              "title": "Reja → kod",
+              "note": "katta ishda avval reja"
+            },
+            {
+              "title": "Test va review",
+              "note": "diff, keyin commit"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Kontekst bilan boshlang"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude Code loyiha ildizidagi CLAUDE.md faylini har sessiyada o‘qiydi. Unga stek, ishga tushirish va test buyruqlari, papka tuzilishi, nomlash qoidalari va “nimaga tegmaslik” yozing. Bu fayl jamoa uchun ham hujjat bo‘lib xizmat qiladi."
+        },
+        {
+          "type": "heading",
+          "text": "2. Kichik vazifa, aniq mezon"
+        },
+        {
+          "type": "compare",
+          "weak": "Menga CRM yozib ber.",
+          "strong": "Mijozlar ro‘yxati sahifasiga qidiruv qo‘sh. Qabul mezonlari: ism yoki telefon bo‘yicha qidiradi, katta-kichik harfni farqlamaydi, 1000 ta yozuvda 200 ms dan tez ishlaydi. Mavjud jadval komponentidan foydalan. Test yoz va ishga tushir."
+        },
+        {
+          "type": "heading",
+          "text": "3. Katta o‘zgarish — avval reja"
+        },
+        {
+          "type": "paragraph",
+          "text": "Yangi modul yoki arxitektura o‘zgarishida Claude’dan avval reja so‘rang: qaysi fayllar o‘zgaradi, qanday bosqichlar, qanday xavflar. Rejani tasdiqlang, keyin bosqichma-bosqich bajaring va har bosqichni commit qiling."
+        },
+        {
+          "type": "heading",
+          "text": "4. Test va review"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Har bir o‘zgarish uchun test: agentning “ishlayapti” degani dalil emas.",
+            "Diff’ni o‘qing, ayniqsa o‘chirilgan qatorlarni.",
+            "Ikkinchi sessiyada “shu o‘zgarishlarni xato va xavfsizlik nuqtai nazaridan ko‘rib chiq” deng.",
+            "Xato bo‘lsa, xato matni va qayta takrorlash qadamlarini bering."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5. Xavfsizlik"
+        },
+        {
+          "type": "list",
+          "items": [
+            "API kalit va parollarni kodga va promptga yozmang: muhit o‘zgaruvchilari (.env) va .gitignore.",
+            "Claude taklif qilgan yangi kutubxonani tekshiring: haqiqatan mavjudmi, ishonchlimi.",
+            "Foydalanuvchi ma’lumotlari bilan ishlaydigan kodni alohida diqqat bilan ko‘ring."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Takrorlanadigan ishlarni (review, deploy, release notes) skill yoki slash-buyruqqa aylantiring. Jamoa bir xil tartibda ishlaydi."
+        }
+      ],
+      "practice": "Loyihangiz uchun CLAUDE.md qoralamasini yozing: stek, buyruqlar, tuzilma, qoidalar va taqiqlar. Keyin bitta vazifani qabul mezonlari va test bilan topshiriq qilib yozing.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu dars dasturchi va vibecoderlar uchun. Claude bilan tez, lekin sifatni yo‘qotmasdan ishlash tartibini o‘rganamiz.",
+          "focus": -1
+        },
+        {
+          "say": "Ish sikli to‘rt qadam: kontekst, kichik vazifa, avval reja keyin kod, va oxirida test hamda review. Shu siklga amal qilsangiz, tezlik ham, sifat ham bo‘ladi.",
+          "focus": 1
+        },
+        {
+          "say": "Kontekstdan boshlang. Loyiha ildiziga CLAUDE.md qo‘ying: stek, ishga tushirish va test buyruqlari, papka tuzilishi va nimaga tegmaslik. Claude Code uni har sessiyada o‘qiydi, jamoangiz uchun ham hujjat bo‘ladi.",
+          "focus": 3
+        },
+        {
+          "say": "Misolga qarang. “CRM yozib ber” ulkan va noaniq. Kuchli vazifa kichik va aniq: qidiruv qo‘shish, nima bo‘yicha qidirish, qanchalik tez ishlashi va qaysi komponentdan foydalanish. Qabul mezoni bo‘lsa, agent qachon tugatganini biladi.",
+          "focus": 5
+        },
+        {
+          "say": "Katta o‘zgarishda avval reja so‘rang: qaysi fayllar o‘zgaradi, qanday bosqichlar va xavflar. Rejani tasdiqlang, keyin bosqichma-bosqich bajarib, har birini commit qiling.",
+          "focus": 7
+        },
+        {
+          "say": "Test va review majburiy. Agentning “ishlayapti” degani dalil emas, test dalil. O‘zgarishlarni o‘qing, ayniqsa o‘chirilgan qatorlarni. Yangi sessiyada esa xato va xavfsizlik bo‘yicha ko‘rib chiqtiring.",
+          "focus": 9
+        },
+        {
+          "say": "Xavfsizlik. Kalit va parollarni kodga yozmang, ular env faylida bo‘lsin. Claude taklif qilgan kutubxona haqiqatan mavjud va ishonchli ekanini tekshiring. Foydalanuvchi ma’lumotlari bilan ishlaydigan kodni alohida ko‘rib chiqing.",
+          "focus": 11
+        },
+        {
+          "say": "Oxirida takroriy ishlarni skill yoki slesh-buyruqqa aylantiring. Jamoa bir xil tartibda ishlaydi. Endi mashqda agentga kichik va aniq vazifa yozing.",
+          "focus": 12
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Qaysi topshiriq agentga tayyor?",
+          "options": [
+            "Menga CRM qurib ber",
+            "Mijozlar ro‘yxatiga qidiruv qo‘sh: ism yoki telefon bo‘yicha, katta-kichik harfga qaramay, 1000 yozuvda 200 ms dan tez, mavjud jadvalni ishlat, test yozib ishlat",
+            "Ilovani yaxshiroq qil",
+            "Hammasini tuzat"
+          ],
+          "answer": 1,
+          "why": "Qabul mezonlari, qayta ishlatiladigan komponent va testi bor kichik vazifani agent bajaradi, siz esa tekshira olasiz."
+        },
+        {
+          "kind": "multi",
+          "q": "Qaysilar yaxshi tekshiruv odatlari?",
+          "options": [
+            "Har o‘zgarishga test",
+            "Diff’ni o‘qish, ayniqsa o‘chirilgan qatorlarni",
+            "Ikkinchi sessiyadan xato va xavfsizlikni tekshirtirish",
+            "Xato uchun xato matni va qayta chiqarish qadamlarini berish",
+            "Agent ishlayapti desa, birlashtirish"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Test, diff, ikkinchi tekshiruv va aniq xato hisoboti agent o‘tkazib yuborganini ushlaydi. Uning o‘z gapi isbot emas."
+        },
+        {
+          "kind": "fill",
+          "q": "API kalitlari koddan tashqari qayerda saqlanadi? .gitignore bilan ishlatiladigan fayl nomini yozing.",
+          "accept": [
+            ".env",
+            "env",
+            "dotenv"
+          ],
+          "why": "Maxfiy ma’lumotni muhit o‘zgaruvchilarida saqlang (.gitignore’ga yozilgan .env fayli), hech qachon kod yoki promptda emas.",
+          "hint": "fayl nomi"
+        },
+        {
+          "kind": "choice",
+          "q": "Claude siz eshitmagan kutubxonani tavsiya qildi. Nima qilasiz?",
+          "options": [
+            "Darhol o‘rnataman",
+            "Rostdan mavjudligi va ishonchliligini tekshiraman",
+            "Claude’dan uni xotiradan yozishni so‘rayman",
+            "Tasodifiy saytdan ko‘chiraman"
+          ],
+          "answer": 1,
+          "why": "Model mavjud bo‘lmagan yoki xavfli paketni aytishi mumkin. Avval reyestr, muallif va qancha ishlatilishini tekshiring."
+        }
+      ]
+    },
+    "en": {
+      "title": "Track: software development",
+      "goal": "Learn a way of working with Claude, as a developer or a vibe-coder, that is fast without losing quality.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The work loop"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Context",
+              "note": "CLAUDE.md, stack, rules"
+            },
+            {
+              "title": "Small task",
+              "note": "with acceptance criteria"
+            },
+            {
+              "title": "Plan → code",
+              "note": "plan first for big work"
+            },
+            {
+              "title": "Test and review",
+              "note": "diff, then commit"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Start with context"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude Code reads the CLAUDE.md file in the project root every session. Put in it your stack, run and test commands, folder layout, naming rules and what not to touch. The file doubles as documentation for your team."
+        },
+        {
+          "type": "heading",
+          "text": "2. Small task, clear criteria"
+        },
+        {
+          "type": "compare",
+          "weak": "Build me a CRM.",
+          "strong": "Add search to the client list page. Acceptance criteria: searches by name or phone, case-insensitive, under 200 ms on 1,000 records. Use the existing table component. Write a test and run it."
+        },
+        {
+          "type": "heading",
+          "text": "3. Big change: plan first"
+        },
+        {
+          "type": "paragraph",
+          "text": "For a new module or an architecture change, ask Claude for a plan first: which files change, which stages, which risks. Approve the plan, then work through it stage by stage and commit each one."
+        },
+        {
+          "type": "heading",
+          "text": "4. Tests and review"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A test for every change: the agent saying “it works” isn’t proof.",
+            "Read the diff, especially the deleted lines.",
+            "In a second session, ask “review these changes for bugs and security issues”.",
+            "For a bug, give the error text and the steps to reproduce it."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5. Security"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Keep API keys and passwords out of code and prompts: use environment variables (.env) and .gitignore.",
+            "Check any new library Claude suggests: does it really exist, and is it trustworthy?",
+            "Review code that handles user data with extra care."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Turn repeated work (review, deploy, release notes) into a skill or slash command, so the whole team works the same way."
+        }
+      ],
+      "practice": "Draft a CLAUDE.md for your project: stack, commands, structure, rules and things to avoid. Then write one task as a brief with acceptance criteria and a test.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "This lesson is for developers and vibecoders. We'll learn a way of working with Claude that's fast without losing quality.",
+          "focus": -1
+        },
+        {
+          "say": "The loop has four steps: context, a small task, plan before code, and finally tests and review. Stick to it and you get both speed and quality.",
+          "focus": 1
+        },
+        {
+          "say": "Start with context. Put a CLAUDE.md in your project root: your stack, run and test commands, folder layout and what not to touch. Claude Code reads it every session, and it doubles as documentation for your team.",
+          "focus": 3
+        },
+        {
+          "say": "Look at the example. “Build me a CRM” is huge and vague. The strong task is small and exact: add search, what to search by, how fast it must be, and which component to reuse. With acceptance criteria, the agent knows when it's done.",
+          "focus": 5
+        },
+        {
+          "say": "For big changes, ask for a plan first: which files change, what steps, what risks. Approve the plan, then work through it step by step and commit each one.",
+          "focus": 7
+        },
+        {
+          "say": "Tests and review aren't optional. The agent saying “it works” isn't proof, a test is. Read the changes, especially deleted lines. And in a fresh session, have it review for bugs and security.",
+          "focus": 9
+        },
+        {
+          "say": "Security. Keep keys and passwords out of code, in an env file. Check that any library Claude suggests really exists and is trustworthy. Review code that handles user data separately.",
+          "focus": 11
+        },
+        {
+          "say": "Finally, turn repeated jobs into skills or slash commands. The whole team works the same way. Now write a small, precise task for the agent in the practice.",
+          "focus": 12
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Which task brief is ready for an agent?",
+          "options": [
+            "Build me a CRM",
+            "Add search to the client list: name or phone, case-insensitive, under 200 ms on 1,000 records, use the existing table, write and run a test",
+            "Make the app better",
+            "Fix everything"
+          ],
+          "answer": 1,
+          "why": "A small task with acceptance criteria, a component to reuse and a test is work an agent can finish and you can verify."
+        },
+        {
+          "kind": "multi",
+          "q": "Which are good review habits?",
+          "options": [
+            "A test for every change",
+            "Read the diff, especially deleted lines",
+            "Ask a second session to review for bugs and security",
+            "Give the error text and steps to reproduce a bug",
+            "Merge if the agent says it works"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Tests, reading the diff, a second review and exact bug reports catch what the agent misses. Its own claim isn’t proof."
+        },
+        {
+          "kind": "fill",
+          "q": "Where do API keys go instead of in code? Name the file used with .gitignore.",
+          "accept": [
+            ".env",
+            "env",
+            "dotenv"
+          ],
+          "why": "Keep secrets in environment variables (a .env file listed in .gitignore), never in code or prompts.",
+          "hint": "file name"
+        },
+        {
+          "kind": "choice",
+          "q": "Claude suggests a library you’ve never heard of. What do you do?",
+          "options": [
+            "Install it at once",
+            "Check it really exists and is trustworthy",
+            "Ask Claude to write it from memory",
+            "Copy it from a random site"
+          ],
+          "answer": 1,
+          "why": "Models can name packages that don’t exist or aren’t safe. Check the registry, maintainers and usage first."
+        }
+      ]
+    }
+  }
+}

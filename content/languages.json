@@ -1,0 +1,67 @@
+[
+  {
+    "code": "uz",
+    "name": "O‘zbekcha",
+    "english": "Uzbek (Latin script)"
+  },
+  {
+    "code": "en",
+    "name": "English",
+    "english": "English"
+  },
+  {
+    "code": "ru",
+    "name": "Русский",
+    "english": "Russian"
+  },
+  {
+    "code": "fr",
+    "name": "Français",
+    "english": "French"
+  },
+  {
+    "code": "de",
+    "name": "Deutsch",
+    "english": "German"
+  },
+  {
+    "code": "es-419",
+    "name": "Español (Latinoamérica)",
+    "english": "Latin American Spanish"
+  },
+  {
+    "code": "es-ES",
+    "name": "Español (España)",
+    "english": "European Spanish (Spain)"
+  },
+  {
+    "code": "it",
+    "name": "Italiano",
+    "english": "Italian"
+  },
+  {
+    "code": "pt-BR",
+    "name": "Português (Brasil)",
+    "english": "Brazilian Portuguese"
+  },
+  {
+    "code": "hi",
+    "name": "हिन्दी",
+    "english": "Hindi"
+  },
+  {
+    "code": "id",
+    "name": "Bahasa Indonesia",
+    "english": "Indonesian"
+  },
+  {
+    "code": "ja",
+    "name": "日本語",
+    "english": "Japanese"
+  },
+  {
+    "code": "ko",
+    "name": "한국어",
+    "english": "Korean"
+  }
+]

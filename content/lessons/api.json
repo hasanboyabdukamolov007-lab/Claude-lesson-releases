@@ -1,0 +1,409 @@
+{
+  "id": "api",
+  "level": 7,
+  "order": 22,
+  "minutes": 20,
+  "rubric": "Did the learner define a real tool well and understand the tool-use loop? Look for: a specific name; a description that says when to use it, what input it needs and what to do when input is missing; an input_schema with types; the loop (tool_use -> run -> tool_result with tool_use_id -> end_turn); input validation; which actions need human approval; a loop limit; the API key kept server-side. Penalise vague descriptions, keys in prompts or client code, and tools that write or send with no approval.",
+  "locales": {
+    "uz": {
+      "title": "Claude API va tool use",
+      "goal": "O‘z dasturingizdan Claude’ni chaqirishni, unga funksiyalaringizni (tool) berishni va javobni xavfsiz qayta ishlashni o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "API nima beradi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude.ai — siz yozadigan chat. API esa sizning dasturingiz Claude bilan gaplashadigan yo‘l: sayt, Telegram bot, 1C bilan integratsiya, kunlik hisobot. Har so‘rov token bo‘yicha to‘lanadi: Claude Opus 5.5 uchun 1 million kirish tokeni $4, chiqish tokeni $20; oddiy va ko‘p sonli ishlar uchun Claude Haiku 5.5 — $0.10 va $0.50."
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Kalit",
+              "note": "ant auth login yoki ANTHROPIC_API_KEY, faqat serverda"
+            },
+            {
+              "title": "So‘rov",
+              "note": "model, max_tokens, system, messages"
+            },
+            {
+              "title": "Javob",
+              "note": "content, stop_reason, usage"
+            },
+            {
+              "title": "Hisob",
+              "note": "usage tokenlari = narx"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Birinchi so‘rov"
+        },
+        {
+          "type": "paragraph",
+          "text": "TypeScript’da rasmiy SDK bilan: npm i @anthropic-ai/sdk, keyin const client = new Anthropic(); const msg = await client.messages.create({ model: \"claude-opus-5-5\", max_tokens: 1024, system: \"Sen savdo yordamchisisan\", messages: [{ role: \"user\", content: \"Bugungi buyurtmalarni qisqacha yoz\" }] }). Javobdagi msg.content — bloklar ro‘yxati, msg.stop_reason — nega to‘xtagani, msg.usage — qancha token ketgani."
+        },
+        {
+          "type": "heading",
+          "text": "Tool use: Claude sizning funksiyangizni chaqiradi"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Tool ta’rifi",
+              "note": "name, description, input_schema (JSON Schema)"
+            },
+            {
+              "title": "tool_use bloki",
+              "note": "stop_reason: \"tool_use\", id va input bilan"
+            },
+            {
+              "title": "Siz ishlatasiz",
+              "note": "funksiyangiz, inputni tekshirib"
+            },
+            {
+              "title": "tool_result",
+              "note": "tool_use_id bilan, user xabarida"
+            },
+            {
+              "title": "Yakuniy javob",
+              "note": "stop_reason: \"end_turn\""
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "name: \"get_data\", description: \"ma’lumot oladi\"",
+          "strong": "name: \"get_order_status\", description: \"Buyurtma holatini 1C’dan oladi. Buyurtma raqami kerak, masalan A-1024. Raqam aytilmagan bo‘lsa, foydalanuvchidan so‘ra, taxmin qilma.\", input_schema: { order_id: string }"
+        },
+        {
+          "type": "heading",
+          "text": "Muhim sozlamalar"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fikrlash (thinking): Opus 5.5’da doim yoqilgan, uni o‘chirib bo‘lmaydi. Chuqurligini output_config.effort boshqaradi: low dan max gacha, standart — medium.",
+            "Uzun javob yoki katta max_tokens bo‘lsa, streaming ishlating, aks holda so‘rov vaqt chegarasiga uriladi.",
+            "Har so‘rovda takrorlanadigan uzun system prompt uchun prompt caching (cache_control): qayta o‘qish ancha arzon.",
+            "Har doim stop_reason’ni tekshiring: max_tokens — javob kesilgan, refusal — Claude rad etgan, tool_use — tool kutyapti.",
+            "Opus 5.5 tool_choice’da any yoki tool’ni majburlashni qabul qilmaydi: auto qoldiring va kerakli toolni description va promptda aniq yozing."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Xavfsizlik"
+        },
+        {
+          "type": "list",
+          "items": [
+            "API kalit faqat serverda turadi. Brauzerga, mobil ilovaga yoki .exe ichiga qo‘ymang: uni har kim chiqarib oladi.",
+            "Tool’ni ishga tushirishdan oldin input’ni tekshiring (masalan zod bilan): model ham xato qilishi mumkin.",
+            "Avval faqat o‘qiydigan toollar bering; yozadigan, to‘laydigan, yuboradigan amallar inson tasdig‘idan o‘tsin.",
+            "Sikl uchun chegaraga qo‘ying: masalan 10 ta tool chaqiruvidan keyin to‘xtab, holatni xabar qilsin."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "SDK’da tool runner bor: siklni o‘zi aylantiradi. Lekin bir marta siklni o‘zingiz qo‘lda yozing — shunda nima, nima uchun bo‘layotganini tushunasiz va xatoni tez topasiz."
+        }
+      ],
+      "practice": "O‘z ishingizdagi bitta real vazifa uchun tool ta’rifini yozing: name, aniq description (qachon ishlatish va qachon ishlatmaslik), input_schema. Keyin siklni so‘z bilan yozing: Claude nima qaytaradi, siz nima qilasiz, tool_result qanday qaytadi, qachon to‘xtaydi va qaysi amal tasdiq talab qiladi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu darsdan boshlab pro darajaga o‘tamiz. Endi Claude bilan chatda emas, o‘z dasturingiz ichida ishlaymiz. Maqsad: Claude’ni koddan chaqirish va unga o‘z funksiyalaringizni berish.",
+          "focus": -1
+        },
+        {
+          "say": "API — dasturingiz Claude bilan gaplashadigan eshik. Siz token uchun to‘laysiz. Opus 5.5 kuchli va qimmatroq, Haiku 5.5 juda arzon: ko‘p sonli oddiy ishlar, masalan xatlarni saralash uchun.",
+          "focus": 1
+        },
+        {
+          "say": "Sxemaga qarang: kalit, so‘rov, javob va hisob. Kalit faqat serverda turadi. So‘rovda model, max_tokens va xabarlar bor. Javobda content, stop_reason va usage keladi. Usage — aynan siz to‘laydigan tokenlar.",
+          "focus": 2
+        },
+        {
+          "say": "Birinchi so‘rov bir necha qatordan iborat: client yaratasiz, messages.create chaqirasiz. System promptda rolni berasiz, messages’da foydalanuvchi savolini.",
+          "focus": 4
+        },
+        {
+          "say": "Endi eng muhimi: tool use. Siz Claude’ga funksiya ta’rifini berasiz. Kerak bo‘lsa, u tool_use bloki bilan javob qaytaradi. Siz funksiyani ishlatib, natijani tool_result qilib qaytarasiz. Claude end_turn degunicha shu sikl davom etadi.",
+          "focus": 6
+        },
+        {
+          "say": "Tool tavsifi — Claude uchun yo‘riqnoma. “Ma’lumot oladi” deganda u qachon chaqirishni bilmaydi. Yaxshi tavsifda nima qiladi, qanday input kerak va noaniq bo‘lsa nima qilish yozilgan.",
+          "focus": 7
+        },
+        {
+          "say": "Sozlamalar: Opus 5.5’da fikrlash doim yoqilgan, chuqurligini effort bilan boshqarasiz. Uzun javobda streaming, takroriy promptda caching. Va har doim stop_reason’ni tekshiring.",
+          "focus": 9
+        },
+        {
+          "say": "Xavfsizlik: kalit hech qachon foydalanuvchi qurilmasiga tushmasin. Toolga kelgan inputni tekshiring, avval faqat o‘qiydigan toollar bering, siklga chegara qo‘ying. Endi mashqda o‘z toolingizni yozing.",
+          "focus": 11
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Tool use siklini tartib bilan joylashtiring.",
+          "items": [
+            "Toollar ta’rifi bilan so‘rov yuboriladi",
+            "Claude stop_reason: tool_use va tool_use bloki qaytaradi",
+            "Siz input’ni tekshirib funksiyani ishlatasiz",
+            "Natijani tool_use_id bilan tool_result qilib qaytarasiz",
+            "Claude end_turn bilan yakuniy javob beradi"
+          ],
+          "why": "Claude o‘zi hech narsani ishlatmaydi: u faqat so‘raydi, ishlatish va natijani qaytarish sizning kodingizda."
+        },
+        {
+          "kind": "multi",
+          "q": "Tool ta’rifida nimalar bo‘lishi kerak?",
+          "options": [
+            "name",
+            "description: qachon va qanday ishlatish",
+            "input_schema (JSON Schema)",
+            "API kalitingiz",
+            "Foydalanuvchi paroli"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Ta’rif uch qismdan iborat. Kalit va parollar promptga yoki tool ta’rifiga hech qachon yozilmaydi."
+        },
+        {
+          "kind": "choice",
+          "q": "Windows ilovasi Claude’ni chaqirishi kerak. API kalitni qayerda saqlaysiz?",
+          "options": [
+            "Ilova kodining ichida",
+            "Foydalanuvchi o‘z kalitini kiritadi yoki so‘rov sizning serveringiz orqali o‘tadi",
+            "Ilova bilan birga keladigan config faylida",
+            "GitHub README’da"
+          ],
+          "answer": 1,
+          "why": ".exe ichidagi kalitni har kim chiqarib oladi. Kalit yo foydalanuvchining o‘zida, yo faqat sizning serveringizda bo‘ladi."
+        },
+        {
+          "kind": "fill",
+          "q": "Claude tool ishlatmoqchi bo‘lsa, stop_reason qiymati qanday bo‘ladi?",
+          "accept": [
+            "tool_use",
+            "tooluse",
+            "tool use"
+          ],
+          "why": "stop_reason: \"tool_use\" — Claude tool natijasini kutyapti. end_turn esa javob tugaganini bildiradi.",
+          "hint": "ikki so‘z, pastki chiziq bilan"
+        }
+      ]
+    },
+    "en": {
+      "title": "The Claude API and tool use",
+      "goal": "You learn to call Claude from your own program, give it your functions as tools, and handle its answers safely.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What the API gives you"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude.ai is a chat you type into. The API is how your program talks to Claude: a website, a Telegram bot, a 1C integration, a daily report. You pay per token: Claude Opus 5.5 costs $4 per million input tokens and $20 per million output tokens; for simple, high-volume work Claude Haiku 5.5 costs $0.10 and $0.50."
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Key",
+              "note": "ant auth login or ANTHROPIC_API_KEY, server only"
+            },
+            {
+              "title": "Request",
+              "note": "model, max_tokens, system, messages"
+            },
+            {
+              "title": "Response",
+              "note": "content, stop_reason, usage"
+            },
+            {
+              "title": "Bill",
+              "note": "usage tokens = cost"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Your first request"
+        },
+        {
+          "type": "paragraph",
+          "text": "In TypeScript with the official SDK: npm i @anthropic-ai/sdk, then const client = new Anthropic(); const msg = await client.messages.create({ model: \"claude-opus-5-5\", max_tokens: 1024, system: \"You are a sales assistant\", messages: [{ role: \"user\", content: \"Summarise today’s orders\" }] }). msg.content is a list of blocks, msg.stop_reason says why it stopped, msg.usage says how many tokens it took."
+        },
+        {
+          "type": "heading",
+          "text": "Tool use: Claude calls your function"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Tool definition",
+              "note": "name, description, input_schema (JSON Schema)"
+            },
+            {
+              "title": "tool_use block",
+              "note": "stop_reason: \"tool_use\", with id and input"
+            },
+            {
+              "title": "You run it",
+              "note": "your function, after checking the input"
+            },
+            {
+              "title": "tool_result",
+              "note": "with tool_use_id, in a user message"
+            },
+            {
+              "title": "Final answer",
+              "note": "stop_reason: \"end_turn\""
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "name: \"get_data\", description: \"gets data\"",
+          "strong": "name: \"get_order_status\", description: \"Gets an order’s status from 1C. Needs the order number, for example A-1024. If the user gave no number, ask for it; never guess.\", input_schema: { order_id: string }"
+        },
+        {
+          "type": "heading",
+          "text": "Settings that matter"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Thinking is always on in Opus 5.5 and can’t be turned off. output_config.effort sets how deep it goes: low to max, default medium.",
+            "For long answers or a large max_tokens, use streaming, or the request can hit a timeout.",
+            "For a long system prompt repeated on every request, use prompt caching (cache_control): cached reads are much cheaper.",
+            "Always check stop_reason: max_tokens means the answer was cut, refusal means Claude declined, tool_use means it’s waiting for a tool.",
+            "Opus 5.5 rejects forcing a tool with tool_choice any or tool: keep auto and say clearly in the description and prompt which tool fits."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Security"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The API key lives only on a server. Never put it in a browser, a mobile app or inside an .exe: anyone can pull it out.",
+            "Check a tool’s input before running it (for example with zod): the model can make mistakes too.",
+            "Start with read-only tools; actions that write, pay or send go through a human’s approval.",
+            "Put a limit on the loop: for example, stop after 10 tool calls and report where things stand."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "The SDK has a tool runner that turns the loop for you. Write the loop by hand once anyway: then you understand what happens and why, and you find bugs fast."
+        }
+      ],
+      "practice": "Write a tool definition for one real task from your work: name, a clear description (when to use it and when not to), and input_schema. Then describe the loop in words: what Claude returns, what you do, how the tool_result goes back, when it stops, and which action needs approval.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "From this lesson on we’re at pro level. We stop working in the chat and work inside your own program. The goal: call Claude from code and give it your own functions.",
+          "focus": -1
+        },
+        {
+          "say": "The API is the door your program uses to talk to Claude. You pay per token. Opus 5.5 is strong and costs more; Haiku 5.5 is very cheap, good for lots of simple work like sorting emails.",
+          "focus": 1
+        },
+        {
+          "say": "Look at the diagram: key, request, response, bill. The key stays on the server. The request has the model, max_tokens and messages. The response brings content, stop_reason and usage. Usage is exactly the tokens you pay for.",
+          "focus": 2
+        },
+        {
+          "say": "The first request is a few lines: create a client and call messages.create. The system prompt sets the role; messages hold the user’s question.",
+          "focus": 4
+        },
+        {
+          "say": "Now the key part: tool use. You give Claude a function definition. When it needs it, it answers with a tool_use block. You run the function and send the result back as a tool_result. The loop goes on until Claude says end_turn.",
+          "focus": 6
+        },
+        {
+          "say": "A tool’s description is Claude’s instructions. With “gets data” it can’t tell when to call it. A good description says what it does, what input it needs, and what to do when something is unclear.",
+          "focus": 7
+        },
+        {
+          "say": "Settings: thinking is always on in Opus 5.5; you set its depth with effort. Stream long answers, cache repeated prompts, and always check stop_reason.",
+          "focus": 9
+        },
+        {
+          "say": "Security: the key never goes onto a user’s device. Check what comes into a tool, start with read-only tools, and cap the loop. Now write your own tool in the practice task.",
+          "focus": 11
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Put the tool use loop in order.",
+          "items": [
+            "A request goes out with the tool definitions",
+            "Claude returns stop_reason: tool_use and a tool_use block",
+            "You check the input and run the function",
+            "You send the result back as a tool_result with the tool_use_id",
+            "Claude gives the final answer with end_turn"
+          ],
+          "why": "Claude runs nothing itself: it only asks. Running the tool and returning the result is your code’s job."
+        },
+        {
+          "kind": "multi",
+          "q": "What belongs in a tool definition?",
+          "options": [
+            "name",
+            "description: when and how to use it",
+            "input_schema (JSON Schema)",
+            "Your API key",
+            "The user’s password"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "A definition has three parts. Keys and passwords never go in a prompt or a tool definition."
+        },
+        {
+          "kind": "choice",
+          "q": "A Windows app needs to call Claude. Where do you keep the API key?",
+          "options": [
+            "Inside the app’s code",
+            "The user enters their own key, or requests go through your server",
+            "In a config file shipped with the app",
+            "In the GitHub README"
+          ],
+          "answer": 1,
+          "why": "Anyone can pull a key out of an .exe. The key either belongs to the user or stays only on your server."
+        },
+        {
+          "kind": "fill",
+          "q": "When Claude wants to use a tool, what is the value of stop_reason?",
+          "accept": [
+            "tool_use",
+            "tooluse",
+            "tool use"
+          ],
+          "why": "stop_reason: \"tool_use\" means Claude is waiting for a tool result. end_turn means the answer is finished.",
+          "hint": "two words joined by an underscore"
+        }
+      ]
+    }
+  }
+}

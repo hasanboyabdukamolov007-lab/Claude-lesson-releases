@@ -1,0 +1,74 @@
+{
+  "name": "mahorat-desktop",
+  "productName": "Mahorat",
+  "version": "0.2.0",
+  "description": "Mahorat: Claude bilan professional ishlashni o‘rgatuvchi interaktiv kurs",
+  "author": "Mahorat",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "release": "electron-builder --win nsis --x64 --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "uz.mahorat.desktop",
+    "productName": "Mahorat",
+    "copyright": "Mahorat. Anthropic bilan bog‘liq emas.",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "loading.html",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Mahorat-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mahorat",
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.png",
+      "category": "Education"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "hasanboyabdukamolov007-lab",
+        "repo": "Claude-lesson-releases",
+        "releaseType": "draft"
+      }
+    ],
+    "afterPack": "./after-pack.cjs"
+  }
+}

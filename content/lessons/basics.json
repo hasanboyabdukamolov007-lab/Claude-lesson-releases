@@ -1,0 +1,383 @@
+{
+  "id": "basics",
+  "level": 1,
+  "order": 0,
+  "minutes": 8,
+  "rubric": "Did the learner turn 'Write a letter to a client' into a request a new colleague could do without asking questions? Look for: who writes and to whom, the situation and purpose, one clear task, format and length, tone, constraints. Penalise vague words like 'good' or 'professional' with nothing concrete behind them.",
+  "locales": {
+    "uz": {
+      "title": "Claude nima va qanday ishlaydi",
+      "goal": "Claude qanday ishlashini tushunib, unga yangi va aqlli hamkasbga topshiriq bergandek topshiriq berishni o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Claude nima?"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Siz yozasiz",
+              "note": "topshiriq va kontekst"
+            },
+            {
+              "title": "Claude butun suhbatni o‘qiydi",
+              "note": "kontekst oynasi"
+            },
+            {
+              "title": "Javob",
+              "note": "faqat berilgan ma’lumotga tayanadi"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude — Anthropic kompaniyasi yaratgan til modellari oilasi. Uni claude.ai saytida, kompyuter va telefon ilovalarida, Claude Code va API orqali ishlatish mumkin. Modellar uch turda bo‘ladi: Opus — eng kuchlisi, murakkab tahlil va uzoq vazifalar uchun; Sonnet — tezlik va sifat muvozanati, kundalik ish uchun; Haiku — eng tezkori, oddiy va ko‘p takrorlanadigan ishlar uchun. Versiyalar tez yangilanadi, shuning uchun aniq nomini chatdagi model tanlagichdan ko‘ring."
+        },
+        {
+          "type": "heading",
+          "text": "U qanday “o‘ylaydi”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Har safar butun suhbatni boshidan o‘qiydi. Suhbat cho‘zilgani sari eski tafsilotlar xiralashadi. Yangi mavzu — yangi chat.",
+            "Sizning kompaniyangiz, mijozlaringiz va ichki qoidalaringizni bilmaydi, toki siz aytmaguningizcha yoki Project, xotira va connector orqali bermaguningizcha.",
+            "Bilimi ma’lum sanagacha. Yangi narx, qonun yoki yangilik kerak bo‘lsa, veb-qidiruvni yoqing yoki manbani o‘zingiz bering.",
+            "Ishonch bilan xato qilishi mumkin. Raqam, iqtibos va havolalarni tekshiring."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Eng foydali tasavvur: aqlli yangi hamkasb"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude’ni birinchi kuni ishga kelgan juda bilimdon xodim deb tasavvur qiling. U tez o‘qiydi, yaxshi yozadi va mantiqli fikrlaydi, lekin sizning ishingiz haqida hech narsa bilmaydi. Unga “reklama matni yoz” deyish — yangi xodimga hech qanday tushuntirishsiz topshiriq berish bilan barobar."
+        },
+        {
+          "type": "compare",
+          "weak": "Reklama matni yozib ber.",
+          "strong": "Biz Toshkentdagi bosmaxonamiz, korporativ mijozlarga katta formatli banner bosamiz. Instagram uchun 3 ta qisqa reklama matni yoz: har biri 40 so‘zdan oshmasin, ohang ishonchli va professional bo‘lsin, oxirida “Narxni Telegram’da so‘rang” chaqirig‘i tursin. Auditoriya — restoran va do‘kon egalari."
+        },
+        {
+          "type": "tip",
+          "text": "Oddiy test: shu topshiriqni yangi xodimga bersangiz, u sizdan savol so‘rashga majbur bo‘ladimi? Agar ha bo‘lsa, javobni oldindan topshiriqqa yozing."
+        }
+      ],
+      "practice": "Quyidagi zaif topshiriqni yangi hamkasb savolsiz bajara oladigan holga keltiring: “Mijozga xat yoz.”",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Salom! Men Ustozman. Bugun Claude aslida nima ekanini va unga qanday gapirish kerakligini ko‘rib chiqamiz. Dars oxirida siz Claude’ga yangi hamkasbga ish topshirgandek topshiriq bera olasiz.",
+          "focus": -1
+        },
+        {
+          "say": "Avval eng oddiy sxema. Siz yozasiz. Claude butun suhbatni boshidan o‘qiydi. Keyin faqat shu suhbatda bor ma’lumotga tayanib javob beradi. Ya’ni u sizning boshingizdagi fikrni ko‘rmaydi, faqat yozganingizni ko‘radi.",
+          "focus": 1
+        },
+        {
+          "say": "Claude bitta model emas, oila. Opus eng kuchlisi, murakkab tahlil uchun. Sonnet tez va sifatli, kundalik ish uchun. Haiku eng tezkori, oddiy takroriy ishlar uchun. Aniq versiyani har doim chatdagi model tanlagichdan ko‘ring, chunki ular tez yangilanadi.",
+          "focus": 2
+        },
+        {
+          "say": "Endi to‘rtta muhim odat. Suhbat uzaygan sari eski tafsilotlar xiralashadi, shuning uchun yangi mavzu uchun yangi chat oching. Claude sizning kompaniyangizni bilmaydi, siz aytmaguningizcha. Bilimi ma’lum sanagacha. Va u ishonch bilan xato qilishi mumkin, raqamlarni tekshiring.",
+          "focus": 4
+        },
+        {
+          "say": "Eng foydali tasavvur shunday. Claude birinchi kuni ishga kelgan juda aqlli xodim. U tez o‘qiydi, chiroyli yozadi, lekin sizning ishingiz haqida hech narsa bilmaydi. Unga “reklama yoz” deyish, yangi xodimga tushuntirishsiz ish berish bilan bir xil.",
+          "focus": 6
+        },
+        {
+          "say": "Farqni ko‘ring. Chapda bitta qisqa jumla. O‘ngda esa kim ekansiz, nima kerak, nechta matn, qancha so‘z, qanday ohang va kim uchun yozilishi aytilgan. Ikkinchi topshiriqqa Claude birinchi urinishdayoq ishlatsa bo‘ladigan javob beradi.",
+          "focus": 7
+        },
+        {
+          "say": "Va oddiy test bilan yakunlaymiz. Topshiriqni yangi xodimga bersangiz, u sizdan savol so‘rashga majbur bo‘ladimi? Agar ha bo‘lsa, o‘sha javobni oldindan yozib qo‘ying. Endi pastdagi mashqda o‘zingiz sinab ko‘ring, men baholab beraman.",
+          "focus": 8
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Suhbat juda uzayib ketdi va Claude boshidagi tafsilotlarni chalkashtira boshladi. Eng to‘g‘ri yo‘l qaysi?",
+          "options": [
+            "Boshidagi tafsilotlarni katta harflar bilan qayta yozish",
+            "Yangi mavzu uchun yangi chat ochib, asosiy kontekstni berish",
+            "Eng tezkor modelga o‘tish",
+            "Claude’dan yaxshiroq harakat qilishni so‘rash"
+          ],
+          "answer": 1,
+          "why": "Claude har safar butun suhbatni boshidan o‘qiydi, suhbat uzaygan sari eski tafsilotlar xiralashadi. Asosiy kontekst bitta toza xabarda berilgan yangi chat yaxshiroq ishlaydi."
+        },
+        {
+          "kind": "multi",
+          "q": "Qaysilarini Claude siz bermaguningizcha bilmaydi?",
+          "options": [
+            "Kompaniyangiz narxlarini",
+            "Umumiy grammatika qoidalarini",
+            "Mijozingiz ismi va tarixini",
+            "Bugungi valyuta kursini (veb-qidiruv o‘chiq bo‘lsa)",
+            "Muloyim xat yozishni"
+          ],
+          "answers": [
+            0,
+            2,
+            3
+          ],
+          "why": "Claude ma’lum sanagacha bo‘lgan umumiy bilimni biladi. Kompaniyangiz ma’lumotlari, mijozlaringiz va yangi ma’lumotlarni faqat siz aytsangiz, ulasangiz yoki veb-qidiruvni yoqsangiz biladi."
+        },
+        {
+          "kind": "choice",
+          "q": "Kuniga yuzlab marta takrorlanadigan oddiy ish uchun qaysi model mos?",
+          "options": [
+            "Opus",
+            "Sonnet",
+            "Haiku"
+          ],
+          "answer": 2,
+          "why": "Haiku eng tezkori, oddiy va takroriy ishlar uchun. Opus eng murakkab tahlil uchun, Sonnet kundalik muvozanat uchun."
+        },
+        {
+          "kind": "lab",
+          "q": "Zaif topshiriqni kuchli qilib, Claude’da sinab ko‘ring.",
+          "steps": [
+            "claude.ai saytini (yoki ilovani) oching.",
+            "Mijozga xat so‘rang: kim ekansiz, mijoz kim, nega yozayapsiz, uzunligi va ohangi qanday bo‘lsin, hammasini yozing.",
+            "Yuboring va Claude yozgan xatni nusxalang."
+          ],
+          "expect": [
+            {
+              "label": "mijozga murojaat",
+              "any": [
+                "dear",
+                "hello",
+                "hi ",
+                "assalomu",
+                "hurmatli",
+                "salom"
+              ]
+            },
+            {
+              "label": "yozish sababi",
+              "any": [
+                "regarding",
+                "about",
+                "because",
+                "inform",
+                "sababli",
+                "yuzasidan",
+                "haqida",
+                "ma’lum",
+                "ma'lum"
+              ]
+            },
+            {
+              "label": "yakun yoki keyingi qadam",
+              "any": [
+                "regards",
+                "sincerely",
+                "thank",
+                "contact",
+                "hurmat bilan",
+                "rahmat",
+                "bog‘laning",
+                "bog'laning"
+              ]
+            }
+          ],
+          "minChars": 150,
+          "why": "Rol, maqsad, auditoriya, uzunlik va ohang yozilgan topshiriq yuborsa bo‘ladigan xat beradi. Biror qism yetmasa, uni Claude javobiga emas, topshiriqqa qo‘shing."
+        }
+      ]
+    },
+    "en": {
+      "title": "What Claude is and how it works",
+      "goal": "Understand how Claude works, and learn to brief it the way you would brief a smart new colleague.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What is Claude?"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "You write",
+              "note": "task and context"
+            },
+            {
+              "title": "Claude rereads the whole chat",
+              "note": "the context window"
+            },
+            {
+              "title": "Answer",
+              "note": "built only on what it was given"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude is a family of language models made by Anthropic. You can use it on claude.ai, in the desktop and mobile apps, in Claude Code and through the API. The models come in three tiers: Opus, the most capable, for complex analysis and long tasks; Sonnet, the balance of speed and quality for everyday work; and Haiku, the fastest, for simple and repetitive jobs. Versions change often, so check the exact name in the model picker in your chat."
+        },
+        {
+          "type": "heading",
+          "text": "How it “thinks”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "It rereads the whole conversation every time. As a chat grows, older details blur. New topic, new chat.",
+            "It doesn’t know your company, clients or internal rules until you tell it, or give them through a Project, memory or a connector.",
+            "Its knowledge stops at a certain date. For current prices, laws or news, turn on web search or give it the source yourself.",
+            "It can be wrong with confidence. Check numbers, quotes and links."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The most useful mental model: a smart new colleague"
+        },
+        {
+          "type": "paragraph",
+          "text": "Picture Claude as a very knowledgeable person on their first day at your company. They read fast, write well and reason clearly, but they know nothing about your work. Saying “write an ad” is like handing a new hire a task with no explanation at all."
+        },
+        {
+          "type": "compare",
+          "weak": "Write an ad.",
+          "strong": "We’re a print shop in Tashkent that prints large-format banners for business clients. Write 3 short Instagram ads, each under 40 words, in a confident, professional tone, ending with “Ask for a price on Telegram”. The audience is restaurant and shop owners."
+        },
+        {
+          "type": "tip",
+          "text": "A simple test: if you gave this task to a new hire, would they have to come back with questions? If so, put the answers in the task up front."
+        }
+      ],
+      "practice": "Rewrite this weak request so a new colleague could do it without asking anything: “Write a letter to a client.”",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Hi! I'm Ustoz. Today we'll look at what Claude really is and how to talk to it. By the end you'll brief Claude the way you'd brief a smart new colleague.",
+          "focus": -1
+        },
+        {
+          "say": "Start with the simplest picture. You write. Claude reads the whole conversation from the top. Then it answers using only what's in that conversation. It can't see what's in your head, only what you typed.",
+          "focus": 1
+        },
+        {
+          "say": "Claude is a family, not one model. Opus is the most capable, for hard analysis. Sonnet balances speed and quality for everyday work. Haiku is the fastest, for simple repeated jobs. Versions change often, so check the model picker for the exact name.",
+          "focus": 2
+        },
+        {
+          "say": "Four habits matter. Long chats blur early details, so start a new chat for a new topic. Claude doesn't know your company until you tell it. Its knowledge stops at a date. And it can be wrong with confidence, so check numbers.",
+          "focus": 4
+        },
+        {
+          "say": "Here's the most useful way to think about it. Claude is a very bright person on their first day at your company. Fast reader, good writer, but knows nothing about your work. Saying “write an ad” is like handing a new hire a task with no explanation.",
+          "focus": 6
+        },
+        {
+          "say": "Look at the difference. On the left, one short line. On the right: who you are, what you need, how many pieces, how long, what tone and for whom. The second brief gets an answer you can use on the first try.",
+          "focus": 7
+        },
+        {
+          "say": "One simple test to finish. If you gave this task to a new hire, would they have to come back with questions? If yes, put the answers in the brief up front. Now try it yourself in the practice below, and I'll grade it.",
+          "focus": 8
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "A chat has grown very long and Claude starts mixing up early details. What is the best move?",
+          "options": [
+            "Repeat the early details in capital letters",
+            "Start a new chat for the new topic and give it the key context",
+            "Switch to the fastest model",
+            "Ask Claude to try harder"
+          ],
+          "answer": 1,
+          "why": "Claude rereads the whole conversation every time, so older details blur as the chat grows. A fresh chat with the key context in one clean message works better."
+        },
+        {
+          "kind": "multi",
+          "q": "Which of these does Claude NOT know unless you give it to it?",
+          "options": [
+            "Your company’s prices",
+            "General grammar rules",
+            "Your client’s name and history",
+            "Today’s exchange rate (with web search off)",
+            "How to write a polite email"
+          ],
+          "answers": [
+            0,
+            2,
+            3
+          ],
+          "why": "Claude knows general knowledge up to a cut-off date. Your company’s data, your clients and anything newer than its training it only knows if you tell it, connect it, or turn on web search."
+        },
+        {
+          "kind": "choice",
+          "q": "Which model family member fits a simple task you repeat hundreds of times a day?",
+          "options": [
+            "Opus",
+            "Sonnet",
+            "Haiku"
+          ],
+          "answer": 2,
+          "why": "Haiku is the fastest tier, made for simple, repetitive jobs. Opus is for the hardest analysis, Sonnet for everyday balance."
+        },
+        {
+          "kind": "lab",
+          "q": "Turn a weak request into a strong one and test it in Claude.",
+          "steps": [
+            "Open claude.ai (or the app).",
+            "Write a request for a letter to a client: say who you are, who the client is, why you’re writing, the length and the tone.",
+            "Send it and copy Claude’s letter."
+          ],
+          "expect": [
+            {
+              "label": "a greeting to the client",
+              "any": [
+                "dear",
+                "hello",
+                "hi ",
+                "assalomu",
+                "hurmatli",
+                "salom"
+              ]
+            },
+            {
+              "label": "a clear reason for writing",
+              "any": [
+                "regarding",
+                "about",
+                "because",
+                "inform",
+                "sababli",
+                "yuzasidan",
+                "haqida",
+                "ma’lum",
+                "ma'lum"
+              ]
+            },
+            {
+              "label": "a closing or next step",
+              "any": [
+                "regards",
+                "sincerely",
+                "thank",
+                "contact",
+                "hurmat bilan",
+                "rahmat",
+                "bog‘laning",
+                "bog'laning"
+              ]
+            }
+          ],
+          "minChars": 150,
+          "why": "A request with role, purpose, audience, length and tone gets a letter you can send. If parts were missing, add them to your request, not to Claude’s answer."
+        }
+      ]
+    }
+  }
+}
