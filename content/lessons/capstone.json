@@ -1,0 +1,446 @@
+{
+  "id": "capstone",
+  "level": 8,
+  "order": 28,
+  "minutes": 40,
+  "rubric": "Grade the capstone design doc as a senior engineer would. Look for: a specific user, problem and measurable success metric; defined input and output formats; a justified model choice; tools with explicit permissions (read vs write) and use of the API plus at least one tool or MCP server; human approval for irreversible or outward actions; named risks with responses (errors, prompt injection, downtime); an eval plan with 20+ real examples and a ship threshold; a deploy or schedule method with secrets kept out of the repo, restart and logging; a monthly cost estimate with its arithmetic. Penalise anything the learner could not explain or justify.",
+  "locales": {
+    "uz": {
+      "title": "Yakuniy loyiha: o‘z AI tizimingizni ishga tushiring",
+      "goal": "Kursda o‘rganganlaringizni bitta haqiqiy loyihada birlashtirasiz: muammodan ishlab turgan, o‘lchanadigan va xavfsiz tizimgacha.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Vazifa"
+        },
+        {
+          "type": "paragraph",
+          "text": "O‘z ishingiz uchun haqiqiy, ishlaydigan tizim quring. Unda kamida: Claude API, bitta tool yoki MCP server, deploy yoki jadval bo‘yicha ishga tushish va eval bo‘lsin. Misollar: 1C’dan buyurtma holatini aytadigan Telegram bot, tender e’lonlarini kuzatuvchi, kelgan murojaatlarni saralovchi, saytdagi savol-javob yordamchisi."
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Muammo va o‘lchov",
+              "note": "kim uchun, qanday natija, qanday raqam"
+            },
+            {
+              "title": "Dizayn hujjati",
+              "note": "1 sahifa"
+            },
+            {
+              "title": "Prototip",
+              "note": "eng kichik ishlaydigan versiya"
+            },
+            {
+              "title": "Eval",
+              "note": "20+ real misol"
+            },
+            {
+              "title": "Deploy",
+              "note": "server yoki jadval"
+            },
+            {
+              "title": "Kuzatish",
+              "note": "log, narx, xatolar"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Dizayn hujjati (1 sahifa)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Kim foydalanadi, qanday muammo, muvaffaqiyat qanday o‘lchanadi (masalan: javob vaqti 2 kundan 2 daqiqaga).",
+            "Kirish va chiqish: nima keladi, nima qaytadi, qaysi formatda.",
+            "Model va nega aynan u; toollar va har birining ruxsati.",
+            "Qaysi amallar inson tasdig‘ini talab qiladi.",
+            "Nima buzilishi mumkin va shunda nima bo‘ladi.",
+            "Oylik narx hisob-kitobi: kuniga necha so‘rov × bir so‘rov narxi."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Qabul mezonlari"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Kamida 20 ta real misolda eval, belgilangan chegaradan (masalan 90%) yuqori.",
+            "Repoda kalit va parol yo‘q, .env.example bor.",
+            "Har ishga tushish logi va narxi yoziladi.",
+            "Yiqilsa o‘zi qayta ishga tushadi yoki sizga xabar beradi.",
+            "README: qanday ishga tushirish, deploy qilish va sozlash.",
+            "Har bir qismni o‘zingiz tushuntira olasiz."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Claude hammasini qildi, qanday ishlashini bilmayman, lekin ishlayapti.",
+          "strong": "Har qismni tushuntira olaman: nega bu model, nega bu tool va unga qanday ruxsat berilgan, xato bo‘lsa nima bo‘ladi, evalda qancha ball oldi va oyiga qancha turadi."
+        },
+        {
+          "type": "tip",
+          "text": "Amaliy tekshiruvda Ustoz dizayn hujjatingizni rubrika bo‘yicha baholaydi va zaif joylarni ko‘rsatadi. Tuzatib, qayta topshirishingiz mumkin."
+        }
+      ],
+      "practice": "Yakuniy loyihangiz uchun bir sahifalik dizayn hujjatini yozing: foydalanuvchi va muammo, muvaffaqiyat o‘lchovi, kirish va chiqish, model va toollar (ruxsatlari bilan), tasdiq talab qiladigan amallar, xavflar va ularga javob, eval rejasi, deploy usuli va oylik narx hisobi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Tabriklayman, yakuniy bosqichga yetdingiz. Endi o‘rganganlaringizni bitta haqiqiy loyihada birlashtirasiz.",
+          "focus": -1
+        },
+        {
+          "say": "Vazifa: o‘z ishingiz uchun ishlaydigan tizim. Unda Claude API, kamida bitta tool yoki MCP server, deploy yoki jadval va eval bo‘lishi shart. Masalan, 1C’dan buyurtma holatini aytadigan bot.",
+          "focus": 1
+        },
+        {
+          "say": "Yo‘l olti qadam: muammo va o‘lchov, dizayn hujjati, prototip, eval, deploy va kuzatish. Muammodan va raqamdan boshlang, koddan emas.",
+          "focus": 2
+        },
+        {
+          "say": "Dizayn hujjati bir sahifa: kim uchun, qanday o‘lchanadi, kirish va chiqish, model va toollar, tasdiq talab qiladigan amallar, xavflar va oylik narx.",
+          "focus": 4
+        },
+        {
+          "say": "Qabul mezonlari: eval chegaradan yuqori, repoda kalit yo‘q, log va narx yoziladi, yiqilsa qayta turadi, README bor va har qismni tushuntira olasiz.",
+          "focus": 6
+        },
+        {
+          "say": "Oxirgi mezon eng muhimi. “Claude qildi, bilmayman” — bu pro daraja emas. Pro daraja — har qarorning sababini bilish. Endi mashqda dizayn hujjatingizni yozing, men uni baholayman.",
+          "focus": 7
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Yakuniy loyiha bosqichlarini tartiblang.",
+          "items": [
+            "Muammo va muvaffaqiyat o‘lchovini aniqlash",
+            "Bir sahifalik dizayn hujjati",
+            "Eng kichik ishlaydigan prototip",
+            "20+ misolda eval",
+            "Deploy va kuzatish"
+          ],
+          "why": "Raqamli maqsaddan boshlansa, har keyingi qadamni shu maqsadga solishtirib tekshirish mumkin."
+        },
+        {
+          "kind": "multi",
+          "q": "Qaysilar qabul mezonlariga kiradi?",
+          "options": [
+            "Evalda belgilangan chegaradan yuqori natija",
+            "Repoda kalit va parol yo‘q",
+            "Log va narx yoziladi",
+            "README bor",
+            "Kod qanday ishlashini bilmaslik",
+            "Faqat bitta misolda sinalgan"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Ishonchli tizim o‘lchangan, xavfsiz, kuzatiladigan va hujjatlashtirilgan bo‘ladi."
+        },
+        {
+          "kind": "choice",
+          "q": "Qachon loyihani foydalanuvchilarga ochish mumkin?",
+          "options": [
+            "Bir marta ishlagach",
+            "Eval chegaradan o‘tgach, xavfsizlik ro‘yxati bajarilgach va kuzatuv sozlangach",
+            "Dizayn chiroyli bo‘lgach",
+            "Do‘stlarga yoqqach"
+          ],
+          "answer": 1,
+          "why": "Chiqarish qarori his bilan emas, o‘lchov va tekshiruv ro‘yxati bilan qabul qilinadi."
+        },
+        {
+          "kind": "lab",
+          "q": "Dizayn hujjatingizni Claude bilan tekshiring.",
+          "steps": [
+            "Bir sahifalik dizayn hujjatingizni yozing.",
+            "Claude’dan uni shu dars mezonlari bo‘yicha tanqid qilishini so‘rang: o‘lchov, toollar va ruxsatlar, tasdiq, xavflar, narx.",
+            "Hujjatni va Claude’ning asosiy izohlarini shu yerga qo‘ying."
+          ],
+          "expect": [
+            {
+              "label": "Muvaffaqiyat o‘lchovi",
+              "any": [
+                "o‘lchov",
+                "metrika",
+                "metric",
+                "measure",
+                "%",
+                "daqiqa",
+                "minute"
+              ]
+            },
+            {
+              "label": "Toollar",
+              "any": [
+                "tool",
+                "mcp",
+                "api"
+              ]
+            },
+            {
+              "label": "Inson tasdig‘i",
+              "any": [
+                "tasdiq",
+                "approval",
+                "approve",
+                "ruxsat"
+              ]
+            },
+            {
+              "label": "Narx",
+              "any": [
+                "narx",
+                "cost",
+                "$",
+                "so‘m",
+                "sent",
+                "cent"
+              ]
+            },
+            {
+              "label": "Eval",
+              "any": [
+                "eval",
+                "misol",
+                "example",
+                "test"
+              ]
+            }
+          ],
+          "minChars": 300,
+          "why": "Dizayn hujjati kod yozishdan oldin xavf va narxni ko‘rishga yordam beradi, Claude esa uni tez tanqid qiladi."
+        }
+      ]
+    },
+    "en": {
+      "title": "Capstone: launch your own AI system",
+      "goal": "You bring together everything from the course in one real project: from a problem to a running, measured and secure system.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The task"
+        },
+        {
+          "type": "paragraph",
+          "text": "Build a real, working system for your own work. It needs at least: the Claude API, one tool or MCP server, a deploy or a schedule, and an eval. Examples: a Telegram bot that reports order status from 1C, a tender notice watcher, a sorter for incoming requests, a Q&A assistant on your site."
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Problem and metric",
+              "note": "for whom, what result, what number"
+            },
+            {
+              "title": "Design doc",
+              "note": "1 page"
+            },
+            {
+              "title": "Prototype",
+              "note": "the smallest working version"
+            },
+            {
+              "title": "Eval",
+              "note": "20+ real examples"
+            },
+            {
+              "title": "Deploy",
+              "note": "server or schedule"
+            },
+            {
+              "title": "Monitor",
+              "note": "logs, cost, errors"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The design doc (1 page)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Who uses it, what problem, how success is measured (for example: reply time from 2 days to 2 minutes).",
+            "Input and output: what comes in, what goes out, in what format.",
+            "The model and why that one; the tools and each one’s permissions.",
+            "Which actions need a human’s approval.",
+            "What can break and what happens then.",
+            "A monthly cost estimate: requests per day × cost per request."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Acceptance criteria"
+        },
+        {
+          "type": "list",
+          "items": [
+            "An eval on at least 20 real examples, above a set threshold (for example 90%).",
+            "No keys or passwords in the repo; a .env.example is there.",
+            "Every run’s log and cost are recorded.",
+            "If it crashes, it restarts itself or notifies you.",
+            "A README: how to run, deploy and configure it.",
+            "You can explain every part yourself."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Claude did everything; I don’t know how it works, but it works.",
+          "strong": "I can explain every part: why this model, why this tool and what it’s allowed to do, what happens on an error, its eval score and its monthly cost."
+        },
+        {
+          "type": "tip",
+          "text": "In the practice check, Ustoz grades your design doc against the rubric and points out weak spots. You can fix them and resubmit."
+        }
+      ],
+      "practice": "Write a one-page design doc for your capstone: the user and the problem, the success metric, input and output, the model and tools (with permissions), actions that need approval, risks and responses, the eval plan, the deploy method and a monthly cost estimate.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Congratulations, you’ve reached the final stage. Now you bring everything you learned together in one real project.",
+          "focus": -1
+        },
+        {
+          "say": "The task: a working system for your own work. It must have the Claude API, at least one tool or MCP server, a deploy or schedule, and an eval. For example, a bot that reports order status from 1C.",
+          "focus": 1
+        },
+        {
+          "say": "The road has six steps: problem and metric, design doc, prototype, eval, deploy and monitoring. Start from the problem and a number, not from code.",
+          "focus": 2
+        },
+        {
+          "say": "The design doc is one page: for whom, how it’s measured, input and output, model and tools, actions that need approval, risks and monthly cost.",
+          "focus": 4
+        },
+        {
+          "say": "Acceptance criteria: eval above the threshold, no keys in the repo, logs and cost recorded, restarts on a crash, a README, and you can explain every part.",
+          "focus": 6
+        },
+        {
+          "say": "That last criterion matters most. “Claude did it, I don’t know” isn’t pro level. Pro level is knowing the reason for every decision. Now write your design doc in the practice task, and I’ll grade it.",
+          "focus": 7
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Put the capstone stages in order.",
+          "items": [
+            "Define the problem and the success metric",
+            "A one-page design doc",
+            "The smallest working prototype",
+            "An eval on 20+ examples",
+            "Deploy and monitor"
+          ],
+          "why": "Starting from a measurable goal means every later step can be checked against it."
+        },
+        {
+          "kind": "multi",
+          "q": "Which belong in the acceptance criteria?",
+          "options": [
+            "An eval result above the set threshold",
+            "No keys or passwords in the repo",
+            "Logs and cost are recorded",
+            "There’s a README",
+            "Not knowing how the code works",
+            "Tested on a single example"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "A reliable system is measured, secure, observable and documented."
+        },
+        {
+          "kind": "choice",
+          "q": "When can you open the project to users?",
+          "options": [
+            "Once it has worked once",
+            "Once the eval passes the threshold, the security checklist is done and monitoring is set up",
+            "Once the design looks nice",
+            "Once your friends like it"
+          ],
+          "answer": 1,
+          "why": "The decision to launch is made with measurements and a checklist, not with a feeling."
+        },
+        {
+          "kind": "lab",
+          "q": "Check your design doc with Claude.",
+          "steps": [
+            "Write your one-page design doc.",
+            "Ask Claude to critique it against this lesson’s criteria: metric, tools and permissions, approval, risks, cost.",
+            "Paste the doc and Claude’s main comments here."
+          ],
+          "expect": [
+            {
+              "label": "Success metric",
+              "any": [
+                "metric",
+                "measure",
+                "%",
+                "minute",
+                "o‘lchov",
+                "metrika",
+                "daqiqa"
+              ]
+            },
+            {
+              "label": "Tools",
+              "any": [
+                "tool",
+                "mcp",
+                "api"
+              ]
+            },
+            {
+              "label": "Human approval",
+              "any": [
+                "approval",
+                "approve",
+                "confirm",
+                "tasdiq",
+                "ruxsat"
+              ]
+            },
+            {
+              "label": "Cost",
+              "any": [
+                "cost",
+                "$",
+                "cent",
+                "narx",
+                "so‘m",
+                "sent"
+              ]
+            },
+            {
+              "label": "Eval",
+              "any": [
+                "eval",
+                "example",
+                "test",
+                "misol"
+              ]
+            }
+          ],
+          "minChars": 300,
+          "why": "A design doc helps you see risks and cost before writing code, and Claude critiques it quickly."
+        }
+      ]
+    }
+  }
+}

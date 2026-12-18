@@ -1,0 +1,324 @@
+{
+  "id": "research",
+  "level": 3,
+  "order": 9,
+  "minutes": 6,
+  "rubric": "Did the learner frame a research request that Research mode can answer well? Look for: a decision the research supports, a precise question and scope (region, period, segment), the sources to prefer or avoid, what to compare, the output format, and a demand to mark unverified claims. Penalise broad topics like 'research the market' with no decision or scope.",
+  "locales": {
+    "uz": {
+      "title": "Chuqur tadqiqot (Research)",
+      "goal": "Research rejimi oddiy qidiruvdan qanday farq qilishini, uni qachon ishlatishni va natijani qanday tekshirishni bilasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Research nima qiladi"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Savol",
+              "note": "aniq qaror uchun"
+            },
+            {
+              "title": "Ko‘p qidiruv",
+              "note": "bir-biriga tayangan"
+            },
+            {
+              "title": "Manbalar",
+              "note": "veb va ulangan vositalar"
+            },
+            {
+              "title": "Hisobot",
+              "note": "havolalar bilan"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Oddiy veb-qidiruv bir-ikki marta qidiradi. Research esa savolni turli tomondan o‘rganadi: bir qidiruv natijasiga qarab keyingisini tanlaydi va ko‘p manbani jamlaydi. Agar Gmail, Google Calendar, Google Docs yoki boshqa connector ulangan bo‘lsa, ulardan ham qidiradi."
+        },
+        {
+          "type": "heading",
+          "text": "Qanday yoqiladi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Veb-qidiruv yoqilgan bo‘lishi kerak.",
+            "Chat pastidagi “+” tugmasi → Research. Ko‘k belgi yonsa, rejim faol.",
+            "Pullik rejalarda mavjud. Telefonda Research faqat vebni qidiradi, connector’lardan foydalanish uchun veb yoki kompyuter ilovasida boshlang.",
+            "Ko‘p manba o‘qigani uchun limitni tezroq sarflaydi."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Yaxshi tadqiqot savoli"
+        },
+        {
+          "type": "compare",
+          "weak": "Tashqi reklama bozorini tadqiq qil.",
+          "strong": "Men Toshkentda LED ekranli reklamaga investitsiya qilish-qilmaslikni hal qilyapman. 2024–2026 yillar bo‘yicha: O‘zbekistonda LED reklama ekranlari soni va asosiy operatorlar, 1 oylik ijara narxlari, ruxsatnoma talablari. Rasmiy va soha manbalarini afzal ko‘r. Natija: 1 sahifalik xulosa, taqqoslash jadvali, tasdiqlanmagan ma’lumotlar alohida belgilansin."
+        },
+        {
+          "type": "heading",
+          "text": "Natijani tekshirish"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hisobot ishonchli ko‘rinadi, lekin har bir muhim raqamning havolasini oching. Bir manbaga tayangan xulosalarga ehtiyot bo‘ling. Qarorga ta’sir qiladigan 2–3 faktni o‘zingiz tekshiring."
+        },
+        {
+          "type": "tip",
+          "text": "Research qaror uchun ishlatilganda eng foydali. Savolni “nimani hal qilmoqchiman?” degan savoldan boshlang."
+        }
+      ],
+      "practice": "Yaqin oylarda qabul qilishingiz kerak bo‘lgan bir qarorni oling. Unga Research uchun topshiriq yozing: qaror, aniq savol, hudud va davr, afzal manbalar, natija formati.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu darsda Research rejimini o‘rganamiz. U oddiy qidiruvdan nimasi bilan farq qiladi, qachon ishlatiladi va natijasini qanday tekshirish kerak.",
+          "focus": -1
+        },
+        {
+          "say": "Sxemaga qarang. Bitta savol, keyin ko‘plab qidiruv, manbalar va oxirida hisobot. Oddiy qidiruv bir-ikki marta qidiradi. Research esa bir natijaga qarab keyingi qidiruvni tanlaydi, xuddi tajribali tadqiqotchi kabi.",
+          "focus": 1
+        },
+        {
+          "say": "Agar sizda pochta, kalendar yoki hujjat connectorlari ulangan bo‘lsa, Research ularga ham qaraydi. Shunda internet ma’lumoti bilan sizning ichki ma’lumotingiz bitta hisobotda birlashadi.",
+          "focus": 2
+        },
+        {
+          "say": "Qanday yoqiladi? Veb-qidiruv yoqilgan bo‘lsin. Chat pastidagi plyus tugmasini bosib, Research’ni tanlang. Bu pullik rejalarda mavjud. Menyu nomlari o‘zgarishi mumkin, lekin mantiq bir xil.",
+          "focus": 4
+        },
+        {
+          "say": "Endi eng muhimi: savol. “Bozorni tadqiq qil” keng va foydasiz. Kuchli variantda siz nimani hal qilayotganingiz, qaysi yillar, qaysi raqamlar kerakligi va natija qanday bo‘lishi aytilgan. Research qaror uchun ishlaganda eng yaxshi natija beradi.",
+          "focus": 6
+        },
+        {
+          "say": "Hisobot ishonchli ko‘rinadi, lekin muhim raqamlarning havolasini oching. Bitta manbaga tayangan xulosaga ehtiyot bo‘ling. Qarorga ta’sir qiladigan ikki-uchta faktni o‘zingiz tekshiring.",
+          "focus": 8
+        },
+        {
+          "say": "Eslab qoling: savolni “nimani hal qilmoqchiman” degan fikrdan boshlang. Endi mashqda o‘z tadqiqot savolingizni yozing.",
+          "focus": 9
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Research oddiy veb-qidiruvdan nimasi bilan farq qiladi?",
+          "options": [
+            "Shunchaki tezroq",
+            "Har keyingi qidiruvni oldingisi topgan narsaga qarab tanlaydi va ko‘p manbani birlashtiradi",
+            "Faqat Vikipediyani o‘qiydi",
+            "Hech qachon havola ko‘rsatmaydi"
+          ],
+          "answer": 1,
+          "why": "Research savolni bir necha tomondan o‘rganadi, har qidiruvni oldingisi ustiga quradi va havolalari bor hisobot yozadi."
+        },
+        {
+          "kind": "multi",
+          "q": "Research’ni yoqish haqida qaysilari to‘g‘ri?",
+          "options": [
+            "Veb-qidiruv yoqilgan bo‘lishi kerak",
+            "+ tugmasi → Research orqali ishga tushiriladi",
+            "Pullik tariflarda bor",
+            "Telefonda konnektorlaringizni ham qidiradi",
+            "Limitni tezroq sarflaydi"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "why": "Telefonda Research faqat vebni qidiradi; konnektorlarni qo‘shish uchun veb yoki desktop ilovadan boshlang."
+        },
+        {
+          "kind": "choice",
+          "q": "Hisobotda “bozor 40% o‘sdi” deyilgan. Bu raqamni ishlatishdan oldin nima qilasiz?",
+          "options": [
+            "Ishonaman: hisobot professional ko‘rinadi",
+            "Ortidagi havolani ochib, manbani tekshiraman",
+            "Claude’dan ishonchi komilmi deb so‘rayman",
+            "50% ga yaxlitlayman"
+          ],
+          "answer": 1,
+          "why": "Qaroringiz tayangan har bir raqamning manbasini oching. Bitta manbaga tayangan xulosadan ehtiyot bo‘ling."
+        },
+        {
+          "kind": "fill",
+          "q": "Darsda tadqiqot savolini qaysi savoldan boshlash aytilgan: “Men nimani ___ qilmoqchiman?”",
+          "accept": [
+            "hal",
+            "qaror",
+            "decide"
+          ],
+          "why": "Research qarorga xizmat qilganda foydali. Avval qarorni nomlang, keyin so‘rang.",
+          "hint": "bitta so‘z"
+        }
+      ]
+    },
+    "en": {
+      "title": "Deep research",
+      "goal": "Learn how Research differs from a plain web search, when to use it and how to check what it brings back.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Research does"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Question",
+              "note": "for a real decision"
+            },
+            {
+              "title": "Many searches",
+              "note": "each building on the last"
+            },
+            {
+              "title": "Sources",
+              "note": "web and connected tools"
+            },
+            {
+              "title": "Report",
+              "note": "with links"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A plain web search looks once or twice. Research works the question from several angles: it picks each next search based on what the last one found, and pulls many sources together. If Gmail, Google Calendar, Google Docs or other connectors are on, it searches those too."
+        },
+        {
+          "type": "heading",
+          "text": "How to turn it on"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Web search must be on.",
+            "Click “+” at the bottom of the chat → Research. A blue indicator means it’s active.",
+            "Available on paid plans. On mobile, Research searches only the web; to include connectors, start it on the web or in the desktop app.",
+            "Because it reads many sources, it uses up your limits faster."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "A good research question"
+        },
+        {
+          "type": "compare",
+          "weak": "Research the outdoor advertising market.",
+          "strong": "I’m deciding whether to invest in LED advertising screens in my city. For 2024–2026: how many LED screens there are and who the main operators are, monthly rental prices, and permit requirements. Prefer official and industry sources. Output: a one-page summary, a comparison table, and unverified claims marked separately."
+        },
+        {
+          "type": "heading",
+          "text": "Checking the result"
+        },
+        {
+          "type": "paragraph",
+          "text": "The report looks convincing, but open the link behind every important number. Be wary of conclusions that rest on a single source. Check the 2–3 facts that drive your decision yourself."
+        },
+        {
+          "type": "tip",
+          "text": "Research is most useful when it serves a decision. Start from “what am I trying to decide?”"
+        }
+      ],
+      "practice": "Take a decision you have to make in the coming months. Write a Research request for it: the decision, the precise question, the region and period, preferred sources and the output format.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "In this lesson we'll learn Research mode. How it differs from a normal search, when to use it, and how to check what it gives you.",
+          "focus": -1
+        },
+        {
+          "say": "Look at the diagram. One question, many searches, sources, and a report at the end. A normal search looks once or twice. Research picks its next search based on what it just found, like an experienced researcher.",
+          "focus": 1
+        },
+        {
+          "say": "If you've connected mail, calendar or documents, Research looks there too. Web findings and your own internal information end up in one report.",
+          "focus": 2
+        },
+        {
+          "say": "How do you turn it on? Web search must be on. Press the plus button under the chat and pick Research. It's on paid plans. Menu names may change, but the idea stays the same.",
+          "focus": 4
+        },
+        {
+          "say": "Now the key part: the question. “Research the market” is too broad to be useful. The strong version says what you're deciding, which years, which numbers and what the result should look like. Research works best when it serves a decision.",
+          "focus": 6
+        },
+        {
+          "say": "The report looks convincing, but open the links behind the key numbers. Be wary of conclusions that rest on one source. Check the two or three facts your decision depends on yourself.",
+          "focus": 8
+        },
+        {
+          "say": "Remember: start your question from “what am I trying to decide?” Now write your own research question in the practice.",
+          "focus": 9
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "How is Research different from a plain web search?",
+          "options": [
+            "It is just faster",
+            "It picks each next search from what the last one found and pulls many sources together",
+            "It only reads Wikipedia",
+            "It never shows links"
+          ],
+          "answer": 1,
+          "why": "Research works a question from several angles, building each search on the last, and writes a report with links."
+        },
+        {
+          "kind": "multi",
+          "q": "Which are true about turning Research on?",
+          "options": [
+            "Web search must be on",
+            "You start it from the + button → Research",
+            "It is on paid plans",
+            "On mobile it also searches your connectors",
+            "It uses up your limits faster"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "why": "On mobile Research searches only the web; to include connectors, start it on the web or desktop app."
+        },
+        {
+          "kind": "choice",
+          "q": "The report says “the market grew 40%”. What do you do before using that number?",
+          "options": [
+            "Trust it: the report looks professional",
+            "Open the link behind it and check the source",
+            "Ask Claude if it’s sure",
+            "Round it to 50%"
+          ],
+          "answer": 1,
+          "why": "Open the source behind every number your decision rests on. Be wary of conclusions that rest on a single source."
+        },
+        {
+          "kind": "fill",
+          "q": "This lesson says start a research question from: “what am I trying to ___?”",
+          "accept": [
+            "decide",
+            "decide?",
+            "hal qilmoqchiman",
+            "qaror"
+          ],
+          "why": "Research pays off when it serves a decision. Name the decision first, then ask.",
+          "hint": "one word"
+        }
+      ]
+    }
+  }
+}
