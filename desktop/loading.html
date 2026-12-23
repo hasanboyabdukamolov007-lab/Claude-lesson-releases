@@ -13,6 +13,12 @@
   @media (prefers-reduced-motion: reduce) { svg { animation: none; } }
   @keyframes spin { to { transform: rotate(360deg); } }
   p { margin: 18px 0 0; opacity: .8; }
+  /* The launcher opens loading.html#uz or loading.html#en; no script needed. */
+  .en, #en:target ~ .uz { display: none; }
+  #en:target ~ .en { display: block; }
+  .slow { font-size: 14px; opacity: 0; animation: show .4s ease 10s forwards; }
+  @media (prefers-reduced-motion: reduce) { .slow { animation-duration: 0s; } }
+  @keyframes show { to { opacity: .65; } }
 </style>
 </head>
 <body>
@@ -22,7 +28,11 @@
     <g fill="#F6F7FB"><path d="M16 4.5c2.6 4 2.6 6.6 0 10.2-2.6-3.6-2.6-6.2 0-10.2Z"/><path d="M16 27.5c2.6-4 2.6-6.6 0-10.2-2.6 3.6-2.6 6.2 0 10.2Z"/><path d="M4.5 16c4-2.6 6.6-2.6 10.2 0-3.6 2.6-6.2 2.6-10.2 0Z"/><path d="M27.5 16c-4-2.6-6.6-2.6-10.2 0 3.6 2.6 6.2 2.6 10.2 0Z"/></g>
     <circle cx="16" cy="16" r="2.6" fill="#EDB23A"/>
   </svg>
-  <p>Mahorat ochilmoqda…</p>
+  <span id="en"></span>
+  <p class="uz" lang="uz">Mahorat ochilmoqda…</p>
+  <p class="uz slow" lang="uz">Birinchi ochilish bir daqiqagacha choʻzilishi mumkin.</p>
+  <p class="en" lang="en">Opening Mahorat…</p>
+  <p class="en slow" lang="en">The first start can take up to a minute.</p>
 </div>
 </body>
 </html>
