@@ -1,0 +1,16 @@
+{
+  "_note": "Prices are placeholders until the owner decides them. Amounts are in minor units (tiyin for UZS, cents for USD).",
+  "plans": [
+    { "id": "free", "levels": [1, 2], "prices": [] },
+    {
+      "id": "pro",
+      "levels": [1, 2, 3, 4, 5, 6, 7, 8],
+      "prices": [
+        { "period": "month", "currency": "UZS", "amount": 9900000 },
+        { "period": "year", "currency": "UZS", "amount": 99000000 },
+        { "period": "month", "currency": "USD", "amount": 900 },
+        { "period": "year", "currency": "USD", "amount": 9000 }
+      ]
+    }
+  ]
+}

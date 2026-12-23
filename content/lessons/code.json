@@ -1,0 +1,337 @@
+{
+  "id": "code",
+  "level": 5,
+  "order": 13,
+  "minutes": 9,
+  "rubric": "Did the learner brief Claude Code like an agent rather than a chatbot? Look for: the goal and why, where in the project to look, constraints (what not to touch, libraries, style), how success is verified (tests to run, behaviour to check), a request to plan first for larger changes, and a step that reviews the diff before committing. Penalise 'fix the bug' with no symptom, location or check.",
+  "locales": {
+    "uz": {
+      "title": "Claude Code: kod va fayllar bilan ishlaydigan agent",
+      "goal": "Claude Code oddiy chatdan nimasi bilan farq qilishini, unga qanday topshiriq berishni va natijani qanday nazorat qilishni o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Claude Code nima"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Topshiriq",
+              "note": "maqsad va tekshiruv"
+            },
+            {
+              "title": "Reja",
+              "note": "katta ishda avval reja"
+            },
+            {
+              "title": "Ish",
+              "note": "fayllarni o‘qiydi, tahrirlaydi, buyruq ishlatadi"
+            },
+            {
+              "title": "Tekshiruv",
+              "note": "testlar va siz ko‘rib chiqasiz"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude Code — loyihangizdagi kodni o‘qiydigan, fayllarni tahrirlaydigan, buyruqlarni ishga tushiradigan va git bilan ishlaydigan agent. U terminalda, VS Code va JetBrains’da, kompyuter ilovasidagi Code bo‘limida va brauzerda (claude.ai/code) ishlaydi. Oddiy chatdan farqi: u maslahat bermaydi, ishni o‘zi bajaradi."
+        },
+        {
+          "type": "heading",
+          "text": "Agentga topshiriq"
+        },
+        {
+          "type": "compare",
+          "weak": "Xatoni tuzat.",
+          "strong": "Buyurtma formasida telefon raqami +998 bilan kiritilsa, “noto‘g‘ri raqam” xatosi chiqyapti. Tekshiruv src/forms/order.js faylida bo‘lsa kerak. +998 bilan ham, usiz ham qabul qilsin. Boshqa formalarga tegma. Tuzatgandan keyin testlarni ishga tushir va yangi holat uchun test qo‘sh."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Maqsad va sabab: nimaga erishish kerak.",
+            "Qayerdan qidirish: fayl, papka, funksiya nomi.",
+            "Cheklovlar: nimaga tegmaslik, qaysi kutubxona va uslub.",
+            "Tekshiruv: qaysi test yoki xatti-harakat ishlashi kerak."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CLAUDE.md — loyiha qoidalari"
+        },
+        {
+          "type": "paragraph",
+          "text": "Loyiha ildiziga CLAUDE.md faylini qo‘ying. Claude Code uni har sessiya boshida o‘qiydi. Unga buyruqlar (test, build), kod uslubi, arxitektura qarorlari va taqiqlarni yozing. /init buyrug‘i bu faylning birinchi variantini o‘zi tuzib beradi."
+        },
+        {
+          "type": "heading",
+          "text": "Avval reja, keyin kod"
+        },
+        {
+          "type": "paragraph",
+          "text": "Katta o‘zgarishda avval reja so‘rang (plan mode) va uni o‘qing. Rejada xato bo‘lsa, kod yozilmasdan tuzatasiz. Har bosqichdan keyin o‘zgarishlarni (diff) ko‘rib chiqing va faqat keyin commit qiling."
+        },
+        {
+          "type": "tip",
+          "text": "Vibecoding qilsangiz ham, testni Claude’ga yozdiring va har safar ishga tushirtiring. Test — agentning “to‘g‘ri ishladim” degan gapini tekshirishning yagona ishonchli yo‘li."
+        }
+      ],
+      "practice": "Loyihangizdagi bitta real vazifani oling (xato, yangi funksiya yoki tozalash). Uni Claude Code uchun topshiriq qilib yozing: maqsad, qayerdan qidirish, cheklovlar va qanday tekshiriladi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Endi Claude Code bilan tanishamiz. Bu oddiy chat emas, loyihangiz ichida ishlaydigan agent. Unga qanday topshiriq berish va natijani qanday nazorat qilishni ko‘ramiz.",
+          "focus": -1
+        },
+        {
+          "say": "Agent to‘rt qadamda ishlaydi: topshiriq, reja, ish va tekshiruv. Sizning vazifangiz birinchi va oxirgi qadamni yaxshi qilish: aniq topshiriq berish va natijani tekshirish.",
+          "focus": 1
+        },
+        {
+          "say": "Claude Code kodingizni o‘qiydi, fayllarni tahrirlaydi, buyruqlarni ishga tushiradi va git bilan ishlaydi. U terminalda, VS Code’da, kompyuter ilovasida va brauzerda ishlaydi. Ya’ni u maslahat bermaydi, o‘zi bajaradi.",
+          "focus": 2
+        },
+        {
+          "say": "Misolga qarang. “Xatoni tuzat” bilan agent qidirishga vaqt yo‘qotadi. Kuchli topshiriqda xato qanday ko‘rinishi, qaysi faylda bo‘lishi mumkinligi, nima to‘g‘ri hisoblanishi va nimaga tegmaslik aytilgan.",
+          "focus": 4
+        },
+        {
+          "say": "Agentga topshiriqning to‘rt qismi: maqsad, qayerdan qidirish, cheklovlar va tekshiruv. Oxirgisi eng muhimi: qaysi test yoki xatti-harakat ishlashi kerakligini ayting.",
+          "focus": 5
+        },
+        {
+          "say": "Loyiha ildiziga CLAUDE.md faylini qo‘ying. Claude Code uni har safar boshida o‘qiydi. Unga test buyruqlari, kod uslubi va taqiqlarni yozing. Init buyrug‘i birinchi variantini o‘zi tuzib beradi.",
+          "focus": 7
+        },
+        {
+          "say": "Katta o‘zgarishda avval reja so‘rang va o‘qing. Rejadagi xato kod yozilmasdan tuzatiladi. Har bosqichdan keyin o‘zgarishlarni ko‘rib chiqing, keyin commit qiling.",
+          "focus": 9
+        },
+        {
+          "say": "Va vibecoding qilsangiz ham: testni Claude’ga yozdiring va har safar ishga tushirtiring. Test, agentning “tayyor” degan gapini tekshirishning eng ishonchli yo‘li. Mashqda agentga topshiriq yozib ko‘ring.",
+          "focus": 10
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "Claude Code uchun yaxshi topshiriqda nimalar bo‘ladi?",
+          "options": [
+            "Maqsad va sabab",
+            "Qayerga qarash: fayl, papka, funksiya",
+            "Cheklovlar: nimaga tegmaslik",
+            "Tekshirish: qaysi test o‘tishi kerak",
+            "“Tuzatib qo‘y, tushunding-ku”"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Maqsad, joy, cheklov va tekshirish mavhum so‘rovni agent bajarib, siz tekshira oladigan ishga aylantiradi."
+        },
+        {
+          "kind": "fill",
+          "q": "Claude Code har sessiya boshida loyiha ildizidagi qaysi faylni o‘qiydi?",
+          "accept": [
+            "CLAUDE.md",
+            "claude.md"
+          ],
+          "why": "CLAUDE.md’da buyruqlar, kod uslubi, arxitektura qarorlari va qochish kerak narsalar yoziladi. /init uni qoralama qilib beradi.",
+          "hint": "fayl nomi"
+        },
+        {
+          "kind": "order",
+          "q": "Katta o‘zgarishni xavfsiz qilish tartibini joylashtiring.",
+          "items": [
+            "Reja so‘rash (plan mode)",
+            "Rejani o‘qib tuzatish",
+            "Kod yozdirish",
+            "Diff’ni ko‘rib, testlarni ishlatish",
+            "Commit qilish"
+          ],
+          "why": "Reja, rejani tuzatish, kod, diff va testlarni ko‘rish, shundan keyingina commit."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude Code “Tayyor, ishlayapti” dedi. Tekshirishning yagona ishonchli yo‘li qaysi?",
+          "options": [
+            "Xabarga ishonish",
+            "Ishlab, o‘tadigan test",
+            "“Aniqmi?” deb so‘rash",
+            "Commit xabarini o‘qish"
+          ],
+          "answer": 1,
+          "why": "Ishlaydigan test agent da’vosini tekshirishning yagona ishonchli yo‘li. Claude’ga test yozdirib, har safar ishlating."
+        }
+      ]
+    },
+    "en": {
+      "title": "Claude Code: an agent for code and files",
+      "goal": "Learn how Claude Code differs from chat, how to brief it and how to keep control of the result.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Claude Code is"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Task",
+              "note": "goal and how to check"
+            },
+            {
+              "title": "Plan",
+              "note": "plan first for big work"
+            },
+            {
+              "title": "Work",
+              "note": "reads, edits files, runs commands"
+            },
+            {
+              "title": "Check",
+              "note": "tests, then your review"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude Code is an agent that reads the code in your project, edits files, runs commands and works with git. It runs in the terminal, in VS Code and JetBrains, in the Code tab of the desktop app and in the browser (claude.ai/code). The difference from chat: it doesn’t advise, it does the work."
+        },
+        {
+          "type": "heading",
+          "text": "Briefing an agent"
+        },
+        {
+          "type": "compare",
+          "weak": "Fix the bug.",
+          "strong": "On the order form, a phone number entered with a country code shows “invalid number”. The check is probably in src/forms/order.js. Accept numbers with and without the code. Don’t touch the other forms. After the fix, run the tests and add a test for the new case."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Goal and reason: what has to be achieved.",
+            "Where to look: file, folder, function name.",
+            "Constraints: what not to touch, which library and style.",
+            "Verification: which test or behaviour must work."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "CLAUDE.md: the project’s rules"
+        },
+        {
+          "type": "paragraph",
+          "text": "Put a CLAUDE.md file in the project root. Claude Code reads it at the start of every session. Write in it your commands (test, build), code style, architecture decisions and things to avoid. The /init command drafts the first version for you."
+        },
+        {
+          "type": "heading",
+          "text": "Plan first, then code"
+        },
+        {
+          "type": "paragraph",
+          "text": "For a large change, ask for a plan first (plan mode) and read it. If the plan is wrong, you fix it before any code is written. After each stage, review the changes (the diff), and only then commit."
+        },
+        {
+          "type": "tip",
+          "text": "Even when you vibe-code, have Claude write tests and run them every time. A test is the only reliable way to check an agent’s claim that it worked."
+        }
+      ],
+      "practice": "Take one real task from your project (a bug, a new feature or a cleanup). Write it as a brief for Claude Code: the goal, where to look, the constraints and how it will be checked.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Now let's meet Claude Code. It isn't a chat, it's an agent that works inside your project. We'll see how to brief it and how to keep its work under control.",
+          "focus": -1
+        },
+        {
+          "say": "The agent works in four steps: task, plan, work, check. Your job is to do the first and last well: a clear brief and a real check of the result.",
+          "focus": 1
+        },
+        {
+          "say": "Claude Code reads your code, edits files, runs commands and works with git. It runs in the terminal, in VS Code, in the desktop app and in the browser. It doesn't just advise, it does the work.",
+          "focus": 2
+        },
+        {
+          "say": "Look at the example. With “fix the bug” the agent wastes time hunting. The strong brief says what the bug looks like, which file it's probably in, what counts as correct and what not to touch.",
+          "focus": 4
+        },
+        {
+          "say": "A brief for an agent has four parts: goal, where to look, constraints, and how to check. The last one matters most: say which test or behaviour must work.",
+          "focus": 5
+        },
+        {
+          "say": "Put a CLAUDE.md file at the root of your project. Claude Code reads it at the start of every session. Write your test commands, code style and don'ts there. The init command drafts the first version for you.",
+          "focus": 7
+        },
+        {
+          "say": "For big changes, ask for a plan first and read it. A mistake in the plan gets fixed before any code is written. Review the changes after each step, then commit.",
+          "focus": 9
+        },
+        {
+          "say": "And even if you're vibecoding: have Claude write tests and run them every time. Tests are the most reliable way to check an agent's “done”. Write a brief for the agent in the practice.",
+          "focus": 10
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "What does a good brief for Claude Code include?",
+          "options": [
+            "Goal and reason",
+            "Where to look: file, folder, function",
+            "Constraints: what not to touch",
+            "How to verify: which test must pass",
+            "“Just fix it, you know what I mean”"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Goal, location, constraints and verification turn a vague ask into work an agent can finish and you can check."
+        },
+        {
+          "kind": "fill",
+          "q": "Which file in the project root does Claude Code read at the start of every session?",
+          "accept": [
+            "CLAUDE.md",
+            "claude.md"
+          ],
+          "why": "CLAUDE.md holds your commands, style, architecture decisions and things to avoid. /init drafts it.",
+          "hint": "file name"
+        },
+        {
+          "kind": "order",
+          "q": "Order the safe way to make a large change.",
+          "items": [
+            "Ask for a plan (plan mode)",
+            "Read and fix the plan",
+            "Let it write the code",
+            "Review the diff and run tests",
+            "Commit"
+          ],
+          "why": "Plan, correct the plan, build, review the diff and tests, and only then commit."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude Code says “Done, it works”. What is the only reliable way to check?",
+          "options": [
+            "Trust the message",
+            "A test that runs and passes",
+            "Ask “are you sure?”",
+            "Read the commit message"
+          ],
+          "answer": 1,
+          "why": "A test that runs is the only reliable check of an agent’s claim. Have Claude write tests and run them every time."
+        }
+      ]
+    }
+  }
+}

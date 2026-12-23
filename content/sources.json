@@ -1,0 +1,47 @@
+{
+  "memory": [
+    "https://support.claude.com/en/articles/11817273"
+  ],
+  "research": [
+    "https://support.claude.com/en/articles/11088861"
+  ],
+  "cowork": [
+    "https://support.claude.com/en/articles/13345190"
+  ],
+  "own-skill": [
+    "https://support.claude.com/en/articles/12512198"
+  ],
+  "extend": [
+    "https://support.claude.com/en/articles/12512198"
+  ],
+  "code": [
+    "https://code.claude.com/docs/en/overview"
+  ],
+  "formula": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+  ],
+  "examples": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+  ],
+  "api": [
+    "https://platform.claude.com/docs/en/api/messages",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
+  ],
+  "agents": [
+    "https://www.anthropic.com/engineering/building-effective-agents",
+    "https://platform.claude.com/docs/en/managed-agents/overview",
+    "https://code.claude.com/docs/en/agent-sdk/overview"
+  ],
+  "mcp": [
+    "https://code.claude.com/docs/en/mcp"
+  ],
+  "automate": [
+    "https://platform.claude.com/docs/en/api/rate-limits"
+  ],
+  "reliable": [
+    "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
+  ]
+}

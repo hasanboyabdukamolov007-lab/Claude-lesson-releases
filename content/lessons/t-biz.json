@@ -1,0 +1,359 @@
+{
+  "id": "t-biz",
+  "level": 6,
+  "order": 17,
+  "minutes": 15,
+  "rubric": "Did the learner produce a usable business/management workflow? Look for: a specific recurring management task, the inputs Claude gets (notes, figures, files), the exact output (decisions, owners, deadlines, risks), how the result is checked, and which parts stay with the manager (people decisions, final calls). Penalise generic 'help me manage better' requests.",
+  "locales": {
+    "uz": {
+      "title": "Yo‘nalish: biznes va boshqaruv",
+      "goal": "Rahbar va menejer ishida Claude’dan eng ko‘p foyda beradigan 5 ta jarayonni o‘rganasiz va o‘zingizniki uchun tayyor topshiriq yozasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Rahbar vaqti qayerga ketadi"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Yig‘ilishlar",
+              "note": "qaror va topshiriqlarni yo‘qotish"
+            },
+            {
+              "title": "Hisobotlar",
+              "note": "raqamlarni yig‘ish va tushuntirish"
+            },
+            {
+              "title": "Jarayonlar",
+              "note": "qoida va yo‘riqnoma yozish"
+            },
+            {
+              "title": "Qarorlar",
+              "note": "variantlarni solishtirish"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Yig‘ilishdan keyin"
+        },
+        {
+          "type": "compare",
+          "weak": "Yig‘ilishni qisqacha yozib ber.",
+          "strong": "Quyida yig‘ilish yozuvi. Chiqar: 1) qabul qilingan qarorlar, 2) topshiriqlar jadvali — nima, kim, qachongacha, 3) ochiq qolgan savollar. Mas’ul yoki muddat aytilmagan bo‘lsa, “aniqlanmagan” deb yoz, o‘ylab topma."
+        },
+        {
+          "type": "heading",
+          "text": "2. Hisobot va raqamlar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Oylik raqamlarni (Excel yoki 1C’dan eksport) bering va so‘rang: o‘tgan oyga nisbatan nima o‘zgardi, eng katta 3 ta og‘ish va ehtimoliy sabablar, rahbarga 5 qatorlik xulosa. Hisob-kitobni kod bilan qildiring va asosiy raqamlarni manbadan tekshiring."
+        },
+        {
+          "type": "heading",
+          "text": "3. Jarayon va yo‘riqnomalar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Xodim bilan suhbat yozuvi yoki tartibsiz qoidalar asosida Claude aniq yo‘riqnoma tuzadi: maqsad, kim javobgar, qadamlar, tekshiruv ro‘yxati, ko‘p uchraydigan xatolar. Yangi xodim uchun onboarding qo‘llanmasi ham shu usulda."
+        },
+        {
+          "type": "heading",
+          "text": "4. Qaror qabul qilish"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Variantlarni bir jadvalda solishtiring: xarajat, foyda, xavf, muddat.",
+            "“Mening rejamga qarshi eng kuchli 5 ta e’tirozni yoz” — fikrni sinash uchun.",
+            "“Agar bu loyiha 6 oydan keyin muvaffaqiyatsiz bo‘lsa, eng ehtimoliy sabablari nima?”"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5. Xodimlar bilan muloqot"
+        },
+        {
+          "type": "paragraph",
+          "text": "Qiyin xabar, e’lon yoki xodimga fikr-mulohaza matnini Claude bilan tayyorlang. Lekin ishga olish, bo‘shatish va baholash bo‘yicha yakuniy qarorni Claude’ga topshirmang: bu odamlar taqdiriga oid qaror va mas’uliyat sizda."
+        },
+        {
+          "type": "tip",
+          "text": "Boshlash uchun: “Rahbar yordamchisi” Project’ini oching, unga kompaniya tuzilmasi, asosiy ko‘rsatkichlar va hisobot shablonini qo‘ying."
+        }
+      ],
+      "practice": "Haftalik rahbarlik ishingizdan bittasini tanlang (yig‘ilish, hisobot, yo‘riqnoma yoki qaror). Unga to‘liq topshiriq yozing: Claude nima oladi, aniq nima qaytaradi, natija qanday tekshiriladi va qaysi qism sizda qoladi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu dars rahbar va menejerlar uchun. Claude eng ko‘p foyda beradigan beshta jarayonni ko‘ramiz va oxirida o‘zingiz uchun tayyor topshiriq yozasiz.",
+          "focus": -1
+        },
+        {
+          "say": "Rahbar vaqti to‘rt joyga ketadi: yig‘ilishlar, hisobotlar, jarayonlar va qarorlar. Claude to‘rttasida ham yordam beradi, lekin har birida boshqacha.",
+          "focus": 1
+        },
+        {
+          "say": "Birinchisi, yig‘ilishdan keyin. “Qisqacha yoz” o‘rniga uch narsani so‘rang: qarorlar, kim nima qiladi va qachongacha, hamda ochiq savollar. Mas’ul aytilmagan bo‘lsa, Claude “aniqlanmagan” deb yozsin. Shunda hech narsa yo‘qolmaydi.",
+          "focus": 3
+        },
+        {
+          "say": "Ikkinchisi, hisobot. Oylik raqamlarni bering va so‘rang: nima o‘zgardi, eng katta uchta og‘ish va sabablari, besh qatorlik xulosa. Hisobni kod bilan qildiring va asosiy raqamlarni manba bilan solishtiring.",
+          "focus": 5
+        },
+        {
+          "say": "Uchinchisi, yo‘riqnomalar. Tartibsiz qoidalar yoki xodim bilan suhbat yozuvidan Claude aniq yo‘riqnoma tuzadi: kim javobgar, qadamlar, tekshiruv ro‘yxati. Yangi xodim uchun qo‘llanma ham shunday tayyorlanadi.",
+          "focus": 7
+        },
+        {
+          "say": "To‘rtinchisi, qaror. Variantlarni jadvalda solishtiring. Claude’dan rejangizga qarshi eng kuchli e’tirozlarni so‘rang. Yoki “olti oydan keyin muvaffaqiyatsiz bo‘lsa, sababi nima bo‘ladi” deb so‘rang. Bu xatoni oldindan ko‘rsatadi.",
+          "focus": 9
+        },
+        {
+          "say": "Beshinchisi, xodimlar bilan muloqot. Qiyin xabar yoki e’lonni Claude bilan tayyorlang. Lekin ishga olish, bo‘shatish va baholash qarorini unga topshirmang. Bu odamlar taqdiri, mas’uliyat sizda.",
+          "focus": 11
+        },
+        {
+          "say": "Boshlash uchun “Rahbar yordamchisi” Project’ini oching va unga kompaniya tuzilmasi va hisobot shablonini qo‘ying. Endi mashqda o‘z vazifangiz uchun topshiriq yozing.",
+          "focus": 12
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "Kuchli majlis bayonnomasi so‘rovi Claude’dan qaysilarni ajratishni so‘raydi?",
+          "options": [
+            "Qabul qilingan qarorlar",
+            "Amallar jadvali: nima, kim, qachongacha",
+            "Ochiq savollar",
+            "Aytilmagan joyda to‘qilgan muddatlar",
+            "Majlisdagi hazillar"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Qarorlar, mas’ul va muddatli amallar, ochiq savollar. Mas’ul yoki sana aytilmagan bo‘lsa, “belgilanmagan” deb yozadi."
+        },
+        {
+          "kind": "choice",
+          "q": "Mas’ul yoki muddat aytilmagan bo‘lsa, Claude nima yozishi kerak?",
+          "options": [
+            "Ehtimoliy ism",
+            "“belgilanmagan”",
+            "Ertangi sana",
+            "Hech narsa, qatorni tashlab ketish"
+          ],
+          "answer": 1,
+          "why": "“Belgilanmagan” deb yozishni aytsangiz, Claude hech kim kelishmagan mas’ul va sanalarni to‘qimaydi."
+        },
+        {
+          "kind": "choice",
+          "q": "Qaysi qarorni Claude’ga topshirmaslik kerak?",
+          "options": [
+            "Uchta yetkazib beruvchini jadvalda solishtirish",
+            "Rejangizga e’tirozlar ro‘yxati",
+            "Baholashdan keyin kimni ishdan bo‘shatish",
+            "E’lon qoralamasini yozish"
+          ],
+          "answer": 2,
+          "why": "Ishga olish, bo‘shatish va baholash odamlar hayotiga ta’sir qiladi. Claude tayyorlanishga yordam beradi, qaror sizniki."
+        },
+        {
+          "kind": "fill",
+          "q": "Darsdagi “stress-test” savolini to‘ldiring: “Agar bu loyiha 6 oyda ___, eng ehtimoliy sabablar nima?”",
+          "accept": [
+            "muvaffaqiyatsiz bo‘lsa",
+            "muvaffaqiyatsiz bo'lsa",
+            "barbod bo‘lsa",
+            "barbod bo'lsa",
+            "yiqilsa",
+            "failed",
+            "fails"
+          ],
+          "why": "Muvaffaqiyatsizlikni oldindan tasavvur qilish optimizm yashiradigan xavflarni ochadi.",
+          "hint": "so‘z birikmasi"
+        }
+      ]
+    },
+    "en": {
+      "title": "Track: business and management",
+      "goal": "Learn the 5 workflows where Claude helps managers most, and write a ready-to-use request for your own.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Where a manager’s time goes"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Meetings",
+              "note": "decisions and action items get lost"
+            },
+            {
+              "title": "Reports",
+              "note": "gathering and explaining numbers"
+            },
+            {
+              "title": "Processes",
+              "note": "writing rules and guides"
+            },
+            {
+              "title": "Decisions",
+              "note": "comparing options"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. After a meeting"
+        },
+        {
+          "type": "compare",
+          "weak": "Summarise the meeting.",
+          "strong": "Below is a meeting transcript. Extract: 1) decisions made, 2) an action table with what, who and by when, 3) open questions. If an owner or deadline wasn’t stated, write “not set”; don’t invent one."
+        },
+        {
+          "type": "heading",
+          "text": "2. Reports and numbers"
+        },
+        {
+          "type": "paragraph",
+          "text": "Give it the month’s figures (an export from Excel or your accounting system) and ask: what changed against last month, the 3 biggest deviations and likely causes, and a 5-line summary for leadership. Have it calculate with code, and check the key figures against the source."
+        },
+        {
+          "type": "heading",
+          "text": "3. Processes and guides"
+        },
+        {
+          "type": "paragraph",
+          "text": "From an interview with a staff member or a pile of loose rules, Claude builds a clear guide: purpose, owner, steps, checklist and common mistakes. Onboarding guides for new hires work the same way."
+        },
+        {
+          "type": "heading",
+          "text": "4. Making decisions"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Compare options in one table: cost, benefit, risk, timeline.",
+            "“Write the 5 strongest objections to my plan”, to stress-test your thinking.",
+            "“If this project failed in 6 months, what are the most likely reasons?”"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5. Communicating with staff"
+        },
+        {
+          "type": "paragraph",
+          "text": "Prepare a difficult message, an announcement or feedback for an employee with Claude. But don’t hand Claude the final call on hiring, firing or performance ratings: those decisions shape people’s lives, and the accountability is yours."
+        },
+        {
+          "type": "tip",
+          "text": "To start: open a “Leadership assistant” Project and add your org structure, key metrics and report template."
+        }
+      ],
+      "practice": "Pick one weekly management task (a meeting, a report, a guide or a decision). Write a full request for it: what Claude receives, exactly what it returns, how the result is checked and which part stays with you.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "This lesson is for managers and leaders. We'll cover the five processes where Claude helps most, and at the end you'll write a ready brief for your own work.",
+          "focus": -1
+        },
+        {
+          "say": "A manager's time goes four places: meetings, reports, processes and decisions. Claude helps with all four, but differently in each.",
+          "focus": 1
+        },
+        {
+          "say": "First, after a meeting. Instead of “summarise it”, ask for three things: decisions, who does what by when, and open questions. If no owner was named, have Claude write “not assigned”. Then nothing gets lost.",
+          "focus": 3
+        },
+        {
+          "say": "Second, reports. Share the monthly numbers and ask: what changed, the three biggest swings and their likely causes, and a five-line summary. Have it calculate with code and check the key numbers against the source.",
+          "focus": 5
+        },
+        {
+          "say": "Third, procedures. From messy rules or a conversation with an employee, Claude drafts a clear procedure: who's responsible, the steps, a checklist. An onboarding guide for new hires works the same way.",
+          "focus": 7
+        },
+        {
+          "say": "Fourth, decisions. Compare options in one table. Ask Claude for the strongest objections to your plan. Or ask, “if this fails in six months, what's the likely reason?” It shows you the mistake in advance.",
+          "focus": 9
+        },
+        {
+          "say": "Fifth, talking with your team. Prepare a hard message or announcement with Claude. But don't hand it the decision to hire, fire or rate someone. Those are people's lives, and the responsibility is yours.",
+          "focus": 11
+        },
+        {
+          "say": "To start, open a “Manager's assistant” Project with your org structure and report template. Now write a brief for your own task in the practice.",
+          "focus": 12
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "A strong meeting-notes request asks Claude to extract which of these?",
+          "options": [
+            "Decisions made",
+            "An action table: what, who, by when",
+            "Open questions",
+            "Invented deadlines where none were said",
+            "Jokes from the meeting"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Decisions, actions with owners and deadlines, and open questions. Where no owner or date was said, it writes “not set”."
+        },
+        {
+          "kind": "choice",
+          "q": "Where an owner or deadline wasn’t stated, what should Claude write?",
+          "options": [
+            "A likely name",
+            "“not set”",
+            "Tomorrow’s date",
+            "Nothing, skip the row"
+          ],
+          "answer": 1,
+          "why": "Telling Claude to write “not set” stops it inventing owners and dates that nobody agreed."
+        },
+        {
+          "kind": "choice",
+          "q": "Which decision should you NOT hand to Claude?",
+          "options": [
+            "Comparing three suppliers in a table",
+            "Listing objections to your plan",
+            "Who to fire after a performance review",
+            "Drafting an announcement"
+          ],
+          "answer": 2,
+          "why": "Hiring, firing and ratings shape people’s lives. Claude can help you prepare; the decision is yours."
+        },
+        {
+          "kind": "fill",
+          "q": "Name the stress-test prompt from this lesson: “If this project ___ in 6 months, what are the most likely reasons?”",
+          "accept": [
+            "failed",
+            "fails",
+            "muvaffaqiyatsiz bo‘lsa",
+            "muvaffaqiyatsiz bo'lsa",
+            "barbod bo‘lsa",
+            "barbod bo'lsa",
+            "yiqilsa"
+          ],
+          "why": "Imagining failure ahead of time surfaces risks that optimism hides.",
+          "hint": "one word"
+        }
+      ]
+    }
+  }
+}

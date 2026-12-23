@@ -1,0 +1,355 @@
+{
+  "id": "t-edu",
+  "level": 6,
+  "order": 19,
+  "minutes": 15,
+  "rubric": "Did the learner design an education request that serves real learning? Look for: learner level and context, a clear learning objective, the material or standard to align with, the output (plan, questions with marking criteria, explanation at a set level), how accuracy is checked, and a rule about academic integrity (Claude explains and guides rather than doing graded work). Penalise 'make a lesson about X' with no learners or objective.",
+  "locales": {
+    "uz": {
+      "title": "Yo‘nalish: ta’lim",
+      "goal": "O‘qituvchi, trener yoki talaba sifatida Claude’dan o‘qitish va o‘rganish uchun to‘g‘ri foydalanishni o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Claude ta’limda nimaga yaxshi"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Dars rejasi",
+              "note": "maqsad, bosqich, vaqt"
+            },
+            {
+              "title": "Savollar",
+              "note": "mezon va izoh bilan"
+            },
+            {
+              "title": "Tushuntirish",
+              "note": "o‘quvchi darajasida"
+            },
+            {
+              "title": "Fikr-mulohaza",
+              "note": "ish bo‘yicha aniq izoh"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Dars rejasi"
+        },
+        {
+          "type": "compare",
+          "weak": "Foiz mavzusida dars tayyorla.",
+          "strong": "6-sinf, 40 daqiqalik dars, mavzu: foiz. Sinfda 28 o‘quvchi, darajasi har xil. Maqsad: dars oxirida o‘quvchi chegirmadan keyingi narxni hisoblay oladi. Reja: 5 daqiqa kirish (bozordagi chegirma misoli), tushuntirish, juftlikda mashq, 5 daqiqalik tekshiruv. Kuchli o‘quvchilar uchun qo‘shimcha topshiriq qo‘sh."
+        },
+        {
+          "type": "heading",
+          "text": "2. Test va topshiriqlar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude savollarni har xil murakkablikda, to‘g‘ri javob, baholash mezoni va keng tarqalgan xatolar bilan tuzadi. Har bir savol va javobni o‘zingiz tekshiring: matematik va faktik xatolar uchrab turadi."
+        },
+        {
+          "type": "heading",
+          "text": "3. Darajaga mos tushuntirish"
+        },
+        {
+          "type": "list",
+          "items": [
+            "“Buni 12 yoshli bolaga tushuntir, keyin 1-kurs talabasiga.”",
+            "“Hayotiy misol bilan tushuntir: do‘kon, telefon tarifi.”",
+            "“Men tushuntirib beraman, sen tushunmaganimni topadigan savollar ber.”"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. Talaba uchun: o‘rganish, ko‘chirish emas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude’ni shaxsiy repetitor sifatida ishlating: “javobni aytma, meni yo‘naltiruvchi savol ber”, “mening yechimimdagi xatoni top”, “imtihondan oldin meni sinab ko‘r”. Baholanadigan ishni Claude’ga yozdirish o‘qishga ham, sizga ham zarar: muassasangiz qoidalarini biling."
+        },
+        {
+          "type": "heading",
+          "text": "5. Kurs va o‘quv materiali"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kurs rejasini modul va darslarga bo‘lish, har bir dars uchun slayd matni, amaliy topshiriq va baholash rubrikasini tayyorlash mumkin. Shu platformadagi darslar ham shu usulda tuzilgan."
+        },
+        {
+          "type": "tip",
+          "text": "Ta’lim Project’ini oching: o‘quv dasturi, darslik bo‘limlari va baholash mezonlarini qo‘ying. Shunda har bir material dasturga mos bo‘ladi."
+        }
+      ],
+      "practice": "O‘zingiz o‘qitadigan yoki o‘rganayotgan bitta mavzuni tanlang. Unga topshiriq yozing: o‘quvchi darajasi, aniq o‘quv maqsadi, kerakli material turi va natija qanday tekshiriladi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu dars o‘qituvchi, trener va talabalar uchun. Claude’dan o‘qitish va o‘rganishda to‘g‘ri foydalanishni ko‘ramiz.",
+          "focus": -1
+        },
+        {
+          "say": "Claude to‘rt ishda kuchli: dars rejasi, savollar, darajaga mos tushuntirish va fikr-mulohaza. Har birini misol bilan ko‘ramiz.",
+          "focus": 1
+        },
+        {
+          "say": "Dars rejasidan boshlaymiz. “Foiz mavzusida dars tayyorla” juda umumiy. Kuchli variantda sinf, vaqt, o‘quvchilar soni va darajasi, aniq maqsad va dars bosqichlari bor. Bunday rejani ertaga darsda ishlatsa bo‘ladi.",
+          "focus": 3
+        },
+        {
+          "say": "Testlarni ham Claude tuzadi: har xil qiyinlikda, javob va baholash mezoni bilan. Lekin har bir savolni o‘zingiz tekshiring. Matematik va faktik xatolar uchrab turadi.",
+          "focus": 5
+        },
+        {
+          "say": "Darajaga mos tushuntirish Claude’ning eng kuchli tomoni. Uni o‘n ikki yoshli bolaga, keyin talabaga tushuntirtiring. Hayotiy misol so‘rang. Yoki teskarisini qiling: siz tushuntiring, u esa tushunmaganingizni topadigan savol bersin.",
+          "focus": 7
+        },
+        {
+          "say": "Talabalar uchun muhim gap. Claude’ni repetitor qiling, ko‘chirish vositasi emas. “Javobni aytma, yo‘naltir”, “xatomni top”, “meni sinab ko‘r” deng. Baholanadigan ishni unga yozdirish sizga ham, o‘qishga ham zarar.",
+          "focus": 9
+        },
+        {
+          "say": "Kurs yaratishda ham yordam beradi: modullar, slayd matni, amaliy topshiriq va baholash mezoni. Aytgancha, shu platformadagi darslar ham shu usulda tuzilgan.",
+          "focus": 11
+        },
+        {
+          "say": "Boshlash uchun ta’lim Project’ini oching va unga o‘quv dasturini qo‘ying. Endi mashqda o‘z darsingiz uchun topshiriq yozing.",
+          "focus": 12
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "Kuchli dars rejasi so‘rovida nimalar aytiladi?",
+          "options": [
+            "Sinf va davomiyligi",
+            "O‘quvchilar soni va darajasi",
+            "O‘lchanadigan maqsad",
+            "Vaqt belgilangan bosqichlar",
+            "Faqat “qiziqarli qil”"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Sinf, vaqt, o‘quvchilar, o‘lchanadigan maqsad va vaqtli bosqichlar sizga dars o‘tsa bo‘ladigan reja beradi."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude javoblari bilan 20 ta test savoli yozdi. Keyin nima?",
+          "options": [
+            "Chop etaman",
+            "Har bir savol va javobni o‘zim tekshiraman",
+            "Claude’dan to‘g‘rimi deb so‘rayman",
+            "O‘quvchilarga tekshirishga beraman"
+          ],
+          "answer": 1,
+          "why": "Matematik va faktik xatolar uchrab turadi. Ishlatishdan oldin har bir savol va javobni tekshiring."
+        },
+        {
+          "kind": "choice",
+          "q": "O‘quvchi ko‘chirmasdan o‘rganmoqchi. Qaysi so‘rov mos?",
+          "options": [
+            "“Inshomni yozib ber”",
+            "“Javobni aytma, yo‘naltiruvchi savol ber”",
+            "“Hamma uy vazifasini yech”",
+            "“Men yozgandek qil”"
+          ],
+          "answer": 1,
+          "why": "Claude’ni repetitor sifatida ishlating: yo‘naltiruvchi savollar, o‘z yechimingizdagi xatoni topish, imtihon oldidan savol berish."
+        },
+        {
+          "kind": "fill",
+          "q": "Har dars uchun tayyorlanadigan baholash mezonlari hujjati qanday ataladi? (bitta so‘z)",
+          "accept": [
+            "rubrika",
+            "rubric",
+            "mezon",
+            "mezonlar"
+          ],
+          "why": "Rubrika har bir ball nima uchun berilishini aytadi, shunda baholash adolatli bo‘ladi va o‘quvchi maqsadni biladi.",
+          "hint": "bitta so‘z"
+        }
+      ]
+    },
+    "en": {
+      "title": "Track: education",
+      "goal": "Learn to use Claude well for teaching and learning, as a teacher, trainer or student.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What Claude is good for in education"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Lesson plans",
+              "note": "objective, stages, timing"
+            },
+            {
+              "title": "Questions",
+              "note": "with criteria and explanations"
+            },
+            {
+              "title": "Explanations",
+              "note": "at the learner’s level"
+            },
+            {
+              "title": "Feedback",
+              "note": "specific notes on work"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Lesson plans"
+        },
+        {
+          "type": "compare",
+          "weak": "Make a lesson on percentages.",
+          "strong": "Grade 6, a 40-minute lesson on percentages. 28 students at mixed levels. Objective: by the end, a student can work out a price after a discount. Plan: 5-minute warm-up (a shop discount example), explanation, pair practice, 5-minute check. Add an extension task for stronger students."
+        },
+        {
+          "type": "heading",
+          "text": "2. Tests and assignments"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude writes questions at different difficulty levels, with correct answers, marking criteria and common mistakes. Check every question and answer yourself: maths and factual errors do slip in."
+        },
+        {
+          "type": "heading",
+          "text": "3. Explanations pitched right"
+        },
+        {
+          "type": "list",
+          "items": [
+            "“Explain this to a 12-year-old, then to a first-year student.”",
+            "“Explain with a real-life example: a shop, a phone plan.”",
+            "“I’ll explain it to you; ask questions that find what I haven’t understood.”"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. For students: learning, not copying"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use Claude as a personal tutor: “don’t give me the answer, ask a guiding question”, “find the mistake in my solution”, “quiz me before the exam”. Having Claude write graded work harms your learning and you: know your institution’s rules."
+        },
+        {
+          "type": "heading",
+          "text": "5. Courses and materials"
+        },
+        {
+          "type": "paragraph",
+          "text": "You can split a course into modules and lessons, and prepare slide text, practice tasks and a marking rubric for each lesson. The lessons on this platform were built the same way."
+        },
+        {
+          "type": "tip",
+          "text": "Open an education Project with your syllabus, textbook sections and marking criteria. Then every material lines up with the programme."
+        }
+      ],
+      "practice": "Pick one topic you teach or are learning. Write a request for it: the learner’s level, a clear learning objective, the kind of material you need and how the result will be checked.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "This lesson is for teachers, trainers and students. We'll look at using Claude the right way for teaching and learning.",
+          "focus": -1
+        },
+        {
+          "say": "Claude is strong at four things: lesson plans, questions, explanations at the right level, and feedback. We'll go through each with an example.",
+          "focus": 1
+        },
+        {
+          "say": "Let's start with a lesson plan. “Prepare a lesson on percentages” is too general. The strong version has the grade, the time, class size and level, a clear goal and the lesson stages. You could teach from that plan tomorrow.",
+          "focus": 3
+        },
+        {
+          "say": "Claude can write tests too: varied difficulty, with answers and marking criteria. But check every question yourself. Maths and factual mistakes do happen.",
+          "focus": 5
+        },
+        {
+          "say": "Explaining at the right level is Claude's real strength. Have it explain to a twelve-year-old, then to a university student. Ask for an everyday example. Or flip it: you explain, and it asks questions that find what you missed.",
+          "focus": 7
+        },
+        {
+          "say": "An important point for students. Use Claude as a tutor, not a copying tool. Say “don't give me the answer, guide me”, “find my mistake”, “quiz me”. Having it write graded work hurts both you and your learning.",
+          "focus": 9
+        },
+        {
+          "say": "It helps build courses too: modules, slide text, practical tasks and marking rubrics. In fact, the lessons on this platform were built the same way.",
+          "focus": 11
+        },
+        {
+          "say": "To start, open a teaching Project and add your curriculum. Now write a brief for your own lesson in the practice.",
+          "focus": 12
+        }
+      ],
+      "checks": [
+        {
+          "kind": "multi",
+          "q": "A strong lesson-plan request names which of these?",
+          "options": [
+            "Grade and length",
+            "Number and level of students",
+            "A measurable objective",
+            "Stages with timing",
+            "“Make it fun”, with nothing else"
+          ],
+          "answers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "why": "Grade, time, class, a measurable objective and timed stages give Claude a plan you can teach from."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude wrote 20 test questions with answers. What next?",
+          "options": [
+            "Print them",
+            "Check every question and answer yourself",
+            "Ask Claude if they’re right",
+            "Give them to students to check"
+          ],
+          "answer": 1,
+          "why": "Maths and factual errors do slip in. Check each question and answer before using them."
+        },
+        {
+          "kind": "choice",
+          "q": "A student wants to learn, not copy. Which prompt fits?",
+          "options": [
+            "“Write my essay”",
+            "“Don’t give me the answer, ask me a guiding question”",
+            "“Solve all homework”",
+            "“Make it sound like me”"
+          ],
+          "answer": 1,
+          "why": "Use Claude as a tutor: guiding questions, finding mistakes in your own solution, quizzing you before an exam."
+        },
+        {
+          "kind": "fill",
+          "q": "What do you call the document of marking criteria you prepare for each lesson? (one word)",
+          "accept": [
+            "rubric",
+            "rubrika",
+            "mezon",
+            "mezonlar"
+          ],
+          "why": "A rubric states what earns each mark, so marking is fair and learners know the target.",
+          "hint": "one word"
+        }
+      ]
+    }
+  }
+}

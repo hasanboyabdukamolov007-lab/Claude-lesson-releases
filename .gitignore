@@ -1,0 +1,11 @@
+node_modules
+.next
+.data
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.env.*.local
+desktop/dist
+*.pem.private
+license-private*.pem

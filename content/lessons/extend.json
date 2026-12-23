@@ -1,0 +1,305 @@
+{
+  "id": "extend",
+  "level": 4,
+  "order": 10,
+  "minutes": 10,
+  "rubric": "The learner describes a weekly recurring task and says whether it needs a connector, a skill or a plugin. Check the choice is right: connector = access to an outside tool or data; skill = written instructions for doing a task their way, loaded when relevant; plugin = a package of several skills, connectors, commands and agents to install once and share. If they propose a skill, check it has a name, when it should be used, and concrete steps or a format. In 'improved', give a finished skill outline (name, description of when to use it, steps, output format).",
+  "locales": {
+    "uz": {
+      "title": "Skill, connector va plugin: qaysi biri qachon kerak",
+      "goal": "Skill, connector va plugin o‘rtasidagi farqni bilib, o‘z vazifangiz uchun to‘g‘risini tanlaysiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Uchta kengaytma, uch xil vazifa"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Skill",
+              "note": "ishni qanday qilish"
+            },
+            {
+              "title": "Claude",
+              "note": "fikrlaydi va bajaradi"
+            },
+            {
+              "title": "Connector",
+              "note": "ma’lumot va amal qayerda"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Connector (MCP) Claude’ni tashqi xizmatga ulaydi: Google Drive, kalendar, pochta, CRM, ichki API. Claude u yerdan o‘qiydi va amal bajaradi. “Claude ma’lumotga yetib bormayapti” desangiz, sizga connector kerak.",
+            "Skill — siz yozgan ko‘rsatmalar, kerak bo‘lsa skript va namunaviy fayllar bilan. Vazifa talab qilganda Claude uni o‘zi yuklaydi. “Claude ishni bizning usulda qilmayapti” desangiz, sizga skill kerak.",
+            "Plugin bir nechta skill, connector, buyruq va agentni bitta paketga jamlaydi. Bir marta o‘rnatasiz va jamoaga ulashasiz. “Hammasi birga, butun jamoa uchun” desangiz, sizga plugin kerak."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Qayerda boshqariladi"
+        },
+        {
+          "type": "paragraph",
+          "text": "claude.ai’da chap paneldagi Plugins sahifasida uchalasini ham qo‘shasiz va boshqarasiz. Chatda skillni + tugmasi yoki / belgisi orqali chaqirasiz. Akkauntingizga qo‘shilgan narsa veb, kompyuter va telefon ilovalarida ishlaydi, Claude Code ham xuddi shu akkaunt bilan kirsangiz ulardan foydalanadi. Team va Enterprise rejalarida ba’zilarini faqat administrator yoqadi."
+        },
+        {
+          "type": "heading",
+          "text": "Misol: haftalik savdo hisoboti"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Connector: Google Drive. Claude savdo jadvalini o‘zi topib o‘qiydi.",
+            "Skill: “haftalik hisobot”. Sizning formatingiz, qaysi ko‘rsatkichlar va qanday xulosa.",
+            "Plugin: ikkalasi va “/hisobot” buyrug‘i bitta paketda, butun sotuv bo‘limi bir xil ishlaydi."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Har hafta chatga jadvalni yuklab, hisobot formatini qaytadan tushuntirish.",
+          "strong": "Drive connectori ulangan, “haftalik hisobot” skilli yozilgan. Chatga faqat “o‘tgan hafta hisobotini tayyorla” deysiz."
+        },
+        {
+          "type": "tip",
+          "text": "Avval qo‘lda bir necha marta bajaring. Bir xil ko‘rsatmani uchinchi marta yozayotgan bo‘lsangiz, uni skillga aylantirish vaqti keldi."
+        }
+      ],
+      "practice": "Har hafta takrorlanadigan bitta vazifangizni tasvirlang va ayting: unga connector, skill yoki plugin kerakmi va nima uchun? Skill bo‘lsa, nomini, qachon ishlashini va qadamlarini yozing.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Ko‘pchilik skill, connector va pluginni chalkashtiradi. Bu darsdan keyin siz qaysi biri qachon kerakligini aniq bilasiz.",
+          "focus": -1
+        },
+        {
+          "say": "Sxemaga qarang. O‘rtada Claude. Bir tomonda skill, ya’ni siz yozgan bilim va uslub. Boshqa tomonda connector, ya’ni tashqi xizmatlarga ulanish.",
+          "focus": 1
+        },
+        {
+          "say": "Oddiy qilib aytsam. Connector Claude’ni Google Drive, pochta yoki CRM’ga ulaydi, u yerdan o‘qiydi va ish bajaradi. Skill esa sizning ish uslubingiz: qadamlar, format, namunalar. Plugin ikkalasini va buyruqlarni bitta paketga jamlaydi.",
+          "focus": 2
+        },
+        {
+          "say": "Ularning hammasini claude.ai’dagi plaginlar bo‘limida qo‘shasiz. Chatda skillni plyus tugmasi yoki slesh belgisi orqali chaqirasiz. Bir marta qo‘shilgani veb, kompyuter va telefonda ishlaydi.",
+          "focus": 4
+        },
+        {
+          "say": "Haftalik savdo hisoboti misolida ko‘raylik. Connector, Drive’dan jadvalni topadi. Skill, hisobot formatingizni biladi. Plugin esa bularni bitta buyruqqa aylantiradi va butun bo‘limga tarqatadi.",
+          "focus": 6
+        },
+        {
+          "say": "Farq yaqqol. Avval har hafta faylni yuklab, formatni qayta tushuntirasiz. Keyin esa bitta jumla yetadi: “o‘tgan hafta hisobotini tayyorla”.",
+          "focus": 7
+        },
+        {
+          "say": "Amaliy qoida: avval ishni qo‘lda bir necha marta bajaring. Bir xil ko‘rsatmani uchinchi marta yozayotgan bo‘lsangiz, skill yasash vaqti keldi. Mashqda o‘z ishingiz uchun to‘g‘ri vositani tanlang.",
+          "focus": 8
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Claude Google Drive’dagi savdo ma’lumotlaringizga yeta olmayapti. Sizga nima kerak?",
+          "options": [
+            "Skill",
+            "Konnektor",
+            "Konnektorsiz plagin",
+            "Uzunroq topshiriq"
+          ],
+          "answer": 1,
+          "why": "“Claude ma’lumotga yeta olmayapti” bu konnektor muammosi. Konnektor (MCP) Claude’ni tashqi xizmatga ulaydi."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude ma’lumotni ko‘ryapti, lekin hisobotni kompaniyangiz istagandek yozmayapti. Nima kerak?",
+          "options": [
+            "Konnektor",
+            "Skill",
+            "Yangi akkaunt",
+            "Veb-qidiruv"
+          ],
+          "answer": 1,
+          "why": "“Claude buni biz kabi qilmayapti” bu skill muammosi: vazifa kerak bo‘lganda o‘zi yuklaydigan yozma ko‘rsatma."
+        },
+        {
+          "kind": "choice",
+          "q": "Konnektor, skill va /report buyrug‘ini butun savdo jamoasi uchun bitta o‘rnatishda xohlaysiz. Bu nima?",
+          "options": [
+            "Project",
+            "Plagin",
+            "Artifakt",
+            "Xotira"
+          ],
+          "answer": 1,
+          "why": "Plagin skill, konnektor, buyruq va agentlarni jamoaga ulashsa bo‘ladigan bitta paketga jamlaydi."
+        },
+        {
+          "kind": "fill",
+          "q": "Qachon narsani skill qilish kerak? Bir xil ko‘rsatmani ___ marta yozayotganingizni sezganingizda.",
+          "accept": [
+            "uchinchi",
+            "3",
+            "3-chi",
+            "third",
+            "3rd"
+          ],
+          "why": "Avval bir necha marta qo‘lda qiling. Uchinchi takror skill yasash vaqti kelganini bildiradi.",
+          "hint": "son yoki so‘z"
+        }
+      ]
+    },
+    "en": {
+      "title": "Skills, connectors and plugins: which one, when",
+      "goal": "Learn the difference between skills, connectors and plugins, and pick the right one for your task.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Three extensions, three different jobs"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Skill",
+              "note": "how to do the work"
+            },
+            {
+              "title": "Claude",
+              "note": "reasons and acts"
+            },
+            {
+              "title": "Connector",
+              "note": "where data and actions live"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "A connector (MCP) links Claude to an outside service: Google Drive, calendar, email, a CRM, an internal API. Claude reads from it and takes actions there. If your problem is “Claude can’t reach the data”, you need a connector.",
+            "A skill is written instructions, with scripts and reference files if needed. Claude loads it on its own when a task calls for it. If your problem is “Claude doesn’t do it our way”, you need a skill.",
+            "A plugin bundles several skills, connectors, commands and agents into one package. You install it once and share it with your team. If you want “all of it together, for the whole team”, you need a plugin."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Where you manage them"
+        },
+        {
+          "type": "paragraph",
+          "text": "On claude.ai you add and manage all three from the Plugins page in the left sidebar. In a chat, you call a skill with the + button or by typing /. What you add to your account works on the web, desktop and mobile apps, and Claude Code uses it too when you sign in with the same account. On Team and Enterprise plans, an admin turns some of them on."
+        },
+        {
+          "type": "heading",
+          "text": "Example: a weekly sales report"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Connector: Google Drive. Claude finds and reads the sales sheet itself.",
+            "Skill: “weekly report”. Your format, which metrics, what kind of conclusion.",
+            "Plugin: both, plus a “/report” command, in one package, so the whole sales team works the same way."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Every week, upload the sheet to the chat and explain the report format again.",
+          "strong": "The Drive connector is on and a “weekly report” skill is written. In the chat you just say “prepare last week’s report”."
+        },
+        {
+          "type": "tip",
+          "text": "Do it by hand a few times first. When you catch yourself writing the same instructions a third time, it’s time to turn them into a skill."
+        }
+      ],
+      "practice": "Describe one task you repeat every week and say whether it needs a connector, a skill or a plugin, and why. If it’s a skill, write its name, when it should run, and its steps.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Lots of people mix up skills, connectors and plugins. After this lesson you'll know exactly which one you need and when.",
+          "focus": -1
+        },
+        {
+          "say": "Look at the diagram. Claude in the middle. On one side, a skill: knowledge and style you wrote down. On the other, a connector: a link to outside services.",
+          "focus": 1
+        },
+        {
+          "say": "Put simply. A connector links Claude to Google Drive, email or a CRM so it can read from them and take actions. A skill is your way of working: steps, format, examples. A plugin bundles both, plus commands, into one package.",
+          "focus": 2
+        },
+        {
+          "say": "You add all three in the plugins section of claude.ai. In a chat you call a skill with the plus button or a slash. Once added, it works on web, desktop and mobile.",
+          "focus": 4
+        },
+        {
+          "say": "Take a weekly sales report. The connector finds the spreadsheet in Drive. The skill knows your report format. The plugin turns that into one command and shares it with the whole team.",
+          "focus": 6
+        },
+        {
+          "say": "The difference is obvious. Before: every week you upload the file and explain the format again. After: one sentence is enough, “prepare last week's report”.",
+          "focus": 7
+        },
+        {
+          "say": "A practical rule: do the job by hand a few times first. When you're typing the same instructions for the third time, it's time for a skill. In the practice, pick the right tool for your own work.",
+          "focus": 8
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Claude can’t reach your sales data in Google Drive. What do you need?",
+          "options": [
+            "A skill",
+            "A connector",
+            "A plugin with no connector",
+            "A longer prompt"
+          ],
+          "answer": 1,
+          "why": "“Claude can’t reach the data” is a connector problem. A connector (MCP) links Claude to an outside service."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude reaches the data but doesn’t write the report the way your company wants. What do you need?",
+          "options": [
+            "A connector",
+            "A skill",
+            "A new account",
+            "Web search"
+          ],
+          "answer": 1,
+          "why": "“Claude doesn’t do it our way” is a skill problem: written instructions it loads when the task calls for it."
+        },
+        {
+          "kind": "choice",
+          "q": "You want the connector, the skill and a /report command for the whole sales team in one install. What is that?",
+          "options": [
+            "A Project",
+            "A plugin",
+            "An artifact",
+            "A memory"
+          ],
+          "answer": 1,
+          "why": "A plugin bundles skills, connectors, commands and agents into one package you can share with a team."
+        },
+        {
+          "kind": "fill",
+          "q": "When should you turn something into a skill? When you catch yourself writing the same instructions for the ___ time.",
+          "accept": [
+            "third",
+            "3rd",
+            "3",
+            "uchinchi",
+            "3-chi"
+          ],
+          "why": "Do it by hand a few times first. The third repetition is the signal to make a skill.",
+          "hint": "a number or word"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Mahorat</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #F6F7FB; color: #1B1F3B; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) { body { background: #12142A; color: #E9EBF7; } }
+  .box { text-align: center; }
+  svg { width: 72px; height: 72px; animation: spin 6s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { svg { animation: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  p { margin: 18px 0 0; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="box">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="15" fill="#2A44C4"/>
+    <g fill="#F6F7FB"><path d="M16 4.5c2.6 4 2.6 6.6 0 10.2-2.6-3.6-2.6-6.2 0-10.2Z"/><path d="M16 27.5c2.6-4 2.6-6.6 0-10.2-2.6 3.6-2.6 6.2 0 10.2Z"/><path d="M4.5 16c4-2.6 6.6-2.6 10.2 0-3.6 2.6-6.2 2.6-10.2 0Z"/><path d="M27.5 16c-4-2.6-6.6-2.6-10.2 0 3.6 2.6 6.2 2.6 10.2 0Z"/></g>
+    <circle cx="16" cy="16" r="2.6" fill="#EDB23A"/>
+  </svg>
+  <p>Mahorat ochilmoqda…</p>
+</div>
+</body>
+</html>

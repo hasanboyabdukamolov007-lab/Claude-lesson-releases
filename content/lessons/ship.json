@@ -1,0 +1,389 @@
+{
+  "id": "ship",
+  "level": 8,
+  "order": 25,
+  "minutes": 25,
+  "rubric": "Did the learner write a realistic deploy plan? Look for: a justified hosting choice (including local hosting if personal data of Uzbek residents is stored); secrets only in server env and CI secrets, never in the repo or chat; HTTPS; automatic restart (systemd, Docker restart policy or platform equivalent); a health check; migrations; backups with a tested restore; CI running tests and build on PRs; a rollback method. Penalise plans that put secrets in git or chat, skip backups, or deploy untested code.",
+  "locales": {
+    "uz": {
+      "title": "Sayt qurish va deploy: boshidan oxirigacha",
+      "goal": "Claude Code bilan saytni rejadan to ishlab turgan serverga yetkazishni, xavfsiz deploy va avtomatik tekshiruvni o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Yo‘l xaritasi"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Reja",
+              "note": "sahifalar, ma’lumot, qabul mezonlari"
+            },
+            {
+              "title": "Kod",
+              "note": "Claude Code, kichik qadamlar, testlar"
+            },
+            {
+              "title": "Tekshiruv",
+              "note": "build, test, ekranda ko‘rish"
+            },
+            {
+              "title": "Deploy",
+              "note": "server, domen, HTTPS"
+            },
+            {
+              "title": "Kuzatish",
+              "note": "log, xatolar, backup"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Reja va stek"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sinalgan, “zerikarli” stek tanlang: masalan Next.js va Postgres. Claude Code’da avval reja rejimida ishlang: sahifalar, ma’lumot modeli, qabul mezonlari. Loyiha ildiziga CLAUDE.md qo‘ying: buyruqlar, tuzilma, qoidalar. Har bosqichdan keyin npm test va npm run build o‘tishi kerak."
+        },
+        {
+          "type": "heading",
+          "text": "2. Hosting tanlash"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Vercel yoki Netlify",
+              "note": "eng oson: git push qilsangiz deploy bo‘ladi; serverless cheklovlari va narxini oldindan ko‘ring"
+            },
+            {
+              "title": "VPS (Hetzner, mahalliy VDS)",
+              "note": "to‘liq nazorat va arzon; yangilash, xavfsizlik va backup o‘zingizda"
+            },
+            {
+              "title": "Docker",
+              "note": "bir xil muhit: kompyuterda ham, serverda ham bir xil ishlaydi"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "O‘zbekiston foydalanuvchilarining shaxsiy ma’lumotlari (ism, telefon, pochta) qonun bo‘yicha O‘zbekistondagi serverda saqlanishi kerak. Bunday ma’lumot yig‘adigan sayt uchun mahalliy VDS tanlang yoki ma’lumot bazasini mahalliy serverda saqlang."
+        },
+        {
+          "type": "heading",
+          "text": "3. VPS’ga deploy tartibi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Avval kompyuterda npm run build va testlar o‘tsin.",
+            "Serverda alohida foydalanuvchi, SSH faqat kalit bilan, firewall’da faqat 22, 80 va 443 portlar ochiq.",
+            "Maxfiy sozlamalar serverdagi .env faylida; repoda faqat .env.example bo‘ladi.",
+            "Caddy reverse proxy sifatida: HTTPS sertifikatni o‘zi oladi va yangilaydi.",
+            "systemd xizmati: ilova yiqilsa yoki server qayta yoqilsa, o‘zi qayta ishga tushadi.",
+            "Ishga tushishdan oldin baza migratsiyalari; /health manzili ishlayotganini tekshirish uchun.",
+            "Har kuni baza backup’i, va undan tiklashni bir marta haqiqatan sinab ko‘ring."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. CI/CD: avtomatik tekshiruv"
+        },
+        {
+          "type": "paragraph",
+          "text": "GitHub Actions har PR’da testlar va build’ni ishga tushiradi: xato kod main’ga tushmaydi. main’ga merge bo‘lganda deploy ishlaydi. Kalitlar GitHub Secrets’da turadi. Muammo bo‘lsa — oldingi versiyani qayta deploy qilish (rollback)."
+        },
+        {
+          "type": "compare",
+          "weak": "Claude, mana root parolim, saytni serverga o‘zing qo‘yib ber.",
+          "strong": "Deploy uchun skript va README yoz: Caddy, systemd, .env.example. Parol va kalitlarni serverda o‘zim kiritaman. Har qadamdan keyin uni tekshiradigan buyruqni ham ko‘rsat."
+        },
+        {
+          "type": "tip",
+          "text": "Birinchi deployni qo‘lda qiling va har qadamni yozib boring. Ikkinchisini shu yozuv asosida avtomatlashtiring: shunda skript nima qilayotganini bilasiz."
+        }
+      ],
+      "practice": "O‘z saytingiz (yoki Mahorat kabi loyiha) uchun deploy rejasini yozing: hosting va nega, maxfiy sozlamalar qayerda, HTTPS qanday olinadi, ilova yiqilsa nima bo‘ladi, backup va tiklash, CI qaysi tekshiruvlarni bajaradi, rollback qanday qilinadi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu darsda saytni rejadan ishlab turgan serverga olib chiqamiz. Ko‘p loyiha aynan shu bosqichda to‘xtab qoladi, biz esa uni tartib bilan o‘tamiz.",
+          "focus": -1
+        },
+        {
+          "say": "Yo‘l besh bosqich: reja, kod, tekshiruv, deploy va kuzatish. Deploy oxirgi qadam emas, undan keyin kuzatish boshlanadi.",
+          "focus": 1
+        },
+        {
+          "say": "Stek zerikarli va sinalgan bo‘lsin. Claude Code bilan avval reja tuzing, CLAUDE.md yozing va har bosqichda test hamda build o‘tishini talab qiling.",
+          "focus": 3
+        },
+        {
+          "say": "Hosting: Vercel eng oson, VPS arzon va to‘liq nazorat beradi, Docker esa muhitni bir xil qiladi. Shaxsiy ma’lumot yig‘sangiz, O‘zbekiston qonunini unutmang: ma’lumot mahalliy serverda saqlanadi.",
+          "focus": 5
+        },
+        {
+          "say": "VPS tartibi: avval kompyuterda build, serverda SSH faqat kalit bilan, maxfiy sozlamalar .env’da, Caddy HTTPS’ni o‘zi oladi, systemd ilovani qayta ishga tushiradi. Va backup: undan tiklashni albatta sinab ko‘ring.",
+          "focus": 8
+        },
+        {
+          "say": "CI/CD: har PR’da testlar avtomatik ishlaydi, xato kod main’ga tushmaydi. Kalitlar GitHub Secrets’da. Muammo bo‘lsa, oldingi versiyaga qaytasiz.",
+          "focus": 10
+        },
+        {
+          "say": "Va eng muhimi: parolni chatga yozmang. Claude’dan skript va yo‘riqnoma so‘rang, maxfiy narsalarni o‘zingiz kiriting. Endi mashqda deploy rejangizni yozing.",
+          "focus": 11
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "VPS’ga deploy qadamlarini tartiblang.",
+          "items": [
+            "Kompyuterda build va testlar o‘tadi",
+            "Serverni tayyorlash: foydalanuvchi, SSH kalit, firewall",
+            "Kodni yuklab, serverda .env yozish",
+            "Migratsiya va systemd xizmatini ishga tushirish",
+            "Caddy bilan HTTPS va /health tekshiruvi"
+          ],
+          "why": "Avval kod ishlashini tasdiqlaysiz, keyin xavfsiz server, keyin sozlamalar va ilova, oxirida tashqi kirish."
+        },
+        {
+          "kind": "multi",
+          "q": "Qaysilar hech qachon git repoga tushmasligi kerak?",
+          "options": [
+            ".env fayli",
+            "API kalitlar",
+            "Server paroli",
+            ".env.example (qiymatlarsiz)",
+            "README"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": ".env.example faqat qaysi sozlamalar kerakligini ko‘rsatadi, qiymatlarsiz. Haqiqiy qiymatlar faqat serverda va GitHub Secrets’da."
+        },
+        {
+          "kind": "choice",
+          "q": "GitHub Actions deploy uchun server kalitini qayerdan oladi?",
+          "options": [
+            "Workflow faylida ochiq yoziladi",
+            "GitHub Secrets’dan",
+            "README’dan",
+            "Commit xabaridan"
+          ],
+          "answer": 1,
+          "why": "Secrets shifrlangan saqlanadi va logda yashiriladi. Workflow faylining o‘zi hammaga ko‘rinadi."
+        },
+        {
+          "kind": "fill",
+          "q": "Har PR’da test va build’ni avtomatik ishga tushiradigan tizimning qisqa nomi nima?",
+          "accept": [
+            "CI",
+            "CI/CD",
+            "continuous integration",
+            "uzluksiz integratsiya"
+          ],
+          "why": "CI (continuous integration) xato kodni main’ga tushishidan oldin ushlaydi.",
+          "hint": "ikki harf"
+        }
+      ]
+    },
+    "en": {
+      "title": "Building and deploying a site, end to end",
+      "goal": "You learn to take a site from plan to a running server with Claude Code, with a safe deploy and automatic checks.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The road map"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Plan",
+              "note": "pages, data, acceptance criteria"
+            },
+            {
+              "title": "Code",
+              "note": "Claude Code, small steps, tests"
+            },
+            {
+              "title": "Check",
+              "note": "build, tests, look at the screen"
+            },
+            {
+              "title": "Deploy",
+              "note": "server, domain, HTTPS"
+            },
+            {
+              "title": "Monitor",
+              "note": "logs, errors, backups"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Plan and stack"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pick a proven, “boring” stack: for example Next.js and Postgres. In Claude Code, start in plan mode: pages, data model, acceptance criteria. Put a CLAUDE.md at the project root: commands, structure, rules. After every stage, npm test and npm run build must pass."
+        },
+        {
+          "type": "heading",
+          "text": "2. Choosing hosting"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Vercel or Netlify",
+              "note": "easiest: git push and it deploys; check serverless limits and pricing first"
+            },
+            {
+              "title": "VPS (Hetzner, local VDS)",
+              "note": "full control and cheap; updates, security and backups are on you"
+            },
+            {
+              "title": "Docker",
+              "note": "the same environment everywhere: works the same on your machine and the server"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Uzbekistan’s law requires personal data of its residents (name, phone, email) to be stored on servers in Uzbekistan. For a site that collects such data, choose a local VDS or keep the database on a local server."
+        },
+        {
+          "type": "heading",
+          "text": "3. Deploying to a VPS"
+        },
+        {
+          "type": "list",
+          "items": [
+            "First, npm run build and the tests pass on your machine.",
+            "On the server: a separate user, SSH with keys only, firewall open only on ports 22, 80 and 443.",
+            "Secrets live in a .env file on the server; the repo holds only .env.example.",
+            "Caddy as the reverse proxy: it gets and renews the HTTPS certificate itself.",
+            "A systemd service: if the app crashes or the server reboots, it restarts on its own.",
+            "Database migrations before start; a /health address to check it’s running.",
+            "A daily database backup, and actually test restoring from it once."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. CI/CD: automatic checks"
+        },
+        {
+          "type": "paragraph",
+          "text": "GitHub Actions runs the tests and build on every PR, so broken code never reaches main. A merge to main triggers the deploy. Keys live in GitHub Secrets. If something goes wrong, redeploy the previous version (rollback)."
+        },
+        {
+          "type": "compare",
+          "weak": "Claude, here’s my root password, put the site on the server for me.",
+          "strong": "Write a deploy script and README: Caddy, systemd, .env.example. I’ll enter passwords and keys on the server myself. After each step, show the command that checks it."
+        },
+        {
+          "type": "tip",
+          "text": "Do the first deploy by hand and write down every step. Automate the second one from those notes: then you know what the script does."
+        }
+      ],
+      "practice": "Write a deploy plan for your own site (or a project like Mahorat): which hosting and why, where secrets live, how HTTPS is set up, what happens when the app crashes, backup and restore, which checks CI runs, and how you roll back.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "In this lesson we take a site from plan to a running server. Many projects stall right here; we’ll go through it step by step.",
+          "focus": -1
+        },
+        {
+          "say": "The road has five stages: plan, code, check, deploy and monitor. Deploy isn’t the last step; monitoring starts after it.",
+          "focus": 1
+        },
+        {
+          "say": "Keep the stack boring and proven. With Claude Code, plan first, write a CLAUDE.md, and require tests and build to pass at every stage.",
+          "focus": 3
+        },
+        {
+          "say": "Hosting: Vercel is easiest, a VPS is cheap and gives full control, Docker keeps the environment the same. If you collect personal data, remember Uzbekistan’s law: the data stays on a local server.",
+          "focus": 5
+        },
+        {
+          "say": "The VPS routine: build on your machine first, SSH with keys only, secrets in .env, Caddy gets HTTPS itself, systemd restarts the app. And backups: be sure to test restoring from one.",
+          "focus": 8
+        },
+        {
+          "say": "CI/CD: tests run automatically on every PR, so broken code never reaches main. Keys go in GitHub Secrets. If something breaks, you roll back to the previous version.",
+          "focus": 10
+        },
+        {
+          "say": "Most important: never paste a password into the chat. Ask Claude for a script and instructions, and enter secrets yourself. Now write your deploy plan in the practice task.",
+          "focus": 11
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Put the VPS deploy steps in order.",
+          "items": [
+            "Build and tests pass on your machine",
+            "Prepare the server: user, SSH key, firewall",
+            "Upload the code and write .env on the server",
+            "Run migrations and start the systemd service",
+            "HTTPS with Caddy and a /health check"
+          ],
+          "why": "First prove the code works, then a secure server, then settings and the app, and outside access last."
+        },
+        {
+          "kind": "multi",
+          "q": "What must never go into a git repo?",
+          "options": [
+            "The .env file",
+            "API keys",
+            "The server password",
+            ".env.example (without values)",
+            "README"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": ".env.example only shows which settings are needed, without values. Real values live only on the server and in GitHub Secrets."
+        },
+        {
+          "kind": "choice",
+          "q": "Where does a GitHub Actions deploy get the server key from?",
+          "options": [
+            "Written plainly in the workflow file",
+            "GitHub Secrets",
+            "The README",
+            "A commit message"
+          ],
+          "answer": 1,
+          "why": "Secrets are stored encrypted and masked in logs. The workflow file itself is visible to everyone who can see the repo."
+        },
+        {
+          "kind": "fill",
+          "q": "What is the short name for the system that runs tests and build on every PR?",
+          "accept": [
+            "CI",
+            "CI/CD",
+            "continuous integration",
+            "uzluksiz integratsiya"
+          ],
+          "why": "CI (continuous integration) catches broken code before it reaches main.",
+          "hint": "two letters"
+        }
+      ]
+    }
+  }
+}

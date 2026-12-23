@@ -1,0 +1,407 @@
+{
+  "id": "formula",
+  "level": 2,
+  "order": 3,
+  "minutes": 10,
+  "rubric": "Judge the learner's prompt on the six parts of the task formula: role and audience, context and purpose, one clear task, output format, constraints, example or success criteria. Also reward letting Claude ask clarifying questions, separating long data with tags, and asking for reasoning on complex tasks.",
+  "locales": {
+    "uz": {
+      "title": "Kuchli topshiriq formulasi",
+      "goal": "Har qanday vazifa uchun birinchi urinishdayoq yaxshi natija beradigan 6 qismli topshiriq yozishni o‘rganasiz.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Topshiriqning 6 qismi"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Rol",
+              "note": "Sen tajribali HR mutaxassisisan"
+            },
+            {
+              "title": "Kontekst",
+              "note": "Yangi filial ochyapmiz"
+            },
+            {
+              "title": "Vazifa",
+              "note": "Vakansiya matnini yoz"
+            },
+            {
+              "title": "Format",
+              "note": "150 so‘z, 3 bo‘lim"
+            },
+            {
+              "title": "Cheklov",
+              "note": "Maoshni yozma"
+            },
+            {
+              "title": "Namuna",
+              "note": "Mana bizning eski e’lonimiz"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Rol va auditoriya: kim nomidan va kim uchun. “Sen tajribali moliyaviy tahlilchisan, javobni rahbar o‘qiydi.”",
+            "Kontekst: vaziyat, maqsad va bu nima uchun kerakligi. Claude sababini bilsa, yaxshiroq qaror qiladi.",
+            "Vazifa: bitta aniq fe’l bilan. “Tahlil qil”, “3 variant taklif qil”, “jadvalga solib ber”.",
+            "Natija formati: uzunlik, tuzilma, til, jadval yoki matn.",
+            "Cheklovlar: nima qilmaslik kerak, qaysi raqamlarga tayanish, qaysi so‘zlardan qochish.",
+            "Namuna yoki mezon: yaxshi natija qanday ko‘rinishini ko‘rsating yoki baholash mezonini yozing."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Uchta kuchaytiruvchi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Savol berishga ruxsat bering: “Boshlashdan oldin aniqlashtiruvchi savollaring bo‘lsa, ber.”",
+            "Murakkab vazifada fikrlashni so‘rang: “Avval mulohaza qil, keyin xulosa yoz.”",
+            "Uzun ma’lumotni teglar bilan ajrating: <hisobot>…</hisobot>, <talablar>…</talablar>. Shunda Claude qaysi qism nima ekanini adashtirmaydi."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Shu hisobotni tahlil qil.",
+          "strong": "Sen moliyaviy tahlilchisan, xulosani kompaniya direktori o‘qiydi. <hisobot> ichidagi yanvar–iyun savdo hisobotini tahlil qil. Maqsad: qaysi mahsulot guruhi foyda bermayotganini topish. Natija: 5 qatordan oshmaydigan xulosa, keyin “guruh | daromad | marja | tavsiya” jadvali. Faqat hisobotdagi raqamlarga tayan; taxmin qilsang, buni aniq yoz."
+        },
+        {
+          "type": "tip",
+          "text": "Natija yoqmasa, “yaxshiroq qil” demang. Aniq ayting: “ikkinchi xatboshi juda uzun, raqamlarni jadvalga ol, ohangni rasmiyroq qil”."
+        }
+      ],
+      "practice": "Haqiqiy ishingizdan bitta vazifani tanlang va unga 6 qismli topshiriq yozing.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu darsda har qanday vazifaga ishlaydigan formula o‘rganamiz. Olti qismli topshiriq. Uni bir marta o‘zlashtirsangiz, birinchi urinishdayoq yaxshi natija olasiz.",
+          "focus": -1
+        },
+        {
+          "say": "Mana olti qism: rol, kontekst, vazifa, format, cheklov va namuna. Har doim hammasi kerak emas, lekin qaysi biri yetishmayotganini bilish natijani tez yaxshilaydi.",
+          "focus": 1
+        },
+        {
+          "say": "Qisqacha. Rol: kim nomidan va kim uchun. Kontekst: vaziyat va nima uchun kerakligi, chunki sababini bilsa, Claude yaxshiroq qaror qiladi. Vazifa: bitta aniq fe’l. Format: ro‘yxat, jadval yoki xat. Cheklov: hajm va nima bo‘lmasligi. Namuna: yoqqan natijangizdan misol.",
+          "focus": 2
+        },
+        {
+          "say": "Yana uchta kuchaytiruvchi. Boshlashdan oldin savol berishga ruxsat bering. Murakkab vazifada avval mulohaza qilishni so‘rang. Uzun matnni esa teglar bilan ajrating, masalan hisobot tegi ichiga. Shunda Claude nimaning qayerda ekanini adashtirmaydi.",
+          "focus": 4
+        },
+        {
+          "say": "Misolga qarang. Zaif variant bitta jumla. Kuchli variantda rol, kim o‘qishi, ma’lumot teg ichida, aniq maqsad va besh qatorlik natija bor. Oltita qismning deyarli hammasi shu yerda.",
+          "focus": 5
+        },
+        {
+          "say": "Va eng ko‘p uchraydigan xato. Natija yoqmasa, “yaxshiroq qil” demang. Nimasi yoqmaganini aniq ayting: qaysi xatboshi uzun, nimani jadvalga olish kerak, ohang qanday bo‘lsin. Endi formulani mashqda sinab ko‘ring.",
+          "focus": 6
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Kuchli topshiriqning olti qismini darsdagi tartibda joylashtiring.",
+          "items": [
+            "Rol",
+            "Kontekst",
+            "Vazifa",
+            "Format",
+            "Cheklov",
+            "Namuna"
+          ],
+          "why": "Rol, kontekst, vazifa, format, cheklov, namuna: kim gapiryapti, vaziyat qanday, nima qilish kerak, natija qanday ko‘rinishda, nimadan qochish kerak va yaxshi natija qanday bo‘ladi."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude qoralamasi siz kutgandek emas. Qaysi izoh eng yaxshi ishlaydi?",
+          "options": [
+            "Yaxshiroq qil",
+            "Professionalroq bo‘lsin",
+            "Ikkinchi xatboshi juda uzun; raqamlarni jadvalga olib chiq va ohangni rasmiyroq qil",
+            "Yana urinib ko‘r"
+          ],
+          "answer": 2,
+          "why": "Aniq izoh muammoni ham, yechimni ham aytadi. “Yaxshiroq qil” Claude’ga hech qanday yo‘l-yo‘riq bermaydi."
+        },
+        {
+          "kind": "multi",
+          "q": "Darsdagi “uchta kuchaytirgich” qaysilar?",
+          "options": [
+            "Claude’ga avval aniqlashtiruvchi savol berishga ruxsat berish",
+            "Murakkab vazifada avval fikrlashni so‘rash",
+            "Uzun materialni <report> kabi teglarga o‘rash",
+            "Hammasini katta harflarda yozish",
+            "Claude’ga mukofot va’da qilish"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Savol berishga ruxsat, avval fikrlash va uzun materialni teglarga o‘rash kuchaytirgichlar. Katta harf va mukofot yordam bermaydi."
+        },
+        {
+          "kind": "lab",
+          "q": "Olti qismli topshiriq yozib, uni ishlating.",
+          "steps": [
+            "Ishingizdan haqiqiy vazifani tanlang.",
+            "Uni olti qism bilan yozing: rol, kontekst, vazifa, format, cheklov, namuna.",
+            "Claude’ga yuboring va shu yerga topshiriqingizni hamda javobning birinchi qatorlarini joylang."
+          ],
+          "expect": [
+            {
+              "label": "rol",
+              "any": [
+                "you are",
+                "you’re",
+                "you're",
+                "sen ",
+                "siz ",
+                "rolida",
+                "sifatida"
+              ]
+            },
+            {
+              "label": "format",
+              "any": [
+                "words",
+                "table",
+                "list",
+                "bullet",
+                "so‘z",
+                "so'z",
+                "jadval",
+                "ro‘yxat",
+                "ro'yxat",
+                "band"
+              ]
+            },
+            {
+              "label": "cheklov",
+              "any": [
+                "don’t",
+                "don't",
+                "do not",
+                "avoid",
+                "only",
+                "never",
+                "yozma",
+                "faqat",
+                "emas",
+                "qilma"
+              ]
+            }
+          ],
+          "minChars": 200,
+          "why": "Rol, format va cheklovlari bor topshiriq birinchi urinishdayoq ishlatsa bo‘ladigan javob beradi. Joylaganingizda biror qism yo‘q bo‘lsa, uni topshiriqqa qo‘shing."
+        }
+      ]
+    },
+    "en": {
+      "title": "The strong task formula",
+      "goal": "Learn to write a six-part task that gets a good result on the first try, for any kind of work.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The six parts of a task"
+        },
+        {
+          "type": "diagram",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Role",
+              "note": "You’re an experienced recruiter"
+            },
+            {
+              "title": "Context",
+              "note": "We’re opening a new branch"
+            },
+            {
+              "title": "Task",
+              "note": "Write the job ad"
+            },
+            {
+              "title": "Format",
+              "note": "150 words, 3 sections"
+            },
+            {
+              "title": "Constraint",
+              "note": "Leave out the salary"
+            },
+            {
+              "title": "Example",
+              "note": "Here’s our previous ad"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Role and audience: who is speaking and who it’s for. “You’re an experienced financial analyst; a CEO will read this.”",
+            "Context: the situation, the goal and why it matters. When Claude knows the reason, it makes better calls.",
+            "Task: one clear verb. “Analyse”, “propose 3 options”, “put it in a table”.",
+            "Output format: length, structure, language, table or prose.",
+            "Constraints: what not to do, which figures to rely on, which words to avoid.",
+            "Example or criteria: show what a good result looks like, or write down how it will be judged."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Three boosters"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Let it ask: “If anything is unclear, ask me before you start.”",
+            "On hard tasks, ask it to reason first: “Think it through, then write your conclusion.”",
+            "Wrap long material in tags: <report>…</report>, <requirements>…</requirements>. Claude won’t mix up which part is which."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Analyse this report.",
+          "strong": "You’re a financial analyst and the company’s CEO will read your summary. Analyse the January–June sales report in <report>. Goal: find which product group isn’t making money. Output: a summary of at most 5 lines, then a table “group | revenue | margin | recommendation”. Use only figures from the report; if you estimate anything, say so clearly."
+        },
+        {
+          "type": "tip",
+          "text": "When you don’t like the result, don’t say “make it better”. Be specific: “the second paragraph is too long, move the numbers into a table, make the tone more formal”."
+        }
+      ],
+      "practice": "Pick one task from your real work and write a six-part brief for it.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "In this lesson you'll learn a formula that works for any task. A six-part brief. Once it's second nature, you'll get good results on the first try.",
+          "focus": -1
+        },
+        {
+          "say": "Here are the six parts: role, context, task, format, constraints and example. You won't always need all six, but knowing which one is missing improves results fast.",
+          "focus": 1
+        },
+        {
+          "say": "Quickly. Role: on whose behalf and for whom. Context: the situation and why it matters, because when Claude knows the reason it makes better calls. Task: one clear verb. Format: list, table or letter. Constraints: length and what to avoid. Example: a sample you liked.",
+          "focus": 2
+        },
+        {
+          "say": "Three boosters. Let it ask questions before starting. For hard tasks, ask it to think first. And separate long material with tags, like a report tag. Then Claude never mixes up what's where.",
+          "focus": 4
+        },
+        {
+          "say": "Look at the example. The weak version is one line. The strong one has a role, who will read it, the data inside a tag, a clear goal and a five-line result. Nearly all six parts are there.",
+          "focus": 5
+        },
+        {
+          "say": "And the most common mistake. When you don't like a result, don't say “make it better”. Say exactly what's wrong: which paragraph is too long, what belongs in a table, what tone you want. Now try the formula in the practice.",
+          "focus": 6
+        }
+      ],
+      "checks": [
+        {
+          "kind": "order",
+          "q": "Put the six parts of a strong task in the order used in this lesson.",
+          "items": [
+            "Role",
+            "Context",
+            "Task",
+            "Format",
+            "Constraint",
+            "Example"
+          ],
+          "why": "Role, context, task, format, constraint, example: who speaks, what the situation is, what to do, what the result looks like, what to avoid, and what good looks like."
+        },
+        {
+          "kind": "choice",
+          "q": "Claude’s draft is not what you wanted. Which feedback works best?",
+          "options": [
+            "Make it better",
+            "Be more professional",
+            "The second paragraph is too long; move the numbers into a table and make the tone more formal",
+            "Try again"
+          ],
+          "answer": 2,
+          "why": "Specific feedback names the problem and the fix. “Make it better” gives Claude nothing to act on."
+        },
+        {
+          "kind": "multi",
+          "q": "Which are the “three boosters” from this lesson?",
+          "options": [
+            "Let Claude ask clarifying questions first",
+            "Ask it to reason first on hard tasks",
+            "Wrap long material in tags like <report>",
+            "Write everything in capital letters",
+            "Promise Claude a reward"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Letting it ask, asking it to think first, and wrapping long material in tags are the boosters. Capitals and rewards don’t help."
+        },
+        {
+          "kind": "lab",
+          "q": "Write a six-part brief and run it.",
+          "steps": [
+            "Pick a real task from your work.",
+            "Write it with all six parts: role, context, task, format, constraint, example.",
+            "Send it to Claude and paste the brief you wrote plus the first lines of the answer here."
+          ],
+          "expect": [
+            {
+              "label": "a role",
+              "any": [
+                "you are",
+                "you’re",
+                "you're",
+                "sen ",
+                "siz ",
+                "rolida",
+                "sifatida"
+              ]
+            },
+            {
+              "label": "a format",
+              "any": [
+                "words",
+                "table",
+                "list",
+                "bullet",
+                "so‘z",
+                "so'z",
+                "jadval",
+                "ro‘yxat",
+                "ro'yxat",
+                "band"
+              ]
+            },
+            {
+              "label": "a constraint",
+              "any": [
+                "don’t",
+                "don't",
+                "do not",
+                "avoid",
+                "only",
+                "never",
+                "yozma",
+                "faqat",
+                "emas",
+                "qilma"
+              ]
+            }
+          ],
+          "minChars": 200,
+          "why": "A brief with role, format and constraints gets a usable first answer. If a part is missing in what you pasted, add it to the brief."
+        }
+      ]
+    }
+  }
+}

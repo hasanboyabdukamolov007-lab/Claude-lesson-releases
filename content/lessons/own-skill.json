@@ -1,0 +1,389 @@
+{
+  "id": "own-skill",
+  "level": 4,
+  "order": 11,
+  "minutes": 9,
+  "rubric": "Did the learner draft a usable skill? Look for: a short specific name, a description that says exactly when to use it (trigger situations) within about 200 characters, step-by-step instructions, at least one example or template, rules for edge cases, and a plan to test it with several prompts. Penalise vague descriptions like 'helps with marketing' or a skill that covers several unrelated workflows.",
+  "locales": {
+    "uz": {
+      "title": "O‘z skillingizni yozish",
+      "goal": "Takrorlanadigan ishingizni skillga aylantirishni o‘rganasiz: tuzilishi, yaxshi tavsif, sinash va yangilash.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Skill qanday tuzilgan"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Papka",
+              "note": "skill nomi bilan"
+            },
+            {
+              "title": "SKILL.md",
+              "note": "name + description + ko‘rsatma"
+            },
+            {
+              "title": "Qo‘shimcha fayllar",
+              "note": "namuna, shablon, skript"
+            },
+            {
+              "title": "Zip → yuklash",
+              "note": "sozlamalarda yoqish"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Skill — papka. Uning asosida SKILL.md fayli bor: boshida name (nom) va description (qachon ishlatilishi), pastida batafsil ko‘rsatmalar. Yoniga namunalar, shablonlar va skriptlar qo‘yish mumkin. Claude avval faqat nom va tavsifni o‘qiydi, kerak bo‘lsagina qolganini ochadi. Shuning uchun ko‘p skill o‘rnatish chatni og‘irlashtirmaydi."
+        },
+        {
+          "type": "heading",
+          "text": "Eng muhimi — description"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude skillni qachon ishlatishni faqat tavsifga qarab hal qiladi. Tavsif qisqa (taxminan 200 belgigacha) va aniq bo‘lsin: qanday vaziyatda, qanday so‘rovda ishga tushadi."
+        },
+        {
+          "type": "compare",
+          "weak": "description: Marketing bo‘yicha yordam beradi.",
+          "strong": "description: Tijorat taklifi yozilganda ishlat: mijoz turi, xizmat va narx berilganda 1 sahifalik taklifni kompaniya shabloni va ohangida tuzadi."
+        },
+        {
+          "type": "heading",
+          "text": "Ko‘rsatma qismi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Qadamlar: 1) mijoz turini aniqla, 2) shablonni ol, 3) narxni faqat jadvaldan ol…",
+            "Bitta yaxshi namuna yoki shablon fayli.",
+            "Chekka holatlar: “narx yo‘q bo‘lsa, menejerdan so‘rashni yoz”.",
+            "Parol, API kalit va maxfiy ma’lumotni skill ichiga yozmang."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Sinash va yangilash"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Papkani zip qiling (papka zip ichida birinchi daraja bo‘lsin) va claude.ai sozlamalaridagi skill bo‘limidan yuklang, keyin yoqing.",
+            "Skill ishga tushishi kerak bo‘lgan 3–5 xil so‘rov bilan sinang.",
+            "Ishlamasa, avval tavsifni o‘zgartiring.",
+            "Har katta o‘zgarishdan keyin qayta sinang. Bitta skill — bitta ish jarayoni."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Eng oson yo‘l: Claude bilan ishni bir marta yaxshi bajaring, keyin “shu jarayonni skillga aylantir” deb so‘rang. Claude’da skill yaratishga yordam beradigan maxsus skill ham bor."
+        }
+      ],
+      "practice": "Haftada kamida 2 marta qiladigan ishingizni tanlang. Unga skill qoralamasini yozing: name, description (qachon ishlatiladi), 4–6 qadamli ko‘rsatma va bitta chekka holat qoidasi.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu darsda o‘z skillingizni yozamiz. Takrorlanadigan ishingizni Claude bir marta o‘rganadi va keyin har safar sizning uslubingizda bajaradi.",
+          "focus": -1
+        },
+        {
+          "say": "Skill oddiy papka. Ichida SKILL.md fayli bor: tepasida nom va tavsif, pastida batafsil ko‘rsatma. Yoniga namuna va shablon qo‘yish mumkin. Claude avval faqat nom va tavsifni o‘qiydi, kerak bo‘lsagina qolganini ochadi.",
+          "focus": 2
+        },
+        {
+          "say": "Shuning uchun eng muhim qism tavsif. Claude skillni qachon ishlatishni faqat shu qisqa matnga qarab hal qiladi. Unda qanday vaziyatda va qanday so‘rovda ishga tushishini aniq yozing.",
+          "focus": 4
+        },
+        {
+          "say": "Farqni ko‘ring. “Marketing bo‘yicha yordam beradi” juda keng, Claude qachon ishlatishni bilmaydi. Kuchli tavsifda vaziyat, kiritiladigan ma’lumot va natija aniq aytilgan.",
+          "focus": 5
+        },
+        {
+          "say": "Ko‘rsatma qismiga nima yoziladi? Raqamlangan qadamlar. Bitta yaxshi namuna. Chekka holatlar, masalan narx bo‘lmasa nima qilish. Va eslab qoling: parol yoki maxfiy kalitni skillga hech qachon yozmang.",
+          "focus": 7
+        },
+        {
+          "say": "Keyin papkani zip qilib, sozlamalardan yuklaysiz va yoqasiz. Uch-beshta har xil so‘rov bilan sinang. Ishlamasa, avval tavsifni tuzating, chunki muammo odatda o‘sha yerda bo‘ladi.",
+          "focus": 9
+        },
+        {
+          "say": "Eng oson yo‘l: ishni Claude bilan bir marta yaxshi bajaring, keyin “shu jarayonni skillga aylantir” deng. Endi mashqda o‘z skillingiz uchun tavsif yozing.",
+          "focus": 10
+        }
+      ],
+      "checks": [
+        {
+          "kind": "fill",
+          "q": "Skill papkasining asosidagi bosh fayl qanday nomlanadi?",
+          "accept": [
+            "SKILL.md",
+            "skill.md",
+            "SKILL"
+          ],
+          "why": "Har bir skill’da SKILL.md bor: tepada nom va tavsif, pastda batafsil ko‘rsatma.",
+          "hint": "fayl nomi"
+        },
+        {
+          "kind": "choice",
+          "q": "Skill’ingiz hech ishga tushmayapti. Avval nimani o‘zgartirasiz?",
+          "options": [
+            "Ko‘rsatmalarni",
+            "Tavsifni (description)",
+            "Papka nomini",
+            "Zip formatini"
+          ],
+          "answer": 1,
+          "why": "Claude skill’ni qachon ishlatishni faqat tavsifga qarab hal qiladi, shuning uchun ishga tushmaydigan skill’ning tavsifi ko‘pincha noaniq bo‘ladi."
+        },
+        {
+          "kind": "multi",
+          "q": "Skill ichiga nimalar kiradi?",
+          "options": [
+            "Aniq qadamlar",
+            "Bitta yaxshi namuna yoki shablon fayl",
+            "Chekka holatlar: ma’lumot yo‘q bo‘lsa nima qilish",
+            "Kirish uchun API kaliti",
+            "Parolingiz"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Qadamlar, yaxshi namuna va chekka holatlar skill’ni ishonchli qiladi. Skill ichiga hech qachon parol, kalit yoki maxfiy ma’lumot qo‘ymang."
+        },
+        {
+          "kind": "lab",
+          "q": "Takrorlanadigan ishingiz uchun SKILL.md boshini yozing.",
+          "steps": [
+            "Ishingizda takrorlanadigan bitta jarayonni tanlang.",
+            "Nom va taxminan 200 belgilik tavsif yozing: qachon ishga tushadi va nima beradi.",
+            "3 ta raqamlangan qadam qo‘shing. Hammasini shu yerga joylang."
+          ],
+          "expect": [
+            {
+              "label": "nom qatori",
+              "any": [
+                "name:",
+                "name :",
+                "nomi:"
+              ]
+            },
+            {
+              "label": "tavsif qatori",
+              "any": [
+                "description:",
+                "tavsif:"
+              ]
+            },
+            {
+              "label": "raqamlangan qadamlar",
+              "any": [
+                "1)",
+                "1.",
+                "2)",
+                "2."
+              ]
+            }
+          ],
+          "minChars": 160,
+          "why": "Aniq tavsif va qadamlar bilan Claude skill’ni qachon ishlatishni ham, qanday bajarishni ham biladi."
+        }
+      ]
+    },
+    "en": {
+      "title": "Writing your own skill",
+      "goal": "Learn to turn a task you repeat into a skill: its structure, a good description, testing and updating.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "How a skill is built"
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Folder",
+              "note": "named after the skill"
+            },
+            {
+              "title": "SKILL.md",
+              "note": "name + description + instructions"
+            },
+            {
+              "title": "Extra files",
+              "note": "samples, templates, scripts"
+            },
+            {
+              "title": "Zip → upload",
+              "note": "enable it in settings"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A skill is a folder. At its core is a SKILL.md file: a name and a description (when to use it) at the top, detailed instructions below. You can add samples, templates and scripts beside it. Claude reads only the name and description at first and opens the rest only when needed, so installing many skills doesn’t weigh a chat down."
+        },
+        {
+          "type": "heading",
+          "text": "The description matters most"
+        },
+        {
+          "type": "paragraph",
+          "text": "Claude decides when to use a skill from its description alone. Keep it short (about 200 characters) and specific: in which situation, for which kind of request, it should kick in."
+        },
+        {
+          "type": "compare",
+          "weak": "description: Helps with marketing.",
+          "strong": "description: Use when writing a sales proposal: given a client type, service and price, produces a one-page proposal in the company template and tone."
+        },
+        {
+          "type": "heading",
+          "text": "The instructions"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Steps: 1) identify the client type, 2) load the template, 3) take prices only from the table…",
+            "One good example or template file.",
+            "Edge cases: “if there’s no price, say to check with a manager”.",
+            "Never put passwords, API keys or secrets inside a skill."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Testing and updating"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Zip the folder (the folder itself at the root of the zip), upload it in the skills section of your claude.ai settings, then enable it.",
+            "Test with 3–5 different requests that should trigger it.",
+            "If it doesn’t fire, change the description first.",
+            "Retest after every major change. One skill, one workflow."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Easiest path: do the task well with Claude once, then ask “turn this process into a skill”. Claude also has a built-in skill for creating skills."
+        }
+      ],
+      "practice": "Pick a task you do at least twice a week. Draft a skill for it: name, description (when it’s used), 4–6 instruction steps and one edge-case rule.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "In this lesson we'll write your own skill. Claude learns a repeated task once and then does it your way every time.",
+          "focus": -1
+        },
+        {
+          "say": "A skill is just a folder. Inside is a SKILL.md file: a name and description at the top, detailed instructions below. You can add examples and templates next to it. Claude reads only the name and description first, and opens the rest when it needs it.",
+          "focus": 2
+        },
+        {
+          "say": "That makes the description the most important part. Claude decides when to use the skill from that short text alone. Say clearly in what situation and for what kind of request it should run.",
+          "focus": 4
+        },
+        {
+          "say": "See the difference. “Helps with marketing” is so broad that Claude can't tell when to use it. The strong description names the situation, the inputs and the result.",
+          "focus": 5
+        },
+        {
+          "say": "What goes into the instructions? Numbered steps. One good example. Edge cases, like what to do when there's no price. And remember: never put passwords or secret keys in a skill.",
+          "focus": 7
+        },
+        {
+          "say": "Then you zip the folder, upload it in settings and switch it on. Test it with three to five different requests. If it doesn't trigger, fix the description first, because that's usually where the problem is.",
+          "focus": 9
+        },
+        {
+          "say": "The easiest route: do the job well with Claude once, then say “turn this process into a skill”. Now write a description for your own skill in the practice.",
+          "focus": 10
+        }
+      ],
+      "checks": [
+        {
+          "kind": "fill",
+          "q": "What is the name of the main file at the core of a skill folder?",
+          "accept": [
+            "SKILL.md",
+            "skill.md",
+            "SKILL"
+          ],
+          "why": "Every skill has a SKILL.md: a name and description at the top, detailed instructions below.",
+          "hint": "file name"
+        },
+        {
+          "kind": "choice",
+          "q": "Your skill never kicks in. What do you change first?",
+          "options": [
+            "The instructions",
+            "The description",
+            "The folder name",
+            "The zip format"
+          ],
+          "answer": 1,
+          "why": "Claude decides when to use a skill from its description alone, so a skill that never fires usually has a vague description."
+        },
+        {
+          "kind": "multi",
+          "q": "Which belong inside a skill?",
+          "options": [
+            "Clear steps",
+            "One good example or template file",
+            "Edge cases: what to do when data is missing",
+            "An API key so it can log in",
+            "Your password"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "why": "Steps, a good example and edge cases make a skill reliable. Never put passwords, keys or secrets in a skill."
+        },
+        {
+          "kind": "lab",
+          "q": "Write the top of a SKILL.md for a task you repeat.",
+          "steps": [
+            "Pick one workflow you repeat at work.",
+            "Write the name and a description of about 200 characters: when it should kick in and what it produces.",
+            "Add 3 numbered steps. Paste it all here."
+          ],
+          "expect": [
+            {
+              "label": "a name line",
+              "any": [
+                "name:",
+                "name :",
+                "nomi:"
+              ]
+            },
+            {
+              "label": "a description line",
+              "any": [
+                "description:",
+                "tavsif:"
+              ]
+            },
+            {
+              "label": "numbered steps",
+              "any": [
+                "1)",
+                "1.",
+                "2)",
+                "2."
+              ]
+            }
+          ],
+          "minChars": 160,
+          "why": "With a precise description and clear steps, Claude knows both when to use the skill and how to follow it."
+        }
+      ]
+    }
+  }
+}
