@@ -2,7 +2,7 @@
   "id": "projects",
   "level": 3,
   "order": 6,
-  "minutes": 7,
+  "minutes": 11,
   "rubric": "Did the learner design a useful Project? Look for: one clear area of work, standing instructions that state role, audience, tone, format and hard rules, a short list of knowledge files that actually change answers, and at least one rule about what to do when information is missing. Penalise instructions that only say 'be helpful and professional' or a Project that mixes unrelated work.",
   "locales": {
     "uz": {
@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Project — bitta ish yo‘nalishi uchun alohida ish xonasi. Uning ichidagi har bir yangi chat siz yozgan doimiy ko‘rsatmalarni va yuklagan fayllaringizni avtomatik biladi. Har bir Project’ning xotirasi ham alohida."
+          "text": "Project — bitta ish yoʻnalishi uchun alohida ish xonasi. Uning ichidagi ish siz yozgan doimiy koʻrsatmalarni va yuklagan fayllaringizni avtomatik biladi. Har bir Projectʼning oʻz xotirasi bor va boshqa Projectʼlarning xotirasini koʻrmaydi. Lekin Project ichida Claude umumiy (akkaunt) xotirangizdan ham foydalanadi; buni xohlamasangiz, Project sahifasidagi Memory boʻlimida “Use account memory”ni oʻchiring."
         },
         {
           "type": "heading",
@@ -48,7 +48,7 @@
           "items": [
             "Bir xil kontekstni har safar qayta yozayotganingizda: kompaniya haqida, mijozlar, narxlar.",
             "Bir mavzuda ko‘p chat bo‘lganda: masalan “Tijorat takliflari” yoki “Instagram kontent”.",
-            "Jamoa bir xil qoidalar bilan ishlashi kerak bo‘lganda (Team rejalarida Project’ni ulashish mumkin)."
+            "Jamoa bir xil qoidalar bilan ishlashi kerak boʻlganda (Team va Enterprise tariflarida klassik Projectʼlarni hamkasblarga ulashish mumkin)."
           ]
         },
         {
@@ -77,81 +77,182 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Har safar Claude’ga o‘zingizni qayta tanishtirishdan charchadingizmi? Bu darsda Project ochishni o‘rganamiz. Unda doimiy ko‘rsatma va kerakli fayllar bir marta yoziladi.",
+          "say": "Har safar oʻzingizni qayta tanishtirishdan charchadingizmi? Bugun Project ochamiz: koʻrsatma va fayllar bir marta yoziladi.",
           "focus": -1
         },
         {
-          "say": "Project, bitta ish yo‘nalishi uchun alohida xona. Ichidagi har bir yangi chat siz yozgan ko‘rsatmalarni va yuklagan fayllarni avtomatik biladi. Xotirasi ham alohida, boshqa ishlaringiz bilan aralashmaydi.",
+          "say": "Project — bitta ish yoʻnalishi uchun alohida xona. Ichidagi ish koʻrsatma va fayllaringizni avtomatik biladi. Xotirasi boshqa Projectʼlarga aralashmaydi.",
           "focus": 2
         },
         {
-          "say": "Qachon kerak? Bir xil kontekstni qayta-qayta yozayotganingizda. Bir mavzuda ko‘p chat bo‘lganda, masalan tijorat takliflari. Yoki jamoa bir xil qoidalar bilan ishlashi kerak bo‘lganda.",
+          "say": "Project takrorlanadigan kontekst, bitta mavzudagi koʻp chat va jamoa qoidalari uchun kerak.",
           "focus": 4
         },
         {
-          "say": "Doimiy ko‘rsatma qanday bo‘lishi kerak? “Sen yordamchisan” hech narsa bermaydi. Kuchli variantda kim uchun ishlashi, mijozlar kimligi, qaysi tilda va qanday uzunlikda javob berish aytilgan. Bu yangi xodim uchun yozilgan qo‘llanmaga o‘xshaydi.",
+          "say": "Sinab koʻring: chapdagi “Sen yordamchisan” koʻrsatmasidan Claude qaysi narsalarni bilib oladi? Hech narsani — shuning uchun oʻngdagi variantga qarang.",
           "focus": 6
         },
         {
-          "say": "Fayllarni tanlab qo‘ying: narxlar, xizmatlar tavsifi, eng yaxshi namunalar, ko‘p beriladigan savollar. Ortiqcha va eskirgan fayl Claude’ni chalg‘itadi. Narx o‘zgarsa, faylni yangilashni unutmang.",
+          "say": "Kuchli koʻrsatma kim uchun ishlash, mijozlar kim, javob qanday va maʼlumot yoʻq boʻlsa nima qilishni aytadi. Bu yangi xodim uchun qoʻllanmaga oʻxshaydi.",
+          "focus": 6
+        },
+        {
+          "say": "Faqat javobni oʻzgartiradigan fayllarni qoʻying va narx oʻzgarsa, faylni yangilang.",
           "focus": 8
         },
         {
-          "say": "Oltin qoida: bitta ish, bitta Project. Hamma narsani bitta Project’ga yig‘sangiz, ko‘rsatmalar bir-biriga zid bo‘lib qoladi. Endi mashqda o‘z Project’ingiz uchun ko‘rsatma yozing.",
+          "say": "Oltin qoida: bitta ish — bitta Project. Endi mashqda oʻz Projectʼingiz uchun koʻrsatma yozing.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "multi",
-          "q": "Qachon Project kerak bo‘ladi?",
+          "q": "Qachon Project kerak boʻladi?",
           "options": [
+            "Jamoa bir xil qoidalar bilan ishlashi kerak boʻlganda",
+            "Bitta tezkor, boshqa ishlarga aloqasiz savol uchun",
             "Bir xil kompaniya kontekstini qayta-qayta yozayotganingizda",
-            "Bir mavzuda ko‘p chat bo‘lganda",
-            "Jamoa bir xil qoidalar bilan ishlashi kerak bo‘lganda",
-            "Bitta tezkor, aloqasiz savol berish uchun",
-            "Hayotingizdagi barcha mavzular uchun bitta joy kerak bo‘lganda"
+            "Bir mavzuda koʻp chat boʻlganda",
+            "Hayotingizdagi barcha mavzular uchun bitta joy kerak boʻlganda"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            3
           ],
-          "why": "Project takrorlanadigan kontekst, bitta mavzudagi ko‘p chat va jamoa qoidalari uchun foydali. Bitta savolga kerak emas, hamma narsa bitta Project’da bo‘lsa ko‘rsatmalar bir-biriga zid keladi."
+          "why": "Project takrorlanadigan kontekst, bitta mavzudagi koʻp chat va jamoa qoidalari uchun foydali. Bitta savolga kerak emas, hamma narsa bitta Projectʼda boʻlsa koʻrsatmalar bir-biriga zid keladi.",
+          "optionWhy": [
+            "Umumiy koʻrsatma va fayllar jamoani bir xil qoidaga keltiradi.",
+            "Bitta savol uchun oddiy chat yetarli; Project tayyorlashga arzimaydi.",
+            "Kontekstni bir marta Projectʼga yozsangiz, qayta yozmaysiz.",
+            "Bir mavzudagi chatlar bitta joyda boʻlsa, ular bir xil koʻrsatmaga tayanadi.",
+            "Hamma narsa bitta joyda boʻlsa, koʻrsatmalar bir-biriga zid boʻlib qoladi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Qaysi doimiy ko‘rsatma kuchli?",
+          "q": "Qaysi doimiy koʻrsatma kuchli?",
           "options": [
             "Sen yordamchisan. Yaxshi, professional javob ber.",
-            "Narxlarni faqat “Narxlar 2027” faylidan ol; u yerda bo‘lmasa, “menejer bilan aniqlang” deb yoz.",
-            "Foydali va aqlli bo‘l.",
+            "Foydali va aqlli boʻl.",
+            "Narxlarni faqat “Narxlar 2027” faylidan ol; u yerda boʻlmasa, “menejerdan aniqlang” deb yoz.",
             "Hamma narsaga javob ber."
           ],
-          "answer": 1,
-          "why": "Kuchli ko‘rsatma aniq qoida qo‘yadi va ma’lumot yo‘q bo‘lsa nima qilishni aytadi. Umumiy so‘zlar hech narsani o‘zgartirmaydi."
+          "answer": 2,
+          "why": "Kuchli koʻrsatma aniq qoida qoʻyadi va maʼlumot yoʻq boʻlsa nima qilishni aytadi. Umumiy soʻzlar hech narsani oʻzgartirmaydi.",
+          "optionWhy": [
+            "“Yaxshi” va “professional” Claudeʼga hech qanday yangi qoida bermaydi.",
+            "Bu shunchaki tilak; Claude nimani boshqacha qilishini bilmaydi.",
+            "Toʻgʻri: manba aniq va maʼlumot yoʻq holat uchun qoida bor.",
+            "Bu koʻrsatma narx toʻqib chiqarishga yoʻl ochadi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Project bilimlariga qaysi faylni qo‘shgan ma’qul?",
+          "q": "Project bilimlariga qaysi faylni qoʻshgan maʼqul?",
           "options": [
-            "O‘tgan yilgi eskirgan narxlar ro‘yxati",
+            "Oʻtgan yilgi eskirgan narxlar roʻyxati",
             "Amaldagi narxlar va eng yaxshi 3 ta taklifingiz",
             "Kompyuteringizdagi barcha fayllar",
             "AI haqida tasodifiy maqola"
           ],
           "answer": 1,
-          "why": "Faqat javobni o‘zgartiradigan fayllarni qo‘shing. Eski yoki ortiqcha fayllar Claude’ni chalg‘itadi."
+          "why": "Faqat javobni oʻzgartiradigan fayllarni qoʻshing. Eski yoki ortiqcha fayllar Claudeʼni chalgʻitadi.",
+          "optionWhy": [
+            "Eski narxlar bilan Claude notoʻgʻri narx aytadi.",
+            "Toʻgʻri: amaldagi narx va eng yaxshi namunalar javobni aniq yaxshilaydi.",
+            "Keraksiz fayllar orasida muhim maʼlumot yoʻqolib ketadi.",
+            "Umumiy maqola sizning ishingiz haqida hech narsa demaydi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Project koʻrsatmasida shunday yozilgan: “Javoblar juda qisqa boʻlsin. Har javobda batafsil tahlil va 5 ta misol ber.” Asosiy muammo nima?",
+          "options": [
+            "Koʻrsatma oʻzbek tilida yozilgan",
+            "Koʻrsatmada raqam bor",
+            "Koʻrsatma juda qisqa",
+            "Ikki qoida bir-biriga zid: qisqa javob va batafsil tahlil birga boʻlmaydi"
+          ],
+          "answer": 3,
+          "why": "Zid qoidalarda Claude qaysi biriga amal qilishni taxmin qiladi. Har bir ish turi uchun bir xil, izchil qoidalar yozing yoki ishlarni alohida Projectʼlarga ajrating.",
+          "optionWhy": [
+            "Til muammo emas; koʻrsatma istalgan tilda ishlaydi.",
+            "Raqam yaxshi — u qoidani aniq qiladi.",
+            "Qisqalik muammo emas; muammo qoidalar ziddiyatida.",
+            "Toʻgʻri: zid qoidalar natijani beqaror qiladi."
+          ]
         },
         {
           "kind": "fill",
-          "q": "Darsdagi qoidani to‘ldiring: “Bitta ish, bitta ___”.",
+          "q": "Darsdagi qoidani toʻldiring: “Bitta ish — bitta ___”.",
           "accept": [
             "project",
             "loyiha"
           ],
-          "why": "Har bir Project’da bitta ish sohasi bo‘lsin. Hammasini aralashtirsangiz, doimiy ko‘rsatmalar bir-biriga zid keladi.",
-          "hint": "bitta so‘z"
+          "why": "Har bir Projectʼda bitta ish yoʻnalishi boʻlsin. Hammasini aralashtirsangiz, doimiy koʻrsatmalar bir-biriga zid keladi.",
+          "hint": "bitta soʻz"
+        },
+        {
+          "kind": "lab",
+          "q": "Eng koʻp vaqt oladigan ishingiz uchun Project koʻrsatmasini yozing.",
+          "steps": [
+            "Eng koʻp vaqt oladigan ish yoʻnalishingizni tanlang va Project oching.",
+            "Doimiy koʻrsatma yozing: Claude kim uchun ishlaydi, auditoriya kim, javob qanday koʻrinishda, qatʼiy qoidalar va maʼlumot yoʻq boʻlsa nima qilish kerak.",
+            "Ostida qoʻshadigan 3 ta faylingizni har birini yangi qatorda, chiziqcha yoki raqam bilan sanab yozing.",
+            "Project ichida bitta savol berib sinang, keyin koʻrsatma va fayllar roʻyxatini shu yerga joylang."
+          ],
+          "expect": [
+            {
+              "label": "auditoriya",
+              "any": [
+                "mijoz",
+                "auditoriya",
+                "oʻquvchi",
+                "xaridor",
+                "rahbar",
+                "client",
+                "customer",
+                "audience",
+                "reader",
+                "buyer"
+              ]
+            },
+            {
+              "label": "javob koʻrinishi",
+              "any": [
+                "qisqa",
+                "jadval",
+                "roʻyxat",
+                "format",
+                "tuzilma",
+                "band",
+                "short",
+                "table",
+                "list",
+                "structure",
+                "bullet"
+              ]
+            }
+          ],
+          "minChars": 250,
+          "why": "Rol, auditoriya, format, qatʼiy qoidalar va “maʼlumot yoʻq boʻlsa” qoidasi bor koʻrsatma har bir chatda bir xil sifat beradi. Fayllar roʻyxati qisqa va aniq boʻlsin.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "maʼlumot yoʻq boʻlsa nima qilish",
+              "re": "yo[ʻʼ‘’'`]?q\\s*bo[ʻʼ‘’'`]?lsa|topilmasa|topolmasang|aniq\\s*bo[ʻʼ‘’'`]?lmasa|bilmasang|o[ʻʼ‘’'`]?ylab\\s*topma|to[ʻʼ‘’'`]?qima|if\\s*(?:a|the|it|there|you|information)|not\\s*in\\s*the|isn[ʼ’']?t\\s*(?:in|there|listed)|missing|never\\s*invent|don[ʼ’']?t\\s*(?:invent|guess)",
+              "flags": "iu"
+            },
+            {
+              "label": "kamida 3 qator: sanab yozilgan fayllar",
+              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "flags": "iu",
+              "min": 3
+            }
+          ],
+          "minWords": 50
         }
       ]
     },
@@ -187,7 +288,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A Project is a dedicated workspace for one area of work. Every new chat inside it automatically knows the standing instructions you wrote and the files you uploaded. Each Project also has its own memory."
+          "text": "A Project is a dedicated workspace for one area of work. Work inside it automatically knows the standing instructions you wrote and the files you uploaded. Each Project has its own memory and can’t see other Projects’ memory. Inside a Project, though, Claude also uses your account (non-project) memory; if you don’t want that, turn off “Use account memory” under Memory on the Project’s page."
         },
         {
           "type": "heading",
@@ -198,7 +299,7 @@
           "items": [
             "When you keep retyping the same context: your company, clients, prices.",
             "When you have many chats on one subject, such as “Sales proposals” or “Instagram content”.",
-            "When a team has to work by the same rules (Projects can be shared on Team plans)."
+            "When a team has to work by the same rules (on Team and Enterprise plans, classic Projects can be shared with colleagues)."
           ]
         },
         {
@@ -227,27 +328,31 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Tired of reintroducing yourself to Claude every time? In this lesson you'll set up a Project. Standing instructions and key files go in once.",
+          "say": "Tired of reintroducing yourself every time? Today we set up a Project: instructions and files go in once.",
           "focus": -1
         },
         {
-          "say": "A Project is a separate room for one line of work. Every new chat inside it already knows your instructions and files. Its memory is separate too, so it doesn't mix with your other work.",
+          "say": "A Project is a separate room for one line of work. Work inside it knows your instructions and files automatically. Its memory doesn't mix with other Projects.",
           "focus": 2
         },
         {
-          "say": "When do you need one? When you keep retyping the same background. When one topic has many chats, like sales proposals. Or when a team should work by the same rules.",
+          "say": "You need one for repeated context, many chats on one subject, and shared team rules.",
           "focus": 4
         },
         {
-          "say": "What makes good standing instructions? “You are a helpful assistant” gives nothing. The strong version says who it works for, who the customers are, the language and the length. It reads like a handbook for a new hire.",
+          "say": "Try this: what does Claude learn from “You are an assistant” on the left? Nothing, which is why we look at the version on the right.",
           "focus": 6
         },
         {
-          "say": "Choose the files carefully: price lists, service descriptions, your best samples, frequent questions. Extra or outdated files confuse Claude. When prices change, update the file.",
+          "say": "Strong instructions say who it works for, who the customers are, what answers look like and what to do when information is missing. It reads like a handbook for a new hire.",
+          "focus": 6
+        },
+        {
+          "say": "Add only files that change the answer, and update the file when prices change.",
           "focus": 8
         },
         {
-          "say": "The golden rule: one line of work, one Project. Put everything in one Project and the instructions start to contradict each other. Now write instructions for your own Project in the practice.",
+          "say": "The golden rule: one line of work, one Project. Now write instructions for your own Project in the practice.",
           "focus": 9
         }
       ],
@@ -256,30 +361,43 @@
           "kind": "multi",
           "q": "When is a Project the right tool?",
           "options": [
+            "A team must work by the same rules",
+            "One quick question unrelated to anything else",
             "You keep retyping the same company context",
             "You have many chats on one subject",
-            "A team must work by the same rules",
-            "You want to ask one quick, unrelated question",
-            "You need one place for every topic in your life"
+            "You want one place for every topic in your life"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            3
           ],
-          "why": "Projects pay off for repeated context, one subject with many chats, and shared team rules. One quick question doesn’t need one, and one Project for everything makes the instructions contradict each other."
+          "why": "Projects pay off for repeated context, one subject with many chats, and shared team rules. One quick question doesn’t need one, and one Project for everything makes the instructions contradict each other.",
+          "optionWhy": [
+            "Shared instructions and files keep a team on the same rules.",
+            "A plain chat is enough for one question; a Project isn’t worth setting up.",
+            "Write the context into a Project once and you stop retyping it.",
+            "Chats on one subject in one place rely on the same instructions.",
+            "With everything in one place, the instructions start contradicting each other."
+          ]
         },
         {
           "kind": "choice",
           "q": "Which standing instruction is strong?",
           "options": [
             "You are an assistant. Give good, professional answers.",
-            "Take prices only from the “Prices 2027” file; if a price isn’t there, write “check with a manager”.",
             "Be helpful and smart.",
+            "Take prices only from the “Prices 2027” file; if a price isn’t there, write “check with a manager”.",
             "Answer everything."
           ],
-          "answer": 1,
-          "why": "A strong instruction sets a concrete rule and says what to do when information is missing. Generic words change nothing."
+          "answer": 2,
+          "why": "A strong instruction sets a concrete rule and says what to do when information is missing. Generic words change nothing.",
+          "optionWhy": [
+            "“Good” and “professional” give Claude no new rule.",
+            "This is a wish; Claude doesn’t know what to do differently.",
+            "Right: the source is fixed and there’s a rule for missing information.",
+            "This instruction invites made-up prices."
+          ]
         },
         {
           "kind": "choice",
@@ -291,7 +409,31 @@
             "A random article about AI"
           ],
           "answer": 1,
-          "why": "Add only files that change the answer. Old or extra files distract Claude."
+          "why": "Add only files that change the answer. Old or extra files distract Claude.",
+          "optionWhy": [
+            "With old prices, Claude quotes wrong prices.",
+            "Right: current prices and your best samples clearly improve answers.",
+            "Important information gets lost among unneeded files.",
+            "A general article says nothing about your work."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "A Project’s instructions say: “Keep answers very short. In every answer give a detailed analysis and 5 examples.” What is the main problem?",
+          "options": [
+            "The instructions are written in Uzbek",
+            "The instructions contain a number",
+            "The instructions are too short",
+            "Two rules contradict each other: a short answer and a detailed analysis can’t go together"
+          ],
+          "answer": 3,
+          "why": "With contradictory rules Claude has to guess which one to follow. Write consistent rules for one kind of work, or split the work into separate Projects.",
+          "optionWhy": [
+            "Language isn’t the problem; instructions work in any language.",
+            "A number is good: it makes the rule precise.",
+            "Length isn’t the problem; the contradiction is.",
+            "Right: contradictory rules make results unpredictable."
+          ]
         },
         {
           "kind": "fill",
@@ -302,6 +444,62 @@
           ],
           "why": "Keep one area of work per Project. Mixing everything makes standing instructions contradict each other.",
           "hint": "one word"
+        },
+        {
+          "kind": "lab",
+          "q": "Write Project instructions for the work that takes most of your time.",
+          "steps": [
+            "Pick the area of work that takes most of your time and open a Project.",
+            "Write standing instructions: who Claude works for, who the audience is, what answers look like, the hard rules, and what to do when information is missing.",
+            "Below, list the 3 files you would add, each on its own line with a dash or number.",
+            "Ask one question inside the Project to test it, then paste the instructions and the file list here."
+          ],
+          "expect": [
+            {
+              "label": "the audience",
+              "any": [
+                "client",
+                "customer",
+                "audience",
+                "reader",
+                "buyer",
+                "mijoz",
+                "auditoriya",
+                "xaridor"
+              ]
+            },
+            {
+              "label": "what answers look like",
+              "any": [
+                "short",
+                "table",
+                "list",
+                "structure",
+                "bullet",
+                "format",
+                "qisqa",
+                "jadval",
+                "ro‘yxat"
+              ]
+            }
+          ],
+          "minChars": 250,
+          "why": "Instructions with a role, audience, format, hard rules and a rule for missing information give the same quality in every chat. Keep the file list short and specific.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "what to do when information is missing",
+              "re": "yo[ʻʼ‘’'`]?q\\s*bo[ʻʼ‘’'`]?lsa|topilmasa|topolmasang|aniq\\s*bo[ʻʼ‘’'`]?lmasa|bilmasang|o[ʻʼ‘’'`]?ylab\\s*topma|to[ʻʼ‘’'`]?qima|if\\s*(?:a|the|it|there|you|information)|not\\s*in\\s*the|isn[ʼ’']?t\\s*(?:in|there|listed)|missing|never\\s*invent|don[ʼ’']?t\\s*(?:invent|guess)",
+              "flags": "iu"
+            },
+            {
+              "label": "at least 3 lines: the listed files",
+              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "flags": "iu",
+              "min": 3
+            }
+          ],
+          "minWords": 50
         }
       ]
     }

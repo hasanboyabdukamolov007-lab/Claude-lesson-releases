@@ -2,7 +2,7 @@
   "id": "formula",
   "level": 2,
   "order": 3,
-  "minutes": 10,
+  "minutes": 13,
   "rubric": "Judge the learner's prompt on the six parts of the task formula: role and audience, context and purpose, one clear task, output format, constraints, example or success criteria. Also reward letting Claude ask clarifying questions, separating long data with tags, and asking for reasoning on complex tasks.",
   "locales": {
     "uz": {
@@ -56,14 +56,14 @@
         },
         {
           "type": "heading",
-          "text": "Uchta kuchaytiruvchi"
+          "text": "Uchta kuchaytiruvchi usul"
         },
         {
           "type": "list",
           "items": [
-            "Savol berishga ruxsat bering: “Boshlashdan oldin aniqlashtiruvchi savollaring bo‘lsa, ber.”",
-            "Murakkab vazifada fikrlashni so‘rang: “Avval mulohaza qil, keyin xulosa yoz.”",
-            "Uzun ma’lumotni teglar bilan ajrating: <hisobot>…</hisobot>, <talablar>…</talablar>. Shunda Claude qaysi qism nima ekanini adashtirmaydi."
+            "Savol berishga ruxsat bering: “Boshlashdan oldin aniqlashtiruvchi savollaring boʻlsa, ber.”",
+            "Murakkab vazifada puxta oʻylashni soʻrang: “Avval puxta oʻylab koʻr, keyin xulosa yoz.”",
+            "Uzun maʼlumotni teglar bilan ajrating: <hisobot>…</hisobot>, <talablar>…</talablar>. Shunda Claude qaysi qism nima ekanini adashtirmaydi."
           ]
         },
         {
@@ -80,31 +80,95 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda har qanday vazifaga ishlaydigan formula o‘rganamiz. Olti qismli topshiriq. Uni bir marta o‘zlashtirsangiz, birinchi urinishdayoq yaxshi natija olasiz.",
+          "say": "Bu darsda har qanday vazifaga ishlaydigan olti qismli formula oʻrganamiz.",
           "focus": -1
         },
         {
-          "say": "Mana olti qism: rol, kontekst, vazifa, format, cheklov va namuna. Har doim hammasi kerak emas, lekin qaysi biri yetishmayotganini bilish natijani tez yaxshilaydi.",
+          "say": "Olti qism: rol, kontekst, vazifa, format, cheklov va namuna. Har doim hammasi shart emas, lekin qaysi biri yetishmayotganini bilsangiz, natija tez yaxshilanadi.",
           "focus": 1
         },
         {
-          "say": "Qisqacha. Rol: kim nomidan va kim uchun. Kontekst: vaziyat va nima uchun kerakligi, chunki sababini bilsa, Claude yaxshiroq qaror qiladi. Vazifa: bitta aniq fe’l. Format: ro‘yxat, jadval yoki xat. Cheklov: hajm va nima bo‘lmasligi. Namuna: yoqqan natijangizdan misol.",
+          "say": "Eng koʻp unutiladigani — kontekst, yaʼni “nima uchun”. Claude sababini bilsa, yaxshiroq qaror qiladi.",
           "focus": 2
         },
         {
-          "say": "Yana uchta kuchaytiruvchi. Boshlashdan oldin savol berishga ruxsat bering. Murakkab vazifada avval mulohaza qilishni so‘rang. Uzun matnni esa teglar bilan ajrating, masalan hisobot tegi ichiga. Shunda Claude nimaning qayerda ekanini adashtirmaydi.",
+          "say": "Yana uchta kuchaytiruvchi usul: savol berishga ruxsat, murakkab ishda puxta oʻylash va uzun maʼlumotni teglarga oʻrash.",
           "focus": 4
         },
         {
-          "say": "Misolga qarang. Zaif variant bitta jumla. Kuchli variantda rol, kim o‘qishi, ma’lumot teg ichida, aniq maqsad va besh qatorlik natija bor. Oltita qismning deyarli hammasi shu yerda.",
+          "say": "Misolga qarashdan oldin sinab koʻring: zaif “Shu hisobotni tahlil qil” topshirigʻida olti qismdan qaysilari yoʻq? Sanab chiqing.",
           "focus": 5
         },
         {
-          "say": "Va eng ko‘p uchraydigan xato. Natija yoqmasa, “yaxshiroq qil” demang. Nimasi yoqmaganini aniq ayting: qaysi xatboshi uzun, nimani jadvalga olish kerak, ohang qanday bo‘lsin. Endi formulani mashqda sinab ko‘ring.",
+          "say": "Deyarli hammasi yoʻq. Kuchli variantda rol, kim oʻqishi, teg ichidagi maʼlumot, aniq maqsad, format va cheklov bor.",
+          "focus": 5
+        },
+        {
+          "say": "Natija yoqmasa, “yaxshiroq qil” demang — nimasi yoqmaganini aniq ayting. Endi formulani mashqda sinab koʻring.",
           "focus": 6
         }
       ],
       "checks": [
+        {
+          "kind": "choice",
+          "q": "Topshiriq: “Sen tajribali HR mutaxassisisan. Yangi filialimiz uchun sotuv menejeri vakansiyasi matnini yoz. Maoshni yozma.” Olti qismdan qaysi biri aniq yetishmayapti?",
+          "options": [
+            "Rol",
+            "Vazifa",
+            "Format: uzunlik va tuzilma",
+            "Cheklov"
+          ],
+          "answer": 2,
+          "why": "Rol (HR mutaxassisi), vazifa (vakansiya matni) va cheklov (maoshni yozma) bor. Matn qancha uzun va qanday boʻlimlardan iborat boʻlishi aytilmagan, shuning uchun Claude formatni taxmin qiladi.",
+          "optionWhy": [
+            "Rol bor: “Sen tajribali HR mutaxassisisan.”",
+            "Vazifa bor: sotuv menejeri vakansiyasi matnini yozish.",
+            "Toʻgʻri: uzunlik, boʻlimlar va koʻrinish aytilmagan.",
+            "Cheklov bor: “Maoshni yozma.”"
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Claude qoralamasi siz kutgandek emas. Qaysi izoh eng yaxshi ishlaydi?",
+          "options": [
+            "Yaxshiroq qil",
+            "Ikkinchi xatboshi juda uzun; raqamlarni jadvalga olib chiq va ohangni rasmiyroq qil",
+            "Professionalroq boʻlsin",
+            "Yana urinib koʻr"
+          ],
+          "answer": 1,
+          "why": "Aniq izoh muammoni ham, yechimni ham aytadi. “Yaxshiroq qil” Claudeʼga hech qanday yoʻl-yoʻriq bermaydi.",
+          "optionWhy": [
+            "“Yaxshiroq” nimani oʻzgartirishni aytmaydi, Claude yana taxmin qiladi.",
+            "Toʻgʻri: qaysi joy, nima muammo va qanday tuzatish — hammasi aniq.",
+            "“Professional” har kim uchun har xil; aniq belgini ayting.",
+            "Izohsiz qayta urinish ham taxmin, faqat boshqa tomonga."
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "Siz 30 sahifalik hisobotdan rahbar uchun xulosa soʻramoqchisiz va natija juda muhim. Qaysi kuchaytiruvchi usullar mos keladi?",
+          "options": [
+            "Hisobotni <hisobot> tegiga oʻrash",
+            "Hammasini katta harflarda yozish",
+            "Boshlashdan oldin aniqlashtiruvchi savol berishga ruxsat berish",
+            "Claudeʼga mukofot vaʼda qilish",
+            "Avval puxta oʻylab, keyin xulosa yozishni soʻrash"
+          ],
+          "answers": [
+            0,
+            2,
+            4
+          ],
+          "why": "Teg uzun materialni koʻrsatmadan ajratadi, savolga ruxsat boʻshliqlarni oldindan ochadi, puxta oʻylash esa murakkab tahlilni yaxshilaydi. Katta harf va mukofot yordam bermaydi.",
+          "optionWhy": [
+            "Teg 30 sahifani koʻrsatmalardan ajratadi, Claude ularni aralashtirmaydi.",
+            "Katta harf maʼlumot qoʻshmaydi; aniq soʻzlar ishlaydi.",
+            "Savol berishga ruxsat Claude bilmagan narsani taxmin qilish oʻrniga soʻrashga undaydi.",
+            "Mukofot vaʼdasi natija sifatini oshirmaydi; aniq topshiriq oshiradi.",
+            "Murakkab tahlilda avval oʻylash xulosani puxtaroq qiladi."
+          ]
+        },
         {
           "kind": "order",
           "q": "Kuchli topshiriqning olti qismini darsdagi tartibda joylashtiring.",
@@ -116,91 +180,75 @@
             "Cheklov",
             "Namuna"
           ],
-          "why": "Rol, kontekst, vazifa, format, cheklov, namuna: kim gapiryapti, vaziyat qanday, nima qilish kerak, natija qanday ko‘rinishda, nimadan qochish kerak va yaxshi natija qanday bo‘ladi."
-        },
-        {
-          "kind": "choice",
-          "q": "Claude qoralamasi siz kutgandek emas. Qaysi izoh eng yaxshi ishlaydi?",
-          "options": [
-            "Yaxshiroq qil",
-            "Professionalroq bo‘lsin",
-            "Ikkinchi xatboshi juda uzun; raqamlarni jadvalga olib chiq va ohangni rasmiyroq qil",
-            "Yana urinib ko‘r"
-          ],
-          "answer": 2,
-          "why": "Aniq izoh muammoni ham, yechimni ham aytadi. “Yaxshiroq qil” Claude’ga hech qanday yo‘l-yo‘riq bermaydi."
-        },
-        {
-          "kind": "multi",
-          "q": "Darsdagi “uchta kuchaytirgich” qaysilar?",
-          "options": [
-            "Claude’ga avval aniqlashtiruvchi savol berishga ruxsat berish",
-            "Murakkab vazifada avval fikrlashni so‘rash",
-            "Uzun materialni <report> kabi teglarga o‘rash",
-            "Hammasini katta harflarda yozish",
-            "Claude’ga mukofot va’da qilish"
-          ],
-          "answers": [
-            0,
-            1,
-            2
-          ],
-          "why": "Savol berishga ruxsat, avval fikrlash va uzun materialni teglarga o‘rash kuchaytirgichlar. Katta harf va mukofot yordam bermaydi."
+          "why": "Rol, kontekst, vazifa, format, cheklov, namuna: kim gapiryapti, vaziyat qanday, nima qilish kerak, natija qanday koʻrinishda, nimadan qochish kerak va yaxshi natija qanday boʻladi."
         },
         {
           "kind": "lab",
-          "q": "Olti qismli topshiriq yozib, uni ishlating.",
+          "q": "Haqiqiy ishingiz uchun olti qismli topshiriq yozing va uni ishlating.",
           "steps": [
             "Ishingizdan haqiqiy vazifani tanlang.",
-            "Uni olti qism bilan yozing: rol, kontekst, vazifa, format, cheklov, namuna.",
-            "Claude’ga yuboring va shu yerga topshiriqingizni hamda javobning birinchi qatorlarini joylang."
+            "Uni olti qism bilan yozing: rol, kontekst (nima uchun kerak), vazifa, format (raqam bilan: soʻz, band yoki qator soni), cheklov va namuna yoki baholash mezoni.",
+            "Claudeʼga yuboring. Javob kutganingizdek boʻlmasa, topshiriqning qaysi qismi zaifligini toping va tuzating.",
+            "Shu yerga oʻz topshirigʻingizni joylang."
           ],
           "expect": [
             {
-              "label": "rol",
+              "label": "vazifa feʼli",
               "any": [
-                "you are",
-                "you’re",
-                "you're",
-                "sen ",
-                "siz ",
-                "rolida",
-                "sifatida"
+                "yoz",
+                "tahlil",
+                "taklif qil",
+                "tuz",
+                "tayyorla",
+                "write",
+                "analy",
+                "propose",
+                "draft",
+                "prepare",
+                "create"
               ]
             },
             {
-              "label": "format",
+              "label": "namuna yoki mezon",
               "any": [
-                "words",
-                "table",
-                "list",
-                "bullet",
-                "so‘z",
-                "so'z",
-                "jadval",
-                "ro‘yxat",
-                "ro'yxat",
-                "band"
-              ]
-            },
-            {
-              "label": "cheklov",
-              "any": [
-                "don’t",
-                "don't",
-                "do not",
-                "avoid",
-                "only",
-                "never",
-                "yozma",
-                "faqat",
-                "emas",
-                "qilma"
+                "namuna",
+                "misol",
+                "mezon",
+                "masalan",
+                "example",
+                "sample",
+                "criteria",
+                "for instance",
+                "like this"
               ]
             }
           ],
-          "minChars": 200,
-          "why": "Rol, format va cheklovlari bor topshiriq birinchi urinishdayoq ishlatsa bo‘ladigan javob beradi. Joylaganingizda biror qism yo‘q bo‘lsa, uni topshiriqqa qo‘shing."
+          "minChars": 250,
+          "why": "Rol, kontekst, raqamli format va cheklovi bor topshiriq birinchi urinishdayoq ishlatsa boʻladigan javob beradi. Tekshiruv qaysi qismni topmagan boʻlsa, oʻshani qoʻshing.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "rol",
+              "re": "(?:^|\\s)(?:sen|siz)\\s|rolida|sifatida|you\\s*are|you[ʼ’']re|act\\s*as",
+              "flags": "iu"
+            },
+            {
+              "label": "kontekst: nima uchun kerak",
+              "re": "chunki|maqsad|sababi|uchun\\s*kerak|because|so\\s*that|goal|purpose|in\\s*order\\s*to",
+              "flags": "iu"
+            },
+            {
+              "label": "format raqam bilan",
+              "re": "\\d+\\s*(?:ta\\s*)?(?:so[ʻʼ‘’'`]?z|gap|jumla|qator|band|bo[ʻʼ‘’'`]?lim|xatboshi|sahifa|words?|sentences?|lines?|bullets?|points?|sections?|paragraphs?|pages?)",
+              "flags": "iu"
+            },
+            {
+              "label": "cheklov",
+              "re": "faqat|yozma|qilma|ishlatma|qo[ʻʼ‘’'`]?shma|oshmasin|don[ʼ’']?t|do\\s*not|avoid|only|never|without|no\\s*more\\s*than",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 50
         }
       ]
     },
@@ -261,7 +309,7 @@
           "type": "list",
           "items": [
             "Let it ask: “If anything is unclear, ask me before you start.”",
-            "On hard tasks, ask it to reason first: “Think it through, then write your conclusion.”",
+            "On hard tasks, ask it to think it through: “Think this through carefully, then write your conclusion.”",
             "Wrap long material in tags: <report>…</report>, <requirements>…</requirements>. Claude won’t mix up which part is which."
           ]
         },
@@ -279,31 +327,95 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson you'll learn a formula that works for any task. A six-part brief. Once it's second nature, you'll get good results on the first try.",
+          "say": "In this lesson you'll learn a six-part formula that works for any task.",
           "focus": -1
         },
         {
-          "say": "Here are the six parts: role, context, task, format, constraints and example. You won't always need all six, but knowing which one is missing improves results fast.",
+          "say": "The six parts: role, context, task, format, constraints and example. You won't always need all six, but knowing which one is missing improves results fast.",
           "focus": 1
         },
         {
-          "say": "Quickly. Role: on whose behalf and for whom. Context: the situation and why it matters, because when Claude knows the reason it makes better calls. Task: one clear verb. Format: list, table or letter. Constraints: length and what to avoid. Example: a sample you liked.",
+          "say": "The one people forget most is context, the “why”. When Claude knows the reason, it makes better calls.",
           "focus": 2
         },
         {
-          "say": "Three boosters. Let it ask questions before starting. For hard tasks, ask it to think first. And separate long material with tags, like a report tag. Then Claude never mixes up what's where.",
+          "say": "Three boosters: let it ask questions, ask it to think hard tasks through, and wrap long material in tags.",
           "focus": 4
         },
         {
-          "say": "Look at the example. The weak version is one line. The strong one has a role, who will read it, the data inside a tag, a clear goal and a five-line result. Nearly all six parts are there.",
+          "say": "Before you look at the example, try this: which of the six parts are missing from the weak “Analyse this report”? Count them.",
           "focus": 5
         },
         {
-          "say": "And the most common mistake. When you don't like a result, don't say “make it better”. Say exactly what's wrong: which paragraph is too long, what belongs in a table, what tone you want. Now try the formula in the practice.",
+          "say": "Nearly all of them. The strong version has a role, who will read it, the data in a tag, a clear goal, a format and a constraint.",
+          "focus": 5
+        },
+        {
+          "say": "When you don't like a result, don't say “make it better”; say exactly what's wrong. Now try the formula in the practice.",
           "focus": 6
         }
       ],
       "checks": [
+        {
+          "kind": "choice",
+          "q": "The brief: “You’re an experienced recruiter. Write a sales manager job ad for our new branch. Leave out the salary.” Which of the six parts is clearly missing?",
+          "options": [
+            "Role",
+            "Task",
+            "Format: length and structure",
+            "Constraint"
+          ],
+          "answer": 2,
+          "why": "There is a role (recruiter), a task (the job ad) and a constraint (no salary). How long it should be and which sections it needs are missing, so Claude guesses the format.",
+          "optionWhy": [
+            "The role is there: “You’re an experienced recruiter.”",
+            "The task is there: write a sales manager job ad.",
+            "Right: length, sections and layout aren’t given.",
+            "The constraint is there: “Leave out the salary.”"
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Claude’s draft is not what you wanted. Which feedback works best?",
+          "options": [
+            "Make it better",
+            "The second paragraph is too long; move the numbers into a table and make the tone more formal",
+            "Be more professional",
+            "Try again"
+          ],
+          "answer": 1,
+          "why": "Specific feedback names the problem and the fix. “Make it better” gives Claude nothing to act on.",
+          "optionWhy": [
+            "“Better” doesn’t say what to change, so Claude guesses again.",
+            "Right: where, what’s wrong and how to fix it are all clear.",
+            "“Professional” means different things to different people; name the concrete trait.",
+            "Retrying without feedback is still guessing, just in a different direction."
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "You want a summary of a 30-page report for the director, and the result matters a lot. Which boosters fit?",
+          "options": [
+            "Wrap the report in a <report> tag",
+            "Write everything in capital letters",
+            "Let Claude ask clarifying questions before it starts",
+            "Promise Claude a reward",
+            "Ask it to think it through first, then write the conclusion"
+          ],
+          "answers": [
+            0,
+            2,
+            4
+          ],
+          "why": "The tag separates long material from the instructions, letting it ask surfaces gaps up front, and thinking first improves complex analysis. Capitals and rewards don’t help.",
+          "optionWhy": [
+            "The tag separates 30 pages from your instructions so Claude doesn’t mix them up.",
+            "Capitals add no information; clear words do.",
+            "Letting it ask means Claude asks about gaps instead of guessing.",
+            "Promising a reward doesn’t raise quality; a clear brief does.",
+            "On complex analysis, thinking first makes the conclusion more careful."
+          ]
+        },
         {
           "kind": "order",
           "q": "Put the six parts of a strong task in the order used in this lesson.",
@@ -318,88 +430,70 @@
           "why": "Role, context, task, format, constraint, example: who speaks, what the situation is, what to do, what the result looks like, what to avoid, and what good looks like."
         },
         {
-          "kind": "choice",
-          "q": "Claude’s draft is not what you wanted. Which feedback works best?",
-          "options": [
-            "Make it better",
-            "Be more professional",
-            "The second paragraph is too long; move the numbers into a table and make the tone more formal",
-            "Try again"
-          ],
-          "answer": 2,
-          "why": "Specific feedback names the problem and the fix. “Make it better” gives Claude nothing to act on."
-        },
-        {
-          "kind": "multi",
-          "q": "Which are the “three boosters” from this lesson?",
-          "options": [
-            "Let Claude ask clarifying questions first",
-            "Ask it to reason first on hard tasks",
-            "Wrap long material in tags like <report>",
-            "Write everything in capital letters",
-            "Promise Claude a reward"
-          ],
-          "answers": [
-            0,
-            1,
-            2
-          ],
-          "why": "Letting it ask, asking it to think first, and wrapping long material in tags are the boosters. Capitals and rewards don’t help."
-        },
-        {
           "kind": "lab",
-          "q": "Write a six-part brief and run it.",
+          "q": "Write a six-part brief for a real task and run it.",
           "steps": [
             "Pick a real task from your work.",
-            "Write it with all six parts: role, context, task, format, constraint, example.",
-            "Send it to Claude and paste the brief you wrote plus the first lines of the answer here."
+            "Write it with all six parts: role, context (why it’s needed), task, format (with a number: words, points or lines), constraint, and an example or success criteria.",
+            "Send it to Claude. If the answer isn’t what you expected, find which part of the brief is weak and fix it.",
+            "Paste your own brief here."
           ],
           "expect": [
             {
-              "label": "a role",
+              "label": "a task verb",
               "any": [
-                "you are",
-                "you’re",
-                "you're",
-                "sen ",
-                "siz ",
-                "rolida",
-                "sifatida"
+                "write",
+                "analy",
+                "propose",
+                "draft",
+                "prepare",
+                "create",
+                "yoz",
+                "tahlil",
+                "tuz",
+                "tayyorla"
               ]
             },
             {
-              "label": "a format",
+              "label": "an example or criteria",
               "any": [
-                "words",
-                "table",
-                "list",
-                "bullet",
-                "so‘z",
-                "so'z",
-                "jadval",
-                "ro‘yxat",
-                "ro'yxat",
-                "band"
-              ]
-            },
-            {
-              "label": "a constraint",
-              "any": [
-                "don’t",
-                "don't",
-                "do not",
-                "avoid",
-                "only",
-                "never",
-                "yozma",
-                "faqat",
-                "emas",
-                "qilma"
+                "example",
+                "sample",
+                "criteria",
+                "for instance",
+                "like this",
+                "namuna",
+                "misol",
+                "mezon"
               ]
             }
           ],
-          "minChars": 200,
-          "why": "A brief with role, format and constraints gets a usable first answer. If a part is missing in what you pasted, add it to the brief."
+          "minChars": 250,
+          "why": "A brief with a role, context, a format with numbers and constraints gets a usable first answer. Add whatever part the check didn’t find.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "a role",
+              "re": "(?:^|\\s)(?:sen|siz)\\s|rolida|sifatida|you\\s*are|you[ʼ’']re|act\\s*as",
+              "flags": "iu"
+            },
+            {
+              "label": "context: why it’s needed",
+              "re": "chunki|maqsad|sababi|uchun\\s*kerak|because|so\\s*that|goal|purpose|in\\s*order\\s*to",
+              "flags": "iu"
+            },
+            {
+              "label": "a format with a number",
+              "re": "\\d+\\s*(?:ta\\s*)?(?:so[ʻʼ‘’'`]?z|gap|jumla|qator|band|bo[ʻʼ‘’'`]?lim|xatboshi|sahifa|words?|sentences?|lines?|bullets?|points?|sections?|paragraphs?|pages?)",
+              "flags": "iu"
+            },
+            {
+              "label": "a constraint",
+              "re": "faqat|yozma|qilma|ishlatma|qo[ʻʼ‘’'`]?shma|oshmasin|don[ʼ’']?t|do\\s*not|avoid|only|never|without|no\\s*more\\s*than",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 50
         }
       ]
     }

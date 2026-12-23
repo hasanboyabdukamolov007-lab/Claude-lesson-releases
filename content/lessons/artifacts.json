@@ -2,11 +2,11 @@
   "id": "artifacts",
   "level": 3,
   "order": 8,
-  "minutes": 7,
-  "rubric": "Did the learner specify an artifact precisely enough to be built in one go? Look for: who uses it and for what, the exact inputs and outputs, the sections or screens, sample data, the look (simple, language, mobile), and what must not be included. Penalise 'make me an app' with no users, inputs or behaviour described.",
+  "minutes": 12,
+  "rubric": "Did the learner specify an artifact precisely enough to be built in one go? Look for: who uses it and for what, the exact inputs and outputs, the formula or prices, the sections or screens, the look (simple, language, mobile), at least one test case worked out by hand, and who it will be shared with (artifacts start private). Penalise 'make me an app' with no users, inputs or behaviour described.",
   "locales": {
     "uz": {
-      "title": "Artifacts: hujjat, jadval va kichik ilovalar",
+      "title": "Artifactlar: hujjat, jadval va kichik ilovalar",
       "goal": "Claude’dan alohida oynada ochiladigan hujjat, kalkulyator yoki kichik ilova yasashni va uni aniq tavsiflashni o‘rganasiz.",
       "blocks": [
         {
@@ -19,7 +19,7 @@
           "items": [
             {
               "title": "Hujjat",
-              "note": "reja, shartnoma, qo‘llanma"
+              "note": "reja, shartnoma, taqdimot, jadval"
             },
             {
               "title": "Kod va sahifa",
@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Artifact — chat yonidagi alohida oynada ochiladigan tayyor ish: hujjat, kod, diagramma yoki ishlaydigan kichik ilova. Uni tahrirlash, yangi versiyasini so‘rash va havola orqali ulashish mumkin. Ba’zi artifact’lar ichida Claude’ning o‘zi ishlaydi: uni ochgan odam o‘z Claude akkaunti bilan foydalanadi."
+          "text": "Artifact — chat yonidagi alohida oynada ochiladigan tayyor ish: hujjat, taqdimot, jadval, kod, diagramma yoki ishlaydigan kichik ilova. Uni tahrirlash va yangi versiyasini soʻrash mumkin, artifact maʼlumotlarni oʻzida saqlay ham oladi. Har bir artifact avval faqat sizga koʻrinadi: kim ochishini Share orqali oʻzingiz tanlaysiz. Baʼzi artifactlar ichida Claude ishlaydi; ulashganingizda bu qismlar ochgan odamning oʻz tarif limiti hisobidan ishlaydi, sizniki emas."
         },
         {
           "type": "heading",
@@ -46,7 +46,7 @@
         {
           "type": "compare",
           "weak": "Menga kalkulyator qilib ber.",
-          "strong": "Bannerlar narxini hisoblaydigan kalkulyator yasa. Kim ishlatadi: sotuv menejeri, telefonda. Kiritiladi: eni va bo‘yi (metr), material (oddiy banner 45 000 so‘m/m², setka 52 000 so‘m/m²), lyuvers kerak-kerakmasligi (+5%). Chiqadi: maydon, jami narx, QQS bilan narx. Dizayn oddiy, oq fon, katta raqamlar, o‘zbek tilida."
+          "strong": "Bannerlar narxini hisoblaydigan kalkulyator yasa. Kim ishlatadi: sotuv menejeri, telefonda. Kiritiladi: eni va boʻyi (metr), material (oddiy banner 45 000 soʻm/m², setka 52 000 soʻm/m²), lyuvers kerakmi yoki yoʻqmi (+5%). Chiqadi: maydon, jami narx, QQS bilan narx. Dizayn oddiy, oq fon, katta raqamlar, oʻzbek tilida. Tekshiruv: 2 × 3 m oddiy banner, lyuverssiz = 270 000 soʻm."
         },
         {
           "type": "heading",
@@ -55,10 +55,10 @@
         {
           "type": "list",
           "items": [
-            "Avval eng oddiy ishlaydigan versiyani so‘rang.",
-            "Sinab ko‘ring va bitta-bitta o‘zgartirish so‘rang: “maydon 1 m²dan kam bo‘lsa, ogohlantirish chiqarsin”.",
-            "Haqiqiy ma’lumot bilan tekshiring: kalkulyator natijasini qo‘lda hisoblang.",
-            "Ishlasa, havolani jamoaga ulashing."
+            "Avval eng oddiy ishlaydigan versiyani soʻrang.",
+            "Sinab koʻring va bitta-bitta oʻzgartirish soʻrang: “maydon 1 m²dan kam boʻlsa, ogohlantirish chiqarsin”.",
+            "Haqiqiy maʼlumot bilan tekshiring: bitta natijani qoʻlda hisoblab, kalkulyator bilan solishtiring.",
+            "Ishlasa, Share orqali kim ochishini tanlang: havola, taklif yoki tashkilot ichida."
           ]
         },
         {
@@ -67,130 +67,183 @@
         },
         {
           "type": "paragraph",
-          "text": "Artifact katta tizim emas. Murakkab ma’lumotlar bazasi, to‘lov yoki ko‘p foydalanuvchili tizim kerak bo‘lsa, artifact prototip bo‘lib xizmat qiladi, haqiqiy mahsulotni esa Claude Code bilan qurish kerak."
+          "text": "Artifact katta tizim emas. Toʻlov qabul qilish, oʻz qoidalari boʻlgan koʻp foydalanuvchili server yoki tashqi tizimlar bilan murakkab bogʻlanish kerak boʻlsa, artifact prototip boʻlib xizmat qiladi, haqiqiy mahsulot esa Claude Code bilan quriladi."
         },
         {
           "type": "tip",
-          "text": "Artifact’ga ichki maxfiy narxlar yoki mijoz ma’lumotlarini qo‘yishdan oldin o‘ylang: havolani kim ko‘rishi mumkin?"
+          "text": "Ichki narx yoki mijoz maʼlumotini qoʻyishdan oldin ulashish sozlamasini tekshiring: kim ochishi mumkin?"
         }
       ],
       "practice": "Ishingizda Excel yoki qog‘ozda qiladigan bitta hisob-kitob yoki ro‘yxatni tanlang. Uni artifact sifatida tavsiflang: kim ishlatadi, nima kiritiladi, nima chiqadi, qanday ko‘rinishda.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars juda qiziqarli. Claude’dan alohida oynada ochiladigan hujjat, kalkulyator yoki kichik ilova yasashni o‘rganamiz. Dasturchi bo‘lish shart emas.",
+          "say": "Bu darsda Claudeʼdan alohida oynada ochiladigan hujjat, kalkulyator yoki kichik ilova yasashni oʻrganamiz. Dasturchi boʻlish shart emas.",
           "focus": -1
         },
         {
-          "say": "Artifact, chat yonida ochiladigan tayyor ish. Hujjat, kod, diagramma yoki ishlaydigan kichik ilova bo‘lishi mumkin. Uni tahrirlaysiz, yangi versiyasini so‘raysiz va havola orqali ulashasiz.",
+          "say": "Artifact — chat yonida ochiladigan tayyor ish. U avval faqat sizga koʻrinadi; kim ochishini Share orqali siz tanlaysiz.",
           "focus": 2
         },
         {
-          "say": "Misolni ko‘ring. “Kalkulyator qil” desangiz, Claude taxmin qiladi. Kuchli variantda kim ishlatishi, qanday qurilmada, nima kiritilishi, aniq narxlar va natija qanday ko‘rinishi aytilgan. Bunday tavsifdan darhol ishlatsa bo‘ladigan vosita chiqadi.",
+          "say": "Misolga qarashdan oldin oʻylang: “kalkulyator qil” desangiz, Claude nimalarni taxmin qilishga majbur boʻladi? Kamida uchtasini ayting.",
           "focus": 4
         },
         {
-          "say": "Bosqichma-bosqich quring. Avval eng oddiy ishlaydigan versiyani so‘rang. Keyin bitta-bitta o‘zgartirish kiriting. Va albatta haqiqiy ma’lumot bilan tekshiring: kalkulyator natijasini bir marta qo‘lda hisoblab ko‘ring.",
+          "say": "Kim ishlatishi, qaysi qurilmada, nima kiritilishi, narxlar va natija — hammasini taxmin qiladi. Kuchli variant buni aytadi va hatto bitta tekshiruv misolini beradi.",
+          "focus": 4
+        },
+        {
+          "say": "Eng oddiy versiyadan boshlang, bittadan oʻzgartiring va bir natijani qoʻlda hisoblab solishtiring.",
           "focus": 6
         },
         {
-          "say": "Cheklovni ham biling. Artifact katta tizim emas. To‘lov, ma’lumotlar bazasi yoki ko‘p foydalanuvchi kerak bo‘lsa, artifact prototip bo‘ladi, haqiqiy mahsulotni esa Claude Code bilan quriladi.",
+          "say": "Toʻlov yoki oʻz qoidalari boʻlgan koʻp foydalanuvchili tizim kerak boʻlsa, artifact prototip boʻladi, haqiqiy mahsulot esa Claude Code bilan quriladi.",
           "focus": 8
         },
         {
-          "say": "Va ehtiyotkorlik: artifact’ga maxfiy narx yoki mijoz ma’lumotini qo‘yishdan oldin havolani kim ko‘rishini o‘ylang. Endi mashqda o‘z vositangizni tavsiflab ko‘ring.",
+          "say": "Maxfiy maʼlumot qoʻyishdan oldin kim ochishini tekshiring. Endi mashqda oʻz vositangizni tavsiflang.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Ichida Claude ishlaydigan artifaktni kim ocha oladi va kimning akkaunti ishlatiladi?",
+          "q": "Ichida Claude ishlaydigan artifactni hamkasblaringizga ulashdingiz. Ular undagi Claude qismidan foydalanganda kimning limiti sarflanadi?",
           "options": [
-            "Faqat siz, o‘z akkauntingiz bilan",
-            "Havolasi bor har kim, o‘z Claude akkaunti bilan",
-            "Har kim, sizning akkaunt va limitingiz bilan",
-            "Hech kim: bunday artifaktni ulashib bo‘lmaydi"
+            "Sizning limitingiz: artifact sizniki",
+            "Hech kimniki: bu qism bepul va cheksiz",
+            "Ularning oʻz tarif limiti",
+            "Ular hech qachon Claude qismidan foydalana olmaydi"
           ],
-          "answer": 1,
-          "why": "Ichida Claude bor artifakt uni ochgan odamning akkauntida ishlaydi, shuning uchun ulashish sizning limitingizni sarflamaydi."
+          "answer": 2,
+          "why": "Ichida Claude bor artifact ochgan odamning oʻz tarifi hisobidan ishlaydi, shuning uchun ulashish sizning limitingizni sarflamaydi. Tizimga kirmagan odamlarda bu qismlar ishlamasligi mumkin.",
+          "optionWhy": [
+            "Artifactni yaratgan odam ulashgani uchun pul toʻlamaydi; foydalanish ochgan odam hisobidan.",
+            "Claude qismi limitdan tashqari emas: foydalanuvchining oʻz tarifi sarflanadi.",
+            "Toʻgʻri: har kim oʻz tarif limitidan foydalanadi.",
+            "Tizimga kirgan va ruxsati bor foydalanuvchilar odatda bu qismdan foydalana oladi."
+          ]
         },
         {
           "kind": "order",
-          "q": "Artifakt qurish qadamlarini tartib bilan joylashtiring.",
+          "q": "Artifact qurish qadamlarini tartib bilan joylashtiring.",
           "items": [
-            "Eng oddiy ishlaydigan versiyani so‘rash",
-            "Bir vaqtda bitta narsani o‘zgartirish",
-            "Qo‘lda tekshirilgan haqiqiy ma’lumot bilan sinash",
-            "Havolani jamoaga ulashish"
+            "Eng oddiy ishlaydigan versiyani soʻrash",
+            "Bir vaqtda bitta narsani oʻzgartirish",
+            "Qoʻlda hisoblangan natija bilan solishtirish",
+            "Share orqali kim ochishini tanlab ulashish"
           ],
-          "why": "Kichikdan boshlang, bittadan o‘zgartiring, o‘zingiz hisoblagan natija bilan solishtiring va shundan keyingina ulashing."
+          "why": "Kichikdan boshlang, bittadan oʻzgartiring, oʻzingiz hisoblagan natija bilan solishtiring va shundan keyingina ulashing."
         },
         {
           "kind": "choice",
-          "q": "Sizga haqiqiy ma’lumotlar bazasi, to‘lov va ko‘p foydalanuvchi kerak. Artifaktning roli qanday?",
+          "q": "Ichki narxlar bilan kalkulyator yasadingiz, lekin hali Shareʼni bosmadingiz. Hamkasbingiz uni koʻra oladimi?",
           "options": [
-            "U tayyor mahsulot",
-            "Prototip; haqiqiy mahsulot Claude Code bilan quriladi",
-            "Hech qanday: artifakt bu yerda yordam bermaydi",
-            "U ma’lumotlar bazasining o‘rnini bosadi"
+            "Ha, hamma artifactlar avtomatik ochiq",
+            "Yoʻq: artifact siz ulashmaguningizcha faqat sizga koʻrinadi",
+            "Tashkilotingizdagi hamma koʻradi",
+            "U internet qidiruvida chiqadi"
           ],
           "answer": 1,
-          "why": "Artifakt prototip uchun juda yaxshi. Ma’lumot, to‘lov va foydalanuvchilari bor haqiqiy tizim Claude Code bilan quriladi."
+          "why": "Artifactlar avval faqat sizga koʻrinadi. Share orqali havola, taklif yoki tashkilot ichida ulashganingizdan keyingina boshqalar ochadi.",
+          "optionWhy": [
+            "Artifact oʻzi ochiq boʻlmaydi; ulashishni siz yoqasiz.",
+            "Toʻgʻri: Share bosilmaguncha artifact faqat sizniki.",
+            "Tashkilot ichida ulashish ham faqat siz tanlaganingizda boʻladi.",
+            "Ulashilmagan artifact qidiruvda chiqmaydi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Sizga onlayn toʻlov qabul qiladigan va har bir mijoz oʻz hisobiga kiradigan tizim kerak. Artifactning roli qanday?",
+          "options": [
+            "Prototip: gʻoyani tez koʻrsatadi, haqiqiy tizim esa Claude Code bilan quriladi",
+            "U tayyor mahsulot, boshqa hech narsa kerak emas",
+            "Hech qanday: artifact bu yerda foydasiz",
+            "U toʻlov tizimining oʻrnini bosadi"
+          ],
+          "answer": 0,
+          "why": "Artifact prototip uchun juda yaxshi. Toʻlov va oʻz qoidalari boʻlgan koʻp foydalanuvchili tizim Claude Code bilan quriladi.",
+          "optionWhy": [
+            "Toʻgʻri: tez prototip, keyin haqiqiy mahsulot.",
+            "Artifactda toʻlov qabul qilish va mijoz hisoblari tizimi yoʻq.",
+            "Prototip sifatida u gʻoyani sinash va koʻrsatish uchun foydali.",
+            "Artifact toʻlov qabul qilmaydi."
+          ]
         },
         {
           "kind": "lab",
-          "q": "Aniq topshiriq bilan kichik kalkulyator artifakti yasang.",
+          "q": "Aniq topshiriq bilan kichik kalkulyator artifacti yasang.",
           "steps": [
             "Ishingizdagi hisob-kitobni tanlang (narx, maydon, chegirma).",
-            "Topshiriqda yozing: kim ishlatadi, nimalar kiritiladi, formula yoki narxlar, nima chiqadi.",
-            "Claude’ga yuboring, keyin topshiriqingizni shu yerga joylang."
+            "Topshiriqda yozing: kim ishlatadi, nimalar kiritiladi, formula yoki narxlar (raqamlar bilan), nima chiqadi.",
+            "Qoʻlda hisoblangan bitta tekshiruv misolini qoʻshing, masalan: “Tekshiruv: 2 × 3 m oddiy banner = 270 000 soʻm”.",
+            "Claudeʼga yuboring, natijani tekshiruv misoli bilan solishtiring, keyin topshirigʻingizni shu yerga joylang."
           ],
           "expect": [
             {
               "label": "kim ishlatadi",
               "any": [
+                "menejer",
+                "kassir",
+                "buxgalter",
+                "xodim",
+                "mijoz",
+                "foydalanadi",
+                "ishlatadi",
                 "manager",
                 "used by",
-                "for a",
-                "for the",
-                "uchun",
-                "menejer",
-                "foydalanadi"
+                "staff",
+                "accountant",
+                "cashier"
               ]
             },
             {
               "label": "kiritiladigan qiymatlar",
               "any": [
+                "kirit",
+                "eni",
+                "boʻyi",
+                "miqdor",
+                "soni",
                 "input",
                 "width",
                 "height",
                 "quantity",
-                "enter",
-                "kirit",
-                "eni",
-                "bo‘yi",
-                "bo'yi",
-                "miqdor"
+                "enter"
               ]
             },
             {
               "label": "natija",
               "any": [
+                "chiq",
+                "natija",
+                "jami",
+                "koʻrsat",
                 "output",
                 "total",
                 "result",
-                "show",
-                "natija",
-                "jami",
-                "chiqar",
-                "ko‘rsat",
-                "ko'rsat"
+                "show"
               ]
             }
           ],
-          "minChars": 150,
-          "why": "Foydalanuvchi, kirish va chiqishlari yozilgan topshiriq birinchi urinishdayoq ishlaydigan vosita beradi. Yetishmagan qismni Claude taxmin qilishga majbur bo‘ladi."
+          "minChars": 180,
+          "why": "Foydalanuvchi, kirish, chiqish va narxlar yozilgan topshiriq birinchi urinishdayoq ishlaydigan vosita beradi. Qoʻlda hisoblangan misol esa kalkulyator toʻgʻri ishlashini tekshirishga imkon beradi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "tekshiruv misoli: oʻlcham yoki koʻpaytma (masalan, 2 × 3)",
+              "re": "\\d+(?:[.,]\\d+)?\\s*(?:m|metr|см|sm)?\\s*[x×*]\\s*\\d",
+              "flags": "iu"
+            },
+            {
+              "label": "tekshiruvning kutilgan natijasi (= raqam)",
+              "re": "(?:=|→|->)\\s*[\\d$]",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 40
         }
       ]
     },
@@ -208,7 +261,7 @@
           "items": [
             {
               "title": "Document",
-              "note": "plan, contract, guide"
+              "note": "plan, contract, slides, sheet"
             },
             {
               "title": "Code and pages",
@@ -226,7 +279,7 @@
         },
         {
           "type": "paragraph",
-          "text": "An artifact is finished work that opens in a panel beside the chat: a document, code, a diagram or a small working app. You can edit it, ask for a new version and share it with a link. Some artifacts have Claude built in: whoever opens one uses it with their own Claude account."
+          "text": "An artifact is finished work that opens in a panel beside the chat: a document, slides, a sheet, code, a diagram or a small working app. You can edit it and ask for a new version, and an artifact can store data too. Every artifact starts private to you: you choose who can open it with Share. Some artifacts have Claude built in; when you share one, those parts run on the viewer’s own plan limits, not yours."
         },
         {
           "type": "heading",
@@ -235,7 +288,7 @@
         {
           "type": "compare",
           "weak": "Make me a calculator.",
-          "strong": "Build a calculator for banner prices. Used by a sales manager, on a phone. Inputs: width and height (metres), material (standard banner $4/m², mesh $4.60/m²), eyelets yes or no (+5%). Outputs: area, total price, price with VAT. Simple design, white background, large numbers."
+          "strong": "Build a calculator for banner prices. Used by a sales manager, on a phone. Inputs: width and height (metres), material (standard banner $4/m², mesh $4.60/m²), eyelets yes or no (+5%). Outputs: area, total price, price with VAT. Simple design, white background, large numbers. Test: a 2 × 3 m standard banner without eyelets = $24."
         },
         {
           "type": "heading",
@@ -246,8 +299,8 @@
           "items": [
             "Ask for the simplest working version first.",
             "Try it, then ask for one change at a time: “show a warning if the area is under 1 m²”.",
-            "Test with real data: work out a result by hand and compare.",
-            "Once it works, share the link with your team."
+            "Test with real data: work out one result by hand and compare it with the calculator.",
+            "Once it works, choose who can open it with Share: a link, an invitation or your organisation."
           ]
         },
         {
@@ -256,53 +309,63 @@
         },
         {
           "type": "paragraph",
-          "text": "An artifact isn’t a large system. If you need a real database, payments or many users, the artifact serves as a prototype, and the real product is built with Claude Code."
+          "text": "An artifact isn’t a large system. If you need to take payments, run a multi-user back end with your own rules, or integrate deeply with outside systems, the artifact serves as a prototype, and the real product is built with Claude Code."
         },
         {
           "type": "tip",
-          "text": "Think before putting internal prices or client data in an artifact: who can see the link?"
+          "text": "Before putting internal prices or client data in an artifact, check its sharing setting: who can open it?"
         }
       ],
       "practice": "Pick one calculation or list you keep in Excel or on paper. Describe it as an artifact: who uses it, what goes in, what comes out, and what it looks like.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "This one is fun. We'll learn to have Claude build a document, a calculator or a small app that opens in its own window. No coding background needed.",
+          "say": "In this lesson we'll have Claude build a document, a calculator or a small app that opens in its own panel. No coding background needed.",
           "focus": -1
         },
         {
-          "say": "An artifact is finished work that opens next to the chat. It can be a document, code, a diagram or a small working app. You can edit it, ask for a new version and share it by link.",
+          "say": "An artifact is finished work that opens next to the chat. It starts private to you; you choose who opens it with Share.",
           "focus": 2
         },
         {
-          "say": "Look at the example. Say “make a calculator” and Claude guesses. The strong version says who uses it, on what device, what goes in, the exact prices and what the result looks like. A description like that gives you a tool you can use right away.",
+          "say": "Before you look at the example, think: if you say “make a calculator”, what does Claude have to guess? Name at least three things.",
           "focus": 4
         },
         {
-          "say": "Build step by step. First ask for the simplest version that works. Then change one thing at a time. And always test with real data: work out one result by hand and compare.",
+          "say": "Who uses it, on what device, the inputs, the prices and the output; it guesses all of them. The strong version states them and even gives one test case.",
+          "focus": 4
+        },
+        {
+          "say": "Start with the simplest version, change one thing at a time, and check one result you worked out by hand.",
           "focus": 6
         },
         {
-          "say": "Know the limits. An artifact isn't a big system. If you need payments, a database or many users, the artifact is a prototype, and the real product gets built with Claude Code.",
+          "say": "If you need payments or a multi-user system with your own rules, the artifact is a prototype, and the real product gets built with Claude Code.",
           "focus": 8
         },
         {
-          "say": "And a word of care: before putting private prices or client data in an artifact, think about who can see the link. Now describe your own tool in the practice.",
+          "say": "Before adding private data, check who can open it. Now describe your own tool in the practice.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Who can open an artifact that has Claude built in, and whose account does it use?",
+          "q": "You shared an artifact with Claude built in with your colleagues. When they use its Claude part, whose limits are used?",
           "options": [
-            "Only you, with your account",
-            "Anyone with the link, using their own Claude account",
-            "Anyone, using your account and limits",
-            "Nobody: such artifacts can’t be shared"
+            "Yours: it’s your artifact",
+            "Nobody’s: that part is free and unlimited",
+            "Their own plan limits",
+            "They can never use the Claude part"
           ],
-          "answer": 1,
-          "why": "Artifacts with Claude built in run on the account of whoever opens them, so sharing doesn’t spend your limits."
+          "answer": 2,
+          "why": "An artifact with Claude built in runs on the plan of whoever opens it, so sharing doesn’t spend your limits. For people who aren’t signed in, those parts may not work.",
+          "optionWhy": [
+            "The creator pays nothing to share; usage counts against the person who opens it.",
+            "The Claude part isn’t outside the limits: the viewer’s own plan is used.",
+            "Right: each person uses their own plan limits.",
+            "Signed-in viewers with access can usually use that part."
+          ]
         },
         {
           "kind": "order",
@@ -310,30 +373,55 @@
           "items": [
             "Ask for the simplest working version",
             "Change one thing at a time",
-            "Test with real data you checked by hand",
-            "Share the link with your team"
+            "Compare with a result you worked out by hand",
+            "Choose who can open it with Share, then share"
           ],
           "why": "Start small, change one thing at a time, compare with a result you worked out yourself, and only then share."
         },
         {
           "kind": "choice",
-          "q": "You need a real database, payments and many users. What is the artifact’s role?",
+          "q": "You built a calculator with internal prices but haven’t pressed Share yet. Can your colleague see it?",
           "options": [
-            "It is the final product",
-            "A prototype; the real product is built with Claude Code",
-            "Nothing: artifacts can’t help here",
-            "It replaces a database"
+            "Yes, all artifacts are public automatically",
+            "No: an artifact is visible only to you until you share it",
+            "Everyone in your organisation sees it",
+            "It shows up in internet search"
           ],
           "answer": 1,
-          "why": "An artifact is great for a prototype. A real system with data, payments and users is built with Claude Code."
+          "why": "Artifacts start private to you. Others can open one only after you share it with a link, an invitation or within your organisation.",
+          "optionWhy": [
+            "An artifact isn’t public by itself; you turn sharing on.",
+            "Right: until you press Share, the artifact is yours alone.",
+            "Sharing within your organisation also happens only when you choose it.",
+            "An unshared artifact doesn’t appear in search."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "You need a system that takes online payments and where every client logs into their own account. What is the artifact’s role?",
+          "options": [
+            "A prototype: it shows the idea fast, and the real system is built with Claude Code",
+            "It is the finished product; nothing else is needed",
+            "None: artifacts are useless here",
+            "It replaces the payment system"
+          ],
+          "answer": 0,
+          "why": "An artifact is great for a prototype. Payments and a multi-user system with your own rules are built with Claude Code.",
+          "optionWhy": [
+            "Right: a quick prototype first, then the real product.",
+            "Artifacts have no payment processing or client account system.",
+            "As a prototype it is useful for testing and showing the idea.",
+            "An artifact doesn’t take payments."
+          ]
         },
         {
           "kind": "lab",
           "q": "Build a small calculator artifact from a precise brief.",
           "steps": [
             "Pick a calculation you do at work (price, area, discount).",
-            "Write a brief that names: who uses it, the inputs, the formula or prices, and the outputs.",
-            "Send it in Claude, then paste your brief here."
+            "Write a brief that names: who uses it, the inputs, the formula or prices (with numbers), and the outputs.",
+            "Add one test case you worked out by hand, for example: “Test: a 2 × 3 m standard banner = $24”.",
+            "Send it to Claude, compare the result with your test case, then paste your brief here."
           ],
           "expect": [
             {
@@ -341,11 +429,13 @@
               "any": [
                 "manager",
                 "used by",
-                "for a",
-                "for the",
-                "uchun",
+                "staff",
+                "accountant",
+                "cashier",
+                "client",
                 "menejer",
-                "foydalanadi"
+                "xodim",
+                "ishlatadi"
               ]
             },
             {
@@ -358,8 +448,6 @@
                 "enter",
                 "kirit",
                 "eni",
-                "bo‘yi",
-                "bo'yi",
                 "miqdor"
               ]
             },
@@ -372,14 +460,26 @@
                 "show",
                 "natija",
                 "jami",
-                "chiqar",
-                "ko‘rsat",
-                "ko'rsat"
+                "chiq"
               ]
             }
           ],
-          "minChars": 150,
-          "why": "A brief with user, inputs and outputs gets a working tool on the first try. Missing parts mean Claude has to guess."
+          "minChars": 180,
+          "why": "A brief with users, inputs, outputs and prices gets a working tool on the first try. A test case worked out by hand lets you check the calculator is right.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "a test case: a size or multiplication (e.g. 2 × 3)",
+              "re": "\\d+(?:[.,]\\d+)?\\s*(?:m|metr|см|sm)?\\s*[x×*]\\s*\\d",
+              "flags": "iu"
+            },
+            {
+              "label": "the test’s expected result (= a number)",
+              "re": "(?:=|→|->)\\s*[\\d$]",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 40
         }
       ]
     }

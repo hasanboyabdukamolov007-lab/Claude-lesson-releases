@@ -2,7 +2,7 @@
   "id": "files",
   "level": 1,
   "order": 1,
-  "minutes": 7,
+  "minutes": 11,
   "rubric": "Did the learner write a request that uses an attached file well? Look for: what the file is and why it matters, the exact question or output wanted, which parts to focus on, an instruction to quote or point to the place in the file behind each claim, a clear output format, and a note on what to do when the file does not contain the answer. Penalise 'analyse this file' with nothing else.",
   "locales": {
     "uz": {
@@ -31,13 +31,13 @@
             },
             {
               "title": "Veb",
-              "note": "qidiruv yoqilsa, yangi ma’lumot"
+              "note": "veb-qidiruv: yangi maʼlumot"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Faylni chatga “+” tugmasi yoki sudrab tashlash orqali qo‘shasiz. Claude PDF ichidagi matnni ham, jadval va diagrammalarni ham o‘qiydi. Jadvaldan aniq son kerak bo‘lsa, Claude kod ishga tushirib hisoblaydi: bu taxmin qilishdan ancha ishonchli. Fayl hajmi va soni bo‘yicha cheklovlar bor, juda katta hujjatni bo‘limlarga bo‘lib bering."
+          "text": "Faylni chatga “+” tugmasi yoki sudrab tashlash orqali qoʻshasiz. Claude PDF ichidagi matnni oʻqiydi, qisqaroq PDFʼlarda esa grafik va diagrammalarni ham tahlil qiladi. Jadvaldan aniq son kerak boʻlsa, Claude kod ishga tushirib hisoblaydi: bu taxmin qilishdan ancha ishonchli. Fayl hajmi, soni va PDF sahifalari boʻyicha cheklovlar bor, shuning uchun juda katta hujjatni boʻlimlarga boʻlib bering."
         },
         {
           "type": "heading",
@@ -50,7 +50,7 @@
         {
           "type": "compare",
           "weak": "Shu shartnomani ko‘rib chiq.",
-          "strong": "Biriktirilgan fayl — reklama agentligi bilan 2027-yilga tuziladigan shartnoma loyihasi. Men buyurtmachi tomondanman. Menga 3 narsa kerak: 1) to‘lov muddatlari va jarimalar, 2) shartnomani bekor qilish shartlari, 3) bizga xavfli bo‘lgan bandlar. Har bir fikr uchun band raqamini va aniq iqtibosni keltir. Agar biror narsa shartnomada yozilmagan bo‘lsa, “yozilmagan” deb ayt."
+          "strong": "Biriktirilgan fayl — reklama agentligi bilan 2027-yilga tuziladigan shartnoma loyihasi. Men buyurtmachi tomondanman. Menga 3 narsa kerak: 1) toʻlov muddatlari va jarimalar, 2) shartnomani bekor qilish shartlari, 3) bizga xavfli boʻlgan bandlar. Natijani “band raqami | aniq iqtibos | nega muhim” jadvali qilib ber. Agar biror narsa shartnomada yozilmagan boʻlsa, “yozilmagan” deb ayt."
         },
         {
           "type": "heading",
@@ -70,7 +70,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude’ning bilimi ma’lum sanagacha. Narx, valyuta kursi, qonun, yangilik yoki raqobatchi saytidagi ma’lumot kerak bo‘lsa, “+” menyusidan veb-qidiruvni yoqing. Javobdagi havolalarni oching: Claude manbani to‘g‘ri tushunganini tekshirish sizning ishingiz."
+          "text": "Claudeʼning bilimi maʼlum sanagacha. Narx, valyuta kursi, qonun, yangilik yoki raqobatchi saytidagi maʼlumot kerak boʻlsa, veb-qidiruv kerak. Yangi interfeysda alohida tugma yoʻq: Claude foydali boʻlganda oʻzi qidiradi. Chatingizdagi “+” menyusida Web search bandi boʻlsa, uni yoqing. Javobdagi havolalarni oching: Claude manbani toʻgʻri tushunganini tekshirish sizning ishingiz."
         },
         {
           "type": "tip",
@@ -81,87 +81,181 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda Claude’ga fayl, rasm va internetdagi ma’lumotni qanday berishni o‘rganamiz. Eng muhimi: javob qayerdan kelganini ko‘ra bilish.",
+          "say": "Bu darsda Claudeʼga fayl, rasm va internetdagi maʼlumotni qanday berishni oʻrganamiz. Asosiy koʻnikma: javob qayerdan kelganini koʻra bilish.",
           "focus": -1
         },
         {
-          "say": "Claude to‘rt xil manbani o‘qiydi: hujjatlar, jadvallar, rasmlar va veb. PDF ichidagi jadval va diagrammalarni ham tushunadi. Jadvaldan aniq son kerak bo‘lsa, u kod yozib hisoblaydi. Bu taxmin qilishdan ancha ishonchli.",
+          "say": "Claude toʻrt xil manbani oʻqiydi: hujjat, jadval, rasm va veb. Jadvaldan aniq son kerak boʻlsa, taxmin qilmaydi — kod yozib hisoblaydi.",
           "focus": 1
         },
         {
-          "say": "Lekin faylni tashlab “tahlil qil” desangiz, umumiy xulosa olasiz. Uchta narsani ayting: bu qanday fayl, sizga undan nima kerak va natija qanday ko‘rinishda bo‘lsin.",
+          "say": "Bir savol: shartnomani yuklab, faqat “tahlil qil” desangiz, nima olasiz deb oʻylaysiz? Javobni xayolan ayting, keyin misolga oʻtamiz.",
           "focus": 4
         },
         {
-          "say": "Shartnoma misolini ko‘ring. Kuchli variantda siz kim tomonidan ekaningiz, aynan qaysi uchta narsani izlash kerakligi va natija jadval bo‘lishi aytilgan. Shunda Claude advokat yordamchisidek ishlaydi.",
+          "say": "Koʻpincha umumiy xulosa olasiz. Kuchli variantda siz kim tomondaligingiz, uchta aniq savol va natija jadvali aytilgan. Shunda har bir fikrni tekshira olasiz.",
           "focus": 5
         },
         {
-          "say": "Rasmlar ham juda foydali. Xato oynasining skrinshotini bering va nima qilishni so‘rang. Sotuv grafigini bering, pasayishni topsin. Qog‘ozdagi jadvalni suratga olib, Excel uchun tayyor jadvalga aylantiring.",
+          "say": "Rasmlar ham foydali: xato oynasining skrinshoti, sotuv grafigi yoki qogʻozdagi jadval surati. Raqamlarni keyin asl nusxa bilan solishtiring.",
           "focus": 7
         },
         {
-          "say": "Narx, kurs, qonun yoki yangilik kerak bo‘lsa, veb-qidiruvni yoqing. Claude havolalar bilan javob beradi. Ularni ochib ko‘ring, chunki manbani to‘g‘ri tushunganini tekshirish sizning ishingiz.",
+          "say": "Yangi narx, kurs yoki qonun uchun veb-qidiruv kerak. Javobdagi havolalarni ochib koʻring.",
           "focus": 9
         },
         {
-          "say": "Oxirgi maslahat. Muhim hujjatda doim “har bir fikr uchun fayldan iqtibos keltir” deb yozing. Iqtibos yo‘q joyda ehtiyot bo‘ling. Endi mashqqa o‘tamiz.",
+          "say": "Muhim hujjatda doim “har bir fikr uchun iqtibos keltir” deb yozing. Iqtibos yoʻq joyda ehtiyot boʻling. Endi mashqqa oʻtamiz.",
           "focus": 10
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Shartnomani yuklab “Shu faylni tahlil qil” deb yozdingiz. Ko‘pincha nima olasiz?",
+          "q": "Shartnomani yuklab “Shu faylni tahlil qil” deb yozdingiz. Koʻpincha nima olasiz?",
           "options": [
-            "Band raqamlari bilan aniq xavflar ro‘yxati",
             "Umumiy xulosa",
-            "Xato: Claude shartnoma o‘qiy olmaydi",
+            "Band raqamlari bilan aniq xavflar roʻyxati",
+            "Xato: Claude shartnoma oʻqiy olmaydi",
             "Ikki marta yuklamaguningizcha hech narsa"
           ],
-          "answer": 1,
-          "why": "Faylni yuklashning o‘zi yetmaydi. Fayl nima ekanini, sizga nima kerakligini va javob qanday bo‘lishini aytmasangiz, Claude umumiy xulosa beradi."
+          "answer": 0,
+          "why": "Faylni yuklashning oʻzi yetmaydi. Fayl nima ekanini, sizga nima kerakligini va javob qanday boʻlishini aytmasangiz, Claude umumiy xulosa beradi.",
+          "optionWhy": [
+            "Toʻgʻri: aniq savol boʻlmasa, Claude hamma narsani bir oz aytib beradi.",
+            "Band raqami va xavflar faqat ularni aniq soʻrasangiz chiqadi.",
+            "Claude shartnomalarni yaxshi oʻqiydi; muammo faylda emas, topshiriqda.",
+            "Qayta yuklash hech narsani oʻzgartirmaydi; topshiriqni aniqlashtirish kerak."
+          ]
         },
         {
           "kind": "choice",
-          "q": "5000 qatorli jadvaldan aniq jami summalar kerak. Natijani nima ishonchli qiladi?",
+          "q": "5000 qatorli jadvaldan har bir mintaqa boʻyicha aniq jami summalar kerak. Natijani nima ishonchli qiladi?",
           "options": [
-            "Claude’dan tezda taxmin qilishni so‘rash",
-            "Claude raqamlarni kod yozib hisoblaydi",
-            "Qatorlarni oddiy matn qilib joylash",
-            "Yaxlitlangan javob so‘rash"
+            "Claudeʼdan tezda taxmin qilishni soʻrash",
+            "Qatorlarni oddiy matn qilib chatga joylash",
+            "Claudeʼdan raqamlarni kod bilan hisoblashni va formulani koʻrsatishni soʻrash",
+            "Yaxlitlangan javob soʻrash"
           ],
-          "answer": 1,
-          "why": "Jadvallarda Claude haqiqiy kod yozib hisoblaydi, bu “ko‘z bilan” taxmin qilishdan ancha ishonchli."
+          "answer": 2,
+          "why": "Jadvallarda Claude haqiqiy kod yozib hisoblay oladi. Bu “koʻz bilan” taxmin qilishdan ancha ishonchli, formula esa natijani tekshirishga yordam beradi.",
+          "optionWhy": [
+            "Taxmin minglab qatorda xato beradi; sizga aniq son kerak.",
+            "Oddiy matn sifatida joylangan qatorlar ham hisob-kitobni ishonchli qilmaydi; kod kerak.",
+            "Toʻgʻri: kod hisoblaydi, formula esa uni tekshirishga imkon beradi.",
+            "Yaxlitlash aniqlikni yoʻqotadi va xatoni yashiradi."
+          ]
         },
         {
           "kind": "multi",
-          "q": "Veb-qidiruvni qachon yoqish kerak?",
+          "q": "Qaysi savollar uchun veb-qidiruv kerak?",
           "options": [
+            "Oʻz matningizni muloyimroq qilib qayta yozish",
             "Bugungi valyuta kursi",
+            "Siz yuklagan PDFʼni qisqacha bayon qilish",
             "Raqobatchining hozirgi narxlari",
-            "O‘z matningizni muloyimroq qilib qayta yozish",
-            "Shu yili o‘zgargan qonun",
-            "Siz yuklagan PDF’ni qisqacha bayon qilish"
+            "Shu yili oʻzgargan qonun"
           ],
           "answers": [
-            0,
             1,
-            3
+            3,
+            4
           ],
-          "why": "Claude bilimi ma’lum sanagacha. Hozirgi ma’lumot (kurs, narx, yangi qonun) uchun veb-qidiruv kerak. O‘z matningiz yoki yuklangan fayl uchun kerak emas."
+          "why": "Claudeʼning bilimi maʼlum sanagacha. Hozirgi maʼlumot (kurs, narx, yangi qonun) uchun veb-qidiruv kerak. Oʻz matningiz yoki yuklangan fayl uchun kerak emas.",
+          "optionWhy": [
+            "Matn sizda bor; uni qayta yozish uchun internet kerak emas.",
+            "Kurs har kuni oʻzgaradi, bu bilim sanasidan keyingi maʼlumot.",
+            "Fayl allaqachon chatda; Claude uni oʻzi oʻqiydi.",
+            "Raqobatchi narxlari yangi maʼlumot va internetda turadi.",
+            "Yangi qonun bilim sanasidan keyin chiqqan boʻlishi mumkin; rasmiy manbani tekshirish kerak."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Qogʻozdagi narx jadvalini suratga olib, Claudeʼdan Excel uchun jadval qilib berishni soʻradingiz. Keyin nima qilasiz?",
+          "options": [
+            "Darhol mijozga yuboraman",
+            "Bir nechta raqamni asl qogʻoz bilan solishtirib chiqaman",
+            "Claudeʼdan “toʻgʻrimi?” deb soʻrayman va ishonaman",
+            "Suratni yana yuklayman"
+          ],
+          "answer": 1,
+          "why": "Rasmdan oʻqilgan raqamlarda xato boʻlishi mumkin (noaniq yozuv, soya). Asl nusxa bilan solishtirish — sizning vazifangiz.",
+          "optionWhy": [
+            "Tekshirilmagan raqam mijozga ketsa, xato sizning nomingizdan ketadi.",
+            "Toʻgʻri: rasmdan koʻchirilgan raqamlarni asl manba bilan tekshiring.",
+            "Claude oʻz xatosini har doim ham koʻrmaydi; “toʻgʻrimi?” tekshiruv emas.",
+            "Qayta yuklash natijani tekshirmaydi."
+          ]
         },
         {
           "kind": "fill",
-          "q": "Muhim hujjatda har bir fikrni tekshirish uchun qaysi so‘zni qo‘shasiz? To‘ldiring: “Har bir band uchun fayldan ___ keltir”.",
+          "q": "Muhim hujjatda har bir fikrni tekshirish uchun qaysi soʻzni qoʻshasiz? Toʻldiring: “Har bir fikr uchun fayldan ___ keltir”.",
           "accept": [
             "iqtibos",
+            "iqtibosni",
             "quote",
-            "sitata",
-            "tsitata"
+            "sitata"
           ],
-          "why": "Har bir band uchun iqtibos so‘rasangiz, har bir da’voni tekshira olasiz. Iqtibos yo‘q joyda ehtiyot bo‘ling.",
-          "hint": "bitta so‘z"
+          "why": "Har bir fikr uchun iqtibos soʻrasangiz, har bir daʼvoni tekshira olasiz. Iqtibos yoʻq joyda ehtiyot boʻling.",
+          "hint": "bitta soʻz"
+        },
+        {
+          "kind": "lab",
+          "q": "Oʻzingiz tez-tez ishlaydigan hujjat uchun aniq topshiriq yozing.",
+          "steps": [
+            "Ishingizdagi bitta hujjatni tanlang (shartnoma, hisobot, taklif).",
+            "Topshiriq yozing: fayl nima, siz kim tomondasiz, sizga undan qaysi 2–3 narsa kerak, natija qanday koʻrinishda boʻlsin.",
+            "Har bir fikr uchun iqtibos yoki band/sahifa raqamini soʻrang va faylda yoʻq narsa uchun nima deyish kerakligini yozing.",
+            "Hujjatni Claudeʼga yuklab sinab koʻring, keyin shu yerga oʻz topshirigʻingizni joylang."
+          ],
+          "expect": [
+            {
+              "label": "fayl nima ekani",
+              "any": [
+                "shartnoma",
+                "hisobot",
+                "taklif",
+                "fayl",
+                "hujjat",
+                "contract",
+                "report",
+                "proposal",
+                "file",
+                "document"
+              ]
+            },
+            {
+              "label": "natija formati",
+              "any": [
+                "jadval",
+                "roʻyxat",
+                "band",
+                "qator",
+                "table",
+                "list",
+                "bullet",
+                "summary",
+                "xulosa"
+              ]
+            }
+          ],
+          "minChars": 180,
+          "why": "Faylni tavsiflagan, aniq savol bergan, iqtibos soʻragan va “faylda yoʻq” holatini oldindan aytgan topshiriq tekshirsa boʻladigan javob beradi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "iqtibos, band yoki sahifa raqamini soʻrash",
+              "re": "iqtibos|sitata|quote|cite|band\\s*raqam|sahifa\\s*raqam|clause\\s*number|page\\s*number",
+              "flags": "iu"
+            },
+            {
+              "label": "faylda yoʻq holat uchun qoida",
+              "re": "yozilmagan|yo[ʻʼ‘’'`]?q\\s*bo[ʻʼ‘’'`]?lsa|topilmasa|topolmasang|uchramasa|not\\s*(?:covered|in\\s*the|found|mentioned)|isn[ʼ’']?t\\s*(?:in|there|covered)|missing|if\\s*(?:it|the\\s*file)\\s*doesn[ʼ’']?t",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 40
         }
       ]
     },
@@ -191,13 +285,13 @@
             },
             {
               "title": "Web",
-              "note": "with search on, current information"
+              "note": "web search: current information"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Add a file with the “+” button or by dragging it into the chat. Claude reads the text in a PDF as well as its tables and charts. When you need exact numbers from a spreadsheet, Claude runs code to calculate them, which is far more reliable than estimating. There are limits on file size and count, so split a very large document into parts."
+          "text": "Add a file with the “+” button or by dragging it into the chat. Claude reads the text of a PDF, and in shorter PDFs it also analyses the charts and graphics. When you need exact numbers from a spreadsheet, Claude runs code to calculate them, which is far more reliable than estimating. There are limits on file size, file count and PDF pages, so split a very large document into parts."
         },
         {
           "type": "heading",
@@ -210,7 +304,7 @@
         {
           "type": "compare",
           "weak": "Review this contract.",
-          "strong": "The attached file is a draft 2027 contract with an advertising agency. I’m on the client side. I need three things: 1) payment terms and penalties, 2) termination conditions, 3) clauses that put us at risk. For every point, give the clause number and an exact quote. If something isn’t in the contract, say “not covered”."
+          "strong": "The attached file is a draft 2027 contract with an advertising agency. I’m on the client side. I need three things: 1) payment terms and penalties, 2) termination conditions, 3) clauses that put us at risk. Give the result as a table “clause number | exact quote | why it matters”. If something isn’t in the contract, say “not covered”."
         },
         {
           "type": "heading",
@@ -230,7 +324,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude’s knowledge stops at a certain date. For prices, exchange rates, laws, news or a competitor’s website, turn on web search from the “+” menu. Open the links in the answer: checking that Claude read the source correctly is your job."
+          "text": "Claude’s knowledge stops at a certain date. For prices, exchange rates, laws, news or a competitor’s website, you need web search. In the new interface there is no switch: Claude searches when it helps. If your chat shows a Web search item in the “+” menu, turn it on. Open the links in the answer: checking that Claude read the source correctly is your job."
         },
         {
           "type": "tip",
@@ -241,31 +335,31 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we'll learn how to give Claude files, images and information from the web. The key skill: seeing where each part of the answer came from.",
+          "say": "In this lesson we'll learn to give Claude files, images and information from the web. The key skill: seeing where each part of the answer came from.",
           "focus": -1
         },
         {
-          "say": "Claude reads four kinds of source: documents, spreadsheets, images and the web. It understands tables and charts inside PDFs too. When you need an exact number from a sheet, it writes code to calculate it, which is far more reliable than guessing.",
+          "say": "Claude reads four kinds of source: documents, spreadsheets, images and the web. For an exact number from a sheet it doesn't guess; it writes code to calculate.",
           "focus": 1
         },
         {
-          "say": "But drop a file in and say “analyse this”, and you get a generic summary. Tell it three things: what the file is, what you need from it, and what the result should look like.",
+          "say": "A question: you upload a contract and only say “analyse this”. What do you think you'll get? Answer in your head, then we'll look at the example.",
           "focus": 4
         },
         {
-          "say": "Look at the contract example. The strong version says which side you're on, exactly which three things to look for, and that the result should be a table. Now Claude works like a paralegal.",
+          "say": "Usually a generic summary. The strong version says which side you're on, asks three precise questions and wants a table. Now you can check every point.",
           "focus": 5
         },
         {
-          "say": "Images are very useful too. Share a screenshot of an error and ask what to do. Share a sales chart and ask where it dipped. Photograph a paper table and turn it into a table ready for Excel.",
+          "say": "Images help too: a screenshot of an error, a sales chart, a photo of a paper table. Then check the numbers against the original.",
           "focus": 7
         },
         {
-          "say": "When you need prices, rates, laws or news, turn on web search. Claude will answer with links. Open them, because checking that it read the source correctly is your job.",
+          "say": "For current prices, rates or laws you need web search. Open the links in the answer.",
           "focus": 9
         },
         {
-          "say": "Last tip. For anything important, write “quote the file for every point”. Where there's no quote, be careful. Now let's go to the practice.",
+          "say": "For anything important, write “quote the file for every point”. Where there's no quote, be careful. On to the practice.",
           "focus": 10
         }
       ],
@@ -274,46 +368,83 @@
           "kind": "choice",
           "q": "You upload a contract and write “Analyse this file”. What will you most likely get?",
           "options": [
-            "A precise list of risks with clause numbers",
             "A generic summary",
+            "A precise list of risks with clause numbers",
             "An error: Claude can’t read contracts",
             "Nothing until you upload it twice"
           ],
-          "answer": 1,
-          "why": "Uploading isn’t enough. Without saying what the file is, what you need and how the answer should look, Claude gives a generic summary."
+          "answer": 0,
+          "why": "Uploading isn’t enough. Without saying what the file is, what you need and how the answer should look, Claude gives a generic summary.",
+          "optionWhy": [
+            "Right: with no precise question, Claude says a little about everything.",
+            "Clause numbers and risks only appear when you ask for them.",
+            "Claude reads contracts well; the problem is the request, not the file.",
+            "Uploading again changes nothing; the request needs to be clearer."
+          ]
         },
         {
           "kind": "choice",
-          "q": "You need exact totals from a 5,000-row spreadsheet. What makes the result reliable?",
+          "q": "You need exact totals per region from a 5,000-row spreadsheet. What makes the result reliable?",
           "options": [
             "Ask Claude to estimate quickly",
-            "Claude runs code to calculate the numbers",
-            "Paste the rows as plain text",
+            "Paste the rows into the chat as plain text",
+            "Ask Claude to calculate with code and show the formula",
             "Ask for a rounded answer"
           ],
-          "answer": 1,
-          "why": "For spreadsheets Claude runs real code to calculate, which is far more reliable than estimating in its head."
+          "answer": 2,
+          "why": "With spreadsheets Claude can run real code to calculate. That is far more reliable than estimating, and the formula lets you check the result.",
+          "optionWhy": [
+            "Estimating over thousands of rows goes wrong; you need exact numbers.",
+            "Rows pasted as plain text don’t make the maths reliable either; code does.",
+            "Right: code does the maths, and the formula lets you check it.",
+            "Rounding loses precision and hides errors."
+          ]
         },
         {
           "kind": "multi",
-          "q": "When should you turn on web search?",
+          "q": "Which questions need web search?",
           "options": [
-            "Today’s exchange rate",
-            "A competitor’s current prices",
             "Rewriting your own paragraph more politely",
-            "A law that changed this year",
-            "Summarising a PDF you uploaded"
+            "Today’s exchange rate",
+            "Summarising a PDF you uploaded",
+            "A competitor’s current prices",
+            "A law that changed this year"
           ],
           "answers": [
-            0,
             1,
-            3
+            3,
+            4
           ],
-          "why": "Claude’s knowledge stops at a date. Anything current (rates, prices, new laws) needs web search. Your own text or an uploaded file doesn’t."
+          "why": "Claude’s knowledge stops at a date. Anything current (rates, prices, new laws) needs web search. Your own text or an uploaded file doesn’t.",
+          "optionWhy": [
+            "The text is already yours; rewriting it needs no internet.",
+            "Rates change daily; this is information from after the cut-off.",
+            "The file is already in the chat; Claude reads it directly.",
+            "A competitor’s prices are current and live on the web.",
+            "A new law may postdate the cut-off; check the official source."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "You photograph a paper price table and ask Claude to turn it into a table for Excel. What do you do next?",
+          "options": [
+            "Send it to the client straight away",
+            "Check several numbers against the paper original",
+            "Ask Claude “is it right?” and trust the answer",
+            "Upload the photo again"
+          ],
+          "answer": 1,
+          "why": "Numbers read from a photo can be wrong (unclear handwriting, shadows). Checking them against the original is your job.",
+          "optionWhy": [
+            "If an unchecked number reaches the client, the mistake goes out in your name.",
+            "Right: check numbers copied from an image against the original.",
+            "Claude doesn’t always see its own errors; “is it right?” is not a check.",
+            "Uploading again doesn’t check the result."
+          ]
         },
         {
           "kind": "fill",
-          "q": "For an important document, what short phrase should you add so every point can be checked? Fill in: “___ the file for every point”.",
+          "q": "For an important document, what word should you add so every point can be checked? Fill in: “___ the file for every point”.",
           "accept": [
             "quote",
             "cite",
@@ -322,6 +453,60 @@
           ],
           "why": "Asking Claude to quote the file for every point lets you check each claim. Be careful wherever a quote is missing.",
           "hint": "one word"
+        },
+        {
+          "kind": "lab",
+          "q": "Write a precise request for a document you often work with.",
+          "steps": [
+            "Pick one document from your work (contract, report, proposal).",
+            "Write a request: what the file is, which side you’re on, the 2–3 things you need from it, and what the result should look like.",
+            "Ask for a quote or clause/page number for every point, and say what Claude should answer when the file doesn’t cover something.",
+            "Try it in Claude with the document, then paste your own request here."
+          ],
+          "expect": [
+            {
+              "label": "what the file is",
+              "any": [
+                "contract",
+                "report",
+                "proposal",
+                "file",
+                "document",
+                "shartnoma",
+                "hisobot",
+                "fayl",
+                "hujjat"
+              ]
+            },
+            {
+              "label": "the output format",
+              "any": [
+                "table",
+                "list",
+                "bullet",
+                "summary",
+                "jadval",
+                "ro‘yxat",
+                "xulosa"
+              ]
+            }
+          ],
+          "minChars": 180,
+          "why": "A request that describes the file, asks precise questions, wants quotes and says up front what to do when the file is silent gets an answer you can check.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "asks for quotes, clause or page numbers",
+              "re": "iqtibos|sitata|quote|cite|band\\s*raqam|sahifa\\s*raqam|clause\\s*number|page\\s*number",
+              "flags": "iu"
+            },
+            {
+              "label": "a rule for when the file doesn’t cover it",
+              "re": "yozilmagan|yo[ʻʼ‘’'`]?q\\s*bo[ʻʼ‘’'`]?lsa|topilmasa|topolmasang|uchramasa|not\\s*(?:covered|in\\s*the|found|mentioned)|isn[ʼ’']?t\\s*(?:in|there|covered)|missing|if\\s*(?:it|the\\s*file)\\s*doesn[ʼ’']?t",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 40
         }
       ]
     }

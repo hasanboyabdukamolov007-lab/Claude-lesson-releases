@@ -2,7 +2,7 @@
   "id": "iterate",
   "level": 2,
   "order": 5,
-  "minutes": 6,
+  "minutes": 10,
   "rubric": "Did the learner improve a result through precise feedback rather than starting over or saying 'make it better'? Look for: naming exactly what is wrong, saying what to keep, a concrete target (length, tone, structure, audience), asking for 2–3 variants when the direction is unclear, and folding the final lesson back into a reusable prompt. Penalise vague feedback like 'better' or 'more professional'.",
   "locales": {
     "uz": {
@@ -82,32 +82,32 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars professionallar sirini ochadi. Ular birinchi javobdan to‘xtamaydi. Aniq izohlar bilan natijani kerakli darajaga yetkazishadi va yaxshi topshiriqni saqlab qo‘yishadi.",
+          "say": "Bu dars professionallarning odatini oʻrgatadi: birinchi javobni aniq izohlar bilan kerakli holga keltirish va ishlagan topshiriqni saqlash.",
           "focus": -1
         },
         {
-          "say": "Jarayon to‘rt qadam: qoralama, aniq izoh, variantlar va saqlash. Birinchi javobni tayyor mahsulot emas, qoralama deb qabul qiling.",
+          "say": "Jarayon toʻrt qadam: qoralama, aniq izoh, variantlar va saqlash. Birinchi javob — qoralama, tayyor mahsulot emas.",
           "focus": 1
         },
         {
-          "say": "Farqni ko‘ring. “Yaxshiroq qil” Claude’ga hech narsa demaydi. Kuchli izohda nima yoqqani, nimani o‘zgartirish kerakligi va o‘rniga qanday aniq raqam yozish kerakligi aytilgan. Bunday izohdan keyin natija darhol yaxshilanadi.",
+          "say": "Chapdagi “Yaxshiroq qil” izohini oʻqing. Oʻzingizdan soʻrang: Claude aynan nimani oʻzgartirishi kerak? Javob topa olmasangiz, Claude ham topa olmaydi.",
           "focus": 4
         },
         {
-          "say": "Yaxshi izohning to‘rt sirri. Nima yoqqanini ayting, Claude uni saqlaydi. Muammoni aniq nomlang. O‘lchab bo‘ladigan maqsad bering, masalan 150 so‘zdan oshmasin. Yo‘nalish noaniq bo‘lsa, ikki-uch variant so‘rang.",
+          "say": "Oʻngdagi izoh nima yoqqanini, ikkita aniq oʻzgarishni va oʻrniga qoʻyiladigan raqamlarni aytadi. Natija darhol yaxshilanadi.",
+          "focus": 4
+        },
+        {
+          "say": "Yaxshi izoh: nima yoqqanini ayting, muammoni nomlang, oʻlchab boʻladigan maqsad bering, yoʻnalish noaniq boʻlsa 2–3 variant soʻrang.",
           "focus": 5
         },
         {
-          "say": "Izohlar ko‘payib ketsa, Claude eski va yangi talablarni aralashtira boshlaydi. Unda xabaringizni tahrirlang yoki yangi chat oching va barcha talablarni bitta toza topshiriqqa jamlang.",
+          "say": "Izohlar koʻpayib chalkashsa, xabaringizni tahrirlang yoki hamma talabni bitta toza topshiriqqa yozib, yangi chat oching.",
           "focus": 7
         },
         {
-          "say": "Eng foydali odat oxirida. Claude’dan so‘rang: “shu natijani birinchi urinishda olish uchun topshiriqni qayta yoz”. O‘sha topshiriqni saqlang. Keyingi safar vaqt tejaysiz.",
+          "say": "Oxirida “shu natijani birinchi urinishda olish uchun topshirigʻimni qayta yoz” deng va natijani saqlang. Endi mashqqa oʻting.",
           "focus": 9
-        },
-        {
-          "say": "Va bonus: topshiriq oxiriga “boshlashdan oldin menga uchta savol ber” deb qo‘shing. Claude o‘zi nimani bilmasligini aytadi. Endi mashqda aniq izoh yozib ko‘ring.",
-          "focus": 10
         }
       ],
       "checks": [
@@ -116,52 +116,139 @@
           "q": "Yaxshilash jarayonini tartib bilan joylashtiring.",
           "items": [
             "Qoralama: birinchi javob",
-            "Aniq izoh: nima noto‘g‘ri, nima qoladi",
-            "Variantlar: 2–3 yo‘nalish",
-            "Yaxshi promptni qayta ishlatish uchun saqlash"
+            "Aniq izoh: nima notoʻgʻri, nima qoladi",
+            "Variantlar: 2–3 yoʻnalish",
+            "Ishlagan topshiriqni qayta ishlatish uchun saqlash"
           ],
-          "why": "Birinchi javobni qoralama deb biling, aniq izoh bering, yo‘nalish noaniq bo‘lsa variant so‘rang, keyin ishlagan promptni saqlang."
+          "why": "Birinchi javobni qoralama deb biling, aniq izoh bering, yoʻnalish noaniq boʻlsa variant soʻrang, keyin ishlagan topshiriqni saqlang."
         },
         {
           "kind": "multi",
-          "q": "Yaxshi izohda nimalar bo‘ladi?",
+          "q": "Yaxshi izohda nimalar boʻladi?",
           "options": [
-            "Nima yoqqanini aytish, Claude uni saqlab qoladi",
-            "Aniq muammo: uzunlik, ohang, tuzilma",
-            "O‘lchanadigan maqsad: “150 so‘zdan oshmasin”",
+            "Oʻlchanadigan maqsad: “150 soʻzdan oshmasin”",
             "“Yaxshiroq qil”",
-            "Faqat “professionalroq bo‘lsin”"
+            "Faqat “professionalroq boʻlsin”",
+            "Nima yoqqanini aytish, Claude uni saqlab qoladi",
+            "Aniq muammo: uzunlik, ohang yoki tuzilma"
           ],
           "answers": [
             0,
-            1,
-            2
+            3,
+            4
           ],
-          "why": "Yaxshi izoh ishlagan narsani saqlaydi, muammoni aniq aytadi va o‘lchanadigan maqsad qo‘yadi. Mavhum so‘zlar Claude’ga hech narsa bermaydi."
+          "why": "Yaxshi izoh ishlagan narsani saqlaydi, muammoni aniq aytadi va oʻlchanadigan maqsad qoʻyadi. Mavhum soʻzlar Claudeʼga hech narsa bermaydi.",
+          "optionWhy": [
+            "Raqamli maqsad natija qachon tayyor boʻlganini aniq koʻrsatadi.",
+            "“Yaxshiroq” nimani oʻzgartirishni aytmaydi.",
+            "“Professionalroq” har kim uchun har xil; aniq belgisini ayting.",
+            "Nima yoqqanini aytmasangiz, Claude yaxshi qismni ham oʻzgartirib yuborishi mumkin.",
+            "Muammoni nomlash Claudeʼga qayerni tuzatishni koʻrsatadi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Izohlar ko‘payib ketdi va Claude eski va yangi talablarni aralashtiryapti. Nima qilasiz?",
+          "q": "Izohlar koʻpayib ketdi va Claude eski va yangi talablarni aralashtiryapti. Nima qilasiz?",
           "options": [
-            "Yana izoh qo‘shaverasiz",
-            "Oldingi xabarni tahrirlaysiz yoki hamma talabni bitta toza topshiriqqa yozib yangi chat ochasiz",
-            "Kichikroq modelga o‘tasiz",
-            "Butun chatni o‘sha chatga qayta joylaysiz"
+            "Yana izoh qoʻshaverasiz",
+            "Kichikroq modelga oʻtasiz",
+            "Butun chatni oʻsha chatga qayta joylaysiz",
+            "Oldingi xabarni tahrirlaysiz yoki hamma talabni bitta toza topshiriqqa yozib, yangi chat ochasiz"
           ],
-          "answer": 1,
-          "why": "Xabarni tahrirlash yangi tarmoq ochadi; barcha talab bitta toza xabarda berilgan yangi chat eski va yangi qoidalar to‘qnashuvini to‘xtatadi."
+          "answer": 3,
+          "why": "Xabarni tahrirlash suhbatning yangi tarmogʻini ochadi; barcha talab bitta toza xabarda berilgan yangi chat esa eski va yangi qoidalar toʻqnashuvini toʻxtatadi.",
+          "optionWhy": [
+            "Har yangi izoh chalkashlikni oshiradi: eski talablar baribir suhbatda qoladi.",
+            "Model almashtirish chalkash suhbatni tozalamaydi.",
+            "Chatni takror joylash uni yanada uzun va chalkash qiladi.",
+            "Toʻgʻri: toza boshlanish eski va yangi talablarni ajratadi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Oxirida keyingi safar shu natijani birdaniga olish uchun Claude’dan nima so‘raysiz?",
+          "q": "Oxirida keyingi safar shu natijani birdaniga olish uchun Claudeʼdan nima soʻraysiz?",
           "options": [
-            "“Rahmat, bo‘ldi”",
-            "“Mening dastlabki topshiriqimni shunday qayta yozki, u birinchi urinishdayoq shu natijani bersin”",
+            "“Rahmat, boʻldi”",
+            "“Dastlabki topshirigʻimni qayta yoz: u birinchi urinishdayoq shu natijani bersin”",
             "“Bu chatni abadiy esla”",
             "“Nima haqida gaplashganimizni qisqacha ayt”"
           ],
           "answer": 1,
-          "why": "Dastlabki topshiriqni ishlagan variantga aylantirib berishni so‘rasangiz, qayta ishlatiladigan prompt olasiz."
+          "why": "Dastlabki topshiriqni ishlagan variantga aylantirib berishni soʻrasangiz, keyingi safar qayta ishlatsa boʻladigan topshiriq olasiz.",
+          "optionWhy": [
+            "Rahmat yaxshi, lekin keyingi safar yana noldan boshlaysiz.",
+            "Toʻgʻri: barcha izohlar bitta qayta ishlatiladigan topshiriqqa jamlanadi.",
+            "Xotira umumiy afzalliklarni saqlaydi, lekin aniq topshiriqni oʻzingiz saqlaganingiz ishonchliroq.",
+            "Qisqacha mazmun suhbatni eslatadi, lekin tayyor topshiriq bermaydi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Yangi aksiya posti rasmiy ohangda boʻlishi kerakmi yoki hazilomuz — oʻzingiz ham bilmaysiz. Eng yaxshi qadam qaysi?",
+          "options": [
+            "Har xil ohangda 2–3 variant soʻrab, yaxshisini tanlash",
+            "Claudeʼdan “eng yaxshisini oʻzing tanla” deb bitta post soʻrash",
+            "Ohang haqida hech narsa demaslik",
+            "10 marta qayta yozdirib, oxirgisini olish"
+          ],
+          "answer": 0,
+          "why": "Yoʻnalish noaniq boʻlsa, bir nechta variant solishtirishga imkon beradi. Tanlaganingizdan keyin uni aniq izohlar bilan yaxshilaysiz.",
+          "optionWhy": [
+            "Toʻgʻri: variantlar yoʻnalishni tanlashni osonlashtiradi.",
+            "Claude sizning auditoriyangizni bilmaydi; tanlov sizniki.",
+            "Ohangni aytmasangiz, Claude taxmin qiladi.",
+            "Izohsiz qayta yozdirish tasodifiy natija beradi, oxirgisi eng yaxshisi boʻlmasligi mumkin."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Claude javobiga aniq izoh yozing.",
+          "steps": [
+            "Claudeʼdan ishingizga oid qisqa matn soʻrang (post, xat yoki eʼlon).",
+            "Javobga izoh yozing: nimani saqlash kerak, nimalarni oʻzgartirish kerak (raqamlangan roʻyxat) va oʻlchab boʻladigan maqsad (masalan, “120 soʻzdan oshmasin”).",
+            "Izohni yuborib, natija yaxshilanganini tekshiring.",
+            "Shu yerga oʻz izohingizni joylang."
+          ],
+          "expect": [
+            {
+              "label": "oʻzgartirish soʻrovi",
+              "any": [
+                "oʻzgartir",
+                "qisqart",
+                "almashtir",
+                "olib tashla",
+                "qoʻsh",
+                "change",
+                "cut",
+                "replace",
+                "remove",
+                "add",
+                "shorten"
+              ]
+            }
+          ],
+          "minChars": 150,
+          "why": "Nimani saqlashni aytgan, oʻzgarishlarni sanab bergan va raqamli maqsad qoʻygan izoh natijani bir urinishda yaxshilaydi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "nimani saqlash kerakligi",
+              "re": "saqla|qolsin|qoldir|yoqdi|o[ʻʼ‘’'`]?zgartirma|keep|leave|liked|good\\s*as\\s*is|don[ʼ’']?t\\s*change",
+              "flags": "iu"
+            },
+            {
+              "label": "kamida 2 ta raqamlangan oʻzgarish",
+              "re": "(?:^|\\n|\\s)\\d+[.)]\\s*\\S",
+              "flags": "iu",
+              "min": 2
+            },
+            {
+              "label": "oʻlchab boʻladigan maqsad (raqam bilan)",
+              "re": "\\d+\\s*(?:ta\\s*)?(?:so[ʻʼ‘’'`]?z|gap|jumla|band|qator|xatboshi|abzats|belgi|soat|kun|words?|sentences?|points?|lines?|bullets?|paragraphs?|characters?|hours?|days?|%)",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 30
         }
       ]
     },
@@ -242,32 +329,32 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "This lesson shares a professional's secret. They don't stop at the first answer. They refine it with precise feedback and save the brief that worked.",
+          "say": "This lesson teaches a professional habit: bringing the first answer into shape with precise feedback, and saving the brief that worked.",
           "focus": -1
         },
         {
-          "say": "The loop has four steps: draft, precise feedback, variations, save. Treat the first answer as a draft, not a finished product.",
+          "say": "The loop has four steps: draft, precise feedback, variants, save. The first answer is a draft, not a finished product.",
           "focus": 1
         },
         {
-          "say": "See the difference. “Make it better” tells Claude nothing. The strong feedback says what worked, what to change, and which exact numbers to put in. After feedback like that the result improves straight away.",
+          "say": "Read the feedback on the left: “Make it better”. Ask yourself: what exactly should Claude change? If you can't answer, neither can Claude.",
           "focus": 4
         },
         {
-          "say": "Four secrets of good feedback. Say what you liked, so Claude keeps it. Name the problem precisely. Give a measurable target, like under 150 words. If the direction is unclear, ask for two or three versions.",
+          "say": "The feedback on the right says what worked, names two precise changes and gives the figures to put in. The result improves at once.",
+          "focus": 4
+        },
+        {
+          "say": "Good feedback: say what you liked, name the problem, set a measurable target, and ask for 2–3 variants when the direction is unclear.",
           "focus": 5
         },
         {
-          "say": "When feedback piles up, Claude starts mixing old and new requirements. Edit your message instead, or open a new chat and put everything into one clean brief.",
+          "say": "When notes pile up and things get tangled, edit your message, or put every requirement into one clean brief in a new chat.",
           "focus": 7
         },
         {
-          "say": "The most useful habit comes at the end. Ask Claude: “rewrite my original brief so I'd get this result on the first try”. Save that brief. Next time you save time.",
+          "say": "At the end, say “rewrite my original request so it would get this result on the first try”, and save it. Now go to the practice.",
           "focus": 9
-        },
-        {
-          "say": "And a bonus: end your brief with “ask me three questions before you start”. Claude will tell you what it doesn't know. Now write some precise feedback in the practice.",
-          "focus": 10
         }
       ],
       "checks": [
@@ -278,42 +365,55 @@
             "Draft: the first answer",
             "Precise feedback: what’s wrong, what stays",
             "Variants: 2–3 directions",
-            "Save the good prompt for reuse"
+            "Save the brief that worked for reuse"
           ],
-          "why": "Treat the first answer as a draft, give precise notes, explore variants when the direction is unclear, then save the prompt that worked."
+          "why": "Treat the first answer as a draft, give precise notes, explore variants when the direction is unclear, then save the brief that worked."
         },
         {
           "kind": "multi",
           "q": "Which belong in good feedback?",
           "options": [
-            "Say what you liked so Claude keeps it",
-            "Name the exact problem: length, tone, structure",
-            "Give a measurable target like “no more than 150 words”",
+            "A measurable target like “no more than 150 words”",
             "“Make it better”",
-            "“More professional”, with nothing else"
+            "Only “more professional”",
+            "Say what you liked so Claude keeps it",
+            "Name the exact problem: length, tone or structure"
           ],
           "answers": [
             0,
-            1,
-            2
+            3,
+            4
           ],
-          "why": "Good feedback keeps what works, names the problem exactly and sets a measurable target. Vague words give Claude nothing to change."
+          "why": "Good feedback keeps what works, names the problem exactly and sets a measurable target. Vague words give Claude nothing to change.",
+          "optionWhy": [
+            "A number shows exactly when the result is done.",
+            "“Better” doesn’t say what to change.",
+            "“Professional” means different things to different people; name the trait.",
+            "If you don’t say what you liked, Claude may change the good part too.",
+            "Naming the problem shows Claude where to fix."
+          ]
         },
         {
           "kind": "choice",
           "q": "Your notes have piled up and Claude mixes old and new requirements. What do you do?",
           "options": [
             "Keep adding more notes",
-            "Edit an earlier message or start a new chat with one clean request",
             "Switch to a smaller model",
-            "Copy the whole chat into the same chat again"
+            "Paste the whole chat into the same chat again",
+            "Edit an earlier message, or start a new chat with every requirement in one clean request"
           ],
-          "answer": 1,
-          "why": "Editing a message opens a new branch; a new chat with all requirements in one clean request stops old and new rules from colliding."
+          "answer": 3,
+          "why": "Editing a message opens a new branch; a new chat with all requirements in one clean request stops old and new rules colliding.",
+          "optionWhy": [
+            "Each new note adds to the tangle: the old requirements are still in the chat.",
+            "Changing the model doesn’t clean up a tangled chat.",
+            "Pasting the chat again makes it even longer and more tangled.",
+            "Right: a clean start separates old and new requirements."
+          ]
         },
         {
           "kind": "choice",
-          "q": "At the end, what should you ask Claude so you can get this result first time next time?",
+          "q": "At the end, what should you ask Claude so you get this result first time next time?",
           "options": [
             "“Thank you, that’s all”",
             "“Rewrite my original request so it would get this result on the first try”",
@@ -321,7 +421,79 @@
             "“Summarise what we talked about”"
           ],
           "answer": 1,
-          "why": "Asking Claude to rewrite your original request into the one that would have worked gives you a reusable prompt."
+          "why": "Asking Claude to rewrite your original request into the one that would have worked gives you a reusable brief.",
+          "optionWhy": [
+            "Thanks are nice, but next time you start from zero.",
+            "Right: all your feedback is folded into one reusable request.",
+            "Memory keeps general preferences, but saving the exact brief yourself is more reliable.",
+            "A summary recalls the chat but doesn’t give you a ready brief."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "You don’t know yourself whether a new promotion post should be formal or playful. What is the best step?",
+          "options": [
+            "Ask for 2–3 variants in different tones and pick the best",
+            "Ask Claude for one post and say “pick the best yourself”",
+            "Say nothing about tone",
+            "Have it rewritten 10 times and take the last one"
+          ],
+          "answer": 0,
+          "why": "When the direction is unclear, several variants let you compare. Once you choose, refine it with precise feedback.",
+          "optionWhy": [
+            "Right: variants make choosing a direction easy.",
+            "Claude doesn’t know your audience; the choice is yours.",
+            "If you don’t name the tone, Claude guesses.",
+            "Rewrites without feedback are random; the last one isn’t necessarily the best."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Write precise feedback on one of Claude’s answers.",
+          "steps": [
+            "Ask Claude for a short text from your work (a post, an email or an ad).",
+            "Write feedback on the answer: what to keep, what to change (as a numbered list) and a measurable target (for example “no more than 120 words”).",
+            "Send the feedback and check that the result improved.",
+            "Paste your own feedback here."
+          ],
+          "expect": [
+            {
+              "label": "a change request",
+              "any": [
+                "change",
+                "cut",
+                "replace",
+                "remove",
+                "add",
+                "shorten",
+                "o‘zgartir",
+                "qisqart",
+                "olib tashla"
+              ]
+            }
+          ],
+          "minChars": 150,
+          "why": "Feedback that says what to keep, lists the changes and sets a numeric target improves the result in one round.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "what to keep",
+              "re": "saqla|qolsin|qoldir|yoqdi|o[ʻʼ‘’'`]?zgartirma|keep|leave|liked|good\\s*as\\s*is|don[ʼ’']?t\\s*change",
+              "flags": "iu"
+            },
+            {
+              "label": "at least 2 numbered changes",
+              "re": "(?:^|\\n|\\s)\\d+[.)]\\s*\\S",
+              "flags": "iu",
+              "min": 2
+            },
+            {
+              "label": "a measurable target (with a number)",
+              "re": "\\d+\\s*(?:ta\\s*)?(?:so[ʻʼ‘’'`]?z|gap|jumla|band|qator|xatboshi|abzats|belgi|soat|kun|words?|sentences?|points?|lines?|bullets?|paragraphs?|characters?|hours?|days?|%)",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 30
         }
       ]
     }

@@ -2,12 +2,12 @@
   "id": "memory",
   "level": 3,
   "order": 7,
-  "minutes": 5,
-  "rubric": "Did the learner decide sensibly what Claude should and should not remember? Look for: concrete, durable facts and preferences worth remembering, items deliberately kept out (sensitive or temporary), awareness that Project memory is separate, and knowing how to view, edit or turn memory off or use an incognito chat. Penalise 'remember everything' or vague preferences.",
+  "minutes": 9,
+  "rubric": "Did the learner decide sensibly what Claude should and should not remember? Look for: concrete, durable facts and preferences worth remembering, items deliberately kept out (sensitive or temporary) with a reason, awareness that each Project has its own memory but also uses account memory unless 'Use account memory' is off, and knowing how to view, edit, pause or turn memory off for a chat or use an incognito chat. Penalise 'remember everything' or vague preferences.",
   "locales": {
     "uz": {
       "title": "Xotira: Claude sizni qanday eslab qoladi",
-      "goal": "Claude’ning xotirasi qanday ishlashini, uni qanday boshqarishni va nimani eslab qolishga arziydi ekanini bilib olasiz.",
+      "goal": "Claudeʼning xotirasi qanday ishlashini, uni qanday boshqarishni va nimani eslab qolishga arzishini bilib olasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Xotira yoqilgan bo‘lsa, Claude suhbat davomida muhim mavzularni saqlab boradi: rolingiz, loyihalaringiz, ishingizdagi odamlar, uslub va texnik afzalliklaringiz. “Buni eslab qol” deb to‘g‘ridan-to‘g‘ri so‘rashingiz ham mumkin. Har bir Project’ning xotirasi alohida: boshqa Project’dagi narsa aralashmaydi."
+          "text": "Xotira yoqilgan boʻlsa, Claude suhbat davomida muhim mavzularni saqlab boradi: rolingiz, loyihalaringiz, ishingizdagi odamlar, uslub va texnik afzalliklaringiz. “Buni eslab qol” deb toʻgʻridan-toʻgʻri soʻrashingiz ham mumkin. Har bir Projectʼning xotirasi alohida va boshqa Projectʼlarga oʻtmaydi. Lekin Project ichida umumiy (akkaunt) xotirangiz ham ishlatiladi — buni Project sahifasidagi “Use account memory” sozlamasi bilan oʻchirasiz."
         },
         {
           "type": "heading",
@@ -52,8 +52,8 @@
           "type": "list",
           "items": [
             "Eslab qolsin: ishlash uslubingiz, doimiy loyihalar, formatga oid afzalliklar, atamalar.",
-            "Eslab qolmasin: vaqtinchalik ma’lumotlar, bir martalik raqamlar, boshqalarning shaxsiy ma’lumotlari.",
-            "Sog‘liq, din, siyosat kabi nozik mavzular standart holatda saqlanmaydi. Pasport, hisob raqami kabi ma’lumotlar hech qachon saqlanmaydi."
+            "Eslab qolmasin: vaqtinchalik maʼlumotlar, bir martalik raqamlar, boshqalarning shaxsiy maʼlumotlari.",
+            "Sogʻliq, din, siyosat kabi nozik mavzular standart holatda saqlanmaydi (buni faqat siz alohida sozlama bilan yoqasiz). Davlat ID raqamlari, moliyaviy hisob raqamlari, sudlanganlik va migratsiya holati hech qachon saqlanmaydi."
           ]
         },
         {
@@ -63,11 +63,11 @@
         {
           "type": "list",
           "items": [
-            "Ko‘rish va tahrirlash: Settings → Your Claude → “Your memory” yonidagi Manage.",
-            "Pauza: Claude xotiradan foydalanmaydi, lekin mavjudlari saqlanadi.",
-            "Bitta chatda o‘chirish: yangi chatda “+” orqali Memory’ni o‘chiring.",
-            "Inkognito chat: arvoh belgisi. Tarixga ham, xotiraga ham tushmaydi.",
-            "Chatda: “buni unut” yoki “buni o‘zgartir” deb ayting."
+            "Koʻrish va tahrirlash: Settings → Your Claude → “Claudeʼs memory” yonidagi Open (eski koʻrinishda: Settings → Memory).",
+            "Pauza: Claude xotiradan foydalanmaydi va yangisini yozmaydi, lekin mavjudlari saqlanadi. Reset esa hammasini butunlay oʻchiradi.",
+            "Bitta chatda oʻchirish: yangi chatda birinchi xabardan oldin “+” orqali Memoryʼni oʻchiring.",
+            "Inkognito chat: oʻng yuqoridagi arvoh belgisi. Tarixga ham, xotiraga ham tushmaydi.",
+            "Chatda: “buni unut” yoki “buni oʻzgartir” deb ayting."
           ]
         },
         {
@@ -79,27 +79,31 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda Claude sizni qanday eslab qolishini ko‘ramiz. Xotira qanday ishlaydi, uni qanday boshqarasiz va nimani eslab qolishga arziydi.",
+          "say": "Bu darsda Claude sizni qanday eslab qolishini, buni qanday boshqarishni va nimani eslab qolishga arzishini koʻramiz.",
           "focus": -1
         },
         {
-          "say": "Xotira yoqilgan bo‘lsa, Claude suhbatlardan muhim narsalarni saqlab boradi: rolingiz, loyihalaringiz, uslubingiz. “Buni eslab qol” deb to‘g‘ridan-to‘g‘ri so‘rashingiz ham mumkin. Keyingi chatda bularni qayta aytishingiz shart emas.",
+          "say": "Xotira yoqilgan boʻlsa, Claude rolingiz, loyihalaringiz va uslubingizni saqlab boradi. Har Projectʼning xotirasi alohida, lekin unda akkaunt xotirangiz ham ishlaydi.",
           "focus": 2
         },
         {
-          "say": "Farqqa qarang. “Hamma narsani eslab qol” foydasiz. Kuchli variantda aniq qoidalar bor: qaysi tilda, qancha hajmda, mijozga qanday murojaat, narx qanday ko‘rinishda. Mana shular har kuni vaqt tejaydi.",
+          "say": "Bir sinov: “Hamma narsani eslab qol” — yaxshi qoidami? Oʻylab koʻring, keyin oʻngdagi variantga qarang.",
           "focus": 4
         },
         {
-          "say": "Nimani eslab qolsin? Ishlash uslubingiz, doimiy loyihalar, format afzalliklari. Nimani eslab qolmasin? Bir martalik raqamlar va boshqalarning shaxsiy ma’lumotlari. Nozik mavzularni esa xotiraga qo‘ymagan ma’qul.",
+          "say": "Yoʻq: aniq qoidalar ishlaydi — qaysi tilda, qancha hajmda, mijozga qanday murojaat va narx qanday koʻrinishda.",
+          "focus": 4
+        },
+        {
+          "say": "Vaqtinchalik raqamlar va boshqalarning shaxsiy maʼlumotlari xotiraga kerak emas. Hisob va ID raqamlari umuman saqlanmaydi.",
           "focus": 5
         },
         {
-          "say": "Boshqaruv sizning qo‘lingizda. Sozlamalarda xotirani ko‘rib, tahrirlay olasiz. Pauza qilishingiz mumkin. Bitta chatda o‘chirib qo‘yish yoki inkognito chat ochish ham bor. Tugmalar joylashuvi o‘zgarishi mumkin, shuning uchun sozlamalardan “memory” so‘zini izlang.",
+          "say": "Nazorat sizda: sozlamalarda koʻrish va tahrirlash, pauza, bitta chatda oʻchirish va inkognito chat. Menyu nomlari oʻzgarsa, sozlamalardan “memory” soʻzini izlang.",
           "focus": 7
         },
         {
-          "say": "Kichik odat: oyda bir marta xotirangizni ochib, eskirganini o‘chiring. Javoblar aniqroq bo‘ladi. Endi mashqda Claude eslab qolishi kerak bo‘lgan qoidalaringizni yozing.",
+          "say": "Oyda bir marta xotirani ochib, eskirganini oʻchiring. Endi mashqqa oʻting.",
           "focus": 8
         }
       ],
@@ -108,54 +112,142 @@
           "kind": "multi",
           "q": "Claude nimalarni eslab qolgani foydali?",
           "options": [
+            "Bugungi bir martalik raqamni",
+            "Hamkasbingizning shaxsiy sogʻliq maʼlumotlarini",
             "Takliflarni qanday formatda yozishingizni",
             "Davom etayotgan loyihalaringizni",
-            "Kompaniyangiz atamalarini",
-            "Bugungi bir martalik raqamni",
-            "Hamkasbingizning shaxsiy sog‘liq ma’lumotlarini"
+            "Kompaniyangiz atamalarini"
           ],
           "answers": [
-            0,
-            1,
-            2
+            2,
+            3,
+            4
           ],
-          "why": "Qanday ishlashingiz, davom etayotgan loyihalar va atamalaringizni eslab qolsin. Bir martalik tafsilotlar va boshqalarning shaxsiy ma’lumoti xotiraga kerak emas."
+          "why": "Qanday ishlashingiz, davom etayotgan loyihalar va atamalaringizni eslab qolsin. Bir martalik tafsilotlar va boshqalarning shaxsiy maʼlumoti xotiraga kerak emas.",
+          "optionWhy": [
+            "Bir martalik raqam ertaga eskiradi va keyingi javoblarni chalgʻitadi.",
+            "Boshqa odamning shaxsiy maʼlumoti sizniki emas; uni xotiraga qoʻymang.",
+            "Format afzalligi har kuni qayta ishlatiladi va vaqt tejaydi.",
+            "Doimiy loyihalarni bilsa, Claude ularni har safar soʻramaydi.",
+            "Atamalaringizni bilsa, Claude sizning tilingizda yozadi."
+          ]
         },
         {
           "kind": "choice",
           "q": "Tarixga ham, xotiraga ham saqlanmaydigan chat kerak. Nimadan foydalanasiz?",
           "options": [
-            "Project",
             "Inkognito chat",
+            "Project",
             "Uzunroq topshiriq",
             "Eng tez model"
           ],
-          "answer": 1,
-          "why": "Inkognito chat (arvoh belgisi) tarixga ham, xotiraga ham saqlanmaydi."
+          "answer": 0,
+          "why": "Inkognito chat (arvoh belgisi) tarixga ham, xotiraga ham saqlanmaydi.",
+          "optionWhy": [
+            "Toʻgʻri: inkognito chat hech qayerga saqlanmaydi.",
+            "Project ichidagi chatlar tarixda qoladi va oʻz xotirasiga ega.",
+            "Topshiriq uzunligi saqlanish-saqlanmasligiga taʼsir qilmaydi.",
+            "Model tanlash xotira va tarixga taʼsir qilmaydi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Bitta Project xotirasi boshqasiga o‘tadimi?",
+          "q": "Mijoz A uchun Project ichida ishlayapsiz. Claude Projectʼdan tashqaridagi suhbatlaringizdan bilgan afzalliklarni ham ishlatyapti, siz esa faqat shu Project maʼlumotiga tayanishini xohlaysiz. Nima qilasiz?",
           "options": [
-            "Ha, barcha xotira umumiy",
-            "Yo‘q, har bir Project’ning o‘z xotirasi bor",
-            "Faqat dam olish kunlari",
-            "Faqat chat nomlari bir xil bo‘lsa"
+            "Projectʼni oʻchirib, qaytadan ochaman",
+            "Hamma ishni inkognito chatda qilaman",
+            "Project sahifasidagi Memory boʻlimida “Use account memory”ni oʻchiraman",
+            "Butun xotirani Reset qilaman"
           ],
-          "answer": 1,
-          "why": "Har bir Project o‘z xotirasini saqlaydi, shuning uchun Project’lar orasida hech narsa aralashmaydi."
+          "answer": 2,
+          "why": "Project ichida akkaunt xotirasi ham ishlaydi. “Use account memory”ni oʻchirsangiz, Project faqat oʻz xotirasiga tayanadi.",
+          "optionWhy": [
+            "Yangi Project ham standart holatda akkaunt xotirasidan foydalanadi.",
+            "Inkognitoda Project fayllari va koʻrsatmalari boʻlmaydi.",
+            "Toʻgʻri: bu sozlama aynan shu Projectʼni umumiy xotiradan ajratadi.",
+            "Reset hamma xotirani butunlay oʻchiradi va qaytarib boʻlmaydi; bu ortiqcha."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Claude xotirasidagi ma’lumot eskirgan. Eng tez yechim qaysi?",
+          "q": "Claude xotirasidagi maʼlumot eskirgan. Eng tez yechim qaysi?",
           "options": [
-            "E’tibor bermaslik",
-            "Claude’ga “buni unut” yoki “buni o‘zgartir” deyish yoki sozlamalardan tahrirlash",
-            "Akkauntni o‘chirish",
+            "Eʼtibor bermaslik",
+            "Claudeʼga “buni unut” yoki “buni oʻzgartir” deyish yoki sozlamalardan tahrirlash",
+            "Akkauntni oʻchirish",
             "Boshqa tilda yozishni boshlash"
           ],
           "answer": 1,
-          "why": "Xotira sizning nazoratingizda: chatda “buni unut” yoki “buni o‘zgartir” deng yoki Sozlamalarda ko‘rib tahrirlang."
+          "why": "Xotira sizning nazoratingizda: chatda “buni unut” yoki “buni oʻzgartir” deng yoki sozlamalarda koʻrib tahrirlang.",
+          "optionWhy": [
+            "Eskirgan maʼlumot keyingi javoblarda ham ishlatilaveradi.",
+            "Toʻgʻri: bitta mavzuni tuzatish yetarli.",
+            "Akkauntni oʻchirish bitta xato uchun haddan tashqari chora.",
+            "Til oʻzgarishi xotiradagi maʼlumotni oʻchirmaydi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Oddiy chatda bank hisob raqamingizni yozib yubordingiz. Qaysi gap toʻgʻri?",
+          "options": [
+            "Claude uni xotiraga yozadi va keyingi chatlarda eslatadi",
+            "Chat avtomatik inkognitoga aylanadi",
+            "Hisob raqam Project fayliga qoʻshiladi",
+            "Moliyaviy hisob raqamlari xotiraga saqlanmaydi, lekin chatning oʻzi tarixda qoladi"
+          ],
+          "answer": 3,
+          "why": "Hisob raqamlari xotiraga hech qachon yozilmaydi. Lekin oddiy chat tarixda turadi, shuning uchun maxfiy raqamlarni chatga yozmagan maʼqul yoki chatni oʻchiring.",
+          "optionWhy": [
+            "Moliyaviy hisob raqamlari xotiraga hech qachon saqlanmaydi.",
+            "Chat inkognitoga oʻzi aylanmaydi; inkognitoni oldindan ochasiz.",
+            "Chatdagi gap oʻz-oʻzidan Project fayliga aylanmaydi.",
+            "Toʻgʻri: xotiraga tushmaydi, lekin chat tarixda qoladi."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Claude eslab qolishi kerak boʻlgan qoidalaringizni yozing va sinang.",
+          "steps": [
+            "Har kuni foydali boʻladigan 3–5 ta aniq qoida yozing: til, uzunlik, murojaat shakli, raqam va narx koʻrinishi, format. Har birini yangi qatorda, chiziqcha yoki raqam bilan.",
+            "Claudeʼga “Eslab qol:” deb boshlab yuboring.",
+            "Yangi chat ochib “Men haqimda nimalarni eslab qolgansan?” deb soʻrang va natijani tekshiring.",
+            "Shu yerga yozgan qoidalaringizni joylang."
+          ],
+          "expect": [
+            {
+              "label": "aniq format yoki til qoidasi",
+              "any": [
+                "til",
+                "oʻzbek",
+                "rus",
+                "sahifa",
+                "jadval",
+                "soʻm",
+                "qqs",
+                "murojaat",
+                "siz",
+                "language",
+                "page",
+                "table",
+                "currency",
+                "vat",
+                "formal",
+                "format"
+              ]
+            }
+          ],
+          "minChars": 120,
+          "why": "Aniq va doimiy qoidalar har kuni vaqt tejaydi. “Hamma narsani eslab qol” kabi umumiy gap foyda bermaydi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "kamida 3 ta alohida qoida (har biri yangi qatorda)",
+              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "flags": "iu",
+              "min": 3
+            }
+          ],
+          "minWords": 25
         }
       ]
     },
@@ -191,7 +283,7 @@
         },
         {
           "type": "paragraph",
-          "text": "With memory on, Claude saves important topics as you chat: your role, your projects, the people in your work, your style and technical preferences. You can also ask directly: “remember this”. Each Project has its own memory, so nothing leaks between Projects."
+          "text": "With memory on, Claude saves important topics as you chat: your role, your projects, the people in your work, your style and technical preferences. You can also ask directly: “remember this”. Each Project has its own memory, which doesn’t pass to other Projects. Inside a Project, though, your account memory is used too; you turn that off with the “Use account memory” setting on the Project’s page."
         },
         {
           "type": "heading",
@@ -207,7 +299,7 @@
           "items": [
             "Worth remembering: how you work, ongoing projects, format preferences, your terminology.",
             "Not worth it: temporary details, one-off numbers, other people’s private information.",
-            "Sensitive topics such as health, religion and politics aren’t stored by default. ID numbers and account numbers are never stored."
+            "Sensitive topics such as health, religion and politics aren’t stored by default (only you can turn that on with a separate setting). Government ID numbers, financial account numbers, criminal history and immigration status are never stored."
           ]
         },
         {
@@ -217,10 +309,10 @@
         {
           "type": "list",
           "items": [
-            "View and edit: Settings → Your Claude → Manage next to “Your memory”.",
-            "Pause: Claude stops using memory but keeps what it has.",
-            "Off for one chat: in a new chat, turn Memory off from the “+” menu.",
-            "Incognito chat: the ghost icon. Not saved to history or memory.",
+            "View and edit: Settings → Your Claude → Open next to “Claude’s memory” (in the older layout: Settings → Memory).",
+            "Pause: Claude stops using and adding to memory but keeps what it has. Reset deletes everything for good.",
+            "Off for one chat: in a new chat, before your first message, turn Memory off from the “+” menu.",
+            "Incognito chat: the ghost icon at the top right. Not saved to history or memory.",
             "In chat: say “forget this” or “change this”."
           ]
         },
@@ -233,27 +325,31 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we'll see how Claude remembers you. How memory works, how you control it, and what's worth remembering.",
+          "say": "In this lesson we'll see how Claude remembers you, how you control it, and what's worth remembering.",
           "focus": -1
         },
         {
-          "say": "With memory on, Claude keeps the important things from your chats: your role, your projects, your style. You can also say “remember this” directly. Then you don't have to repeat it in the next chat.",
+          "say": "With memory on, Claude keeps your role, projects and style. Each Project has its own memory, but your account memory works inside it too.",
           "focus": 2
         },
         {
-          "say": "See the difference. “Remember everything” is useless. The strong version gives clear rules: which language, how long, how to address clients, how to show prices. Those save time every day.",
+          "say": "A quick test: is “Remember everything” a good rule? Think about it, then look at the version on the right.",
           "focus": 4
         },
         {
-          "say": "What should it remember? How you work, ongoing projects, format preferences. What shouldn't it? One-off numbers and other people's personal details. And sensitive topics are best kept out of memory.",
+          "say": "No. Concrete rules work: which language, how long, how to address clients, how to show prices.",
+          "focus": 4
+        },
+        {
+          "say": "One-off numbers and other people's private details don't belong in memory. Account and ID numbers are never stored at all.",
           "focus": 5
         },
         {
-          "say": "You stay in control. In settings you can view and edit memory. You can pause it. You can switch it off for one chat or use an incognito chat. Menus move around, so search settings for “memory”.",
+          "say": "You're in control: view and edit in settings, pause, turn it off for one chat, or use incognito. If menus move, search settings for “memory”.",
           "focus": 7
         },
         {
-          "say": "A small habit: once a month, open your memory and delete what's out of date. Answers get sharper. Now write the rules Claude should remember in the practice.",
+          "say": "Once a month, open your memory and delete what's out of date. Now go to the practice.",
           "focus": 8
         }
       ],
@@ -262,42 +358,61 @@
           "kind": "multi",
           "q": "What is worth having Claude remember?",
           "options": [
+            "A one-off number from today",
+            "A colleague’s private health details",
             "How you like proposals formatted",
             "Your ongoing projects",
-            "Your company’s terminology",
-            "A one-off number from today",
-            "A colleague’s private health details"
+            "Your company’s terminology"
           ],
           "answers": [
-            0,
-            1,
-            2
+            2,
+            3,
+            4
           ],
-          "why": "Remember how you work, ongoing projects and your terms. One-off details and other people’s private information don’t belong in memory."
+          "why": "Remember how you work, ongoing projects and your terms. One-off details and other people’s private information don’t belong in memory.",
+          "optionWhy": [
+            "A one-off number is stale tomorrow and misleads later answers.",
+            "Another person’s private information isn’t yours; keep it out of memory.",
+            "A format preference gets reused every day and saves time.",
+            "If it knows your ongoing projects, Claude doesn’t ask about them every time.",
+            "If it knows your terms, Claude writes in your language."
+          ]
         },
         {
           "kind": "choice",
           "q": "You want a chat that isn’t saved to history or memory. What do you use?",
           "options": [
-            "A Project",
             "An incognito chat",
+            "A Project",
             "A longer prompt",
             "The fastest model"
           ],
-          "answer": 1,
-          "why": "An incognito chat (the ghost icon) isn’t saved to history or memory."
+          "answer": 0,
+          "why": "An incognito chat (the ghost icon) isn’t saved to history or memory.",
+          "optionWhy": [
+            "Right: an incognito chat isn’t saved anywhere.",
+            "Chats in a Project stay in history and the Project has its own memory.",
+            "Prompt length has nothing to do with saving.",
+            "The model choice doesn’t affect memory or history."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Does memory from one Project leak into another?",
+          "q": "You work inside a Project for Client A. Claude also uses preferences it learned in your chats outside the Project, and you want it to rely only on this Project. What do you do?",
           "options": [
-            "Yes, all memory is shared",
-            "No, each Project has its own memory",
-            "Only on weekends",
-            "Only if the chats have the same title"
+            "Delete the Project and open it again",
+            "Do all the work in incognito chats",
+            "Turn off “Use account memory” under Memory on the Project’s page",
+            "Reset all memory"
           ],
-          "answer": 1,
-          "why": "Each Project keeps its own memory, so nothing leaks between Projects."
+          "answer": 2,
+          "why": "Account memory works inside a Project too. Turn off “Use account memory” and the Project relies only on its own memory.",
+          "optionWhy": [
+            "A new Project uses account memory by default as well.",
+            "Incognito chats don’t have the Project’s files and instructions.",
+            "Right: this setting separates this Project from your account memory.",
+            "Reset deletes all memory for good; that’s overkill."
+          ]
         },
         {
           "kind": "choice",
@@ -309,7 +424,70 @@
             "Start writing in another language"
           ],
           "answer": 1,
-          "why": "You control memory: say “forget this” or “change this” in chat, or view and edit it in Settings."
+          "why": "You control memory: say “forget this” or “change this” in chat, or view and edit it in settings.",
+          "optionWhy": [
+            "Stale information keeps being used in later answers.",
+            "Right: fixing one topic is enough.",
+            "Deleting your account is far too much for one wrong detail.",
+            "Switching language doesn’t remove anything from memory."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "In a normal chat you typed your bank account number. Which statement is true?",
+          "options": [
+            "Claude saves it to memory and reminds you in later chats",
+            "The chat turns incognito automatically",
+            "The number is added to a Project file",
+            "Financial account numbers aren’t saved to memory, but the chat itself stays in your history"
+          ],
+          "answer": 3,
+          "why": "Account numbers are never written to memory. But a normal chat stays in your history, so it’s better not to type secret numbers, or delete the chat.",
+          "optionWhy": [
+            "Financial account numbers are never saved to memory.",
+            "A chat doesn’t turn incognito on its own; you open incognito first.",
+            "Nothing in a chat turns into a Project file by itself.",
+            "Right: it doesn’t go to memory, but the chat stays in history."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Write the rules Claude should remember about you, and test them.",
+          "steps": [
+            "Write 3–5 concrete rules that help every day: language, length, how to address people, how numbers and prices look, format. Put each on its own line with a dash or number.",
+            "Send them to Claude starting with “Remember:”.",
+            "Open a new chat, ask “What do you remember about me?” and check the answer.",
+            "Paste your rules here."
+          ],
+          "expect": [
+            {
+              "label": "a concrete format or language rule",
+              "any": [
+                "language",
+                "page",
+                "table",
+                "currency",
+                "vat",
+                "formal",
+                "format",
+                "til",
+                "jadval",
+                "so‘m"
+              ]
+            }
+          ],
+          "minChars": 120,
+          "why": "Concrete, lasting rules save time every day. A general line like “remember everything” doesn’t help.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "at least 3 separate rules (each on its own line)",
+              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "flags": "iu",
+              "min": 3
+            }
+          ],
+          "minWords": 25
         }
       ]
     }

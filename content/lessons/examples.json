@@ -2,8 +2,8 @@
   "id": "examples",
   "level": 2,
   "order": 4,
-  "minutes": 8,
-  "rubric": "Did the learner build a request that uses examples and structure? Look for: 2–5 varied examples of the desired output wrapped in clear tags, separate tags for instructions and input material, a note that examples show style not content to copy, and for long material the documents placed before the question. Penalise a single example that Claude would simply copy, or mixing instructions and data with no separation.",
+  "minutes": 12,
+  "rubric": "Did the learner build a request that uses examples and structure? Look for: a few (about 3–5) varied, relevant examples of the desired output, each wrapped in its own tag (for example <example> inside <examples>), separate tags for instructions and input material, a note that examples show style not content to copy, and for long material the documents placed near the top with the question at the end. Penalise a single example that Claude would simply copy, or mixing instructions and data with no separation.",
   "locales": {
     "uz": {
       "title": "Namunalar, XML teglar va uzun hujjatlar",
@@ -18,16 +18,16 @@
           "layout": "flow",
           "items": [
             {
+              "title": "<document>",
+              "note": "uzun material — eng tepada"
+            },
+            {
               "title": "<instructions>",
               "note": "nima qilish kerak"
             },
             {
               "title": "<examples>",
-              "note": "2–5 xil namuna"
-            },
-            {
-              "title": "<document>",
-              "note": "ishlanadigan material"
+              "note": "bir nechta har xil namuna"
             },
             {
               "title": "Savol",
@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Uslubni so‘z bilan tushuntirish qiyin, namuna bilan ko‘rsatish oson. Anthropic 3–5 ta har xil namuna berishni maslahat beradi. Namunalar bir-biridan farq qilsin, aks holda Claude bittasini deyarli ko‘chirib qo‘yadi. “Namunalar uslubni ko‘rsatadi, mazmunini takrorlama” deb qo‘shib qo‘ying."
+          "text": "Uslubni soʻz bilan tushuntirish qiyin, namuna bilan koʻrsatish oson. Anthropic bir nechta puxta tanlangan, vazifangizga yaqin va bir-biridan farq qiladigan namuna berishni hamda har birini <example> tegiga oʻrashni tavsiya qiladi; 3–5 ta namuna yaxshi boshlanish. Namunalar bir-biriga juda oʻxshasa, Claude bittasini deyarli koʻchirib qoʻyadi. “Namunalar uslubni koʻrsatadi, mazmunini takrorlama” deb qoʻshib qoʻying."
         },
         {
           "type": "heading",
@@ -45,12 +45,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Topshiriqda ko‘rsatma, namuna va material aralashib ketsa, Claude chalkashadi. Har bir qismni teg bilan o‘rang: <instructions>, <examples>, <document>. Teg nomlari sizning ixtiyoringiz, muhimi izchil bo‘lsin. Keyin “<document> ichidagi ma’lumotdan foydalan” deb aniq murojaat qilasiz."
+          "text": "Topshiriqda koʻrsatma, namuna va material aralashib ketsa, Claude chalkashadi. Har bir qismni teg bilan oʻrang: <instructions>, <examples>, <document>. Teg nomlari sizning ixtiyoringiz, muhimi izchil va tushunarli boʻlsin. Keyin “<document> ichidagi maʼlumotdan foydalan” deb aniq murojaat qilasiz."
         },
         {
           "type": "compare",
           "weak": "Mana bizning postlarimiz, shunga o‘xshash yangi post yoz: [3 ta post aralash matnda]",
-          "strong": "<instructions>Yangi aksiya uchun Instagram post yoz. Uslub namunalardagidek bo‘lsin, mazmunini takrorlama.</instructions>\n<examples><post>…</post><post>…</post><post>…</post></examples>\n<offer>Dekabr oxirigacha banner bosishda 15% chegirma, minimal buyurtma 10 m².</offer>"
+          "strong": "<offer>Dekabr oxirigacha banner bosishda 15% chegirma, minimal buyurtma 10 m².</offer>\n<instructions>Shu aksiya uchun Instagram post yoz. Uslub namunalardagidek boʻlsin, mazmunini takrorlama.</instructions>\n<examples><example>…</example><example>…</example><example>…</example></examples>"
         },
         {
           "type": "heading",
@@ -59,10 +59,10 @@
         {
           "type": "list",
           "items": [
-            "Hujjatni boshiga, savolni eng oxiriga qo‘ying: bu javob sifatini oshiradi.",
-            "Bir nechta hujjat bo‘lsa, har birini <document> tegiga o‘rab, ichiga manba nomini yozing.",
-            "Avval tegishli iqtiboslarni ajratib chiqarishni, keyin ular asosida javob yozishni so‘rang.",
-            "Hujjat juda katta bo‘lsa, Project’ga qo‘ying yoki bo‘limlarga bo‘lib ishlang."
+            "Uzun hujjatni topshiriqning boshiga — koʻrsatma va namunalardan ham oldinga, savolni esa eng oxiriga qoʻying: bu javob sifatini oshiradi.",
+            "Bir nechta hujjat boʻlsa, har birini <document> tegiga oʻrang va ichida manbasini yozing, masalan <source>2026-yil hisoboti</source>.",
+            "Avval tegishli iqtiboslarni ajratib chiqarishni, keyin ular asosida javob yozishni soʻrang.",
+            "Hujjat juda katta boʻlsa, Projectʼga qoʻying yoki boʻlimlarga boʻlib ishlang."
           ]
         },
         {
@@ -70,89 +70,157 @@
           "text": "Yaxshi natija bergan namunalaringizni alohida faylda saqlang. Keyin ularni skillga aylantirish oson bo‘ladi."
         }
       ],
-      "practice": "Ishingizdagi takrorlanadigan matn turini oling (post, javob xati, tijorat taklifi). Ko‘rsatma, kamida 2 ta namuna va yangi material teglar bilan ajratilgan topshiriq yozing.",
+      "practice": "Ishingizdagi takrorlanadigan matn turini oling (post, javob xati, tijorat taklifi). Yangi material, koʻrsatma va kamida 2 ta har xil namuna alohida teglarga ajratilgan topshiriq yozing.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda uchta kuchli usulni o‘rganamiz: namuna berish, teglar bilan tartiblash va uzun hujjatlar bilan ishlash. Bular oddiy topshiriqni professional topshiriqqa aylantiradi.",
+          "say": "Bu darsda uchta usulni oʻrganamiz: namuna berish, teglar bilan tartiblash va uzun hujjatlar bilan ishlash.",
           "focus": -1
         },
         {
-          "say": "Uslubni so‘z bilan tushuntirish qiyin, namuna bilan ko‘rsatish oson. Uch-beshta har xil namuna bering. Bir-biriga juda o‘xshasa, Claude bittasini deyarli ko‘chirib qo‘yadi. Shuning uchun “uslubni ol, mazmunni takrorlama” deb qo‘shing.",
+          "say": "Uslubni koʻrsatish uchun bir nechta har xil namuna bering va “uslubni ol, mazmunni takrorlama” deb qoʻshing.",
           "focus": 2
         },
         {
-          "say": "Endi sxemaga qarang. Ko‘rsatma, namunalar va hujjat alohida qutilarda, savol esa eng oxirida. Mana shu tartib Claude’ga nimaning qayerda ekanini aniq ko‘rsatadi.",
-          "focus": 1
+          "say": "Savol: faqat bitta namuna bersangiz, nima boʻladi deb oʻylaysiz? Bir soniya oʻylang. Koʻpincha Claude oʻsha namunani deyarli koʻchiradi — shuning uchun bir nechta va har xil boʻlsin.",
+          "focus": 2
         },
         {
-          "say": "Teglar shuning uchun kerak. Har bir qismni teg bilan o‘rang: instructions, examples, document. Nomlarni o‘zingiz tanlaysiz, muhimi izchil bo‘lsin. Keyin “document ichidagi ma’lumotga tayan” deb aniq murojaat qila olasiz.",
+          "say": "Teglar koʻrsatma, namuna va materialni ajratadi. Nomlarni oʻzingiz tanlaysiz, muhimi izchil boʻlsin.",
           "focus": 4
         },
         {
-          "say": "Misolga qarang. Zaif variantda postlar matn ichida aralashib ketgan. Kuchli variantda ko‘rsatma alohida, har bir post o‘z tegida. Natija uslubda o‘xshash, mazmunda yangi bo‘ladi.",
+          "say": "Misolda aksiya, koʻrsatma va har bir namuna oʻz tegida. Natija uslubda oʻxshash, mazmunda yangi boʻladi.",
           "focus": 5
         },
         {
-          "say": "Uzun hujjatlar uchun uchta qoida. Hujjat boshida, savol oxirida bo‘lsin. Bir nechta hujjat bo‘lsa, har birini alohida tegga o‘rab, manba nomini yozing. Va avval iqtiboslarni ajratishni, keyin javob berishni so‘rang.",
+          "say": "Uzun hujjatni eng tepaga, savolni oxiriga qoʻying va avval iqtiboslarni ajratishni soʻrang.",
           "focus": 7
         },
         {
-          "say": "Kichik odat: yaxshi natija bergan namunalarni alohida faylda saqlang. Keyinroq ularni skillga aylantiramiz. Endi mashqqa o‘tamiz.",
+          "say": "Yaxshi ishlagan namunalarni alohida faylda saqlang — keyin ular skillga aylanadi. Endi mashqqa oʻting.",
           "focus": 8
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Uslubni ko‘rsatish uchun Anthropic nechta namuna berishni tavsiya qiladi?",
+          "q": "Claudeʼga bitta namuna post berdingiz va natija oʻsha namunaning deyarli nusxasi boʻlib chiqdi. Nima qilasiz?",
           "options": [
-            "Bitta mukammal namuna",
-            "3–5 ta har xil namuna",
-            "Kamida 20 ta namuna",
-            "Hech qancha: uslubni so‘z bilan tasvirlash"
+            "Namunani olib tashlab, uslubni faqat soʻz bilan tasvirlayman",
+            "Oʻsha namunani ikki marta beraman",
+            "Claudeʼga “ijodkorroq boʻl” deyman",
+            "Bir-biridan farq qiladigan bir nechta namunani <example> teglarida beraman va “uslubni ol, mazmunni takrorlama” deb qoʻshaman"
           ],
-          "answer": 1,
-          "why": "3–5 ta har xil namuna eng yaxshi ishlaydi. Bitta bo‘lsa Claude uni ko‘chiradi, juda o‘xshash bo‘lsa ularning mazmunini takrorlaydi."
+          "answer": 3,
+          "why": "Bir nechta har xil namuna Claudeʼga umumiy uslubni koʻrsatadi, mazmunni emas. Teglar namunani koʻrsatmadan ajratadi.",
+          "optionWhy": [
+            "Namunasiz uslubni soʻz bilan tushuntirish ancha qiyin; namuna — eng kuchli koʻrsatma.",
+            "Bir xil namunani takrorlash nusxa koʻchirishni yanada kuchaytiradi.",
+            "“Ijodkorroq boʻl” noaniq va uslubni koʻrsatmaydi.",
+            "Toʻgʻri: turli namunalar uslubni, izoh esa mazmunni takrorlamaslikni oʻrgatadi."
+          ]
         },
         {
           "kind": "order",
-          "q": "Uzun topshiriqni darsda tavsiya qilingan tartibda joylashtiring.",
+          "q": "40 sahifalik hisobot bilan ishlaganda topshiriq qismlarini Anthropic tavsiya qilgan tartibda joylashtiring.",
           "items": [
-            "<instructions>",
-            "<examples>",
-            "<document>",
-            "Savol, eng oxirida"
+            "<document> — hisobot",
+            "<instructions> — nima qilish kerak",
+            "<examples> — namunalar",
+            "Savol — eng oxirida"
           ],
-          "why": "Avval ko‘rsatma va namunalar, keyin material, eng oxirida savol. Uzun hujjatdan keyin qo‘yilgan savol javob sifatini oshiradi."
+          "why": "Uzun material eng tepada, keyin koʻrsatma va namunalar, savol esa eng oxirida. Anthropic uzun hujjatni koʻrsatma va namunalardan yuqoriga qoʻyishni tavsiya qiladi."
         },
         {
           "kind": "multi",
-          "q": "Uzun hujjatlar bilan ishlashda qaysilar to‘g‘ri?",
+          "q": "Uzun hujjatlar bilan ishlashda qaysilar toʻgʻri?",
           "options": [
-            "Hujjat birinchi, savol oxirida",
-            "Har bir hujjatni <document> tegiga o‘rab, manbasini yozish",
-            "Claude’dan avval kerakli iqtiboslarni chiqarishni, keyin javob berishni so‘rash",
-            "O‘nta hujjatni ajratmasdan joylash",
-            "Savolni hujjatdan oldin berib, boshqa takrorlamaslik"
+            "Oʻnta hujjatni ajratmasdan bitta matn qilib joylash",
+            "Hujjat yuqorida, savol oxirida",
+            "Har bir hujjatni <document> tegiga oʻrab, manbasini yozish",
+            "Savolni hujjatdan oldin berib, keyin takrorlamaslik",
+            "Claudeʼdan avval kerakli iqtiboslarni ajratishni, keyin javob berishni soʻrash"
           ],
           "answers": [
-            0,
             1,
-            2
+            2,
+            4
           ],
-          "why": "Hujjat birinchi, savol oxirida; har bir manba teg va nom bilan; avval iqtiboslar, keyin javob. Tuzilmasiz aralashtirilgan hujjatlar Claude’ni chalg‘itadi."
+          "why": "Hujjat yuqorida, savol oxirida; har bir manba oʻz tegida va nomi bilan; avval iqtiboslar, keyin javob. Tuzilmasiz aralashtirilgan hujjatlar Claudeʼni chalgʻitadi.",
+          "optionWhy": [
+            "Ajratilmagan hujjatlarda Claude qaysi gap qaysi manbadan ekanini adashtiradi.",
+            "Uzun hujjat tepada, savol oxirida boʻlsa, javob sifati oshadi.",
+            "Teg va manba nomi har bir fikrni qaysi hujjatdan olinganini koʻrsatadi.",
+            "Uzun hujjatdan oldin berilgan savol hujjat ostida “koʻmilib” qoladi; uni oxiriga qoʻying.",
+            "Avval iqtibos ajratish Claudeʼni kerakli joyga eʼtibor qaratishga majbur qiladi."
+          ]
         },
         {
-          "kind": "fill",
-          "q": "Darsda Claude ishlaydigan material qaysi XML tegiga solinadi? Teg nomini yozing.",
-          "accept": [
-            "document",
-            "<document>",
-            "documents"
+          "kind": "choice",
+          "q": "Topshiriq: “40 sahifalik shartnomada jarima bandlari qaysilar? [shartnoma matni]”. Nimani yaxshilash kerak?",
+          "options": [
+            "Shartnomani <document> tegiga oʻrab tepaga, savolni oxiriga qoʻyish va avval tegishli iqtiboslarni ajratishni soʻrash",
+            "Shartnomani qisqartirib, yarmini berish",
+            "Savolni katta harflarda yozish",
+            "Hech narsa: hammasi toʻgʻri"
           ],
-          "why": "Teg nomini o‘zingiz tanlaysiz, lekin bu darsda material uchun <document> ishlatiladi. Keyin “faqat <document> ichidagi ma’lumotdan foydalan” deyish mumkin.",
-          "hint": "teg nomi"
+          "answer": 0,
+          "why": "Uzun hujjatda savol oxirida boʻlishi kerak, material esa teg ichida. Avval iqtibos soʻrash javobni hujjatga bogʻlaydi.",
+          "optionWhy": [
+            "Toʻgʻri: teg, tartib va avval iqtiboslar — uchala qoida ham qoʻllangan.",
+            "Qisqartirsangiz, jarima bandlari tushib qolishi mumkin.",
+            "Katta harf tuzilmani yaxshilamaydi.",
+            "Savol hujjatdan oldin turibdi va material ajratilmagan — bu yaxshilanishi mumkin."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Takrorlanadigan matningiz uchun teglar va namunalar bilan topshiriq yozing.",
+          "steps": [
+            "Ishingizdagi takrorlanadigan matn turini tanlang (post, javob xati, tijorat taklifi).",
+            "Yangi materialni bitta tegga (masalan, <offer> yoki <document>), koʻrsatmani <instructions> tegiga yozing.",
+            "Kamida 2 ta har xil haqiqiy namunani alohida <example> teglariga qoʻying va “uslubni ol, mazmunni takrorlama” deb yozing.",
+            "Claudeʼda sinab koʻring, keyin shu yerga oʻz topshirigʻingizni joylang."
+          ],
+          "expect": [
+            {
+              "label": "uslub va mazmun haqida izoh",
+              "any": [
+                "uslub",
+                "mazmun",
+                "takrorlama",
+                "koʻchirma",
+                "style",
+                "content",
+                "donʼt copy",
+                "do not copy",
+                "donʼt repeat"
+              ]
+            }
+          ],
+          "minChars": 200,
+          "why": "Material, koʻrsatma va namunalar alohida teglarda boʻlsa, Claude nimani oʻqish, nima qilish va qanday uslubda yozishni adashtirmaydi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "kamida 2 ta <example> tegi",
+              "re": "<example(?:\\s[^>]*)?>",
+              "flags": "iu",
+              "min": 2
+            },
+            {
+              "label": "koʻrsatma alohida tegda",
+              "re": "<(?:instructions?|ko[ʻʼ‘’'`]?rsatma(?:lar)?|topshiriq|vazifa|task)>",
+              "flags": "iu"
+            },
+            {
+              "label": "material alohida tegda",
+              "re": "<(?:documents?|hujjat|material|offer|taklif|aksiya|input|data|ma[ʻʼ‘’'`]?lumot|matn|text|brief|post_mavzu|topic)(?:\\s[^>]*)?>",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 40
         }
       ]
     },
@@ -169,16 +237,16 @@
           "layout": "flow",
           "items": [
             {
+              "title": "<document>",
+              "note": "long material, at the top"
+            },
+            {
               "title": "<instructions>",
               "note": "what to do"
             },
             {
               "title": "<examples>",
-              "note": "2–5 varied samples"
-            },
-            {
-              "title": "<document>",
-              "note": "the material"
+              "note": "a few varied samples"
             },
             {
               "title": "Question",
@@ -188,7 +256,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Style is hard to describe in words and easy to show. Anthropic recommends 3–5 varied examples. Make them differ from each other, or Claude will nearly copy one. Add “the examples show the style; don’t repeat their content”."
+          "text": "Style is hard to describe in words and easy to show. Anthropic recommends a few well-chosen examples that are close to your real task and differ from each other, each wrapped in an <example> tag; 3–5 is a good start. If they’re too alike, Claude will nearly copy one. Add “the examples show the style; don’t repeat their content”."
         },
         {
           "type": "heading",
@@ -196,12 +264,12 @@
         },
         {
           "type": "paragraph",
-          "text": "When instructions, examples and material run together, Claude gets confused. Wrap each part in a tag: <instructions>, <examples>, <document>. The tag names are up to you; just keep them consistent. Then you can refer to them directly: “use the information inside <document>”."
+          "text": "When instructions, examples and material run together, Claude gets confused. Wrap each part in a tag: <instructions>, <examples>, <document>. The tag names are up to you; just keep them consistent and descriptive. Then you can refer to them directly: “use the information inside <document>”."
         },
         {
           "type": "compare",
           "weak": "Here are our posts, write a new one like them: [3 posts mixed into the text]",
-          "strong": "<instructions>Write an Instagram post for a new promotion. Match the style of the examples without repeating their content.</instructions>\n<examples><post>…</post><post>…</post><post>…</post></examples>\n<offer>15% off banner printing until the end of December, minimum order 10 m².</offer>"
+          "strong": "<offer>15% off banner printing until the end of December, minimum order 10 m².</offer>\n<instructions>Write an Instagram post for this promotion. Match the style of the examples without repeating their content.</instructions>\n<examples><example>…</example><example>…</example><example>…</example></examples>"
         },
         {
           "type": "heading",
@@ -210,8 +278,8 @@
         {
           "type": "list",
           "items": [
-            "Put the document first and the question at the very end: it improves answer quality.",
-            "With several documents, wrap each in a <document> tag and name its source inside.",
+            "Put a long document near the top of the request, above the instructions and examples, and the question at the very end: it improves answer quality.",
+            "With several documents, wrap each in a <document> tag and name its source inside, for example <source>2026 annual report</source>.",
             "Ask Claude to pull out the relevant quotes first, then answer from them.",
             "If a document is very large, put it in a Project or work through it section by section."
           ]
@@ -221,89 +289,156 @@
           "text": "Keep the examples that gave you great results in a separate file. They become easy to turn into a skill later."
         }
       ],
-      "practice": "Pick a kind of text you write over and over (a post, a reply email, a sales proposal). Write a request with instructions, at least 2 examples and the new material, each in its own tag.",
+      "practice": "Pick a kind of text you write over and over (a post, a reply email, a sales proposal). Write a request with the new material, the instructions and at least 2 varied examples, each in its own tag.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we'll learn three powerful techniques: giving examples, organising with tags, and working with long documents. They turn an ordinary brief into a professional one.",
+          "say": "In this lesson we'll learn three techniques: giving examples, organising with tags, and working with long documents.",
           "focus": -1
         },
         {
-          "say": "Style is hard to describe and easy to show. Give three to five varied examples. If they're too alike, Claude will nearly copy one. So add: “take the style, don't repeat the content”.",
+          "say": "To show a style, give a few varied examples and add “take the style, don't repeat the content”.",
           "focus": 2
         },
         {
-          "say": "Now look at the diagram. Instructions, examples and the document each sit in their own box, and the question comes last. That order shows Claude exactly what is where.",
-          "focus": 1
+          "say": "Question: what happens if you give just one example? Think for a second. Usually Claude nearly copies it, which is why you want several, and varied.",
+          "focus": 2
         },
         {
-          "say": "That's what tags are for. Wrap each part in a tag: instructions, examples, document. You pick the names, just keep them consistent. Then you can say plainly, “use the data inside the document tag”.",
+          "say": "Tags separate instructions, examples and material. You pick the names; just keep them consistent.",
           "focus": 4
         },
         {
-          "say": "Look at the example. In the weak version the posts are mixed into the text. In the strong one the instruction stands alone and each post has its own tag. The result matches the style but brings new content.",
+          "say": "In the example, the offer, the instructions and each sample sit in their own tags. The result matches the style but brings new content.",
           "focus": 5
         },
         {
-          "say": "Three rules for long documents. Document at the top, question at the end. With several documents, wrap each in its own tag and name the source. And ask it to pull out the relevant quotes first, then answer.",
+          "say": "Put a long document at the top, the question at the end, and ask for the relevant quotes first.",
           "focus": 7
         },
         {
-          "say": "A small habit: keep the examples that worked in a separate file. Later we'll turn them into a skill. Now on to the practice.",
+          "say": "Keep the examples that worked in a separate file; later they become a skill. On to the practice.",
           "focus": 8
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "How many examples does Anthropic recommend for showing a style?",
+          "q": "You gave Claude one sample post and the result came out as a near copy of it. What do you do?",
           "options": [
-            "One perfect example",
-            "3–5 varied examples",
-            "At least 20 examples",
-            "None: describe the style in words"
+            "Remove the sample and describe the style in words only",
+            "Give the same sample twice",
+            "Tell Claude “be more creative”",
+            "Give several varied samples in <example> tags and add “take the style, don’t repeat the content”"
           ],
-          "answer": 1,
-          "why": "3–5 varied examples work best. With one, Claude tends to copy it; with very similar ones, it copies their content."
+          "answer": 3,
+          "why": "Several varied examples show Claude the shared style, not the content. Tags keep the samples apart from the instructions.",
+          "optionWhy": [
+            "Style is much harder to explain without examples; an example is the strongest instruction.",
+            "Repeating one sample makes the copying worse.",
+            "“Be more creative” is vague and doesn’t show the style.",
+            "Right: varied samples teach the style, and the note stops it repeating the content."
+          ]
         },
         {
           "kind": "order",
-          "q": "Arrange a long request the way this lesson recommends.",
+          "q": "For a 40-page report, put the parts of the request in the order Anthropic recommends.",
           "items": [
-            "<instructions>",
-            "<examples>",
-            "<document>",
-            "The question, at the very end"
+            "<document>: the report",
+            "<instructions>: what to do",
+            "<examples>: samples",
+            "Question: at the very end"
           ],
-          "why": "Instructions and examples first, then the material, and the question last. Putting the question at the end of a long document improves the answer."
+          "why": "Long material at the top, then instructions and examples, and the question last. Anthropic recommends placing long documents above the instructions and examples."
         },
         {
           "kind": "multi",
           "q": "Which are good practices with long documents?",
           "options": [
-            "Put the document first and the question at the end",
+            "Paste ten documents as one block with no separation",
+            "Document near the top, question at the end",
             "Wrap each document in a <document> tag and name its source",
-            "Ask Claude to pull the relevant quotes first, then answer",
-            "Paste ten documents with no separation",
-            "Ask the question before the document and never repeat it"
+            "Ask the question before the document and never repeat it",
+            "Ask Claude to pull the relevant quotes first, then answer"
           ],
           "answers": [
-            0,
             1,
-            2
+            2,
+            4
           ],
-          "why": "Document first, question last; tag and label each source; quotes first, then the answer. Mixing documents without structure confuses Claude."
+          "why": "Document at the top, question last; each source tagged and named; quotes first, then the answer. Documents mixed with no structure confuse Claude.",
+          "optionWhy": [
+            "Without separation Claude mixes up which sentence came from which source.",
+            "With the long document on top and the question last, answers get better.",
+            "A tag and a source name show which document each point came from.",
+            "A question placed before a long document gets buried; put it at the end.",
+            "Pulling quotes first makes Claude focus on the relevant parts."
+          ]
         },
         {
-          "kind": "fill",
-          "q": "Which XML tag name from this lesson holds the material Claude should work from?",
-          "accept": [
-            "document",
-            "<document>",
-            "documents"
+          "kind": "choice",
+          "q": "The request: “Which clauses in this 40-page contract are penalties? [contract text]”. What should be improved?",
+          "options": [
+            "Wrap the contract in a <document> tag at the top, put the question at the end, and ask for the relevant quotes first",
+            "Shorten the contract and send only half",
+            "Write the question in capital letters",
+            "Nothing: it’s fine"
           ],
-          "why": "The tag names are your choice, but this lesson uses <document> for material. Then you can say “use only the information inside <document>”.",
-          "hint": "tag name"
+          "answer": 0,
+          "why": "With a long document, the question goes at the end and the material in a tag. Asking for quotes first ties the answer to the document.",
+          "optionWhy": [
+            "Right: the tag, the order and quotes first apply all three rules.",
+            "If you shorten it, penalty clauses may be cut.",
+            "Capitals don’t improve the structure.",
+            "The question sits before the document and the material isn’t separated; this can be improved."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Write a request with tags and examples for a text you produce often.",
+          "steps": [
+            "Pick a kind of text you write over and over (a post, a reply email, a sales proposal).",
+            "Put the new material in one tag (for example <offer> or <document>) and the instructions in <instructions>.",
+            "Put at least 2 varied, real samples in separate <example> tags and write “take the style, don’t repeat the content”.",
+            "Try it in Claude, then paste your own request here."
+          ],
+          "expect": [
+            {
+              "label": "a note on style vs content",
+              "any": [
+                "style",
+                "content",
+                "don't copy",
+                "do not copy",
+                "don't repeat",
+                "uslub",
+                "mazmun",
+                "takrorlama"
+              ]
+            }
+          ],
+          "minChars": 200,
+          "why": "With the material, instructions and examples in separate tags, Claude doesn’t mix up what to read, what to do and how to write it.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "at least 2 <example> tags",
+              "re": "<example(?:\\s[^>]*)?>",
+              "flags": "iu",
+              "min": 2
+            },
+            {
+              "label": "instructions in their own tag",
+              "re": "<(?:instructions?|ko[ʻʼ‘’'`]?rsatma(?:lar)?|topshiriq|vazifa|task)>",
+              "flags": "iu"
+            },
+            {
+              "label": "material in its own tag",
+              "re": "<(?:documents?|hujjat|material|offer|taklif|aksiya|input|data|ma[ʻʼ‘’'`]?lumot|matn|text|brief|post_mavzu|topic)(?:\\s[^>]*)?>",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 40
         }
       ]
     }

@@ -2,7 +2,7 @@
   "id": "verify",
   "level": 1,
   "order": 2,
-  "minutes": 6,
+  "minutes": 10,
   "rubric": "Did the learner write a request that makes Claude's answer checkable? Look for: permission to say 'I don't know' or 'not in the source', a demand for sources or exact quotes, separating facts from assumptions, asking for confidence or what to double-check, and a plan for how the learner will verify the key numbers. Penalise requests that only say 'be accurate'.",
   "locales": {
     "uz": {
@@ -31,7 +31,7 @@
             },
             {
               "title": "Qaror qiling",
-              "note": "mas’uliyat sizda"
+              "note": "masʼuliyat sizda"
             }
           ]
         },
@@ -50,7 +50,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Model har doim javob berishga harakat qiladi. Agar siz unga “bilmasang yoki manbada yo‘q bo‘lsa, shunday de” deb aniq aytsangiz, to‘qib chiqarilgan javoblar sezilarli kamayadi. Bu Anthropic’ning rasmiy maslahatlaridan biri."
+          "text": "Model har doim javob berishga harakat qiladi. Agar siz unga “bilmasang yoki manbada yoʻq boʻlsa, shunday de” deb aniq aytsangiz, toʻqib chiqarilgan javoblar ancha kamayadi. Anthropic buni toʻqima javoblarni kamaytirishning asosiy usullaridan biri sifatida tavsiya qiladi. Lekin hech bir usul xatoni butunlay yoʻq qilmaydi."
         },
         {
           "type": "compare",
@@ -64,11 +64,12 @@
         {
           "type": "list",
           "items": [
-            "Iqtibos so‘rang: “bu fikr hujjatning qaysi joyida yozilgan?”.",
-            "Fakt va taxminni ajratishni so‘rang: “qaysi gaplaring manbaga asoslangan, qaysilari xulosa?”.",
-            "Ikkinchi ko‘z: yangi chatda javobni boshqa nusxaga bering va “bu yerdagi xatolarni top” deng.",
-            "Hisobni kod bilan qildiring: “buni kod bilan hisobla va formulani ko‘rsat”.",
-            "Asosiy 2–3 raqamni o‘zingiz asl manbadan tekshiring."
+            "Iqtibos soʻrang: “bu fikr hujjatning qaysi joyida yozilgan?”",
+            "Fakt va taxminni ajratishni soʻrang: “qaysi gaplaring manbaga asoslangan, qaysilari xulosa?”",
+            "Har bir daʼvoga dalil soʻrang: “har bir fikr uchun iqtibos top; topolmasang, oʻsha fikrni olib tashla”.",
+            "Ikkinchi koʻz: javobni yangi chatga joylab, “bu yerdagi xatolarni top” deng.",
+            "Hisobni kod bilan qildiring: “buni kod bilan hisobla va formulani koʻrsat”.",
+            "Asosiy 2–3 raqamni oʻzingiz asl manbadan tekshiring."
           ]
         },
         {
@@ -80,87 +81,177 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bugungi mavzu juda muhim: Claude qachon xato qiladi va javobni qanday tekshirish kerak. Bu darsdan keyin siz unga ko‘r-ko‘rona ishonmaysiz, lekin vaqtingizni ham behuda sarflamaysiz.",
+          "say": "Bugun Claude qachon xato qilishini va javobni qanday tekshirishni oʻrganamiz: koʻr-koʻrona ishonmasdan, lekin vaqtni ham behuda sarflamasdan.",
           "focus": -1
         },
         {
-          "say": "Ishlash tartibi to‘rt qadam. So‘rang, ko‘ring, tekshiring, keyin qaror qiling. Tekshirish qadamini tashlab ketmang, ayniqsa natija muhim bo‘lsa.",
+          "say": "Tartib toʻrt qadam: soʻrang, koʻring, tekshiring, qaror qiling. Natija muhim boʻlsa, tekshirishni tashlab ketmang.",
           "focus": 1
         },
         {
-          "say": "Xato ko‘proq qayerda? Aniq raqam, sana, ism va iqtiboslarda. Juda yangi voqealarda. Mahalliy qonunlar yoki tor soha mavzularida. Claude bu yerda ham ishonchli ohangda gapiradi, shuning uchun ohangga aldanmang.",
+          "say": "Xato koʻproq aniq raqam, sana, ism, juda yangi voqealar va tor mavzularda uchraydi. Ohang u yerda ham ishonchli boʻladi — ohangga aldanmang.",
           "focus": 2
         },
         {
-          "say": "Oddiy, lekin kuchli usul bor. Claude’ga “bilmasang yoki manbada yo‘q bo‘lsa, shunday de” deb yozing. Shunda to‘qib chiqarilgan javoblar sezilarli kamayadi. Bu Anthropic’ning o‘z maslahati.",
+          "say": "Kichik sinov: faktga oid savolingizga bitta jumla qoʻshib, toʻqima javoblarni kamaytirish mumkin. Qaysi jumla? Oʻylab koʻring, keyin davom etamiz.",
           "focus": 4
         },
         {
-          "say": "Misolga qarang. Kuchli topshiriqda veb-qidiruv, har bir talab uchun rasmiy havola va “topolmasang alohida yoz” degan shart bor. Bunday javobni tekshirish ancha oson.",
-          "focus": 5
+          "say": "Javob: “bilmasang yoki manbada yoʻq boʻlsa, shunday de”. Bu Anthropicʼning oʻz tavsiyasi.",
+          "focus": 4
         },
         {
-          "say": "To‘rtta tekshirish usuli. Iqtibos so‘rang. Fakt va taxminni ajratishni so‘rang. Javobni yangi chatda boshqa nusxaga berib, xatolarini toptiring. Hisob-kitobni esa kod bilan qayta qildiring.",
+          "say": "Tekshirish usullari: iqtibos soʻrang, fakt va taxminni ajrating, javobni yangi chatda tekshirtiring, hisobni kod bilan qildiring.",
           "focus": 7
         },
         {
-          "say": "Qoida oddiy: pul, shartnoma, sog‘liq yoki mijoz bog‘liq bo‘lsa, ko‘proq tekshiring. Yakuniy qaror doim sizda. Endi mashqda tekshiriladigan topshiriq yozib ko‘ring.",
+          "say": "Qoida: pul, shartnoma, sogʻliq yoki mijoz bogʻliq boʻlsa, koʻproq tekshiring. Yakuniy qaror sizniki. Endi mashqqa oʻting.",
           "focus": 8
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Faktga oid topshiriqqa qaysi jumlani qo‘shsangiz, to‘qib chiqarilgan javoblar sezilarli kamayadi?",
+          "q": "Faktga oid topshiriqqa qaysi jumlani qoʻshsangiz, toʻqib chiqarilgan javoblar ancha kamayadi?",
           "options": [
-            "Ijodkor bo‘l",
-            "Bilmasang yoki manbada bo‘lmasa, shuni ayt",
+            "Ijodkor boʻl",
             "Iloji boricha tez javob ber",
-            "Ishonchli ohangda yoz"
+            "Ishonchli ohangda yoz",
+            "Bilmasang yoki manbada boʻlmasa, shuni ayt"
           ],
-          "answer": 1,
-          "why": "Claude’ga “bilmayman” deyishga ochiq ruxsat berish Anthropic’ning o‘z tavsiyalaridan biri va to‘qilgan javoblarni sezilarli kamaytiradi."
+          "answer": 3,
+          "why": "Claudeʼga “bilmayman” deyishga ochiq ruxsat berish Anthropic tavsiya qiladigan usul va toʻqima javoblarni ancha kamaytiradi.",
+          "optionWhy": [
+            "Ijodkorlik faktga oid savolda toʻqima javob ehtimolini oshiradi.",
+            "Tezlik talabi aniqlikni oshirmaydi.",
+            "Ishonchli ohang xatoni yashiradi, tuzatmaydi.",
+            "Toʻgʻri: ruxsat boʻlsa, Claude bilmagan joyini toʻqish oʻrniga ochiq aytadi."
+          ]
         },
         {
           "kind": "order",
-          "q": "Tekshirish tartibini to‘g‘ri joylashtiring.",
+          "q": "Tekshirish tartibini toʻgʻri joylashtiring.",
           "items": [
-            "Manba va iqtibos bilan so‘rash",
+            "Manba va iqtibos bilan soʻrash",
             "Qarash: fakt va taxmin ajratilganmi?",
             "Raqam, ism, havola va sanalarni tekshirish",
-            "Qaror: javobgar sizsiz"
+            "Qaror: javobgarlik sizda"
           ],
-          "why": "Avval tekshirsa bo‘ladigan qilib so‘raysiz, keyin tanqidiy o‘qiysiz, asosiy faktlarni tekshirasiz va shundan keyingina qaror qilasiz. Qaror sizniki."
+          "why": "Avval tekshirsa boʻladigan qilib soʻraysiz, keyin tanqidiy oʻqiysiz, asosiy faktlarni tekshirasiz va shundan keyingina qaror qilasiz. Qaror sizniki."
         },
         {
           "kind": "multi",
-          "q": "Claude ko‘pincha qayerda xato qiladi?",
+          "q": "Claude qayerda koʻproq xato qiladi? Hammasini belgilang.",
           "options": [
+            "Matningizdagi imlo xatolarini tuzatishda",
             "Aniq raqam, sana va iqtiboslarda",
             "Veb-qidiruvsiz eng yangi narx va voqealarda",
-            "Matningizdagi imlo xatolarini tuzatishda",
+            "Matnni qisqartirishda",
             "Mahalliy qonunlar va tor soha atamalarida",
             "Kodsiz qilingan uzun hisob-kitoblarda"
           ],
           "answers": [
-            0,
             1,
-            3,
-            4
+            2,
+            4,
+            5
           ],
-          "why": "Aniq faktlar, yangi voqealar, tor mavzular va “ichida” qilingan uzun hisob xavfli joylar. Matnni tahrirlash esa kuchli tomoni."
+          "why": "Aniq faktlar, yangi voqealar, tor mavzular va “xayolda” qilingan uzun hisob — xavfli joylar. Matnni tahrirlash va qisqartirish esa kuchli tomoni.",
+          "optionWhy": [
+            "Imloni tuzatish — Claudeʼning kuchli tomoni; bu yerda xato kam.",
+            "Aniq raqam va iqtiboslarni Claude ishonch bilan notoʻgʻri yozishi mumkin.",
+            "Yangi maʼlumot bilim sanasidan keyin paydo boʻlgan; manbasiz u eski bilimga tayanadi.",
+            "Qisqartirish — matn bilan ishlash, Claude buni yaxshi qiladi.",
+            "Mahalliy qonun va tor atamalar haqida maʼlumot kam, shuning uchun xato ehtimoli yuqori.",
+            "Uzun hisobda oraliq xato boʻlishi mumkin; kod bilan hisoblatish kerak."
+          ]
         },
         {
           "kind": "choice",
           "q": "Muhim javobni tez tekshirish kerak. Qaysi biri haqiqiy usul?",
           "options": [
-            "O‘sha chatda savolni qayta berib, ikkinchi javobga ishonish",
             "Javobni yangi chatga joylab “bundagi xatolarni top” deyish",
-            "Claude’dan ishonchi komilmi deb so‘rash",
-            "Ohang ishonchli bo‘lsa, ishonish"
+            "Oʻsha chatda savolni qayta berib, ikkinchi javobga ishonish",
+            "Claudeʼdan ishonchi komilmi deb soʻrash",
+            "Ohang ishonchli boʻlsa, ishonish"
+          ],
+          "answer": 0,
+          "why": "Yangi chatdagi “ikkinchi koʻz” birinchi chatda eʼtibordan chetda qolgan xatolarni topadi. Ishonchli ohang hech narsani isbotlamaydi.",
+          "optionWhy": [
+            "Toʻgʻri: yangi chat oldingi suhbatga bogʻlanmagan va javobga tanqidiy qaraydi.",
+            "Oʻsha chat oldingi javobga tayanadi va xatoni takrorlashi mumkin.",
+            "“Ishonching komilmi?” degan savol dalil bermaydi; manba yoki iqtibos soʻrang.",
+            "Ohang aniqlikni koʻrsatmaydi: xato javob ham ishonchli eshitiladi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Hamkasbingiz Claudeʼdan bozor hajmini soʻradi va javobdagi “1,2 trillion soʻm” raqamini rahbar uchun taqdimotga qoʻydi. Javobda manba yoʻq edi. Asosiy xato nima?",
+          "options": [
+            "Raqam juda katta",
+            "Manbasiz va tekshirilmagan raqam qaror hujjatiga qoʻyilgan",
+            "Savol ingliz tilida berilmagan",
+            "Taqdimotda jadval yoʻq"
           ],
           "answer": 1,
-          "why": "Yangi chatdagi “ikkinchi ko‘z” birinchi chat himoya qiladigan xatolarni topadi. Ishonchli ohang hech narsani isbotlamaydi."
+          "why": "Qarorga taʼsir qiladigan raqam manba bilan tasdiqlanishi kerak. Avval manba soʻrash, keyin uni oʻzingiz tekshirish kerak edi.",
+          "optionWhy": [
+            "Raqamning kattaligi muammo emas; muammo — uning tekshirilmagani.",
+            "Toʻgʻri: muhim raqam manbasiz va tekshiruvsiz ishlatilgan.",
+            "Til bu yerda sabab emas; har qanday tilda manba soʻrash kerak.",
+            "Jadval boʻlishi tekshirilmagan raqamni toʻgʻri qilib qoʻymaydi."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Ishingizdagi faktga oid savolni tekshiriladigan qilib qayta yozing.",
+          "steps": [
+            "Ishingizdan bitta faktga oid savolni oling (narx, qonun talabi, bozor hajmi).",
+            "Uni qayta yozing: manba yoki havola soʻrang, “bilmasang yoki topolmasang, shuni ayt” deb ruxsat bering, faktlarni taxminlardan ajratishni soʻrang.",
+            "Claudeʼda sinab koʻring va javobdagi bitta havolani oʻzingiz ochib tekshiring.",
+            "Shu yerga oʻz savolingizni (topshirigʻingizni) joylang."
+          ],
+          "expect": [
+            {
+              "label": "savolning mavzusi",
+              "any": [
+                "narx",
+                "qonun",
+                "talab",
+                "bozor",
+                "hajm",
+                "ruxsat",
+                "soliq",
+                "price",
+                "law",
+                "requirement",
+                "market",
+                "permit",
+                "tax"
+              ]
+            }
+          ],
+          "minChars": 150,
+          "why": "Manba soʻragan, “bilmayman” deyishga ruxsat bergan va fakt bilan taxminni ajratgan savolga kelgan javobni tekshirish oson. Yetishmagan qismni savolga qoʻshing.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "“bilmayman” deyishga ruxsat",
+              "re": "bilmasang|bilmasangiz|bilmayman|topolmasang|topa\\s*olmasang|topilmasa|aniq\\s*bo[ʻʼ‘’'`]?lmasa|tasdiqlanmagan|don[ʼ’']?t\\s*know|not\\s*sure|unconfirmed|unverified|can[ʼ’']?t\\s*find|couldn[ʼ’']?t\\s*find|not\\s*in\\s*the\\s*source",
+              "flags": "iu"
+            },
+            {
+              "label": "manba yoki havola talabi",
+              "re": "manba|havola|iqtibos|source|link|citation|quote|url",
+              "flags": "iu"
+            },
+            {
+              "label": "fakt va taxminni ajratish",
+              "re": "taxmin|xulosa|fakt|faraz|assumption|inference|guess|fact|estimate",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 30
         }
       ]
     },
@@ -209,7 +300,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A model always tries to answer. If you tell it plainly “if you don’t know, or it isn’t in the source, say so”, made-up answers drop noticeably. This is one of Anthropic’s own official recommendations."
+          "text": "A model always tries to answer. If you tell it plainly “if you don’t know, or it isn’t in the source, say so”, made-up answers drop a lot. Anthropic recommends this as one of the main ways to reduce invented answers. But no technique removes errors completely."
         },
         {
           "type": "compare",
@@ -225,6 +316,7 @@
           "items": [
             "Ask for quotes: “where in the document does it say this?”",
             "Ask it to separate facts from inferences: “which of your points come from the source, and which are conclusions?”",
+            "Ask for evidence per claim: “find a quote for each point; if you can’t, remove that point”.",
             "A second pair of eyes: paste the answer into a new chat and ask “find the mistakes here”.",
             "Have it calculate with code: “calculate this with code and show the formula”.",
             "Check the 2–3 key numbers against the original source yourself."
@@ -239,46 +331,52 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "Today's topic matters a lot: when Claude gets things wrong and how to check its answers. After this lesson you won't trust it blindly, and you won't waste time either.",
+          "say": "Today: when Claude gets things wrong and how to check, without trusting it blindly and without wasting time.",
           "focus": -1
         },
         {
-          "say": "The routine has four steps. Ask, look, check, then decide. Don't skip the checking step, especially when the result matters.",
+          "say": "The routine has four steps: ask, look, check, decide. When the result matters, don't skip the check.",
           "focus": 1
         },
         {
-          "say": "Where do mistakes show up most? In exact numbers, dates, names and quotes. In very recent events. In local laws and niche topics. Claude sounds just as confident there, so don't let the tone fool you.",
+          "say": "Mistakes cluster in exact numbers, dates, names, very recent events and niche topics. The tone stays confident there too, so don't let it fool you.",
           "focus": 2
         },
         {
-          "say": "There's a simple, powerful fix. Tell Claude: “if you don't know, or it isn't in the source, say so”. Made-up answers drop noticeably. That's Anthropic's own advice.",
+          "say": "Quick test: one sentence added to a factual question cuts made-up answers. Which sentence? Think about it, then we'll go on.",
           "focus": 4
         },
         {
-          "say": "Look at the example. The strong brief turns on web search, asks for an official link for each requirement, and says to list separately anything it can't find. That kind of answer is easy to check.",
-          "focus": 5
+          "say": "Answer: “if you don't know, or it isn't in the source, say so”. That's Anthropic's own advice.",
+          "focus": 4
         },
         {
-          "say": "Four ways to check. Ask for quotes. Ask it to separate facts from inferences. Give the answer to a fresh chat and ask it to find the mistakes. And have it redo any calculation with code.",
+          "say": "Ways to check: ask for quotes, separate facts from guesses, have a fresh chat look for mistakes, and redo maths with code.",
           "focus": 7
         },
         {
-          "say": "The rule is simple: the more that's riding on it, money, contracts, health or a client, the more you check. The final call is always yours. Now write a checkable brief in the practice.",
+          "say": "The rule: when money, contracts, health or a client depend on it, check more. The final call is yours. Now go to the practice.",
           "focus": 8
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Which sentence, added to a factual request, noticeably reduces made-up answers?",
+          "q": "Which sentence, added to a factual request, cuts made-up answers a lot?",
           "options": [
             "Be creative",
-            "If you don’t know, or it isn’t in the source, say so",
             "Answer as fast as possible",
-            "Write in a confident tone"
+            "Write in a confident tone",
+            "If you don’t know, or it isn’t in the source, say so"
           ],
-          "answer": 1,
-          "why": "Giving Claude explicit permission to say “I don’t know” is one of Anthropic’s own recommendations and cuts made-up answers noticeably."
+          "answer": 3,
+          "why": "Giving Claude explicit permission to say “I don’t know” is a technique Anthropic recommends, and it cuts made-up answers a lot.",
+          "optionWhy": [
+            "Creativity raises the chance of invented answers to factual questions.",
+            "Asking for speed doesn’t make it more accurate.",
+            "A confident tone hides errors; it doesn’t fix them.",
+            "Right: with permission, Claude says what it doesn’t know instead of inventing it."
+          ]
         },
         {
           "kind": "order",
@@ -293,33 +391,116 @@
         },
         {
           "kind": "multi",
-          "q": "Where does Claude make mistakes most often?",
+          "q": "Where does Claude make mistakes more often? Tick all that apply.",
           "options": [
+            "Fixing spelling in your text",
             "Exact numbers, dates and quotes",
             "Very recent prices and events without web search",
-            "Fixing spelling in your text",
+            "Shortening a text",
             "Local laws and narrow industry terms",
             "Long calculations done without code"
           ],
           "answers": [
-            0,
             1,
-            3,
-            4
+            2,
+            4,
+            5
           ],
-          "why": "Exact facts, fresh events, niche topics and long mental arithmetic are the risky zones. Editing your own text is a strength."
+          "why": "Exact facts, fresh events, niche topics and long mental arithmetic are the risky zones. Editing and shortening text are strengths.",
+          "optionWhy": [
+            "Fixing spelling is a strength; errors are rare here.",
+            "Claude can state exact numbers and quotes wrongly with confidence.",
+            "Recent information came after its cut-off; without a source it falls back on older knowledge.",
+            "Shortening is text work, which Claude does well.",
+            "There is little information on local laws and narrow terms, so errors are likelier.",
+            "Long calculations can slip midway; have it calculate with code."
+          ]
         },
         {
           "kind": "choice",
           "q": "You need to check an important answer quickly. Which is a real technique?",
           "options": [
-            "Ask the same question again in the same chat and trust the second answer",
             "Paste the answer into a new chat and ask “find the mistakes here”",
+            "Ask the same question again in the same chat and trust the second answer",
             "Ask Claude if it is sure",
             "Trust it if the tone is confident"
           ],
+          "answer": 0,
+          "why": "A second pair of eyes in a fresh chat catches errors the first chat missed. A confident tone proves nothing.",
+          "optionWhy": [
+            "Right: a new chat isn’t tied to the earlier conversation and reads the answer critically.",
+            "The same chat leans on its earlier answer and may repeat the error.",
+            "“Are you sure?” gives no evidence; ask for a source or quote.",
+            "Tone shows nothing about accuracy: wrong answers sound confident too."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "A colleague asked Claude for a market size and put “1.2 trillion som” from the answer into a slide for the director. The answer gave no source. What is the main mistake?",
+          "options": [
+            "The number is too big",
+            "An unsourced, unchecked number went into a decision document",
+            "The question wasn’t asked in English",
+            "The slide has no table"
+          ],
           "answer": 1,
-          "why": "A second pair of eyes in a fresh chat catches errors the first chat would defend. Confidence in tone proves nothing."
+          "why": "A number that drives a decision needs a source. They should have asked for one and then checked it themselves.",
+          "optionWhy": [
+            "Size isn’t the problem; the problem is that nobody checked it.",
+            "Right: a key number was used without a source or a check.",
+            "Language isn’t the cause; ask for sources in any language.",
+            "A table doesn’t make an unchecked number correct."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Rewrite a factual question from your work so the answer can be checked.",
+          "steps": [
+            "Take one factual question from your work (a price, a legal requirement, a market size).",
+            "Rewrite it: ask for sources or links, give permission to say “if you don’t know or can’t find it, say so”, and ask it to keep facts apart from guesses.",
+            "Try it in Claude and open one of the links in the answer yourself.",
+            "Paste your own question (your request) here."
+          ],
+          "expect": [
+            {
+              "label": "the topic of the question",
+              "any": [
+                "price",
+                "law",
+                "requirement",
+                "market",
+                "size",
+                "permit",
+                "tax",
+                "narx",
+                "qonun",
+                "bozor",
+                "ruxsat",
+                "soliq"
+              ]
+            }
+          ],
+          "minChars": 150,
+          "why": "An answer to a question that asks for sources, allows “I don’t know” and separates facts from guesses is easy to check. Add whatever part is missing to your question.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "permission to say “I don’t know”",
+              "re": "bilmasang|bilmasangiz|bilmayman|topolmasang|topa\\s*olmasang|topilmasa|aniq\\s*bo[ʻʼ‘’'`]?lmasa|tasdiqlanmagan|don[ʼ’']?t\\s*know|not\\s*sure|unconfirmed|unverified|can[ʼ’']?t\\s*find|couldn[ʼ’']?t\\s*find|not\\s*in\\s*the\\s*source",
+              "flags": "iu"
+            },
+            {
+              "label": "asks for sources or links",
+              "re": "manba|havola|iqtibos|source|link|citation|quote|url",
+              "flags": "iu"
+            },
+            {
+              "label": "separates facts from guesses",
+              "re": "taxmin|xulosa|fakt|faraz|assumption|inference|guess|fact|estimate",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 30
         }
       ]
     }
