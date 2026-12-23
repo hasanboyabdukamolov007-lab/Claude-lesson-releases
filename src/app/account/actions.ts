@@ -20,10 +20,12 @@ export async function removeKeyAction() {
   redirect("/account?k=removed");
 }
 
+/** License keys belong to the Windows app; on the website Pro comes from a payment, so this does nothing there. */
 export async function activateLicenseAction(form: FormData) {
   const user = await requireUser("/account");
+  const { activateLicense, isDesktop } = await import("@/lib/desktop");
+  if (!isDesktop()) redirect("/account");
   if (!(await hit(`license:${user.id}`, 20, 3600))) redirect("/account?l=invalid");
-  const { activateLicense } = await import("@/lib/desktop");
   const result = await activateLicense(user.id, String(form.get("license") ?? "").slice(0, 4000));
   redirect(`/account?l=${result.ok ? "ok" : result.reason}`);
 }

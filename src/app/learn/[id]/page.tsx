@@ -8,7 +8,8 @@ import { isDone } from "@/lib/progress";
 import { LessonView } from "@/components/LessonView";
 import { Practice } from "@/components/Practice";
 import { DoneButton } from "@/components/DoneButton";
-import { Checks } from "@/components/Checks";
+import { CHECK_STRING_KEYS, Checks } from "@/components/Checks";
+import { checkViews, lessonChecks, viewerOf, viewId } from "@/lib/check-server";
 import { Icon } from "@/components/Icon";
 
 type Props = { params: Promise<{ id: string }> };
@@ -32,6 +33,9 @@ export default async function LessonPage({ params }: Props) {
   const done = user ? await isDone(user.id, id) : false;
   const keys = <K extends string>(...k: K[]) => Object.fromEntries(k.map((x) => [x, t(x)])) as Record<K, string>;
   const steps = teachSteps(loc);
+  // The browser gets the questions only, shuffled for this learner; answers are graded on the server (/api/check).
+  const checks = lessonChecks(lesson, locale);
+  const viewer = viewerOf(user?.id);
 
   return (
     <article className="lesson">
@@ -91,18 +95,15 @@ export default async function LessonPage({ params }: Props) {
               cl_start_s: t("cl_start_s", { n: steps.length }),
             }}
           />
-          {loc.checks?.length ? (
+          {checks.length ? (
             <Checks
               lessonId={lesson.id}
               locale={loc.locale}
-              checks={loc.checks}
+              viewId={viewId(viewer)}
+              checks={checkViews(checks, viewer, lesson.id)}
               signedIn={Boolean(user)}
               done={done}
-              s={keys(
-                "ch_title", "ch_sub", "ch_check", "ch_right", "ch_wrong", "ch_retry", "ch_why", "ch_up", "ch_down",
-                "ch_fill_ph", "ch_lab_paste", "ch_lab_steps", "ch_lab_missing", "ch_lab_short", "ch_multi", "ch_order",
-                "ch_finish", "ch_need", "ch_login", "ch_saved", "done", "done_btn", "err", "ch_lab_found",
-              )}
+              s={keys(...CHECK_STRING_KEYS)}
             />
           ) : null}
           {user ? (
@@ -128,7 +129,7 @@ export default async function LessonPage({ params }: Props) {
             </section>
           )}
           <nav className="pager" aria-label={t("path")}>
-            {user && !loc.checks?.length && <DoneButton lessonId={lesson.id} done={done} label={t("done_btn")} doneLabel={t("done")} />}
+            {user && !checks.length && <DoneButton lessonId={lesson.id} done={done} label={t("done_btn")} doneLabel={t("done")} />}
             <span className="sp" />
             {prev && (
               <Link className="btn ghost" href={`/learn/${prev.id}`}>

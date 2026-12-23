@@ -1,12 +1,23 @@
 import type { Check } from "./content-schema";
 
-/** What a learner can answer, per kind of check. */
+/**
+ * Grading of lesson checks. Pure functions with no secrets: the server runs them (see lib/check-server.ts,
+ * which also maps the learner's shuffled view back to the stored order). The browser gets questions only
+ * (lib/check-view.ts), never the answers.
+ */
+
+/** What a learner can answer, per kind of check, in the lesson file's own order of options. */
 export type Answer =
   | { kind: "choice"; pick: number }
   | { kind: "multi"; picks: number[] }
   | { kind: "order"; items: string[] }
   | { kind: "fill"; text: string }
   | { kind: "lab"; text: string };
+
+type Lab = Extract<Check, { kind: "lab" }>;
+
+/** Longest pasted lab text that is graded. */
+export const LAB_MAX_CHARS = 20000;
 
 /** Lower case, no accents, apostrophes or punctuation, single spaces: "O‘zbek tili!" and "ozbek tili" compare equal. */
 export function normalize(text: string): string {
@@ -19,20 +30,102 @@ export function normalize(text: string): string {
     .trim();
 }
 
-export type LabResult = { ok: boolean; tooShort: boolean; found: boolean[] };
+function words(text: string): string[] {
+  const n = normalize(text);
+  return n ? n.split(" ") : [];
+}
 
-export function gradeLab(check: Extract<Check, { kind: "lab" }>, text: string): LabResult {
-  const hay = normalize(text);
-  const found = check.expect.map((e) =>
-    e.any.some((w) => {
-      const needle = normalize(w);
-      // A symbol-only hint such as "%" or "$" normalizes to "", which every text "includes": match it literally instead.
-      if (!needle) return w.trim() !== "" && text.includes(w.trim());
-      return hay.includes(needle);
-    }),
-  );
+/**
+ * Does one keyword hint appear in the text? Hints match from the start of a word, so Uzbek endings still count
+ * ("tasdiq" matches "tasdiqlang") but "hi" does not match inside "this". A hint written with a trailing space
+ * ("hi ") must be the whole word. A hint made only of symbols ("%", "$", "{") is matched literally.
+ */
+export function hintFound(hint: string, text: string, normalizedText = normalize(text)): boolean {
+  const needle = normalize(hint);
+  if (!needle) return hint.trim() !== "" && text.includes(hint.trim());
+  const hay = ` ${normalizedText} `;
+  return /\s$/.test(hint) ? hay.includes(` ${needle} `) : hay.includes(` ${needle}`);
+}
+
+/** Words that are only there to fill space. A lab text containing them is not a real result. */
+const FILLER = new Set(["lorem", "ipsum", "dolor", "asdf", "asdfgh", "qwerty", "blah", "bla", "blabla"]);
+
+/**
+ * The anti-stuffing rule, applied to every lab:
+ *  - "filler": the text contains filler words such as "lorem ipsum" or "asdf";
+ *  - "stuffed": more than half of the words are the lab's own keywords, or fewer than 10 different words are left
+ *    once the keywords are taken out, or (in texts of 30+ words) fewer than 1 word in 5 is different from the rest.
+ * A real prompt, spec or answer easily passes all three; a list of the checklist's keywords does not.
+ */
+export const STUFFING = { maxKeywordShare: 0.5, minOtherDistinct: 10, minDistinctRatio: 0.2, ratioFromWords: 30 } as const;
+
+export type LabIssue = "short" | "words" | "filler" | "stuffed" | "missing";
+
+export type LabResult = {
+  ok: boolean;
+  /** The first problem to tell the learner about, in this order: short, words, filler, stuffed, missing. */
+  issue?: LabIssue;
+  tooShort: boolean;
+  tooFewWords: boolean;
+  stuffed: boolean;
+  /** One per expect group: did the text show enough of its words? */
+  found: boolean[];
+  /** One per pattern: did the text match it often enough? */
+  matched: boolean[];
+  words: number;
+  needWords: number;
+};
+
+function patternMatches(p: { re: string; flags?: string; min?: number }, text: string): boolean {
+  let re: RegExp;
+  try {
+    re = new RegExp(p.re, `${(p.flags ?? "").replace(/g/g, "")}g`);
+  } catch {
+    return false;
+  }
+  const need = p.min ?? 1;
+  let n = 0;
+  for (const m of text.matchAll(re)) {
+    if (m[0] === "") continue; // an empty match is no evidence
+    if (++n >= need) return true;
+  }
+  return false;
+}
+
+function keywordTokens(check: Lab): string[] {
+  const out = new Set<string>();
+  for (const e of check.expect) for (const w of e.any) for (const t of words(w)) if (t.length >= 2) out.add(t);
+  return [...out];
+}
+
+export function gradeLab(check: Lab, text: string): LabResult {
+  const norm = normalize(text);
+  const tokens = norm ? norm.split(" ") : [];
+  const found = check.expect.map((e) => {
+    const hits = new Set(e.any.filter((w) => hintFound(w, text, norm)).map((w) => normalize(w) || w.trim()));
+    return hits.size >= Math.min(e.min ?? 1, e.any.length);
+  });
+  const matched = (check.patterns ?? []).map((p) => patternMatches(p, text));
+
   const tooShort = text.trim().length < check.minChars;
-  return { ok: !tooShort && found.every(Boolean), tooShort, found };
+  const needWords = check.minWords ?? 0;
+  const tooFewWords = tokens.length < needWords;
+
+  const filler = tokens.some((t) => FILLER.has(t));
+  const kw = keywordTokens(check);
+  const isKw = (t: string) => kw.some((k) => t.startsWith(k));
+  const kwCount = tokens.filter(isKw).length;
+  const otherDistinct = new Set(tokens.filter((t) => !isKw(t))).size;
+  const distinctRatio = tokens.length ? new Set(tokens).size / tokens.length : 0;
+  const stuffed =
+    tokens.length > 0 &&
+    (kwCount / tokens.length > STUFFING.maxKeywordShare ||
+      otherDistinct < STUFFING.minOtherDistinct ||
+      (tokens.length >= STUFFING.ratioFromWords && distinctRatio < STUFFING.minDistinctRatio));
+
+  const missing = !found.every(Boolean) || !matched.every(Boolean);
+  const issue: LabIssue | undefined = tooShort ? "short" : tooFewWords ? "words" : filler ? "filler" : stuffed ? "stuffed" : missing ? "missing" : undefined;
+  return { ok: !issue && text.length <= LAB_MAX_CHARS, issue, tooShort, tooFewWords, stuffed: stuffed || filler, found, matched, words: tokens.length, needWords };
 }
 
 /** True when the answer is right. Unknown or mismatched answers are simply wrong. */
@@ -46,7 +139,7 @@ export function grade(check: Check, answer: unknown): boolean {
     case "multi": {
       if (!Array.isArray(a.picks)) return false;
       const picks = new Set(a.picks as unknown[]);
-      return picks.size === check.answers.length && check.answers.every((x) => picks.has(x));
+      return picks.size === a.picks.length && picks.size === check.answers.length && check.answers.every((x) => picks.has(x));
     }
     case "order": {
       const items: unknown = a.items;
@@ -58,15 +151,78 @@ export function grade(check: Check, answer: unknown): boolean {
       return given.length > 0 && check.accept.some((x) => normalize(x) === given);
     }
     case "lab":
-      return typeof a.text === "string" && a.text.length <= 20000 && gradeLab(check, a.text).ok;
+      return typeof a.text === "string" && a.text.length <= LAB_MAX_CHARS && gradeLab(check, a.text).ok;
   }
+}
+
+/**
+ * What the learner sees after a submit. Never contains the right answer: `why` comes only once the answer is right,
+ * and the notes explain the learner's own mistakes.
+ */
+export type CheckFeedback = {
+  ok: boolean;
+  why?: string;
+  /** optionWhy notes for the options the learner got wrong (multi: missed right options from the second try on). */
+  notes?: string[];
+  /** multi: how many ticked options are wrong, and how many right ones are not ticked. */
+  wrong?: number;
+  missed?: number;
+  /** order: the 1-based position of the first step that is out of place. */
+  firstWrong?: number;
+  lab?: Pick<LabResult, "issue" | "found" | "matched" | "words" | "needWords">;
+};
+
+/** Grades one answer (in the lesson file's order) and explains the result. attempt counts from 1. */
+export function feedback(check: Check, answer: unknown, attempt = 1): CheckFeedback {
+  const ok = grade(check, answer);
+  const a = (answer && typeof answer === "object" ? answer : {}) as Record<string, unknown>;
+  const out: CheckFeedback = { ok };
+  if (ok) out.why = check.why;
+  switch (check.kind) {
+    case "choice": {
+      const note = typeof a.pick === "number" ? check.optionWhy?.[a.pick] : undefined;
+      if (!ok && note) out.notes = [note];
+      break;
+    }
+    case "multi": {
+      if (ok) break;
+      const picks = Array.isArray(a.picks) ? [...new Set(a.picks.filter((x): x is number => typeof x === "number"))] : [];
+      const wrongPicks = picks.filter((x) => !check.answers.includes(x));
+      const missedRight = check.answers.filter((x) => !picks.includes(x));
+      out.wrong = wrongPicks.length;
+      out.missed = missedRight.length;
+      const notes = [...wrongPicks, ...(attempt >= 2 ? missedRight : [])].map((x) => check.optionWhy?.[x]).filter((x): x is string => Boolean(x));
+      if (notes.length) out.notes = notes;
+      break;
+    }
+    case "order": {
+      if (ok || !Array.isArray(a.items)) break;
+      const items = a.items as unknown[];
+      const i = check.items.findIndex((x, j) => items[j] !== x);
+      if (i >= 0) out.firstWrong = i + 1;
+      break;
+    }
+    case "lab": {
+      const text = typeof a.text === "string" ? a.text : "";
+      const r = gradeLab(check, text.slice(0, LAB_MAX_CHARS));
+      out.lab = { issue: text.length > LAB_MAX_CHARS ? "short" : r.issue, found: r.found, matched: r.matched, words: r.words, needWords: r.needWords };
+      break;
+    }
+  }
+  return out;
+}
+
+/** Indexes of the checks that are not answered right. */
+export function failedChecks(checks: Check[] | undefined, answers: unknown): number[] {
+  if (!checks?.length) return [];
+  const list = Array.isArray(answers) ? answers : [];
+  return checks.flatMap((c, i) => (grade(c, list[i]) ? [] : [i]));
 }
 
 /** Every check is answered and right. A lesson without checks passes. */
 export function allPassed(checks: Check[] | undefined, answers: unknown): boolean {
-  if (!checks?.length) return true;
-  if (!Array.isArray(answers) || answers.length !== checks.length) return false;
-  return checks.every((c, i) => grade(c, answers[i]));
+  if (checks?.length && (!Array.isArray(answers) || answers.length !== checks.length)) return false;
+  return failedChecks(checks, answers).length === 0;
 }
 
 /** Mistakes in a lesson file that the schema alone cannot see. */
@@ -77,25 +233,60 @@ export function checkProblems(checks: Check[]): string[] {
     if (c.kind === "multi") {
       if (c.answers.some((x) => x >= c.options.length)) out.push(`check ${i}: answer out of range`);
       if (new Set(c.answers).size !== c.answers.length) out.push(`check ${i}: repeated answer`);
+      if (c.answers.length === c.options.length) out.push(`check ${i}: every option is right`);
     }
     if ((c.kind === "choice" || c.kind === "multi") && new Set(c.options).size !== c.options.length) out.push(`check ${i}: repeated option`);
+    if ((c.kind === "choice" || c.kind === "multi") && c.optionWhy && c.optionWhy.length !== c.options.length) out.push(`check ${i}: optionWhy must have one entry per option`);
     if (c.kind === "order" && new Set(c.items).size !== c.items.length) out.push(`check ${i}: repeated item`);
     if (c.kind === "fill" && c.accept.some((x) => !normalize(x))) out.push(`check ${i}: empty accepted answer`);
+    if (c.kind === "lab") {
+      c.expect.forEach((e, j) => {
+        if ((e.min ?? 1) > e.any.length) out.push(`check ${i}: expect ${j} needs more words than it lists`);
+      });
+      (c.patterns ?? []).forEach((p, j) => {
+        try {
+          if (new RegExp(p.re, p.flags).test("")) out.push(`check ${i}: pattern ${j} matches an empty text`);
+        } catch {
+          out.push(`check ${i}: pattern ${j} is not a valid regular expression`);
+        }
+      });
+    }
   });
   return out;
 }
 
-/** A stable shuffle, so the server-rendered and client-rendered order match and a reload does not reshuffle. */
-export function shuffled<T>(items: T[], seed: string): T[] {
+function seededHash(seed: string): () => number {
   let h = 2166136261;
   for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0;
+    return (h ^= h >>> 16) >>> 0;
+  };
+}
+
+/** A stable Fisher–Yates shuffle: the same seed gives the same order. */
+function seededShuffle<T>(items: T[], seed: string): T[] {
+  const next = seededHash(seed);
   const out = items.slice();
   for (let i = out.length - 1; i > 0; i--) {
-    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
-    const j = h % (i + 1);
+    const j = next() % (i + 1);
     [out[i], out[j]] = [out[j], out[i]];
   }
-  // never show the answer already in order
+  return out;
+}
+
+/** Steps to put in order: shuffled the same way every time, and never shown already in order. */
+export function shuffled<T>(items: T[], seed: string): T[] {
+  const out = seededShuffle(items, seed);
   if (out.length > 1 && out.every((x, i) => x === items[i])) out.push(out.shift() as T);
   return out;
+}
+
+/** perm[j] is the stored index of the option shown at position j. Any order is possible, including the stored one. */
+export function permutation(n: number, seed: string): number[] {
+  return seededShuffle(
+    Array.from({ length: n }, (_, i) => i),
+    seed,
+  );
 }

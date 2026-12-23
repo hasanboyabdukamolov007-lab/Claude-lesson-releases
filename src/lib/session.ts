@@ -39,10 +39,27 @@ export async function currentLocale(): Promise<Locale> {
   return negotiate(jar.get(LOCALE_COOKIE)?.value, accept);
 }
 
-/** A key for rate limits: the client address as the proxy reports it. */
+/**
+ * How many reverse proxies in front of the site add themselves to X-Forwarded-For (TRUST_PROXY_HOPS, default 0).
+ * Forwarding headers are trusted only when this is set: anyone can send them, so trusting them by default would let
+ * a client pick its own rate-limit key or Host.
+ */
+export function trustedProxyHops(): number {
+  const n = Number(process.env.TRUST_PROXY_HOPS || 0);
+  return Number.isInteger(n) && n > 0 && n < 10 ? n : 0;
+}
+
+/** The client address as the trusted proxy saw it, from a raw X-Forwarded-For value. */
+export function forwardedClient(xff: string | null, hops = trustedProxyHops()): string | null {
+  if (!hops || !xff) return null;
+  const list = xff.split(",").map((x) => x.trim()).filter(Boolean);
+  return list.length >= hops ? list[list.length - hops] : null;
+}
+
+/** A key for rate limits: the client address reported by a trusted proxy, or one shared key when there is none. */
 export async function clientKey(): Promise<string> {
   const h = await headers();
-  return (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "local").trim();
+  return forwardedClient(h.get("x-forwarded-for")) ?? (trustedProxyHops() ? h.get("x-real-ip")?.trim() : null) ?? "direct";
 }
 
 /** Only accept a redirect target that stays on this site. */
