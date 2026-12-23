@@ -1,13 +1,13 @@
 {
   "id": "t-biz",
   "level": 6,
-  "order": 17,
-  "minutes": 15,
-  "rubric": "Did the learner produce a usable business/management workflow? Look for: a specific recurring management task, the inputs Claude gets (notes, figures, files), the exact output (decisions, owners, deadlines, risks), how the result is checked, and which parts stay with the manager (people decisions, final calls). Penalise generic 'help me manage better' requests.",
+  "order": 18,
+  "minutes": 25,
+  "rubric": "Did the learner write a complete request for a management task? Look for: what Claude receives (transcript, export, notes); exactly what it returns (decisions, action table with owner and deadline, open questions, or a table of options); “not set” instead of invented owners or dates; calculations done with code and key figures checked against the source; which part stays with the manager (hiring, firing, ratings, final decisions). Penalise vague asks and handing people decisions to Claude.",
   "locales": {
     "uz": {
-      "title": "Yo‘nalish: biznes va boshqaruv",
-      "goal": "Rahbar va menejer ishida Claude’dan eng ko‘p foyda beradigan 5 ta jarayonni o‘rganasiz va o‘zingizniki uchun tayyor topshiriq yozasiz.",
+      "title": "Yoʻnalish: biznes va boshqaruv",
+      "goal": "Ixtiyoriy yoʻnalish. Rahbar ishida Claude eng koʻp foyda beradigan 5 ta jarayonni oʻrganasiz va oʻzingizniki uchun tayyor soʻrov yozasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -18,16 +18,16 @@
           "layout": "grid",
           "items": [
             {
-              "title": "Yig‘ilishlar",
-              "note": "qaror va topshiriqlarni yo‘qotish"
+              "title": "Yigʻilishlar",
+              "note": "qaror va topshiriqlar yoʻqoladi"
             },
             {
               "title": "Hisobotlar",
-              "note": "raqamlarni yig‘ish va tushuntirish"
+              "note": "raqamlarni yigʻish va tushuntirish"
             },
             {
               "title": "Jarayonlar",
-              "note": "qoida va yo‘riqnoma yozish"
+              "note": "qoida va yoʻriqnoma yozish"
             },
             {
               "title": "Qarorlar",
@@ -37,12 +37,12 @@
         },
         {
           "type": "heading",
-          "text": "1. Yig‘ilishdan keyin"
+          "text": "1. Yigʻilishdan keyin"
         },
         {
           "type": "compare",
-          "weak": "Yig‘ilishni qisqacha yozib ber.",
-          "strong": "Quyida yig‘ilish yozuvi. Chiqar: 1) qabul qilingan qarorlar, 2) topshiriqlar jadvali — nima, kim, qachongacha, 3) ochiq qolgan savollar. Mas’ul yoki muddat aytilmagan bo‘lsa, “aniqlanmagan” deb yoz, o‘ylab topma."
+          "weak": "Yigʻilishni qisqacha yozib ber.",
+          "strong": "Quyida yigʻilish yozuvi. Chiqar: 1) qabul qilingan qarorlar, 2) topshiriqlar jadvali — nima, kim, qachongacha, 3) ochiq qolgan savollar. Masʼul yoki muddat aytilmagan boʻlsa, “belgilanmagan” deb yoz, oʻylab topma."
         },
         {
           "type": "heading",
@@ -50,15 +50,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Oylik raqamlarni (Excel yoki 1C’dan eksport) bering va so‘rang: o‘tgan oyga nisbatan nima o‘zgardi, eng katta 3 ta og‘ish va ehtimoliy sabablar, rahbarga 5 qatorlik xulosa. Hisob-kitobni kod bilan qildiring va asosiy raqamlarni manbadan tekshiring."
+          "text": "Oylik raqamlarni (Excel yoki 1Cʼdan eksport) bering va soʻrang: oʻtgan oyga nisbatan nima oʻzgardi, eng katta 3 ta ogʻish va ehtimoliy sabablari, rahbarga 5 qatorlik xulosa. Hisob-kitobni kod bilan qildiring va asosiy raqamlarni manbadan tekshiring."
         },
         {
           "type": "heading",
-          "text": "3. Jarayon va yo‘riqnomalar"
+          "text": "3. Jarayon va yoʻriqnomalar"
         },
         {
           "type": "paragraph",
-          "text": "Xodim bilan suhbat yozuvi yoki tartibsiz qoidalar asosida Claude aniq yo‘riqnoma tuzadi: maqsad, kim javobgar, qadamlar, tekshiruv ro‘yxati, ko‘p uchraydigan xatolar. Yangi xodim uchun onboarding qo‘llanmasi ham shu usulda."
+          "text": "Xodim bilan suhbat yozuvi yoki tartibsiz qoidalar asosida Claude aniq yoʻriqnoma tuzadi: maqsad, kim javobgar, qadamlar, tekshiruv roʻyxati va koʻp uchraydigan xatolar. Yangi xodimni ishga moslashtirish qoʻllanmasi ham shu usulda tayyorlanadi."
         },
         {
           "type": "heading",
@@ -68,8 +68,8 @@
           "type": "list",
           "items": [
             "Variantlarni bir jadvalda solishtiring: xarajat, foyda, xavf, muddat.",
-            "“Mening rejamga qarshi eng kuchli 5 ta e’tirozni yoz” — fikrni sinash uchun.",
-            "“Agar bu loyiha 6 oydan keyin muvaffaqiyatsiz bo‘lsa, eng ehtimoliy sabablari nima?”"
+            "“Mening rejamga qarshi eng kuchli 5 ta eʼtirozni yoz” — fikrni sinash uchun.",
+            "“Bu loyiha 6 oydan keyin muvaffaqiyatsiz boʻlsa, eng ehtimoliy sabablari nima?”"
           ]
         },
         {
@@ -78,111 +78,162 @@
         },
         {
           "type": "paragraph",
-          "text": "Qiyin xabar, e’lon yoki xodimga fikr-mulohaza matnini Claude bilan tayyorlang. Lekin ishga olish, bo‘shatish va baholash bo‘yicha yakuniy qarorni Claude’ga topshirmang: bu odamlar taqdiriga oid qaror va mas’uliyat sizda."
+          "text": "Qiyin xabar, eʼlon yoki xodimga fikr-mulohaza matnini Claude bilan tayyorlang. Lekin ishga olish, ishdan boʻshatish va baholash boʻyicha yakuniy qarorni Claudeʼga topshirmang: bu qarorlar odamlar taqdiriga taʼsir qiladi va masʼuliyat sizda."
         },
         {
           "type": "tip",
-          "text": "Boshlash uchun: “Rahbar yordamchisi” Project’ini oching, unga kompaniya tuzilmasi, asosiy ko‘rsatkichlar va hisobot shablonini qo‘ying."
+          "text": "Boshlash uchun “Rahbar yordamchisi” Projectʼini oching va unga kompaniya tuzilmasi, asosiy koʻrsatkichlar va hisobot shablonini qoʻying."
         }
       ],
-      "practice": "Haftalik rahbarlik ishingizdan bittasini tanlang (yig‘ilish, hisobot, yo‘riqnoma yoki qaror). Unga to‘liq topshiriq yozing: Claude nima oladi, aniq nima qaytaradi, natija qanday tekshiriladi va qaysi qism sizda qoladi.",
+      "practice": "Haftalik rahbarlik ishingizdan bittasini tanlang (yigʻilish, hisobot, yoʻriqnoma yoki qaror). Unga toʻliq soʻrov yozing: Claude nima oladi, aniq nima qaytaradi, natija qanday tekshiriladi va qaysi qism sizda qoladi.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars rahbar va menejerlar uchun. Claude eng ko‘p foyda beradigan beshta jarayonni ko‘ramiz va oxirida o‘zingiz uchun tayyor topshiriq yozasiz.",
+          "say": "Bu ixtiyoriy yoʻnalish rahbar va menejerlar uchun. Claude eng koʻp yordam beradigan beshta jarayonni koʻramiz.",
           "focus": -1
         },
         {
-          "say": "Rahbar vaqti to‘rt joyga ketadi: yig‘ilishlar, hisobotlar, jarayonlar va qarorlar. Claude to‘rttasida ham yordam beradi, lekin har birida boshqacha.",
-          "focus": 1
-        },
-        {
-          "say": "Birinchisi, yig‘ilishdan keyin. “Qisqacha yoz” o‘rniga uch narsani so‘rang: qarorlar, kim nima qiladi va qachongacha, hamda ochiq savollar. Mas’ul aytilmagan bo‘lsa, Claude “aniqlanmagan” deb yozsin. Shunda hech narsa yo‘qolmaydi.",
+          "say": "Yigʻilishdan keyin uch narsani soʻrang: qarorlar, kim nimani qachongacha qiladi va ochiq savollar.",
           "focus": 3
         },
         {
-          "say": "Ikkinchisi, hisobot. Oylik raqamlarni bering va so‘rang: nima o‘zgardi, eng katta uchta og‘ish va sabablari, besh qatorlik xulosa. Hisobni kod bilan qildiring va asosiy raqamlarni manba bilan solishtiring.",
+          "say": "Savol: yigʻilishda masʼul aytilmagan boʻlsa, Claude nima qilishi kerak? Oʻylab koʻring.",
+          "focus": 3
+        },
+        {
+          "say": "Javob: “belgilanmagan” deb yozadi va oʻylab topmaydi. Aks holda hech kim kelishmagan masʼul paydo boʻladi.",
+          "focus": 3
+        },
+        {
+          "say": "Hisobotda hisob-kitobni kod bilan qildiring va asosiy raqamlarni manbadan tekshiring.",
           "focus": 5
         },
         {
-          "say": "Uchinchisi, yo‘riqnomalar. Tartibsiz qoidalar yoki xodim bilan suhbat yozuvidan Claude aniq yo‘riqnoma tuzadi: kim javobgar, qadamlar, tekshiruv ro‘yxati. Yangi xodim uchun qo‘llanma ham shunday tayyorlanadi.",
-          "focus": 7
-        },
-        {
-          "say": "To‘rtinchisi, qaror. Variantlarni jadvalda solishtiring. Claude’dan rejangizga qarshi eng kuchli e’tirozlarni so‘rang. Yoki “olti oydan keyin muvaffaqiyatsiz bo‘lsa, sababi nima bo‘ladi” deb so‘rang. Bu xatoni oldindan ko‘rsatadi.",
+          "say": "Qarorda Claude eʼtiroz va xavflarni topadi. Lekin ishga olish, boʻshatish va baholash qarori sizniki. Endi pastda oʻz topshirigʻingizni yozing.",
           "focus": 9
-        },
-        {
-          "say": "Beshinchisi, xodimlar bilan muloqot. Qiyin xabar yoki e’lonni Claude bilan tayyorlang. Lekin ishga olish, bo‘shatish va baholash qarorini unga topshirmang. Bu odamlar taqdiri, mas’uliyat sizda.",
-          "focus": 11
-        },
-        {
-          "say": "Boshlash uchun “Rahbar yordamchisi” Project’ini oching va unga kompaniya tuzilmasi va hisobot shablonini qo‘ying. Endi mashqda o‘z vazifangiz uchun topshiriq yozing.",
-          "focus": 12
         }
       ],
       "checks": [
         {
           "kind": "multi",
-          "q": "Kuchli majlis bayonnomasi so‘rovi Claude’dan qaysilarni ajratishni so‘raydi?",
+          "q": "Kuchli yigʻilish bayonnomasi soʻrovi Claudeʼdan nimalarni chiqarishni soʻraydi?",
           "options": [
+            "Ochiq qolgan savollar",
+            "Aytilmagan joyga taxminiy muddatlar",
             "Qabul qilingan qarorlar",
-            "Amallar jadvali: nima, kim, qachongacha",
-            "Ochiq savollar",
-            "Aytilmagan joyda to‘qilgan muddatlar",
-            "Majlisdagi hazillar"
+            "Yigʻilishdagi hazillar",
+            "Topshiriqlar jadvali: nima, kim, qachongacha"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            4
           ],
-          "why": "Qarorlar, mas’ul va muddatli amallar, ochiq savollar. Mas’ul yoki sana aytilmagan bo‘lsa, “belgilanmagan” deb yozadi."
+          "why": "Qarorlar, masʼul va muddatli topshiriqlar hamda ochiq savollar. Masʼul yoki sana aytilmagan joyda “belgilanmagan” deb yoziladi.",
+          "optionWhy": [
+            "Kerak: hal boʻlmagan masala yoʻqolmasin.",
+            "Oʻylab topilgan muddat hech kim kelishmagan vaʼdaga aylanadi.",
+            "Kerak: bayonnomaning asosi.",
+            "Bayonnomaga kerak emas.",
+            "Kerak: kim nima qilishini aniq koʻrsatadi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Mas’ul yoki muddat aytilmagan bo‘lsa, Claude nima yozishi kerak?",
+          "q": "Yigʻilishda masʼul yoki muddat aytilmagan boʻlsa, Claude nima yozishi kerak?",
           "options": [
-            "Ehtimoliy ism",
-            "“belgilanmagan”",
-            "Ertangi sana",
-            "Hech narsa, qatorni tashlab ketish"
+            "Ehtimoliy ismni",
+            "Ertangi sanani",
+            "Hech narsa, qatorni tashlab ketadi",
+            "“belgilanmagan”"
           ],
-          "answer": 1,
-          "why": "“Belgilanmagan” deb yozishni aytsangiz, Claude hech kim kelishmagan mas’ul va sanalarni to‘qimaydi."
+          "answer": 3,
+          "why": "“belgilanmagan” deb yozish Claudeʼni hech kim kelishmagan masʼul va sanalarni oʻylab topishdan saqlaydi.",
+          "optionWhy": [
+            "Taxminiy ism hech kim kelishmagan masʼulni yaratadi.",
+            "Bu oʻylab topilgan muddat.",
+            "Qator yoʻqolsa, vazifa ham unutiladi.",
+            "“belgilanmagan” deb yozish Claudeʼni hech kim kelishmagan masʼul va sanalarni oʻylab topishdan saqlaydi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Qaysi qarorni Claude’ga topshirmaslik kerak?",
+          "q": "Qaysi qarorni Claudeʼga topshirmaslik kerak?",
           "options": [
             "Uchta yetkazib beruvchini jadvalda solishtirish",
-            "Rejangizga e’tirozlar ro‘yxati",
-            "Baholashdan keyin kimni ishdan bo‘shatish",
-            "E’lon qoralamasini yozish"
+            "Baholashdan keyin kimni ishdan boʻshatish",
+            "Rejangizga eʼtirozlar roʻyxati",
+            "Eʼlon qoralamasi"
           ],
-          "answer": 2,
-          "why": "Ishga olish, bo‘shatish va baholash odamlar hayotiga ta’sir qiladi. Claude tayyorlanishga yordam beradi, qaror sizniki."
+          "answer": 1,
+          "why": "Ishga olish, boʻshatish va baholash odamlar taqdiriga taʼsir qiladi. Claude tayyorlanishga yordam beradi, qaror sizniki.",
+          "optionWhy": [
+            "Bu tahlil: qarorni baribir siz qilasiz.",
+            "Ishga olish, boʻshatish va baholash odamlar taqdiriga taʼsir qiladi. Claude tayyorlanishga yordam beradi, qaror sizniki.",
+            "Bu fikrni sinash usuli.",
+            "Qoralamani siz tekshirib yuborasiz."
+          ]
         },
         {
           "kind": "fill",
-          "q": "Darsdagi “stress-test” savolini to‘ldiring: “Agar bu loyiha 6 oyda ___, eng ehtimoliy sabablar nima?”",
+          "q": "Darsdagi fikrni sinash savolini toʻldiring: “Bu loyiha 6 oydan keyin ___ boʻlsa, eng ehtimoliy sabablari nima?”",
           "accept": [
-            "muvaffaqiyatsiz bo‘lsa",
-            "muvaffaqiyatsiz bo'lsa",
-            "barbod bo‘lsa",
-            "barbod bo'lsa",
-            "yiqilsa",
-            "failed",
-            "fails"
+            "muvaffaqiyatsiz",
+            "barbod"
           ],
-          "why": "Muvaffaqiyatsizlikni oldindan tasavvur qilish optimizm yashiradigan xavflarni ochadi.",
-          "hint": "so‘z birikmasi"
+          "why": "Muvaffaqiyatsizlikni oldindan tasavvur qilish optimizm yashiradigan xavflarni koʻrsatadi."
+        },
+        {
+          "kind": "lab",
+          "q": "Oʻzingizning haftalik rahbarlik ishingiz uchun soʻrov yozing.",
+          "steps": [
+            "Bitta ishni tanlang: yigʻilish, hisobot, yoʻriqnoma yoki qaror.",
+            "Qismlarni nomi bilan yozing: Kirish: (Claude nima oladi), Natija: (aniq nima qaytaradi), Tekshiruv:, Menda qoladi:",
+            "Soʻrovni shu yerga joylang va Claudeʼda sinab koʻring."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "tekshiruv",
+              "any": [
+                "tekshir",
+                "check",
+                "manba",
+                "source"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "Kirish: qatori",
+              "re": "^\\s*[-*]?\\s*(kirish|input)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Natija: qatori",
+              "re": "^\\s*[-*]?\\s*(natija|output)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Tekshiruv: qatori",
+              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Menda qoladi: qatori",
+              "re": "^\\s*[-*]?\\s*(menda qoladi|stays with me)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "Kirish, natija, tekshiruv va siz qoldiradigan qism aniq boʻlsa, Claude ishning toʻgʻri qismini bajaradi."
         }
       ]
     },
     "en": {
       "title": "Track: business and management",
-      "goal": "Learn the 5 workflows where Claude helps managers most, and write a ready-to-use request for your own.",
+      "goal": "Optional track. You learn the 5 workflows where Claude helps managers most, and write a ready-to-use request for your own.",
       "blocks": [
         {
           "type": "heading",
@@ -233,7 +284,7 @@
         },
         {
           "type": "paragraph",
-          "text": "From an interview with a staff member or a pile of loose rules, Claude builds a clear guide: purpose, owner, steps, checklist and common mistakes. Onboarding guides for new hires work the same way."
+          "text": "From an interview with a staff member or a pile of loose rules, Claude builds a clear guide: purpose, owner, steps, checklist and common mistakes. An onboarding guide for new hires works the same way."
         },
         {
           "type": "heading",
@@ -264,36 +315,28 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "This lesson is for managers and leaders. We'll cover the five processes where Claude helps most, and at the end you'll write a ready brief for your own work.",
+          "say": "This optional track is for managers and leaders. We’ll cover the five processes where Claude helps most.",
           "focus": -1
         },
         {
-          "say": "A manager's time goes four places: meetings, reports, processes and decisions. Claude helps with all four, but differently in each.",
-          "focus": 1
-        },
-        {
-          "say": "First, after a meeting. Instead of “summarise it”, ask for three things: decisions, who does what by when, and open questions. If no owner was named, have Claude write “not assigned”. Then nothing gets lost.",
+          "say": "After a meeting, ask for three things: decisions, who does what by when, and open questions.",
           "focus": 3
         },
         {
-          "say": "Second, reports. Share the monthly numbers and ask: what changed, the three biggest swings and their likely causes, and a five-line summary. Have it calculate with code and check the key numbers against the source.",
+          "say": "A question: if nobody was named as owner in the meeting, what should Claude do? Think about it.",
+          "focus": 3
+        },
+        {
+          "say": "Answer: write “not set” and invent nothing. Otherwise an owner appears whom nobody agreed on.",
+          "focus": 3
+        },
+        {
+          "say": "For reports, have it calculate with code and check the key figures against the source.",
           "focus": 5
         },
         {
-          "say": "Third, procedures. From messy rules or a conversation with an employee, Claude drafts a clear procedure: who's responsible, the steps, a checklist. An onboarding guide for new hires works the same way.",
-          "focus": 7
-        },
-        {
-          "say": "Fourth, decisions. Compare options in one table. Ask Claude for the strongest objections to your plan. Or ask, “if this fails in six months, what's the likely reason?” It shows you the mistake in advance.",
+          "say": "For decisions, Claude finds objections and risks. But hiring, firing and ratings are your call. Now write your own request below.",
           "focus": 9
-        },
-        {
-          "say": "Fifth, talking with your team. Prepare a hard message or announcement with Claude. But don't hand it the decision to hire, fire or rate someone. Those are people's lives, and the responsibility is yours.",
-          "focus": 11
-        },
-        {
-          "say": "To start, open a “Manager's assistant” Project with your org structure and report template. Now write a brief for your own task in the practice.",
-          "focus": 12
         }
       ],
       "checks": [
@@ -301,57 +344,116 @@
           "kind": "multi",
           "q": "A strong meeting-notes request asks Claude to extract which of these?",
           "options": [
-            "Decisions made",
-            "An action table: what, who, by when",
             "Open questions",
-            "Invented deadlines where none were said",
-            "Jokes from the meeting"
+            "Guessed deadlines where none were said",
+            "Decisions made",
+            "Jokes from the meeting",
+            "An action table: what, who, by when"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            4
           ],
-          "why": "Decisions, actions with owners and deadlines, and open questions. Where no owner or date was said, it writes “not set”."
+          "why": "Decisions, actions with owners and deadlines, and open questions. Where no owner or date was said, it writes “not set”.",
+          "optionWhy": [
+            "Needed: unresolved issues mustn’t get lost.",
+            "An invented deadline becomes a promise nobody made.",
+            "Needed: the core of the minutes.",
+            "Not needed in minutes.",
+            "Needed: shows exactly who does what."
+          ]
         },
         {
           "kind": "choice",
           "q": "Where an owner or deadline wasn’t stated, what should Claude write?",
           "options": [
             "A likely name",
-            "“not set”",
             "Tomorrow’s date",
-            "Nothing, skip the row"
+            "Nothing, skip the row",
+            "“not set”"
           ],
-          "answer": 1,
-          "why": "Telling Claude to write “not set” stops it inventing owners and dates that nobody agreed."
+          "answer": 3,
+          "why": "Telling Claude to write “not set” stops it inventing owners and dates that nobody agreed.",
+          "optionWhy": [
+            "A guessed name creates an owner nobody agreed on.",
+            "That’s an invented deadline.",
+            "Skip the row and the task is forgotten.",
+            "Telling Claude to write “not set” stops it inventing owners and dates that nobody agreed."
+          ]
         },
         {
           "kind": "choice",
           "q": "Which decision should you NOT hand to Claude?",
           "options": [
             "Comparing three suppliers in a table",
-            "Listing objections to your plan",
             "Who to fire after a performance review",
+            "Listing objections to your plan",
             "Drafting an announcement"
           ],
-          "answer": 2,
-          "why": "Hiring, firing and ratings shape people’s lives. Claude can help you prepare; the decision is yours."
+          "answer": 1,
+          "why": "Hiring, firing and ratings shape people’s lives. Claude can help you prepare; the decision is yours.",
+          "optionWhy": [
+            "That’s analysis: you still make the call.",
+            "Hiring, firing and ratings shape people’s lives. Claude can help you prepare; the decision is yours.",
+            "That’s a way to test your thinking.",
+            "You review and send the draft."
+          ]
         },
         {
           "kind": "fill",
           "q": "Name the stress-test prompt from this lesson: “If this project ___ in 6 months, what are the most likely reasons?”",
           "accept": [
             "failed",
-            "fails",
-            "muvaffaqiyatsiz bo‘lsa",
-            "muvaffaqiyatsiz bo'lsa",
-            "barbod bo‘lsa",
-            "barbod bo'lsa",
-            "yiqilsa"
+            "fails"
           ],
-          "why": "Imagining failure ahead of time surfaces risks that optimism hides.",
-          "hint": "one word"
+          "why": "Imagining failure ahead of time surfaces risks that optimism hides."
+        },
+        {
+          "kind": "lab",
+          "q": "Write a request for one of your weekly management tasks.",
+          "steps": [
+            "Pick one task: a meeting, a report, a guide or a decision.",
+            "Write the parts with labels: Input: (what Claude gets), Output: (exactly what it returns), Check:, Stays with me:",
+            "Paste the request here and try it in Claude."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "check",
+              "any": [
+                "tekshir",
+                "check",
+                "manba",
+                "source"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "an Input: line",
+              "re": "^\\s*[-*]?\\s*(kirish|input)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "an Output: line",
+              "re": "^\\s*[-*]?\\s*(natija|output)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Check: line",
+              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Stays with me: line",
+              "re": "^\\s*[-*]?\\s*(menda qoladi|stays with me)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "When the input, output, check and the part you keep are clear, Claude does the right share of the work."
         }
       ]
     }

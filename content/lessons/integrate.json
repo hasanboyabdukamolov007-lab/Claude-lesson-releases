@@ -1,13 +1,13 @@
 {
   "id": "integrate",
   "level": 6,
-  "order": 16,
-  "minutes": 12,
-  "rubric": "The learner lists their field and about 5 weekly tasks with rough hours. Judge whether the list is concrete enough to plan from (real tasks, hours, outputs). In 'improved', return a finished integration map: for each task, the category (Claude does it fully / Claude drafts and the learner reviews / Claude helps them think / not a fit, with the reason), the Claude feature to use (chat, Project, skill, connector, artifact, research, Claude Code), one ready-to-paste starter prompt, and estimated hours saved per week; then a 30-day rollout in 4 weekly steps. Be realistic: never promise savings on tasks that need personal judgement or final accountability.",
+  "order": 17,
+  "minutes": 30,
+  "rubric": "Did the learner build a realistic integration map and a 30-day plan? Look for: 5 weekly tasks with hours; each sorted into does-fully / drafts-you-review / helps-think / not-a-fit, with tasks needing a personal relationship or final accountability marked not a fit; the first task chosen by hours saved, not by interest; a Project, skill or connector set up for it; a two-week measurement of time and quality. Penalise starting with everything at once or no measurement.",
   "locales": {
     "uz": {
-      "title": "Sohangizga integratsiya qilish usuli",
-      "goal": "O‘z sohangizda Claude eng ko‘p vaqt tejaydigan joylarni topib, 30 kunlik joriy etish rejasini tuzasiz.",
+      "title": "Claudeʼni sohangizga joriy etish usuli",
+      "goal": "Oʻz sohangizda Claude eng koʻp vaqt tejaydigan joylarni topasiz va 30 kunlik joriy etish rejasini tuzasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -18,8 +18,8 @@
           "layout": "grid",
           "items": [
             {
-              "title": "To‘liq bajaradi",
-              "note": "yig‘ilish bayonnomasi"
+              "title": "Toʻliq bajaradi",
+              "note": "yigʻilish bayonnomasi"
             },
             {
               "title": "Qoralama, siz tekshirasiz",
@@ -31,159 +31,176 @@
             },
             {
               "title": "Mos emas",
-              "note": "xodim bilan og‘ir suhbat"
+              "note": "xodim bilan ogʻir suhbat"
             }
           ]
         },
         {
           "type": "list",
           "items": [
-            "Ish xaritasi: bir haftadagi takrorlanadigan vazifalaringizni yozing va har biriga necha soat ketishini belgilang.",
-            "Saralash: har bir vazifani to‘rt guruhga ajrating. Claude to‘liq bajaradi; Claude qoralama tayyorlaydi, siz tekshirasiz; Claude fikrlashga yordam beradi; Claude’ga mos emas (shaxsiy munosabat yoki yakuniy mas’uliyat talab qiladi).",
-            "Muhit: eng ko‘p vaqt oladigan yo‘nalish uchun Project oching, unga doimiy ko‘rsatmalar va asosiy fayllarni qo‘ying, kerakli connectorni ulang.",
-            "O‘lchash: 2 hafta davomida tejalgan vaqt va sifatni yozib boring. Ishlaganini skillga aylantiring, ishlamaganini o‘zgartiring."
+            "Ish xaritasi: bir haftada takrorlanadigan vazifalaringizni yozing va har biriga necha soat ketishini belgilang.",
+            "Saralash: har vazifani toʻrt guruhdan biriga qoʻying. Claude toʻliq bajaradi; Claude qoralama tayyorlaydi, siz tekshirasiz; Claude fikrlashga yordam beradi; Claudeʼga mos emas (shaxsiy munosabat yoki yakuniy masʼuliyat talab qiladi).",
+            "Muhit: eng koʻp vaqt oladigan yoʻnalish uchun Project oching, unga doimiy koʻrsatmalar va asosiy fayllarni qoʻying, kerakli connectorni ulang.",
+            "Oʻlchash: 2 hafta davomida tejalgan vaqt va sifatni yozib boring. Ishlaganini skillga aylantiring, ishlamaganini oʻzgartiring."
           ]
         },
         {
           "type": "heading",
-          "text": "Sohalar bo‘yicha birinchi qadam"
+          "text": "Sohalar boʻyicha birinchi qadam"
         },
         {
           "type": "list",
           "items": [
-            "Biznes va boshqaruv: yig‘ilish yozuvidan qarorlar va vazifalar ro‘yxati, xodimlar uchun yo‘riqnoma qoralamasi.",
+            "Biznes va boshqaruv: yigʻilish yozuvidan qarorlar va vazifalar roʻyxati, xodimlar uchun yoʻriqnoma qoralamasi.",
             "Marketing va sotuv: mijoz turiga mos taklif xatlari, raqobatchilar sahifasi tahlili, kontent reja.",
-            "Ta’lim: dars rejasi, test savollari va baholash mezoni, o‘quvchi darajasiga mos tushuntirish.",
+            "Taʼlim: dars rejasi, test savollari va baholash mezoni, oʻquvchi darajasiga mos tushuntirish.",
             "Dasturlash: Claude Code bilan xatolarni topish, test yozish, eski kodni tushuntirish.",
             "Moliya va iqtisod: hisobotdan xulosa, ssenariy tahlili, raqamlarni jadvalga solish (har doim manba bilan solishtirib)."
           ]
         },
         {
+          "type": "paragraph",
+          "text": "Bu darsdan keyin beshta soha yoʻnalishi keladi. Ular ixtiyoriy: oʻz sohangizga mosini (bir yoki bir nechtasini) tanlang, qolganlarini oʻtkazib yuborib, 7-darajaga oʻtishingiz mumkin."
+        },
+        {
           "type": "compare",
-          "weak": "“Claude’ni hamma ishga ishlataman” deb boshlash va bir haftada tashlab qo‘yish.",
-          "strong": "Haftasiga 6 soat oladigan bitta vazifani tanlash, unga Project va skill qurish, 2 haftada tejalgan vaqtni o‘lchash."
+          "weak": "“Claudeʼni hamma ishga ishlataman” deb boshlash va bir haftada tashlab qoʻyish.",
+          "strong": "Haftasiga 6 soat oladigan bitta vazifani tanlash, unga Project va skill qurish, 2 haftada tejalgan vaqtni oʻlchash."
         },
         {
           "type": "tip",
           "text": "Eng katta foyda odatda eng zerikarli vazifadan chiqadi, eng qiziqarlisidan emas."
         }
       ],
-      "practice": "Sohangizni va haftada takrorlanadigan 5 ta vazifangizni yozing (taxminiy soati bilan). Claude ulardan integratsiya xaritasi va 30 kunlik reja tuzib beradi.",
+      "practice": "Sohangizni va haftada takrorlanadigan 5 ta vazifangizni taxminiy soati bilan yozing. Claude ulardan integratsiya xaritasi va 30 kunlik reja tuzib beradi.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda hamma o‘rgangan narsalarni o‘z sohangizga olib kiramiz. Claude eng ko‘p vaqt tejaydigan joylarni topib, 30 kunlik reja tuzasiz.",
+          "say": "Bu darsda Claudeʼni oʻz sohangizga olib kiramiz va 30 kunlik reja tuzamiz.",
           "focus": -1
         },
         {
-          "say": "Har bir vazifangiz to‘rt guruhdan biriga tushadi. Claude to‘liq bajaradi. Claude qoralama qiladi, siz tekshirasiz. Claude fikrlashga yordam beradi. Yoki Claude umuman mos emas. Bu saralash eng muhim qadam.",
+          "say": "Har vazifa toʻrt guruhdan biriga tushadi: toʻliq bajaradi, qoralama, fikrlashga yordam yoki mos emas.",
           "focus": 1
         },
         {
-          "say": "Usul to‘rt qadam. Avval bir haftalik takroriy ishlaringizni va ularga ketadigan soatni yozing. Keyin har birini to‘rt guruhga ajrating. Eng ko‘p vaqt oladigan bitta vazifani tanlang. Va unga Project yoki skill qurib, natijani o‘lchang.",
+          "say": "Sinab koʻring: “xodimni ishdan boʻshatish haqida gaplashish” qaysi guruhga kiradi? Oʻylab koʻring.",
+          "focus": 1
+        },
+        {
+          "say": "Javob: mos emas. Bu shaxsiy munosabat va yakuniy masʼuliyat. Claude matnni tayyorlashga yordam beradi, suhbatni esa siz qilasiz. Usul toʻrt qadam: xarita, saralash, muhit, oʻlchash.",
           "focus": 2
         },
         {
-          "say": "Sohalar bo‘yicha birinchi qadam bor. Rahbar uchun yig‘ilishdan qarorlar ro‘yxati. Marketing uchun mijozga mos taklif xatlari. O‘qituvchi uchun dars rejasi va test savollari. O‘zingizga yaqinini tanlang.",
-          "focus": 4
-        },
-        {
-          "say": "Eng ko‘p uchraydigan xatoga qarang. “Hamma ishga ishlataman” deb boshlab, bir haftada tashlab qo‘yish. To‘g‘risi: haftasiga olti soat oladigan bitta vazifa, unga Project va skill, ikki haftada tejalgan vaqtni o‘lchash.",
+          "say": "Keyingi beshta soha darsi ixtiyoriy: oʻzingizga mosini tanlang.",
           "focus": 5
         },
         {
-          "say": "Oxirgi sir. Eng katta foyda odatda eng zerikarli vazifadan chiqadi, eng qiziqarlisidan emas. Endi mashqda o‘z ish xaritangizni tuzing, men uni ko‘rib chiqaman.",
+          "say": "Eng koʻp uchraydigan xato — hammasini birdan boshlash. Haftasiga 6 soat oladigan bitta vazifadan boshlang va 2 hafta oʻlchang. Endi pastda haftangiz xaritasini tuzing.",
           "focus": 6
         }
       ],
       "checks": [
         {
           "kind": "order",
-          "q": "To‘rt qadamli usulni tartib bilan joylashtiring.",
+          "q": "4 qadamli usulni tartiblang.",
           "items": [
-            "Ishlar va soatlarni yozib chiqish",
-            "Har vazifani to‘rt guruhga ajratish",
-            "Eng kattasi uchun Project, skill va konnektor sozlash",
-            "Ikki hafta vaqt va sifatni o‘lchash"
+            "Ish xaritasi va soatlar",
+            "Har vazifani toʻrt guruhga saralash",
+            "Eng kattasi uchun Project, skill va connector",
+            "2 hafta vaqt va sifatni oʻlchash"
           ],
-          "why": "Yozish, ajratish, sozlash, o‘lchash. Keyin ishlaganini skill qiling, ishlamaganini o‘zgartiring."
+          "why": "Xarita, saralash, muhit, oʻlchash. Keyin ishlaganini skillga aylantiring, ishlamaganini oʻzgartiring."
         },
         {
           "kind": "choice",
-          "q": "Qaysi vazifa Claude uchun “mos emas”?",
+          "q": "Qaysi vazifa Claudeʼga “mos emas”?",
           "options": [
-            "Majlis bayonnomasi",
-            "Savdo taklifining birinchi qoralamasi",
-            "Xodim bilan og‘ir suhbat",
+            "Xodim bilan ogʻir suhbat",
+            "Yigʻilish bayonnomasi",
+            "Tijorat taklifining birinchi qoralamasi",
             "Narx variantlarini solishtirish"
           ],
-          "answer": 2,
-          "why": "Shaxsiy munosabat yoki yakuniy javobgarlik talab qiladigan ishlar sizda qoladi."
+          "answer": 0,
+          "why": "Shaxsiy munosabat yoki yakuniy masʼuliyat talab qiladigan ishlar sizda qoladi.",
+          "optionWhy": [
+            "Shaxsiy munosabat yoki yakuniy masʼuliyat talab qiladigan ishlar sizda qoladi.",
+            "Claude buni toʻliq bajara oladi, siz tekshirasiz.",
+            "Bu “qoralama, siz tekshirasiz” guruhi.",
+            "Bu “fikrlashga yordam” guruhi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Qaysi boshlanish ko‘proq natija beradi?",
+          "q": "Haftangizda: hisobotlar 6 soat, yigʻilish bayonnomalari 2 soat, xodimlar bilan suhbat 3 soat, mijozga xatlar 4 soat. Qaysi biridan boshlaysiz?",
           "options": [
-            "Dushanbadan Claude’ni hamma narsaga ishlatish",
-            "Haftasiga 6 soat oladigan bitta vazifani tanlab, Project va skill qilib, ikki hafta o‘lchash",
-            "Jamoa o‘qib bo‘lguncha kutish",
-            "Faqat ermak savollar uchun ishlatish"
+            "Xodimlar bilan suhbat",
+            "Yigʻilish bayonnomalari",
+            "Hisobotlar",
+            "Hammasidan birdaniga"
           ],
-          "answer": 1,
-          "why": "O‘lchangan natijali bitta og‘ir va zerikarli vazifa bir haftada so‘nib qoladigan keng boshlanishdan yaxshiroq."
+          "answer": 2,
+          "why": "Eng koʻp vaqt oladigan va Claudeʼga mos vazifadan boshlang: bu yerda hisobotlar, 6 soat.",
+          "optionWhy": [
+            "Bu “mos emas” guruhi: suhbat sizda qoladi.",
+            "Oson, lekin atigi 2 soat: foydasi kichik.",
+            "Eng koʻp vaqt oladigan va Claudeʼga mos vazifadan boshlang: bu yerda hisobotlar, 6 soat.",
+            "Hammasini birdan boshlash odatda bir haftada soʻnadi."
+          ]
         },
         {
           "kind": "lab",
-          "q": "Haftangizni yozib, birinchi vazifani tanlang.",
+          "q": "Haftangizni xaritaga solib, birinchi vazifani tanlang.",
           "steps": [
-            "Har hafta takrorlanadigan 5 ta vazifani va har biri necha soat olishini yozing.",
-            "Har biriga guruh belgilang: to‘liq qiladi, qoralama, fikrlashga yordam, mos emas.",
-            "Ro‘yxatni joylang va qaysi biridan boshlashingizni yozing."
+            "Har hafta takrorlanadigan 5 ta vazifani har biriga ketadigan soat bilan yozing (masalan: “Oylik hisobot — 4 soat”).",
+            "Har biriga guruh yozing: toʻliq bajaradi, qoralama, fikrlashga yordam yoki mos emas.",
+            "Roʻyxatni joylang va qaysi biridan boshlashingizni, nima uchun ekanini yozing."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "soatlar",
+              "label": "guruh",
               "any": [
-                "hour",
-                "hrs",
-                "h ",
-                "soat"
-              ]
-            },
-            {
-              "label": "guruh belgisi",
-              "any": [
-                "draft",
-                "fully",
-                "think",
-                "not a fit",
-                "qoralama",
-                "to‘liq",
+                "toʻliq",
                 "to'liq",
-                "fikr",
-                "mos emas"
+                "qoralama",
+                "fikrlash",
+                "mos emas",
+                "fully",
+                "draft",
+                "think",
+                "not a fit"
               ]
             },
             {
               "label": "birinchi tanlov",
               "any": [
-                "start",
-                "first",
-                "pick",
                 "boshlay",
                 "birinchi",
-                "tanlay"
+                "tanlay",
+                "start",
+                "first",
+                "pick"
               ]
             }
           ],
-          "minChars": 150,
-          "why": "Vazifalar yoniga soat yozilsa, eng katta yutuq qayerdaligi ko‘rinadi. Eng ko‘p vaqt ketadigan joydan boshlang."
+          "patterns": [
+            {
+              "label": "kamida 5 ta vazifa soati bilan",
+              "re": "\\d+(?:[.,]\\d+)?\\s*(soat|hours?|hrs?|h)\\b",
+              "flags": "i",
+              "min": 5
+            }
+          ],
+          "minWords": 30,
+          "minChars": 180,
+          "why": "Vazifa yoniga soat yozilsa, eng katta foyda qayerdaligi koʻrinadi. Eng koʻp vaqt ketadigan joydan boshlang."
         }
       ]
     },
     "en": {
       "title": "A method for bringing Claude into your field",
-      "goal": "Find where Claude saves you the most time in your field, and build a 30-day rollout plan.",
+      "goal": "You find where Claude saves you the most time in your field, and build a 30-day rollout plan.",
       "blocks": [
         {
           "type": "heading",
@@ -235,6 +252,10 @@
           ]
         },
         {
+          "type": "paragraph",
+          "text": "Five field tracks follow this lesson. They are optional: pick the one (or more) that fits your field; you can skip the rest and go on to level 7."
+        },
+        {
           "type": "compare",
           "weak": "Starting with “I’ll use Claude for everything” and dropping it within a week.",
           "strong": "Picking one task that takes 6 hours a week, building a Project and a skill for it, and measuring the time saved over two weeks."
@@ -248,27 +269,27 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we bring everything into your own field. You'll find where Claude saves you the most time and make a 30-day plan.",
+          "say": "In this lesson you bring Claude into your own field and make a 30-day plan.",
           "focus": -1
         },
         {
-          "say": "Every task you have falls into one of four groups. Claude does it fully. Claude drafts and you check. Claude helps you think. Or Claude isn't a fit. This sorting is the most important step.",
+          "say": "Every task falls into one of four groups: does it fully, drafts, helps you think, or not a fit.",
           "focus": 1
         },
         {
-          "say": "The method has four steps. List a week of repeated tasks and the hours each takes. Sort each into the four groups. Pick the one that eats the most time. Build a Project or a skill for it and measure the result.",
+          "say": "Try it: “telling an employee they’re let go” — which group? Think about it.",
+          "focus": 1
+        },
+        {
+          "say": "Answer: not a fit. It takes a personal relationship and final accountability. Claude can help prepare the words; you hold the conversation. The method has four steps: map, sort, set up, measure.",
           "focus": 2
         },
         {
-          "say": "There's a first step for each field. For managers, decisions from meeting notes. For marketing, offer letters tailored to the client. For teachers, lesson plans and quiz questions. Pick the one closest to you.",
-          "focus": 4
-        },
-        {
-          "say": "Look at the most common mistake. Starting with “I'll use it for everything” and dropping it within a week. Better: one task that takes six hours a week, a Project and a skill for it, and the time saved measured after two weeks.",
+          "say": "The next five field tracks are optional: pick the one that fits you.",
           "focus": 5
         },
         {
-          "say": "One last secret. The biggest payoff usually comes from the most boring task, not the most interesting one. Now map your own work in the practice, and I'll review it.",
+          "say": "The most common mistake is starting everything at once. Start with one task that takes 6 hours a week and measure it for two weeks. Now map your week below.",
           "focus": 6
         }
       ],
@@ -288,71 +309,84 @@
           "kind": "choice",
           "q": "Which task is “not a fit” for Claude?",
           "options": [
+            "A hard conversation with an employee",
             "Meeting minutes",
             "A first draft of a sales proposal",
-            "A hard conversation with an employee",
             "Comparing pricing options"
           ],
-          "answer": 2,
-          "why": "Tasks that need a personal relationship or final accountability stay with you."
+          "answer": 0,
+          "why": "Tasks that need a personal relationship or final accountability stay with you.",
+          "optionWhy": [
+            "Tasks that need a personal relationship or final accountability stay with you.",
+            "Claude can do this fully; you check it.",
+            "This is the “drafts, you review” group.",
+            "This is the “helps you think” group."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Which start is most likely to stick?",
+          "q": "Your week: reports 6 hours, meeting minutes 2 hours, staff conversations 3 hours, client emails 4 hours. Which do you start with?",
           "options": [
-            "Use Claude for everything from Monday",
-            "Pick one task that takes 6 hours a week, build a Project and skill for it, and measure two weeks",
-            "Wait until the team is trained",
-            "Only use it for fun questions"
+            "Staff conversations",
+            "Meeting minutes",
+            "Reports",
+            "All of them at once"
           ],
-          "answer": 1,
-          "why": "One heavy, boring task with a measured result beats a broad start that fades within a week."
+          "answer": 2,
+          "why": "Start with the task that takes the most time and suits Claude: here, reports at 6 hours.",
+          "optionWhy": [
+            "That’s “not a fit”: the conversation stays with you.",
+            "Easy, but only 2 hours: a small win.",
+            "Start with the task that takes the most time and suits Claude: here, reports at 6 hours.",
+            "Starting everything at once usually fades within a week."
+          ]
         },
         {
           "kind": "lab",
           "q": "Map your week and pick your first task.",
           "steps": [
-            "List 5 tasks you repeat every week with the hours each takes.",
-            "Mark each with one group: does fully, drafts, helps think, not a fit.",
-            "Paste the list and name the one you’ll start with."
+            "List 5 tasks you repeat every week with the hours each takes (for example: “Monthly report — 4 hours”).",
+            "Mark each with a group: does it fully, drafts, helps think, or not a fit.",
+            "Paste the list and say which one you’ll start with and why."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "hours",
+              "label": "group",
               "any": [
-                "hour",
-                "hrs",
-                "h ",
-                "soat"
-              ]
-            },
-            {
-              "label": "a group label",
-              "any": [
-                "draft",
-                "fully",
-                "think",
-                "not a fit",
-                "qoralama",
-                "to‘liq",
+                "toʻliq",
                 "to'liq",
-                "fikr",
-                "mos emas"
+                "qoralama",
+                "fikrlash",
+                "mos emas",
+                "fully",
+                "draft",
+                "think",
+                "not a fit"
               ]
             },
             {
               "label": "your first pick",
               "any": [
-                "start",
-                "first",
-                "pick",
                 "boshlay",
                 "birinchi",
-                "tanlay"
+                "tanlay",
+                "start",
+                "first",
+                "pick"
               ]
             }
           ],
-          "minChars": 150,
+          "patterns": [
+            {
+              "label": "at least 5 tasks with hours",
+              "re": "\\d+(?:[.,]\\d+)?\\s*(soat|hours?|hrs?|h)\\b",
+              "flags": "i",
+              "min": 5
+            }
+          ],
+          "minWords": 30,
+          "minChars": 180,
           "why": "Writing hours next to tasks shows where the biggest win is. Start where the most time goes."
         }
       ]

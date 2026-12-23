@@ -1,17 +1,17 @@
 {
   "id": "control",
   "level": 5,
-  "order": 15,
-  "minutes": 6,
-  "rubric": "Did the learner set sensible supervision for an agent? Look for: tasks sorted by risk (reversible vs irreversible, internal vs external), which actions always need approval, how results are verified (tests, samples, spot checks), checkpoints in long tasks, and handling of untrusted content. Penalise blanket trust ('let it do everything') or blanket refusal with no plan.",
+  "order": 16,
+  "minutes": 20,
+  "rubric": "Did the learner set an agent’s freedom by risk and plan how to check its work? Look for: each task judged by “can it be undone?” and “who sees it?”; approval required for anything irreversible or outward (sending, paying, deleting); drafts instead of sends where trust is new; a concrete check per task (tests and diff, comparing records with the source, checkpoints, a “what I didn’t do / unsure about” report); stopping the agent on suspicious actions. Penalise blanket autonomy and no checks.",
   "locales": {
     "uz": {
       "title": "Agentga ishonch va nazorat",
-      "goal": "Agentga qancha erkinlik berish mumkinligini xavf darajasiga qarab hal qilishni va natijani tekshirish tizimini qurishni o‘rganasiz.",
+      "goal": "Agentga qancha erkinlik berishni xavf darajasiga qarab hal qilishni va natijani tekshirish tizimini qurishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
-          "text": "Ishonch bosqichma-bosqich o‘sadi"
+          "text": "Ishonch bosqichma-bosqich oʻsadi"
         },
         {
           "type": "diagram",
@@ -19,7 +19,7 @@
           "items": [
             {
               "title": "Kuzatish",
-              "note": "har qadamni tasdiqlash"
+              "note": "har qadamni tasdiqlaysiz"
             },
             {
               "title": "Qoralama",
@@ -27,17 +27,17 @@
             },
             {
               "title": "Cheklangan erkinlik",
-              "note": "qaytariladigan ishlar o‘zi"
+              "note": "orqaga qaytarsa boʻladigan ishni oʻzi qiladi"
             },
             {
               "title": "Nazorat",
-              "note": "namuna bo‘yicha tekshirish"
+              "note": "namunalarni tanlab tekshirasiz"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Yangi xodimga birinchi kuni kompaniya hisobini bermaysiz. Agentga ham shunday: avval kuzatasiz, keyin qoralama tayyorlatasiz, ishonch paydo bo‘lgach qaytariladigan ishlarni o‘zi bajarishiga ruxsat berasiz."
+          "text": "Yangi xodimga birinchi kuni kompaniyaning bank hisobini bermaysiz. Agentga ham shunday: avval kuzatasiz, keyin qoralama tayyorlatasiz, ishonch paydo boʻlgach orqaga qaytarsa boʻladigan ishlarni oʻzi bajarishiga ruxsat berasiz."
         },
         {
           "type": "heading",
@@ -46,15 +46,15 @@
         {
           "type": "list",
           "items": [
-            "Qaytarib bo‘ladimi? Faylni tahrirlash — ha (agar nusxa bo‘lsa). Xat yuborish, to‘lov, o‘chirish — yo‘q.",
-            "Kim ko‘radi? Faqat sizmi yoki mijoz, rahbar, ommaviy auditoriyami?",
-            "Qaytarib bo‘lmaydigan yoki tashqariga chiqadigan har bir harakat — faqat sizning tasdig‘ingiz bilan."
+            "Orqaga qaytarsa boʻladimi? Faylni tahrirlash — ha (nusxasi boʻlsa). Xat yuborish, toʻlov, oʻchirish — yoʻq.",
+            "Kim koʻradi? Faqat sizmi yoki mijoz, rahbar, keng auditoriya ham?",
+            "Orqaga qaytarib boʻlmaydigan yoki tashqariga chiqadigan har bir amal faqat sizning tasdigʻingiz bilan bajariladi."
           ]
         },
         {
           "type": "compare",
-          "weak": "Pochtamni boshqar, mijozlarga o‘zing javob ber.",
-          "strong": "Har kuni ertalab kiruvchi xatlarni guruhla: shoshilinch, javob kerak, ma’lumot uchun. Javob kerak bo‘lganlarga qoralama yoz, lekin yuborma. Men ko‘rib chiqib o‘zim yuboraman. To‘lov yoki narx haqidagi xatlarni alohida belgila."
+          "weak": "Pochtamni boshqar, mijozlarga oʻzing javob ber.",
+          "strong": "Har kuni ertalab kiruvchi xatlarni guruhla: shoshilinch, javob kerak, maʼlumot uchun. Javob kerak boʻlganlarga qoralama yoz, lekin yuborma: men koʻrib chiqib, oʻzim yuboraman. Toʻlov yoki narx haqidagi xatlarni alohida belgila."
         },
         {
           "type": "heading",
@@ -63,10 +63,10 @@
         {
           "type": "list",
           "items": [
-            "Kod: testlar va diff’ni ko‘rib chiqish.",
+            "Kod: testlar va diffni koʻrib chiqish.",
             "Hujjat va jadval: 3–5 ta yozuvni asl manba bilan solishtirish.",
             "Uzun ish: oraliq nazorat nuqtalari — “har bosqichdan keyin menga qisqa hisobot ber”.",
-            "Agentdan “nimani qildim, nimani qilmadim, nimaga ishonchim yo‘q” hisobotini so‘rang."
+            "Agentdan “nima qildim, nima qilmadim va nimaga ishonchim komil emas” hisobotini soʻrang."
           ]
         },
         {
@@ -75,47 +75,43 @@
         },
         {
           "type": "paragraph",
-          "text": "Agent o‘qigan xat, sayt yoki fayl ichida yashirin ko‘rsatma bo‘lishi mumkin. Agent shubhali harakat qilmoqchi bo‘lsa (noma’lum manzilga yuborish, huquq so‘rash), to‘xtating va sababini tekshiring."
+          "text": "Agent oʻqigan xat, sayt yoki fayl ichida yashirin koʻrsatma boʻlishi mumkin. Agent shubhali amal qilmoqchi boʻlsa (notanish manzilga yuborish, qoʻshimcha huquq soʻrash), uni toʻxtating va sababini tekshiring."
         },
         {
           "type": "tip",
-          "text": "Yakuniy mas’uliyat sizda qoladi. Agent ishni tezlashtiradi, lekin “agent qildi” degan gap mijoz oldida bahona bo‘lmaydi."
+          "text": "Yakuniy masʼuliyat sizda qoladi. Agent ishni tezlashtiradi, lekin mijoz oldida “buni agent qildi” degan gap bahona boʻlmaydi."
         }
       ],
-      "practice": "Agentga topshirmoqchi bo‘lgan 5 ta ishingizni yozing. Har birini xavf darajasiga ko‘ra belgilang va qaysi harakat sizning tasdig‘ingizni talab qilishini hamda natija qanday tekshirilishini yozing.",
+      "practice": "Agentga topshirmoqchi boʻlgan 5 ta ishingizni yozing. Har birini xavf darajasiga koʻra belgilang, qaysi amal tasdigʻingizni talab qilishini va natija qanday tekshirilishini yozing.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Agentga qancha erkinlik berish kerak? Bu darsda shuni xavf darajasiga qarab hal qilishni va natijani tekshirish tizimini qurishni o‘rganamiz.",
+          "say": "Agentga qancha erkinlik berish kerak? Bu darsda buni xavfga qarab hal qilamiz va tekshirish tizimini quramiz.",
           "focus": -1
         },
         {
-          "say": "Ishonch to‘rt bosqichda o‘sadi: kuzatish, qoralama, cheklangan erkinlik va doimiy nazorat. Birdan oxirgi bosqichga sakramang.",
+          "say": "Ishonch toʻrt bosqichda oʻsadi: kuzatish, qoralama, cheklangan erkinlik va nazorat. Birdaniga oxirgi bosqichga sakramang.",
           "focus": 1
         },
         {
-          "say": "O‘xshatish oddiy. Yangi xodimga birinchi kuni kompaniya hisobini bermaysiz. Agentga ham avval kuzatasiz, keyin qoralama tayyorlatasiz, ishonch paydo bo‘lgach qaytariladigan ishlarni o‘zi qilishiga ruxsat berasiz.",
-          "focus": 2
-        },
-        {
-          "say": "Xavfni ikki savol bilan baholang. Qaytarib bo‘ladimi? Faylni tahrirlash odatda ha, xat yuborish va to‘lov yo‘q. Kim ko‘radi? Faqat sizmi yoki mijoz va rahbar ham? Qaytarib bo‘lmaydigan har bir ish sizning tasdig‘ingizdan o‘tsin.",
+          "say": "Xavfni ikki savol bilan baholang: orqaga qaytarsa boʻladimi va kim koʻradi?",
           "focus": 4
         },
         {
-          "say": "Misolga qarang. “Pochtamni boshqar” juda katta erkinlik. Kuchli variantda agent xatlarni guruhlaydi va qoralama yozadi, lekin yubormaydi. Yuborishni siz qilasiz. Mana shu to‘g‘ri muvozanat.",
+          "say": "Sinab koʻring: “mijozga chegirma haqida xat yuborish” — qaysi guruhga kiradi? Oʻylab koʻring.",
+          "focus": 4
+        },
+        {
+          "say": "Javob: qaytarib boʻlmaydi va mijoz koʻradi, demak faqat tasdiq bilan. Misoldagidek: agent qoralama yozadi, yuborishni siz qilasiz.",
           "focus": 5
         },
         {
-          "say": "Tekshirish tizimi kerak. Kodda testlar va o‘zgarishlarni ko‘rish. Jadvalda bir nechta yozuvni asl manba bilan solishtirish. Uzun ishda oraliq hisobotlar. Va agentdan nimani qilmaganini ham aytishini so‘rang.",
+          "say": "Tekshirish tizimi: kodda test va diff, jadvalda manba bilan solishtirish, uzun ishda oraliq hisobot. Agentdan nimani qilmaganini ham soʻrang.",
           "focus": 7
         },
         {
-          "say": "Begona matnga ishonmang. Agent o‘qigan xat yoki sayt ichida yashirin buyruq bo‘lishi mumkin. Agent noma’lum manzilga yubormoqchi bo‘lsa, to‘xtating va sababini tekshiring.",
+          "say": "Agent notanish manzilga yubormoqchi boʻlsa, toʻxtating: u yashirin buyruqni oʻqigan boʻlishi mumkin. Endi pastda oʻz agentingiz uchun ruxsatlar jadvalini tuzing.",
           "focus": 9
-        },
-        {
-          "say": "Yakuniy mas’uliyat sizda. Mijoz oldida “agent qildi” bahona bo‘lmaydi. Mashqda o‘z agentingiz uchun ruxsatlar rejasini tuzing.",
-          "focus": 10
         }
       ],
       "checks": [
@@ -124,60 +120,100 @@
           "q": "Agentga ishonch bosqichlarini tartib bilan joylashtiring.",
           "items": [
             "Kuzatish: har qadamni tasdiqlash",
-            "Qoralamalar: u tayyorlaydi, siz yuborasiz",
-            "Cheklangan erkinlik: qaytarsa bo‘ladigan ishni o‘zi qiladi",
-            "Nazorat: namunalarni tekshirish"
+            "Qoralama: u tayyorlaydi, siz yuborasiz",
+            "Cheklangan erkinlik: orqaga qaytarsa boʻladigan ishni oʻzi qiladi",
+            "Nazorat: namunalarni tanlab tekshirish"
           ],
-          "why": "Ishonch yangi xodimdagidek o‘sadi: avval kuzatish, keyin qoralama, keyin qaytarsa bo‘ladigan ish, keyin tanlab tekshirish."
+          "why": "Ishonch yangi xodimdagidek oʻsadi: avval kuzatish, keyin qoralama, keyin qaytarsa boʻladigan ish, keyin tanlab tekshirish."
         },
         {
           "kind": "multi",
-          "q": "Qaysi amallar har safar sizning tasdig‘ingizni talab qiladi?",
+          "q": "Qaysi amallar har safar sizning tasdigʻingizni talab qiladi?",
           "options": [
+            "Pochtani qaytarsa boʻladigan papkalarga saralash",
             "Mijozga xat yuborish",
-            "Hisob-fakturani to‘lash",
-            "Nusxasi yo‘q fayllarni o‘chirish",
-            "Pochtani qaytarsa bo‘ladigan papkalarga saralash",
-            "Siz avval o‘qiydigan javob qoralamasini yozish"
+            "Siz avval oʻqiydigan javob qoralamasini yozish",
+            "Hisob-fakturani toʻlash",
+            "Nusxasi yoʻq fayllarni oʻchirish"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": "Ikki savol bering: qaytarib bo‘ladimi va kim ko‘radi? Qaytarib bo‘lmaydigan yoki qo‘lingizdan chiqadigan amal sizni kutadi."
+          "why": "Ikki savol bering: orqaga qaytarsa boʻladimi va kim koʻradi? Qaytarib boʻlmaydigan yoki tashqariga chiqadigan amal tasdigʻingizsiz bajarilmaydi.",
+          "optionWhy": [
+            "Orqaga qaytarsa boʻladi va faqat siz koʻrasiz: agent oʻzi qila oladi.",
+            "Qaytarib boʻlmaydi va mijoz koʻradi.",
+            "Qoralama sizdan oʻtadi: alohida tasdiq shart emas.",
+            "Pul ketgach, qaytarib boʻlmaydi.",
+            "Nusxasiz oʻchirishni qaytarib boʻlmaydi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Agent to‘satdan ma’lumotni notanish manzilga yubormoqchi. Nima qilasiz?",
+          "q": "Agent toʻsatdan maʼlumotni notanish manzilga yubormoqchi. Nima qilasiz?",
           "options": [
             "Tugatsin, u yaxshiroq biladi",
-            "To‘xtatib, sababini tekshiraman: u yashirin buyruqni o‘qigan bo‘lishi mumkin",
-            "Ko‘proq ruxsat beraman",
-            "E’tibor bermayman"
+            "Unga koʻproq ruxsat beraman",
+            "Toʻxtatib, sababini tekshiraman: u yashirin buyruqni oʻqigan boʻlishi mumkin",
+            "Eʼtibor bermayman"
           ],
-          "answer": 1,
-          "why": "Xat, sayt va fayllarda yashirin buyruq bo‘lishi mumkin. Shubhali amal ko‘rsangiz, to‘xtating va tekshiring."
+          "answer": 2,
+          "why": "Xat, sayt va fayllarda yashirin buyruq boʻlishi mumkin. Shubhali amal koʻrsangiz, toʻxtating va tekshiring.",
+          "optionWhy": [
+            "Agent oʻqigan matndagi yashirin buyruqqa boʻysungan boʻlishi mumkin.",
+            "Koʻproq ruxsat zararni koʻpaytiradi.",
+            "Xat, sayt va fayllarda yashirin buyruq boʻlishi mumkin. Shubhali amal koʻrsangiz, toʻxtating va tekshiring.",
+            "Eʼtiborsiz qoldirsangiz, maʼlumot ketib qoladi."
+          ]
         },
         {
           "kind": "fill",
-          "q": "Agentdan so‘raladigan hisobotni to‘ldiring: “nima qildim, nima qilmadim va nimaga ___”.",
+          "q": "Agentdan soʻraladigan hisobotni toʻldiring: “nima qildim, nima qilmadim va nimaga ishonchim ___ emas”.",
           "accept": [
-            "ishonchim komil emas",
-            "shubha qilyapman",
-            "ikkilanyapman",
-            "shubhali",
-            "unsure",
-            "not sure"
+            "komil",
+            "ishonchim komil emas"
           ],
-          "why": "Shubhalarni so‘rasangiz, agent siz eng ko‘p tekshirishingiz kerak bo‘lgan joylarni o‘zi ko‘rsatadi.",
-          "hint": "so‘z birikmasi"
+          "why": "Shubhalarni soʻrasangiz, agent siz eng koʻp tekshirishingiz kerak boʻlgan joylarni oʻzi koʻrsatadi."
+        },
+        {
+          "kind": "lab",
+          "q": "Oʻz agentingiz uchun ruxsatlar jadvalini tuzing.",
+          "steps": [
+            "Agentga topshirmoqchi boʻlgan 5 ta ishni tanlang.",
+            "Jadval qiling: | Ish | Qaytarsa boʻladimi | Kim koʻradi | Tasdiq kerakmi | Qanday tekshiraman |",
+            "Har ish uchun bir qator yozing va jadvalni shu yerga joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "tasdiq",
+              "any": [
+                "tasdiq",
+                "approv",
+                "ha",
+                "yes"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "kamida 7 ta jadval qatori (sarlavha va 5 ta ish)",
+              "re": "^\\s*\\|.*\\|.*\\|",
+              "flags": "m",
+              "min": 7
+            }
+          ],
+          "minWords": 40,
+          "minChars": 200,
+          "why": "Har ishga xavf va tekshiruv yozilgan jadval agentga qancha erkinlik berishni aniq koʻrsatadi."
         }
       ]
     },
     "en": {
       "title": "Trusting and supervising an agent",
-      "goal": "Learn to set how much freedom an agent gets based on risk, and to build a way of checking its work.",
+      "goal": "You learn to set how much freedom an agent gets based on risk, and to build a way of checking its work.",
       "blocks": [
         {
           "type": "heading",
@@ -224,7 +260,7 @@
         {
           "type": "compare",
           "weak": "Manage my inbox and reply to clients yourself.",
-          "strong": "Every morning, sort incoming email into urgent, needs a reply and FYI. Draft replies for the ones that need one, but don’t send them. I’ll review and send them myself. Flag any email about payments or prices separately."
+          "strong": "Every morning, sort incoming email into urgent, needs a reply and FYI. Draft replies for the ones that need one, but don’t send them: I’ll review and send them myself. Flag any email about payments or prices separately."
         },
         {
           "type": "heading",
@@ -245,7 +281,7 @@
         },
         {
           "type": "paragraph",
-          "text": "An email, site or file the agent reads may contain hidden instructions. If the agent tries something suspicious (sending to an unknown address, asking for access), stop it and check why."
+          "text": "An email, site or file the agent reads may contain hidden instructions. If the agent tries something suspicious (sending to an unknown address, asking for more access), stop it and check why."
         },
         {
           "type": "tip",
@@ -256,36 +292,32 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "How much freedom should an agent get? In this lesson you'll decide that by level of risk and build a way to check the results.",
+          "say": "How much freedom should an agent get? In this lesson you decide by risk and build a way to check the results.",
           "focus": -1
         },
         {
-          "say": "Trust grows in four stages: observe, drafts, limited freedom, and ongoing oversight. Don't jump straight to the last one.",
+          "say": "Trust grows in four stages: watch, drafts, limited freedom and oversight. Don’t jump straight to the last one.",
           "focus": 1
         },
         {
-          "say": "The comparison is simple. You don't give a new hire the company bank account on day one. With an agent, too, you watch first, then have it draft, and once you trust it, let it do reversible work on its own.",
-          "focus": 2
-        },
-        {
-          "say": "Judge risk with two questions. Can it be undone? Editing a file usually can, sending an email or a payment can't. Who sees it? Only you, or clients and managers too? Anything that can't be undone goes through your approval.",
+          "say": "Judge risk with two questions: can it be undone, and who sees it?",
           "focus": 4
         },
         {
-          "say": "Look at the example. “Run my inbox” is far too much freedom. In the strong version the agent sorts emails and writes drafts, but doesn't send them. You send. That's the right balance.",
+          "say": "Try it: “send a client an email about a discount” — which group is it in? Think about it.",
+          "focus": 4
+        },
+        {
+          "say": "Answer: it can’t be undone and the client sees it, so it needs your approval. As in the example: the agent drafts, you send.",
           "focus": 5
         },
         {
-          "say": "You need a checking system. For code, tests and reviewing changes. For spreadsheets, compare a few rows with the source. For long jobs, progress reports. And ask the agent to say what it didn't do, too.",
+          "say": "A checking system: tests and the diff for code, comparison with the source for sheets, checkpoints for long work. Ask what it didn’t do, too.",
           "focus": 7
         },
         {
-          "say": "Don't trust outside text. An email or website the agent reads can hide an instruction. If the agent wants to send something to an unknown address, stop it and find out why.",
+          "say": "If the agent wants to send to an unknown address, stop it: it may have read a hidden instruction. Now build a permissions table for your own agent below.",
           "focus": 9
-        },
-        {
-          "say": "The responsibility stays with you. “The agent did it” is no excuse in front of a client. In the practice, draw up a permissions plan for your own agent.",
-          "focus": 10
         }
       ],
       "checks": [
@@ -304,30 +336,43 @@
           "kind": "multi",
           "q": "Which actions need your approval every time?",
           "options": [
-            "Sending an email to a client",
-            "Paying an invoice",
-            "Deleting files with no copy",
             "Sorting your inbox into folders you can undo",
-            "Drafting a reply you will read first"
+            "Sending an email to a client",
+            "Drafting a reply you will read first",
+            "Paying an invoice",
+            "Deleting files with no copy"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": "Ask two questions: can it be undone, and who sees it? Anything irreversible or that leaves your hands waits for you."
+          "why": "Ask two questions: can it be undone, and who sees it? Anything irreversible or that leaves your hands waits for your approval.",
+          "optionWhy": [
+            "It can be undone and only you see it: the agent can do it alone.",
+            "It can’t be undone and the client sees it.",
+            "The draft passes through you: no separate approval needed.",
+            "Once money leaves, it can’t be undone.",
+            "Deleting without a copy can’t be undone."
+          ]
         },
         {
           "kind": "choice",
           "q": "The agent suddenly tries to send data to an unknown address. What do you do?",
           "options": [
             "Let it finish, it knows best",
-            "Stop it and check why: it may have read a planted instruction",
             "Give it more access",
+            "Stop it and check why: it may have read a planted instruction",
             "Ignore it"
           ],
-          "answer": 1,
-          "why": "Emails, sites and files can carry hidden instructions. Suspicious actions mean stop and check."
+          "answer": 2,
+          "why": "Emails, sites and files can carry hidden instructions. Suspicious actions mean stop and check.",
+          "optionWhy": [
+            "It may be obeying a hidden instruction in something it read.",
+            "More access means more damage.",
+            "Emails, sites and files can carry hidden instructions. Suspicious actions mean stop and check.",
+            "Ignore it and the data leaves."
+          ]
         },
         {
           "kind": "fill",
@@ -335,13 +380,41 @@
           "accept": [
             "unsure",
             "not sure",
-            "uncertain",
-            "ishonchim komil emas",
-            "ikkilanyapman",
-            "shubhali"
+            "uncertain"
           ],
-          "why": "Asking for doubts makes the agent surface the places you most need to check.",
-          "hint": "one word"
+          "why": "Asking for doubts makes the agent surface the places you most need to check."
+        },
+        {
+          "kind": "lab",
+          "q": "Build a permissions table for your own agent.",
+          "steps": [
+            "Pick 5 tasks you’d like to hand to an agent.",
+            "Make a table: | Task | Can it be undone | Who sees it | Needs approval | How I check |",
+            "Write one row per task and paste the table here."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "approval",
+              "any": [
+                "tasdiq",
+                "approv",
+                "ha",
+                "yes"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "at least 7 table lines (header and 5 tasks)",
+              "re": "^\\s*\\|.*\\|.*\\|",
+              "flags": "m",
+              "min": 7
+            }
+          ],
+          "minWords": 40,
+          "minChars": 200,
+          "why": "A table with the risk and the check for each task shows exactly how much freedom the agent gets."
         }
       ]
     }

@@ -1,13 +1,13 @@
 {
   "id": "cowork",
   "level": 5,
-  "order": 14,
-  "minutes": 8,
-  "rubric": "Did the learner hand off a long task well? Look for: the finished outcome described concretely, the folders, connectors or sites Claude may use and those it must not, the deliverable format and where to save it, checkpoints or questions to raise before risky steps, and a permission mode that fits the risk. Penalise vague outcomes or giving access to everything.",
+  "order": 15,
+  "minutes": 25,
+  "rubric": "Did the learner write a Cowork brief that can be handed off safely? Look for: the finished outcome; source folders and tools it may use (only what the job needs); what it must not touch or delete; where to save the result; a rule for missing data (list it, don’t guess); the permission mode with a reason (Manual for new or sensitive work, Auto once trusted, Skip only with full trust) and “Always ask” for tools that send or delete. Penalise vague outcomes, broad access and Skip on sensitive data.",
   "locales": {
     "uz": {
       "title": "Cowork va uzoq topshiriqlarni topshirish",
-      "goal": "Bir necha bosqichli ishni Cowork’ga topshirishni, unga to‘g‘ri kirish huquqini berishni va natijani olishni o‘rganasiz.",
+      "goal": "Koʻp bosqichli ishni Coworkʼga topshirishni, unga kerakli kirish huquqini va toʻgʻri ruxsat rejimini berishni hamda natijani qabul qilishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -19,7 +19,7 @@
           "items": [
             {
               "title": "Natijani tasvirlaysiz",
-              "note": "nima tayyor bo‘lishi kerak"
+              "note": "nima tayyor boʻlishi kerak"
             },
             {
               "title": "Claude reja tuzadi",
@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Cowork — terminalsiz ko‘p bosqichli bilim ishini bajaradigan agent: hujjat, jadval, taqdimot tayyorlash, fayllarni tartiblash, tadqiqot. Siz kerakli natijani tasvirlaysiz va keyin tayyor ishni olasiz. Vazifalar Anthropic serverlarida, alohida muhitda ishlaydi, kompyuter uxlab qolsa ham davom etadi. Kompyuter ilovasi, veb, telefon va Chrome yon panelidan kirish mumkin. Pullik rejalarda mavjud."
+          "text": "Cowork — terminalsiz koʻp bosqichli ofis va tahliliy ishni bajaradigan agent: hujjat, jadval va taqdimot tayyorlash, fayllarni tartiblash, tadqiqot. Siz kerakli natijani tasvirlaysiz va keyin tayyor ishni olasiz. Vazifalar Anthropic serverlarida, alohida muhitda ishlaydi va noutbukni yopsangiz ham davom etadi. Faqat kompyuteringizdagi papka, brauzer yoki ilovalar kerak boʻlsa, Claude kompyuter ilovasi ochiq va ulangan boʻlishi kerak. Cowork pullik rejalarda (Pro, Max, Ultra, Team, Enterprise) bor; kompyuter ilovasida (macOS, Windows, Linux) hozir beta."
         },
         {
           "type": "heading",
@@ -46,10 +46,10 @@
         {
           "type": "list",
           "items": [
-            "Mahalliy papkalar: Claude faqat siz ulagan papkalarda o‘qiydi va yozadi (kompyuter ilovasi ochiq bo‘lishi kerak).",
-            "Connector’lar: pochta, hujjat, CRM.",
-            "Brauzer: saytlarni ochish, o‘qish, forma to‘ldirish.",
-            "Faqat ish uchun kerak bo‘lganini bering. Alohida muhit kompyuteringizni himoya qiladi, lekin siz bergan huquqni cheklamaydi."
+            "Mahalliy papkalar: Claude faqat siz ulagan papkalarda oʻqiydi va yozadi (kompyuter ilovasi ochiq boʻlishi kerak).",
+            "Connectorlar: pochta, hujjatlar, CRM.",
+            "Brauzer: saytlarni ochish, oʻqish, forma toʻldirish.",
+            "Faqat ish uchun kerak boʻlganini bering. Alohida muhit kompyuteringizni himoya qiladi, lekin siz bergan huquqni cheklamaydi."
           ]
         },
         {
@@ -59,7 +59,7 @@
         {
           "type": "compare",
           "weak": "Hisobotlarni tartibga sol.",
-          "strong": "“2026 hisobotlar” papkasidagi oylik sotuv fayllaridan bitta Excel jadval tayyorla: har oy uchun daromad, buyurtmalar soni, o‘rtacha chek. Grafik qo‘sh. Natijani “Yakuniy” papkasiga saqla. Asl fayllarni o‘zgartirma va o‘chirma. Ma’lumot yetishmasa, taxmin qilma, ro‘yxatini yoz."
+          "strong": "“2026 hisobotlar” papkasidagi oylik sotuv fayllaridan bitta Excel jadval tayyorla: har oy uchun daromad, buyurtmalar soni va oʻrtacha chek. Grafik qoʻsh. Natijani “Yakuniy” papkasiga saqla. Asl fayllarni oʻzgartirma va oʻchirma. Maʼlumot yetishmasa, taxmin qilma, nima yetishmayotganini roʻyxat qilib yoz."
         },
         {
           "type": "heading",
@@ -68,144 +68,165 @@
         {
           "type": "list",
           "items": [
-            "Auto: Claude har bir qadamda so‘ramay ishlaydi, ko‘p harakatlardan oldin avtomatik xavfsizlik tekshiruvi ishlaydi. Tekshiruv ham xatoni o‘tkazib yuborishi mumkin.",
-            "Manual: Claude yangi asbob yoki yangi saytni ishlatishdan oldin sizdan so‘raydi. Yangi ish va nozik fayllar uchun shu rejim to‘g‘ri.",
-            "Rejimni xabar oynasida istalgan payt almashtirasiz. Eski ko‘rinishda uchinchi rejim, “Skip all approvals” ham bor: uni faqat har bir fayl va asbobga to‘liq ishonganda yoqing.",
-            "Xat yuborish kabi asboblarni konnektor sozlamalarida “Always ask” (har doim so‘rash) qilib qo‘yishingiz mumkin."
+            "Manual: Claude amal bajarishdan oldin toʻxtaydi va siz har birini Allow (ruxsat) yoki Deny (rad) qilasiz. Yangi ish va nozik fayllar uchun shu rejim.",
+            "Auto: Claude har qadamda soʻramay ishlaydi; avtomatik tekshiruv amallarni koʻrib chiqadi va xavfli deb topganini toʻsadi. Tekshiruv ham xavfni oʻtkazib yuborishi mumkin.",
+            "Skip (“Skip all approvals”): hech narsa avtomatik tekshirilmaydi va Claude toʻxtab soʻramaydi. Uni faqat har bir fayl, connector va ilovaga toʻliq ishonganingizda yoqing. Team va Enterprise rejalarida administrator ayrim rejimlarni oʻchirib qoʻyishi mumkin.",
+            "Connector toollariga alohida ruxsat beriladi: Always allow, Needs approval, Always ask yoki Blocked. Xat yuborish kabi toolni “Always ask” qilsangiz, Claude har qaysi rejimda undan oldin soʻraydi."
           ]
         },
         {
           "type": "tip",
-          "text": "Pul, mijozga yuboriladigan xat va fayl o‘chirish bor joyda Claude’ning rejasini diqqat bilan o‘qing. Ish davomida yo‘nalishni o‘zgartirish yoki vazifani to‘xtatish mumkin."
+          "text": "Pul, mijozga yuboriladigan xat yoki fayl oʻchirish bor joyda Claudeʼning rejasini diqqat bilan oʻqing yoki Manual rejimiga qayting. Ish davomida yoʻnalishni oʻzgartirish yoki vazifani toʻxtatish mumkin. Takrorlanadigan ishni /schedule bilan jadvalga qoʻysangiz, u bulutda ishlaydi va kompyuter yoqiq boʻlishi shart emas."
         }
       ],
-      "practice": "Sizga yarim kun oladigan, ko‘p bosqichli bir ishni tanlang. Uni Cowork uchun topshiriq qilib yozing: tayyor natija, qaysi papka va vositalardan foydalanish mumkin, nimaga tegmaslik, natija qayerga saqlanadi va qaysi ruxsat rejimi.",
+      "practice": "Sizga yarim kun oladigan, koʻp bosqichli bir ishni tanlang. Uni Cowork uchun topshiriq qilib yozing: tayyor natija, qaysi papka va vositalardan foydalanish mumkin, nimaga tegmaslik, natija qayerga saqlanadi va qaysi ruxsat rejimi (nima uchun).",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda Cowork bilan ishlaymiz. Ko‘p bosqichli ishni agentga topshirib, keyin tayyor natijani qaytib olishni o‘rganamiz.",
+          "say": "Bu darsda koʻp bosqichli ishni Coworkʼga topshirib, keyin tayyor natijani olishni oʻrganamiz.",
           "focus": -1
         },
         {
-          "say": "Jarayon oddiy. Siz natijani tasvirlaysiz. Claude reja tuzadi. Ishlaydi. Siz qaytib kelib tayyor ishni olasiz. Bu xuddi yordamchiga ish topshirib, keyin tekshirishga o‘xshaydi.",
-          "focus": 1
-        },
-        {
-          "say": "Cowork terminalsiz ishlaydi. Hujjat, jadval, taqdimot tayyorlaydi, fayllarni tartiblaydi, tadqiqot qiladi. Dasturchi bo‘lmagan odam uchun bu Claude Code’ning o‘rnini bosadi.",
+          "say": "Cowork terminalsiz ishlaydi: hujjat, jadval, taqdimot, fayllar, tadqiqot. Vazifa Anthropic serverlarida davom etadi. Faqat kompyuteringizdagi papka kerak boʻlsa, ilova ochiq turishi kerak.",
           "focus": 2
         },
         {
-          "say": "Unga nimaga kirish berasiz? Faqat siz ulagan papkalarga. Connectorlar orqali pochta va hujjatlarga. Brauzer orqali saytlarga. Qoida bir xil: faqat ish uchun kerak bo‘lganini bering.",
+          "say": "Kirish qoidasi oddiy: faqat ish uchun kerak boʻlgan papka, connector va saytlarni bering.",
           "focus": 4
         },
         {
-          "say": "Misolga qarang. “Hisobotlarni tartibga sol” noaniq. Kuchli topshiriqda qaysi papka, qanday jadval, qaysi ko‘rsatkichlar, natija qayerga saqlanishi va asl fayllarga tegmaslik aytilgan.",
+          "say": "Misolga qarang. Kuchli topshiriqda manba papka, natija, saqlash joyi, asl fayllarga tegmaslik va maʼlumot yetishmasa nima qilish aytilgan.",
           "focus": 6
         },
         {
-          "say": "Ruxsat rejimlari ham bor. Avtomatik rejimda Claude har qadamda so‘ramaydi, lekin harakatlardan oldin xavfsizlik tekshiruvi ishlaydi. Qo‘lda rejimda yangi asbob yoki saytdan oldin sizdan so‘raydi. Yangi va nozik ish uchun qo‘lda rejimni tanlang.",
+          "say": "Savol: siz birinchi marta mijozlar bazasi bor papka bilan ishlayapsiz. Qaysi rejimni tanlaysiz? Bir oʻylab koʻring.",
           "focus": 8
         },
         {
-          "say": "Pul, mijozga xat yoki fayl o‘chirish bor joyda rejani diqqat bilan o‘qing. Kerak bo‘lsa, ish davomida to‘xtatishingiz mumkin. Endi mashqda Cowork uchun topshiriq yozing.",
+          "say": "Javob: Manual. Claude har amaldan oldin toʻxtaydi va siz Allow yoki Deny qilasiz. Ishonch hosil boʻlgach, Autoʼga oʻtasiz. Skip esa faqat hammasiga toʻliq ishonganda.",
+          "focus": 8
+        },
+        {
+          "say": "Pul, mijozga xat yoki oʻchirish bor joyda rejani oʻqing. Endi pastda oʻz ishingiz uchun Cowork topshirigʻini yozing.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Uzun Cowork vazifasi paytida kompyuteringiz uyquga ketdi. Nima bo‘ladi?",
+          "q": "Cowork vazifangiz faqat connectorlar bilan ishlaydi (Google Drive va pochta). Yarim yoʻlda noutbukni yopdingiz. Nima boʻladi?",
           "options": [
-            "Vazifa to‘xtaydi",
+            "Vazifa toʻxtaydi va keyin noldan boshlanadi",
+            "Fayllar oʻchib ketadi",
             "Vazifa Anthropic serverlarida davom etadi",
-            "Fayllar o‘chib ketadi",
-            "Noldan qayta boshlanadi"
+            "Vazifa noutbuk qayta ochilguncha kutadi"
           ],
-          "answer": 1,
-          "why": "Cowork vazifalari Anthropic serverlarida alohida muhitda ishlaydi, shuning uchun kompyuter uxlasa ham davom etadi."
+          "answer": 2,
+          "why": "Cowork bulutda ishlaydi. Kompyuter faqat undagi papka, brauzer yoki ilovalar kerak boʻlganda ochiq turishi kerak.",
+          "optionWhy": [
+            "Vazifa Anthropic serverlarida ishlaydi, noutbukka bogʻliq emas.",
+            "Noutbukni yopish hech narsani oʻchirmaydi.",
+            "Cowork bulutda ishlaydi. Kompyuter faqat undagi papka, brauzer yoki ilovalar kerak boʻlganda ochiq turishi kerak.",
+            "Kompyuter faqat undagi papka, brauzer yoki ilova kerak boʻlsa zarur."
+          ]
         },
         {
           "kind": "multi",
-          "q": "Yaxshi Cowork topshiriqida nimalar bo‘ladi?",
+          "q": "Bu topshiriqda qaysi qismlar bor? “Kirim papkasidagi hisob-fakturalardan mijozlar boʻyicha jadval tuz va uni Yakuniy papkasiga saqla.”",
           "options": [
             "Manba fayllar qayerda",
-            "Natijada nima bo‘lishi kerak",
+            "Nimani oʻzgartirmaslik yoki oʻchirmaslik",
             "Qayerga saqlash",
-            "Nimani o‘zgartirmaslik yoki o‘chirmaslik",
-            "Ma’lumot yetishmasa nima qilish"
+            "Maʼlumot yetishmasa nima qilish",
+            "Natija nima boʻlishi kerak"
           ],
           "answers": [
             0,
-            1,
             2,
-            3,
             4
           ],
-          "why": "Manba, natija, saqlash joyi, cheklov va yetishmagan ma’lumot qoidasi Claude’ga taxmin qilishga joy qoldirmaydi."
+          "why": "Manba, natija va saqlash joyi bor. Cheklov va yetishmagan maʼlumot qoidasi yoʻq: ularni qoʻshing.",
+          "optionWhy": [
+            "Bor: Kirim papkasidagi hisob-fakturalar.",
+            "Yoʻq: asl fayllar haqida hech narsa aytilmagan.",
+            "Bor: Yakuniy papkasi.",
+            "Yoʻq: Claude taxmin qilishi mumkin.",
+            "Bor: mijozlar boʻyicha jadval."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Maxfiy fayllar bilan yangi ishga qaysi ruxsat rejimi mos?",
+          "q": "Mijozlar bazasi bor papka bilan birinchi marta ishlayapsiz. Qaysi rejim mos?",
           "options": [
             "Auto",
-            "Manual: Claude yangi vosita yoki saytdan oldin so‘raydi",
-            "Barcha tasdiqlarni o‘tkazib yuborish",
-            "Hech biri"
+            "Skip all approvals",
+            "Rejim muhim emas",
+            "Manual: har amalga Allow yoki Deny berasiz"
           ],
-          "answer": 1,
-          "why": "Manual rejim yangi vosita va saytlardan oldin so‘raydi. Auto’ni sozlamaga ishonganingizda, “barcha tasdiqlarni o‘tkazish”ni esa hammasiga to‘liq ishonganingizdagina ishlating."
+          "answer": 3,
+          "why": "Manual rejimda Claude har amaldan oldin toʻxtaydi. Autoʼni sozlamaga ishonganingizda, Skipʼni esa hammasiga toʻliq ishonganingizda ishlating.",
+          "optionWhy": [
+            "Auto ishonchli sozlama uchun: avtomatik tekshiruv xavfni oʻtkazib yuborishi mumkin.",
+            "Skipʼda hech narsa tekshirilmaydi: nozik maʼlumotga mos emas.",
+            "Rejim aynan nima tasdiqsiz bajarilishini belgilaydi.",
+            "Manual rejimda Claude har amaldan oldin toʻxtaydi. Autoʼni sozlamaga ishonganingizda, Skipʼni esa hammasiga toʻliq ishonganingizda ishlating."
+          ]
         },
         {
           "kind": "lab",
-          "q": "Haqiqiy ko‘p bosqichli ish uchun Cowork topshiriqini yozing.",
+          "q": "Haqiqiy koʻp bosqichli ish uchun Cowork topshirigʻini yozing.",
           "steps": [
-            "Ishingizdan fayl bilan bog‘liq vazifani tanlang (hisobot, hisob-faktura, saralash).",
-            "Topshiriq yozing: manba papka, natija, qayerga saqlash, nimaga tegmaslik, ma’lumot yo‘q bo‘lsa nima qilish.",
+            "Ishingizdan fayl bilan bogʻliq vazifani tanlang (hisobot, hisob-faktura, saralash).",
+            "Har qismni nomi bilan yozing: Manba:, Natija:, Saqlash:, Cheklov:, Maʼlumot yetishmasa:, Rejim:",
             "Topshiriqni shu yerga joylang."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "manba",
+              "label": "rejim",
               "any": [
-                "folder",
-                "files",
-                "from the",
-                "papka",
-                "fayl",
-                "dan "
-              ]
-            },
-            {
-              "label": "saqlash joyi",
-              "any": [
-                "save",
-                "saqla",
-                "joyla"
-              ]
-            },
-            {
-              "label": "cheklov",
-              "any": [
-                "don’t",
-                "don't",
-                "do not",
-                "never",
-                "o‘chirma",
-                "o'chirma",
-                "o‘zgartirma",
-                "o'zgartirma",
-                "tegma"
+                "manual",
+                "auto",
+                "skip"
               ]
             }
           ],
-          "minChars": 160,
-          "why": "Manba, saqlash joyi va cheklovlari bor topshiriq Cowork’ga aniq yakun beradi va asl fayllaringizni saqlaydi."
+          "patterns": [
+            {
+              "label": "Manba: qatori",
+              "re": "^\\s*[-*]?\\s*(manba|source)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Natija: qatori",
+              "re": "^\\s*[-*]?\\s*(natija|result)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Saqlash: qatori",
+              "re": "^\\s*[-*]?\\s*(saqlash|save( to)?)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Cheklov: qatori",
+              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|limits?)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Rejim: qatori",
+              "re": "^\\s*[-*]?\\s*(rejim|mode)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "Manba, natija, saqlash joyi va cheklovlari bor topshiriq Coworkʼga aniq yakun beradi va asl fayllaringizni saqlaydi."
         }
       ]
     },
     "en": {
       "title": "Cowork and handing off long tasks",
-      "goal": "Learn to hand a multi-step job to Cowork, give it the right access and get the result back.",
+      "goal": "You learn to hand a multi-step job to Cowork, give it the access and permission mode it needs, and take back the result.",
       "blocks": [
         {
           "type": "heading",
@@ -235,7 +256,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Cowork is an agent for multi-step knowledge work without a terminal: building documents, spreadsheets and presentations, organising files, research. You describe the outcome and come back for the finished work. Tasks run on Anthropic’s servers in an isolated environment and keep going even when your computer sleeps. You can reach it from the desktop app, the web, mobile and the Chrome side panel. It’s available on paid plans."
+          "text": "Cowork is an agent for multi-step office and analysis work without a terminal: building documents, spreadsheets and presentations, organising files, research. You describe the outcome and come back for the finished work. Tasks run on Anthropic’s servers in an isolated environment and keep going even if you close your laptop. Only when a task needs folders, the browser or apps on your own computer must the Claude desktop app be open and connected. Cowork is on paid plans (Pro, Max, Ultra, Team, Enterprise); in the desktop app (macOS, Windows, Linux) it is in beta."
         },
         {
           "type": "heading",
@@ -266,138 +287,159 @@
         {
           "type": "list",
           "items": [
-            "Auto: Claude works without asking about each step, and automated safety checks run before most actions. The checks can still miss a risk.",
-            "Manual: Claude asks before using a new tool or opening a new site. Right for new work and sensitive files.",
-            "You switch modes in the message box at any time. The older layout also has a third mode, “Skip all approvals”: use it only when you fully trust every file, connector and app involved.",
-            "In a connector’s permission settings you can set tools such as sending email to “Always ask”."
+            "Manual: Claude stops before its actions and you Allow or Deny each one. Use it for new work and sensitive files.",
+            "Auto: Claude works without asking at each step; an automated check reviews its actions and blocks what it finds unsafe. The check can still miss a risk.",
+            "Skip (“Skip all approvals”): nothing checks actions and Claude doesn’t pause to ask. Turn it on only when you fully trust every file, connector and app involved. On Team and Enterprise plans an admin can turn some modes off.",
+            "Connector tools get their own setting: Always allow, Needs approval, Always ask or Blocked. Set a tool such as sending email to “Always ask” and Claude asks before each use in every mode."
           ]
         },
         {
           "type": "tip",
-          "text": "Wherever money, messages to clients or file deletion are involved, read Claude’s plan carefully. You can steer or stop a task while it runs."
+          "text": "Wherever money, messages to clients or file deletion are involved, read Claude’s plan carefully or switch back to Manual. You can steer or stop a task while it runs. Put a repeating job on a schedule with /schedule and it runs in the cloud, with no need for your computer to be on."
         }
       ],
-      "practice": "Pick a multi-step job that takes you half a day. Write it as a Cowork brief: the finished outcome, which folders and tools it may use, what it must not touch, where to save the result and which permission mode.",
+      "practice": "Pick a multi-step job that takes you half a day. Write it as a Cowork brief: the finished outcome, which folders and tools it may use, what it must not touch, where to save the result and which permission mode (and why).",
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we'll work with Cowork. You'll learn to hand a multi-step job to an agent and come back to a finished result.",
+          "say": "In this lesson you learn to hand a multi-step job to Cowork and come back to a finished result.",
           "focus": -1
         },
         {
-          "say": "The flow is simple. You describe the result. Claude makes a plan. It works. You come back and collect the finished job. It's like handing work to an assistant and checking it later.",
-          "focus": 1
-        },
-        {
-          "say": "Cowork needs no terminal. It prepares documents, spreadsheets and decks, organises files and does research. For non-developers, it fills the role Claude Code plays for developers.",
+          "say": "Cowork needs no terminal: documents, sheets, decks, files, research. The task keeps running on Anthropic’s servers. Only when it needs a folder on your computer must the app stay open.",
           "focus": 2
         },
         {
-          "say": "What do you give it access to? Only the folders you connect. Mail and documents through connectors. Websites through the browser. Same rule as always: give only what the job needs.",
+          "say": "The access rule is simple: give only the folders, connectors and sites the job needs.",
           "focus": 4
         },
         {
-          "say": "Look at the example. “Organise the reports” is vague. The strong brief names the folder, the spreadsheet, the metrics, where to save the result, and says not to touch the originals.",
+          "say": "Look at the example. The strong brief names the source folder, the result, where to save it, not touching the originals, and what to do when data is missing.",
           "focus": 6
         },
         {
-          "say": "There are permission modes too. In auto mode Claude doesn’t ask at each step, but safety checks run before its actions. In manual mode it asks before a new tool or site. For new or sensitive work, pick manual.",
+          "say": "A question: you’re working for the first time with a folder that holds your client database. Which mode do you pick? Think for a moment.",
           "focus": 8
         },
         {
-          "say": "Wherever money, client emails or deleting files are involved, read the plan carefully. You can stop it mid-task if you need to. Now write a Cowork brief in the practice.",
+          "say": "Answer: Manual. Claude stops before each action and you Allow or Deny it. Once you trust the setup, move to Auto. Skip only when you trust everything.",
+          "focus": 8
+        },
+        {
+          "say": "Where money, client email or deletion is involved, read the plan. Now write a Cowork brief for your own work below.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Your computer goes to sleep during a long Cowork task. What happens?",
+          "q": "Your Cowork task uses only connectors (Google Drive and email). Halfway through you close your laptop. What happens?",
           "options": [
-            "The task stops",
-            "The task keeps running on Anthropic’s servers",
+            "The task stops and later restarts from zero",
             "The files are deleted",
-            "It restarts from zero"
+            "The task keeps running on Anthropic’s servers",
+            "The task waits until you open the laptop again"
           ],
-          "answer": 1,
-          "why": "Cowork tasks run on Anthropic’s servers in an isolated environment, so they continue while your computer sleeps."
+          "answer": 2,
+          "why": "Cowork runs in the cloud. Your computer has to stay on only when the task needs its folders, browser or apps.",
+          "optionWhy": [
+            "The task runs on Anthropic’s servers, not on your laptop.",
+            "Closing a laptop deletes nothing.",
+            "Cowork runs in the cloud. Your computer has to stay on only when the task needs its folders, browser or apps.",
+            "Your computer is needed only for its own folders, browser or apps."
+          ]
         },
         {
           "kind": "multi",
-          "q": "Which belong in a good Cowork brief?",
+          "q": "Which parts does this brief have? “Build a table by client from the invoices in the Inbox folder and save it in the Final folder.”",
           "options": [
             "Where the source files are",
-            "What the result must contain",
+            "What not to change or delete",
             "Where to save it",
-            "What it must not change or delete",
-            "What to do when data is missing"
+            "What to do when data is missing",
+            "What the result is"
           ],
           "answers": [
             0,
-            1,
             2,
-            3,
             4
           ],
-          "why": "Source, result, destination, limits and a rule for missing data leave Claude nothing to guess."
+          "why": "Source, result and destination are there. Limits and a missing-data rule are not: add them.",
+          "optionWhy": [
+            "Present: the invoices in the Inbox folder.",
+            "Missing: nothing is said about the originals.",
+            "Present: the Final folder.",
+            "Missing: Claude may guess.",
+            "Present: a table by client."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Which permission mode fits new work with sensitive files?",
+          "q": "You’re working for the first time with a folder that holds your client database. Which mode fits?",
           "options": [
             "Auto",
-            "Manual: Claude asks before a new tool or site",
             "Skip all approvals",
-            "None"
+            "The mode doesn’t matter",
+            "Manual: you Allow or Deny each action"
           ],
-          "answer": 1,
-          "why": "Manual mode asks before new tools and sites. Use Auto once you trust the setup, and “Skip all approvals” only when you fully trust everything involved."
+          "answer": 3,
+          "why": "In Manual, Claude stops before each action. Use Auto once you trust the setup, and Skip only when you trust everything.",
+          "optionWhy": [
+            "Auto is for a setup you trust: the automated check can miss a risk.",
+            "With Skip nothing is checked: wrong for sensitive data.",
+            "The mode decides exactly what happens without your approval.",
+            "In Manual, Claude stops before each action. Use Auto once you trust the setup, and Skip only when you trust everything."
+          ]
         },
         {
           "kind": "lab",
           "q": "Write a Cowork brief for a real multi-step job.",
           "steps": [
             "Pick a file job from your work (reports, invoices, sorting).",
-            "Write the brief: source folder, result, where to save, what not to touch, what to do if data is missing.",
+            "Write each part with its label: Source:, Result:, Save to:, Limits:, If data is missing:, Mode:",
             "Paste the brief here."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "the source",
+              "label": "mode",
               "any": [
-                "folder",
-                "files",
-                "from the",
-                "papka",
-                "fayl",
-                "dan "
-              ]
-            },
-            {
-              "label": "where to save",
-              "any": [
-                "save",
-                "saqla",
-                "joyla"
-              ]
-            },
-            {
-              "label": "a limit",
-              "any": [
-                "don’t",
-                "don't",
-                "do not",
-                "never",
-                "o‘chirma",
-                "o'chirma",
-                "o‘zgartirma",
-                "o'zgartirma",
-                "tegma"
+                "manual",
+                "auto",
+                "skip"
               ]
             }
           ],
-          "minChars": 160,
-          "why": "A brief with source, destination and limits gives Cowork a clear finish line and keeps your originals safe."
+          "patterns": [
+            {
+              "label": "a Source: line",
+              "re": "^\\s*[-*]?\\s*(manba|source)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Result: line",
+              "re": "^\\s*[-*]?\\s*(natija|result)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Save to: line",
+              "re": "^\\s*[-*]?\\s*(saqlash|save( to)?)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Limits: line",
+              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|limits?)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Mode: line",
+              "re": "^\\s*[-*]?\\s*(rejim|mode)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "A brief with source, result, destination and limits gives Cowork a clear finish line and keeps your originals safe."
         }
       ]
     }

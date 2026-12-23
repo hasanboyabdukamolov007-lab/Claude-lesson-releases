@@ -1,0 +1,617 @@
+{
+  "id": "toolkit",
+  "level": 5,
+  "order": 13,
+  "minutes": 60,
+  "rubric": "Did the learner set up and understand the toolkit for levels 5-8 on Windows? Look for: the terminal basics (cd, ls, mkdir, a new window after installs); Node.js and npm installed and checked; git configured with a first commit and .env listed in .gitignore before it; the API key kept in an environment variable or an ignored .env, never in code, chat or git, and deleted in the Console if it leaks; JSON written correctly (double quotes, no trailing comma); HTTP status codes read correctly (200, 400, 401, 429, 5xx). Penalise any pasted key or advice to commit secrets.",
+  "locales": {
+    "uz": {
+      "title": "Ishchi asboblar: terminal, Node.js, git va kalitlar",
+      "goal": "Windowsʼda terminal bilan ishlashni, Node.js va gitni oʻrnatishni, API kalitni sir saqlashni hamda JSON va HTTPʼni oʻqishni oʻrganasiz. Keyingi barcha darslar shu asboblarga tayanadi.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Bu dars nega kerak"
+        },
+        {
+          "type": "paragraph",
+          "text": "5-darajadan boshlab siz fayllar, buyruqlar va kod bilan ishlaysiz. Claude Code, API, MCP server va deploy — hammasi oltita asosga tayanadi: terminal, Node.js, git, muhit oʻzgaruvchilari, JSON va HTTP. Barcha qadamlar Windows 10 yoki 11 uchun yozilgan. Bularni bilsangiz, darsning oxiridagi amaliy topshiriqni bajaring va keyingi darsga oʻting."
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Terminal",
+              "note": "buyruq yozadigan oyna"
+            },
+            {
+              "title": "Node.js",
+              "note": "JavaScript dasturlarini ishga tushiradi"
+            },
+            {
+              "title": "git",
+              "note": "kod tarixini saqlaydi"
+            },
+            {
+              "title": "Kalit",
+              "note": "muhit oʻzgaruvchisida, sir"
+            },
+            {
+              "title": "JSON va HTTP",
+              "note": "dasturlar shu tilda gaplashadi"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. Terminal (PowerShell)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ochish: Start menyusida “PowerShell” yoki “Terminal” deb yozing. PS C:\\Users\\Ali> qatori qaysi papkada turganingizni koʻrsatadi.",
+            "cd Documents — papkaga kirish, cd .. — bir pogʻona yuqoriga chiqish, ls — fayllar roʻyxati, mkdir mahorat-lab — yangi papka yaratish.",
+            "Tab nomni oʻzi toʻldiradi, ↑ oldingi buyruqni qaytaradi, Ctrl+C ishlab turgan buyruqni toʻxtatadi.",
+            "Windows Terminalʼda matnni belgilab Ctrl+C bossangiz, nusxa olinadi (belgilanmagan boʻlsa, buyruq toʻxtaydi). Ctrl+V — qoʻyish."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Node.js va npm"
+        },
+        {
+          "type": "list",
+          "items": [
+            "nodejs.org saytidan LTS versiyasini yuklab, oddiy sozlamalar bilan oʻrnating. Yoki terminalda: winget install OpenJS.NodeJS.LTS",
+            "Terminalni yopib, yangisini oching va tekshiring: node -v (masalan, v24.11.1 chiqadi) va npm -v.",
+            "npm — kutubxona oʻrnatadigan dastur. npm init -y loyihaga package.json faylini yaratadi, npm i @anthropic-ai/sdk esa Claude SDKʼsini node_modules papkasiga qoʻshadi.",
+            "“node is not recognized” degan xato chiqsa, terminal oʻrnatishdan oldin ochilgan: yangi oyna oching."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3. git: kodingiz tarixi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Git for Windowsʼni git-scm.com saytidan oʻrnating (yoki winget install Git.Git). Claude Code ham undagi Git Bashʼdan foydalanadi. Tekshiruv: git --version.",
+            "Bir marta sozlang: git config --global user.name \"Ism Familiya\" va git config --global user.email \"siz@example.com\".",
+            "Asosiy sikl: git init — tarixni boshlash; git add . — oʻzgarishlarni tanlash; git commit -m \"izoh\" — holatni saqlash; git status — nima oʻzgargani; git log --oneline — tarix.",
+            "GitHub — kodingizning internetdagi nusxasi. Pull request (PR) — oʻzgarishni asosiy shoxga qoʻshish taklifi: testlar va koʻrib chiqish shu yerda boʻladi.",
+            ".env, kalitlar va parollar hech qachon commit qilinmaydi: birinchi commitdan oldin ularni .gitignore fayliga yozing."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. Muhit oʻzgaruvchilari va kalitni sir saqlash"
+        },
+        {
+          "type": "paragraph",
+          "text": "API kalit — pullik hisobingizning paroli: kimda kalit boʻlsa, sizning pulingizni sarflaydi. Shuning uchun u kodda, chatda, skrinshotda va gitda emas, muhit oʻzgaruvchisida yoki .env faylida turadi. Kalitni qayerdan va qanday olish API darsida (7-daraja) bosqichma-bosqich koʻrsatilgan."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Eng xavfsiz yoʻl: Start menyusida “environment variables” deb yozing → “Edit environment variables for your account” → New. Nomi: ANTHROPIC_API_KEY, qiymati: kalitingiz. Keyin yangi terminal oching.",
+            "Faqat shu terminalda sinash: $env:ANTHROPIC_API_KEY = \"sk-ant-...\" (oyna yopilganda yoʻqoladi). PowerShell buyruqlar tarixini faylga yozadi, shuning uchun doimiy kalitni yuqoridagi oyna orqali qoʻshing.",
+            "Kalitni koʻrsatmasdan tekshirish: if ($env:ANTHROPIC_API_KEY) { \"kalit bor\" } else { \"kalit yoʻq\" }",
+            "Loyihada: qiymatlar .env faylida, .gitignore ichida .env qatori bor, .env.example faylida esa faqat nomlar turadi (ANTHROPIC_API_KEY=).",
+            "Kalit tashqariga chiqib ketsa, darhol Claude Consoleʼdagi API keys sahifasida uni oʻchiring va yangisini yarating."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5. JSON oddiy tilda"
+        },
+        {
+          "type": "paragraph",
+          "text": "JSON — dasturlar bir-biriga maʼlumot yozadigan format: {\"name\": \"Ali\", \"orders\": 3, \"vip\": true, \"tags\": [\"banner\", \"bosma\"]}. Kalit qoʻshtirnoqda, keyin ikki nuqta va qiymat keladi. Obyekt { } ichida, roʻyxat [ ] ichida. Matn qoʻshtirnoqda, son va true/false qoʻshtirnoqsiz. Bitta vergul yoki qoʻshtirnoq yetishmasa, butun JSON buziladi."
+        },
+        {
+          "type": "heading",
+          "text": "6. HTTP oddiy tilda"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dastur manzilga (URL) soʻrov yuboradi: metod (GET — oʻqish, POST — maʼlumot yuborish), sarlavhalar (masalan, kalit) va tana (koʻpincha JSON).",
+            "Server holat kodi va javob qaytaradi: 200 — hammasi joyida, 400 — soʻrov notoʻgʻri, 401 — kalit yoʻq yoki notoʻgʻri, 429 — soʻrov juda koʻp, 500 va 529 — server tomonidagi muammo.",
+            "Webhook — teskari yoʻnalish: biror voqea boʻlganda (yangi buyurtma, yangi xabar) boshqa xizmat sizning manzilingizga soʻrov yuboradi.",
+            "PowerShellʼda curl.exe deb yozing: oddiy curl u yerda boshqa buyruqning qisqa nomi."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "Claude kodni tuzatsin deb kalitimni chatga qoʻyaman.",
+          "strong": "Kalit muhit oʻzgaruvchisida turadi. Chatda faqat uning nomini yozaman: ANTHROPIC_API_KEY. Kalit tashqariga chiqsa, Consoleʼda oʻchirib, yangisini yarataman."
+        },
+        {
+          "type": "tip",
+          "text": "Xato chiqdimi? Buyruqni va xatoning toʻliq matnini Claudeʼga bering: “Windows 11, PowerShell. Shu buyruqni yozdim, mana bu xato chiqdi. Bu nima va nima qilay?” Faqat kalitni hech qachon qoʻymang."
+        }
+      ],
+      "practice": "mahorat-lab papkangizni tayyorlagach, oʻz soʻzlaringiz bilan yozing: terminal, git, muhit oʻzgaruvchisi, JSON va HTTP nima uchun kerak, kalit qayerda turadi va oqib chiqsa nima qilasiz, qaysi qadamda qiynaldingiz va qanday hal qildingiz.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "Bu dars — keyingi darslar uchun ishchi asboblar: terminal, Node.js, git, kalitlar, JSON va HTTP. Hammasi Windowsʼda.",
+          "focus": -1
+        },
+        {
+          "say": "Terminal — buyruq yozadigan oyna. cd papkaga kiradi, ls roʻyxatni koʻrsatadi, mkdir papka yaratadi. Bu buyruqlar hech narsani buzmaydi, bemalol sinang.",
+          "focus": 4
+        },
+        {
+          "say": "Node.js oʻrnatilgach, yangi terminal oching va node -v yozing. Versiya chiqsa, hammasi joyida.",
+          "focus": 6
+        },
+        {
+          "say": "git kodingizning har bir holatini saqlaydi. init, add va commit — shu uchta buyruq bilan boshlaysiz. Xato qilsangiz, oldingi holatga qaytasiz.",
+          "focus": 8
+        },
+        {
+          "say": "Bir savol. Kalitni kodga yozib, GitHubʼga yuklasangiz nima boʻladi? Davom etishdan oldin bir daqiqa oʻylab koʻring.",
+          "focus": 10
+        },
+        {
+          "say": "Javob: begona odam uni topib, pulingizni sarflaydi. Ochiq kodlardan kalit qidiradigan dasturlar bor. Shuning uchun kalit faqat muhit oʻzgaruvchisida yoki .env faylida turadi.",
+          "focus": 11
+        },
+        {
+          "say": "JSON — dasturlarning tili: kalit va qiymat, obyekt jingalak qavsda, roʻyxat kvadrat qavsda.",
+          "focus": 13
+        },
+        {
+          "say": "HTTP — soʻrov va javob. Holat kodini oʻqishni oʻrganing: 200 yaxshi, 401 kalit muammosi, 429 juda tez. Endi pastdagi amaliy topshiriqni bajaring.",
+          "focus": 15
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "Node.js oʻrnatdingiz, lekin PowerShell “node is not recognized” deyapti. Avval nima qilasiz?",
+          "options": [
+            "Windowsʼni qayta oʻrnataman",
+            "Har safar administrator sifatida ishga tushiraman",
+            "Yangi terminal oynasini ochaman",
+            "node_modules papkasini oʻchiraman"
+          ],
+          "answer": 2,
+          "why": "Oʻrnatishdan oldin ochilgan oyna yangi PATHʼni bilmaydi. Yangi oynada node -v versiyani koʻrsatadi.",
+          "optionWhy": [
+            "Bu ortiqcha: muammo terminalda, tizimda emas.",
+            "Huquq bilan bogʻliq emas: eski oyna yangi PATHʼni bilmaydi.",
+            "Oʻrnatishdan oldin ochilgan oyna yangi PATHʼni bilmaydi. Yangi oynada node -v versiyani koʻrsatadi.",
+            "node_modules loyiha kutubxonalari, node buyrugʻiga taʼsir qilmaydi."
+          ]
+        },
+        {
+          "kind": "order",
+          "q": "Yangi loyihada git bilan birinchi qadamlarni tartiblang.",
+          "items": [
+            "git init",
+            ".gitignore fayliga .env qatorini yozish",
+            "git add .",
+            "git commit -m \"start\"",
+            "git log --oneline bilan tekshirish"
+          ],
+          "why": ".gitignore birinchi commitdan oldin tayyor boʻlishi kerak: aks holda .env tarixga tushib qoladi."
+        },
+        {
+          "kind": "multi",
+          "q": "API kalitingiz qayerda turishi mumkin?",
+          "options": [
+            ".gitignore roʻyxatidagi .env faylida",
+            "Kodni tuzatish uchun Claudeʼga chat xabarida",
+            "Kompyuteringizdagi muhit oʻzgaruvchisida",
+            "GitHubʼga yuklangan koddagi oʻzgarmasda",
+            ".env.example faylida"
+          ],
+          "answers": [
+            0,
+            2
+          ],
+          "why": "Kalit faqat muhit oʻzgaruvchisida yoki gitga tushmaydigan .env faylida turadi.",
+          "optionWhy": [
+            "Toʻgʻri: .env gitga tushmaydi.",
+            "Chat tarixda qoladi: kalitning faqat nomini yozing.",
+            "Toʻgʻri: kod uni nomidan oʻqiydi.",
+            "Ochiq kodda kalitni begonalar topadi.",
+            ".env.example gitga tushadi va faqat nomlarni saqlaydi, qiymatlarni emas."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Dasturingiz Claude APIʼga soʻrov yubordi va 401 javob oldi. Avval nimani tekshirasiz?",
+          "options": [
+            "Soʻrov matni juda uzunmi",
+            "Anthropic serveri ishlayaptimi",
+            "Soʻrovlar soni chegaradan oshdimi",
+            "API kalit: yoʻqmi, xato yozilganmi yoki oʻchirilganmi"
+          ],
+          "answer": 3,
+          "why": "401 — autentifikatsiya xatosi: kalit yoʻq, notoʻgʻri yoki oʻchirilgan.",
+          "optionWhy": [
+            "Juda katta soʻrovga boshqa kod (413) keladi.",
+            "Server muammosiga 500 yoki 529 keladi.",
+            "Chegara oshsa, 429 keladi.",
+            "401 — autentifikatsiya xatosi: kalit yoʻq, notoʻgʻri yoki oʻchirilgan."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Qaysi matn toʻgʻri JSON?",
+          "options": [
+            "{\"name\": \"Ali\", \"orders\": 3}",
+            "{name: \"Ali\", orders: 3}",
+            "{\"name\": 'Ali', \"orders\": 3}",
+            "{\"name\": \"Ali\", \"orders\": 3,}"
+          ],
+          "answer": 0,
+          "why": "Kalit va matn qoʻshtirnoqda, son qoʻshtirnoqsiz, oxirida vergul yoʻq.",
+          "optionWhy": [
+            "Kalit va matn qoʻshtirnoqda, son qoʻshtirnoqsiz, oxirida vergul yoʻq.",
+            "JSONʼda kalit ham qoʻshtirnoqda boʻladi.",
+            "Matn faqat qoʻshtirnoqda (\") yoziladi, bittalik tirnoqda emas.",
+            "Oxirgi qiymatdan keyin vergul qoʻyilmaydi."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Ishchi asboblaringizni tayyorlang va terminal natijasini joylang.",
+          "steps": [
+            "PowerShellʼni oching va ketma-ket yozing: node -v, npm -v, git --version.",
+            "mkdir mahorat-lab; cd mahorat-lab; git init; Set-Content .gitignore \".env\"; git add .; git commit -m \"start\"; git log --oneline",
+            "Kalitsiz HTTP soʻrov yuboring: curl.exe -i https://api.anthropic.com/v1/models — xato holat kodi va JSON xato chiqadi, bu kutilgan natija.",
+            "Terminaldagi hamma natijani shu yerga joylang. Kalitni hech qachon qoʻymang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "git",
+              "any": [
+                "git version"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "node -v natijasi (v24.11.1 kabi)",
+              "re": "\\bv\\d{1,2}\\.\\d{1,3}\\.\\d{1,3}\\b"
+            },
+            {
+              "label": "git --version natijasi",
+              "re": "git version \\d+\\.\\d+",
+              "flags": "i"
+            },
+            {
+              "label": "git log --oneline qatori",
+              "re": "^\\s*[0-9a-f]{7,12}\\s+\\S",
+              "flags": "m"
+            },
+            {
+              "label": "HTTP holat qatori",
+              "re": "HTTP/[\\d.]+\\s+\\d{3}"
+            },
+            {
+              "label": "JSON xato javobi",
+              "re": "\\\"type\\\"\\s*:\\s*\\\"error\\\""
+            },
+            {
+              "label": "matnda kalit yoʻq (sk-ant-… qoʻymang)",
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)"
+            }
+          ],
+          "minChars": 120,
+          "why": "Versiyalar, birinchi commit va 401 javobi — keyingi darslar uchun hammasi tayyor ekanining dalili."
+        }
+      ]
+    },
+    "en": {
+      "title": "Your toolkit: terminal, Node.js, git and keys",
+      "goal": "You learn to use the terminal on Windows, install Node.js and git, keep an API key secret, and read JSON and HTTP. Every lesson after this one relies on these tools.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why this lesson"
+        },
+        {
+          "type": "paragraph",
+          "text": "From level 5 on you work with files, commands and code. Claude Code, the API, MCP servers and deploys all rest on six basics: the terminal, Node.js, git, environment variables, JSON and HTTP. Every step here is for Windows 10 or 11. If you already know them, do the lab at the end and move on."
+        },
+        {
+          "type": "diagram",
+          "layout": "flow",
+          "items": [
+            {
+              "title": "Terminal",
+              "note": "the window where you type commands"
+            },
+            {
+              "title": "Node.js",
+              "note": "runs JavaScript programs"
+            },
+            {
+              "title": "git",
+              "note": "keeps your code’s history"
+            },
+            {
+              "title": "Key",
+              "note": "in an environment variable, secret"
+            },
+            {
+              "title": "JSON and HTTP",
+              "note": "how programs talk to each other"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "1. The terminal (PowerShell)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Open it: type “PowerShell” or “Terminal” in the Start menu. The line PS C:\\Users\\Ali> shows which folder you are in.",
+            "cd Documents enters a folder, cd .. goes one level up, ls lists the files, mkdir mahorat-lab creates a folder.",
+            "Tab completes names, ↑ brings back the last command, Ctrl+C stops a running command.",
+            "In Windows Terminal, select text and press Ctrl+C to copy it (with nothing selected, Ctrl+C stops the command). Ctrl+V pastes."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Node.js and npm"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Download the LTS version from nodejs.org and install it with the default options. Or in the terminal: winget install OpenJS.NodeJS.LTS",
+            "Close the terminal, open a new one and check: node -v (prints something like v24.11.1) and npm -v.",
+            "npm installs libraries. npm init -y creates a package.json for the project, and npm i @anthropic-ai/sdk adds the Claude SDK to the node_modules folder.",
+            "If you see “node is not recognized”, the terminal was opened before the install: open a new window."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3. git: your code’s history"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Install Git for Windows from git-scm.com (or winget install Git.Git). Claude Code uses its Git Bash too. Check: git --version.",
+            "Set it up once: git config --global user.name \"First Last\" and git config --global user.email \"you@example.com\".",
+            "The basic loop: git init starts the history; git add . picks the changes; git commit -m \"message\" saves a snapshot; git status shows what changed; git log --oneline shows the history.",
+            "GitHub keeps a copy of your code online. A pull request (PR) proposes merging a change into the main branch; tests and review happen there.",
+            ".env files, keys and passwords are never committed: list them in .gitignore before the first commit."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. Environment variables and keeping keys secret"
+        },
+        {
+          "type": "paragraph",
+          "text": "An API key is the password to your paid account: whoever has it spends your money. So it lives in an environment variable or a .env file, never in code, chat, screenshots or git. Where and how to get a key is shown step by step in the API lesson (level 7)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Safest way: type “environment variables” in the Start menu → “Edit environment variables for your account” → New. Name: ANTHROPIC_API_KEY, value: your key. Then open a new terminal.",
+            "To test in this terminal only: $env:ANTHROPIC_API_KEY = \"sk-ant-...\" (gone when the window closes). PowerShell saves command history to a file, so add a permanent key through the dialog above.",
+            "Check it without printing it: if ($env:ANTHROPIC_API_KEY) { \"key is set\" } else { \"no key\" }",
+            "In a project: values in .env, a .env line in .gitignore, and a .env.example with names only (ANTHROPIC_API_KEY=).",
+            "If a key leaks, delete it at once on the API keys page of the Claude Console and create a new one."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "5. JSON in plain words"
+        },
+        {
+          "type": "paragraph",
+          "text": "JSON is how programs write data for each other: {\"name\": \"Ali\", \"orders\": 3, \"vip\": true, \"tags\": [\"banner\", \"print\"]}. A key in double quotes, then a colon and a value. Objects go in { }, lists in [ ]. Text is in double quotes; numbers and true/false are not. One missing comma or quote breaks the whole thing."
+        },
+        {
+          "type": "heading",
+          "text": "6. HTTP in plain words"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A program sends a request to an address (URL): a method (GET reads, POST sends data), headers (the key, for example) and a body (often JSON).",
+            "The server returns a status code and a body: 200 all good, 400 the request is wrong, 401 the key is missing or wrong, 429 too many requests, 500 and 529 trouble on the server side.",
+            "A webhook works the other way round: when something happens (a new order, a new message), another service sends a request to your address.",
+            "In PowerShell, type curl.exe: plain curl is a short name for a different command there."
+          ]
+        },
+        {
+          "type": "compare",
+          "weak": "I’ll paste my key into the chat so Claude can fix the code.",
+          "strong": "The key lives in an environment variable. In chat I write only its name, ANTHROPIC_API_KEY. If it leaks, I delete it in the Console and create a new one."
+        },
+        {
+          "type": "tip",
+          "text": "Hit an error? Give Claude the command and the full error text: “Windows 11, PowerShell. I ran this command and got this error. What does it mean and what do I do?” Just never paste a key."
+        }
+      ],
+      "practice": "Once your mahorat-lab folder is ready, write in your own words: what the terminal, git, environment variables, JSON and HTTP are for, where the key lives and what you do if it leaks, which step was hard and how you solved it.",
+      "status": "reviewed",
+      "teach": [
+        {
+          "say": "This lesson sets up your toolkit for everything that follows: the terminal, Node.js, git, keys, JSON and HTTP. All on Windows.",
+          "focus": -1
+        },
+        {
+          "say": "The terminal is where you type commands. cd enters a folder, ls lists it, mkdir creates one. None of these can break anything, so try them.",
+          "focus": 4
+        },
+        {
+          "say": "Once Node.js is installed, open a new terminal and type node -v. If a version appears, you’re set.",
+          "focus": 6
+        },
+        {
+          "say": "git saves every state of your code. You start with three commands: init, add and commit. Make a mistake and you can go back.",
+          "focus": 8
+        },
+        {
+          "say": "A question. What happens if you write your key into the code and push it to GitHub? Think for a moment before you go on.",
+          "focus": 10
+        },
+        {
+          "say": "Answer: a stranger finds it and spends your money. Programs search public code for keys. That’s why a key lives only in an environment variable or a .env file.",
+          "focus": 11
+        },
+        {
+          "say": "JSON is the language programs share: keys and values, objects in curly braces, lists in square brackets.",
+          "focus": 13
+        },
+        {
+          "say": "HTTP is request and response. Learn to read the status code: 200 good, 401 a key problem, 429 too fast. Now do the lab below.",
+          "focus": 15
+        }
+      ],
+      "checks": [
+        {
+          "kind": "choice",
+          "q": "You installed Node.js, but PowerShell says “node is not recognized”. What do you try first?",
+          "options": [
+            "Reinstall Windows",
+            "Run as administrator every time",
+            "Open a new terminal window",
+            "Delete the node_modules folder"
+          ],
+          "answer": 2,
+          "why": "A window opened before the install doesn’t know the new PATH. In a new window, node -v shows the version.",
+          "optionWhy": [
+            "Far too much: the problem is the terminal, not the system.",
+            "It isn’t about rights: the old window doesn’t know the new PATH.",
+            "A window opened before the install doesn’t know the new PATH. In a new window, node -v shows the version.",
+            "node_modules holds project libraries; it doesn’t affect the node command."
+          ]
+        },
+        {
+          "kind": "order",
+          "q": "Put the first git steps in a new project in order.",
+          "items": [
+            "git init",
+            "Write a .env line into .gitignore",
+            "git add .",
+            "git commit -m \"start\"",
+            "Check with git log --oneline"
+          ],
+          "why": ".gitignore must be ready before the first commit, or .env ends up in the history."
+        },
+        {
+          "kind": "multi",
+          "q": "Where may your API key live?",
+          "options": [
+            "In a .env file listed in .gitignore",
+            "In a chat message to Claude, so it can fix the code",
+            "In an environment variable on your computer",
+            "In a constant in code pushed to GitHub",
+            "In the .env.example file"
+          ],
+          "answers": [
+            0,
+            2
+          ],
+          "why": "A key lives only in an environment variable or in a .env file that git ignores.",
+          "optionWhy": [
+            "Right: .env stays out of git.",
+            "Chat history keeps it: write only the key’s name.",
+            "Right: code reads it by name.",
+            "Strangers find keys in public code.",
+            ".env.example is committed and holds names only, never values."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Your program called the Claude API and got 401 back. What do you check first?",
+          "options": [
+            "Whether the request text is too long",
+            "Whether Anthropic’s servers are up",
+            "Whether you sent too many requests",
+            "The API key: missing, mistyped or deleted"
+          ],
+          "answer": 3,
+          "why": "401 is an authentication error: the key is missing, wrong or deleted.",
+          "optionWhy": [
+            "An oversized request gets a different code (413).",
+            "Server trouble returns 500 or 529.",
+            "Going over the limit returns 429.",
+            "401 is an authentication error: the key is missing, wrong or deleted."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Which text is valid JSON?",
+          "options": [
+            "{\"name\": \"Ali\", \"orders\": 3}",
+            "{name: \"Ali\", orders: 3}",
+            "{\"name\": 'Ali', \"orders\": 3}",
+            "{\"name\": \"Ali\", \"orders\": 3,}"
+          ],
+          "answer": 0,
+          "why": "Keys and text in double quotes, numbers without, no trailing comma.",
+          "optionWhy": [
+            "Keys and text in double quotes, numbers without, no trailing comma.",
+            "In JSON, keys need double quotes too.",
+            "Text takes double quotes (\") only, not single quotes.",
+            "No comma after the last value."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Set up your toolkit and paste the terminal output.",
+          "steps": [
+            "Open PowerShell and run: node -v, npm -v, git --version.",
+            "mkdir mahorat-lab; cd mahorat-lab; git init; Set-Content .gitignore \".env\"; git add .; git commit -m \"start\"; git log --oneline",
+            "Send an HTTP request with no key: curl.exe -i https://api.anthropic.com/v1/models — you get an error status and a JSON error, which is what we expect.",
+            "Paste all the terminal output here. Never paste a key."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "git",
+              "any": [
+                "git version"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "node -v output (like v24.11.1)",
+              "re": "\\bv\\d{1,2}\\.\\d{1,3}\\.\\d{1,3}\\b"
+            },
+            {
+              "label": "git --version output",
+              "re": "git version \\d+\\.\\d+",
+              "flags": "i"
+            },
+            {
+              "label": "a git log --oneline line",
+              "re": "^\\s*[0-9a-f]{7,12}\\s+\\S",
+              "flags": "m"
+            },
+            {
+              "label": "an HTTP status line",
+              "re": "HTTP/[\\d.]+\\s+\\d{3}"
+            },
+            {
+              "label": "a JSON error body",
+              "re": "\\\"type\\\"\\s*:\\s*\\\"error\\\""
+            },
+            {
+              "label": "no key in the text (never paste sk-ant-…)",
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)"
+            }
+          ],
+          "minChars": 120,
+          "why": "The versions, your first commit and the error response prove everything is ready for the lessons ahead."
+        }
+      ]
+    }
+  }
+}
