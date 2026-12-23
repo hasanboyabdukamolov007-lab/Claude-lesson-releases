@@ -1,10 +1,44 @@
 /** Mahorat's own line icons: 24px grid, 1.8 stroke, round joins. Decorative unless a label is given. */
 const P: Record<string, React.ReactNode> = {
+  // Ustoz's mark: the four-petal star-flower
   tutor: (
     <>
-      <path d="M7 6.5 8.5 3h7L17 6.5" />
-      <rect x="5" y="6.5" width="14" height="10" rx="5" />
-      <path d="M9.5 11v1M14.5 11v1M8 20.5c1-2 2.5-3 4-3s3 1 4 3" />
+      <path d="M12 3.2c2 2.8 2 4.9 0 7.3-2-2.4-2-4.5 0-7.3ZM12 20.8c2-2.8 2-4.9 0-7.3-2 2.4-2 4.5 0 7.3ZM3.2 12c2.8-2 4.9-2 7.3 0-2.4 2-4.5 2-7.3 0ZM20.8 12c-2.8-2-4.9-2-7.3 0 2.4 2 4.5 2 7.3 0Z" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" />
+    </>
+  ),
+  expand: <path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15" />,
+  keys: (
+    <>
+      <rect x="2.5" y="7" width="8.5" height="10" rx="2" />
+      <rect x="13" y="7" width="8.5" height="10" rx="2" />
+      <path d="m7.8 10-2 2 2 2M15.7 10l2 2-2 2" />
+    </>
+  ),
+  shield: <path d="M12 3.5 5.5 6v5.5c0 4 2.7 7.2 6.5 9 3.8-1.8 6.5-5 6.5-9V6z" />,
+  card: (
+    <>
+      <rect x="3.5" y="6" width="17" height="12" rx="2" />
+      <path d="M3.5 10h17M7 14.5h3" />
+    </>
+  ),
+  out: <path d="M13.5 5.5h5v5M18.5 5.5 11 13M10 6.5H6.5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V14" />,
+  award: (
+    <>
+      <circle cx="12" cy="9.5" r="5.5" />
+      <path d="m8.8 14 -1.3 6.5 4.5-2.3 4.5 2.3-1.3-6.5" />
+    </>
+  ),
+  print: (
+    <>
+      <path d="M7 9V4.5h10V9M7 16.5H5a1.5 1.5 0 0 1-1.5-1.5v-4.5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-2" />
+      <rect x="7" y="13.5" width="10" height="6" rx="1" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5M12 8h.01" />
     </>
   ),
   text: <path d="M5 6h14M5 10h14M5 14h10M5 18h7" />,

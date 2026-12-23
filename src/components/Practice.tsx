@@ -4,9 +4,11 @@ import Link from "next/link";
 import type { Grade } from "@/lib/claude";
 import { Icon } from "./Icon";
 
-type S = Record<"practice" | "prac_s" | "your" | "check" | "checking" | "score" | "strong" | "fix" | "better" | "copy" | "copied" | "err" | "to_account" | "a_needs_key" | "a_daily_limit" | "a_not_configured" | "a_refused" | "limit", string>;
+type S = Record<"practice" | "prac_s" | "your" | "check" | "checking" | "score" | "strong" | "fix" | "better" | "copy" | "copied" | "err" | "to_account" | "a_needs_key" | "a_daily_limit" | "a_not_configured" | "a_refused" | "limit", string> &
+  Partial<Record<"prac_key_t" | "prac_key_s" | "key_add" | "prac_short", string>>;
 
-export function Practice({ lessonId, task, s }: { lessonId: string; task: string; s: S }) {
+/** Practice graded by Claude. Without an API key it says so calmly up front instead of failing after the click. */
+export function Practice({ lessonId, task, s, keyReady = true }: { lessonId: string; task: string; s: S; keyReady?: boolean }) {
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const [grade, setGrade] = useState<Grade | null>(null);
@@ -28,6 +30,7 @@ export function Practice({ lessonId, task, s }: { lessonId: string; task: string
     }
   }
 
+  const noKey = !keyReady || problem === "needs_key";
   const msg = (code: string) => (code in s ? s[code as keyof S] : s.err);
 
   return (
@@ -44,16 +47,31 @@ export function Practice({ lessonId, task, s }: { lessonId: string; task: string
       <p>{task}</p>
       <label htmlFor="ans">{s.your}</label>
       <textarea id="ans" rows={8} value={answer} onChange={(e) => setAnswer(e.target.value)} maxLength={6000} />
-      <div className="row">
-        <button className="btn pri" onClick={check} disabled={busy || answer.trim().length < 10}>
-          {busy ? s.checking : s.check}
-        </button>
-        <span role="status">{busy ? s.checking : ""}</span>
-      </div>
-      {problem && (
+      {noKey ? (
+        <div className="info-card">
+          <span className="info-ic">
+            <Icon name="key" size={18} />
+          </span>
+          <div>
+            <b>{s.prac_key_t ?? s.a_needs_key}</b>
+            {s.prac_key_s && <p>{s.prac_key_s}</p>}
+            <Link className="btn sm" href="/account#api-key">
+              {s.key_add ?? s.to_account}
+              <Icon name="right" size={16} />
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="row">
+          <button className="btn pri" onClick={check} disabled={busy || answer.trim().length < 10}>
+            {busy ? s.checking : s.check}
+          </button>
+          <span role="status">{busy ? s.checking : answer.trim().length < 10 && s.prac_short ? <span className="muted">{s.prac_short}</span> : ""}</span>
+        </div>
+      )}
+      {problem && problem !== "needs_key" && (
         <div className="err">
           <p>{msg(problem === "daily_limit" ? "a_daily_limit" : problem === "needs_key" ? "a_needs_key" : problem === "not_configured" ? "a_not_configured" : problem === "refused" ? "a_refused" : problem === "rate" ? "limit" : "err")}</p>
-          {problem === "needs_key" && <Link href="/account">{s.to_account}</Link>}
         </div>
       )}
       {grade && (
