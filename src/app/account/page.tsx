@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/session";
 import { activeSubscription } from "@/lib/billing";
 import { apiKeyInfo, billingMode, DAILY_LIMIT, platformConfigured } from "@/lib/claude";
 import { progressFor } from "@/lib/progress";
-import { allLessons } from "@/lib/content";
+import { courseProgress } from "@/lib/content";
 import { isDesktop } from "@/lib/desktop";
 import { ProOffer } from "@/components/ProOffer";
 import { Icon } from "@/components/Icon";
@@ -33,8 +33,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const user = await requireUser("/account");
   const { locale, t } = await pageContext();
   const [sub, key, done] = await Promise.all([activeSubscription(user.id), apiKeyInfo(user.id), progressFor(user.id)]);
-  const total = allLessons().length;
-  const finished = [...done.values()].filter((p) => p.done).length;
+  const { finished, total } = courseProgress(done);
   const mode = billingMode();
   const lic = sub && desktop ? await licenseView(user.id, sub.currentPeriodEnd) : null;
   const note: Record<string, [string, string]> = {
