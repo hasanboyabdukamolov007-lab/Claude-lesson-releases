@@ -7,7 +7,7 @@
   "locales": {
     "uz": {
       "title": "Claude API va tool use (funksiya chaqirish)",
-      "goal": "Consoleʼda API kaliti olasiz, Claudeʼni oʻz dasturingizdan chaqirasiz, javobning stop_reason va usage maydonlarini tekshirasiz va tool use siklini qoʻlda yozasiz.",
+      "goal": "Consoleʼda API kaliti olasiz, Claudeʼni oʻz dasturingizdan chaqirasiz, javobning stop_reason va usage maydonlarini tekshirib narxini hisoblaysiz, tool use siklini qoʻlda yozasiz va namunaviy kod bilan solishtirasiz.",
       "blocks": [
         {
           "type": "tip",
@@ -19,7 +19,7 @@
         },
         {
           "type": "paragraph",
-          "text": "claude.ai — siz yozadigan chat. API esa dasturingiz Claude bilan gaplashadigan eshik: sayt, Telegram bot, 1C integratsiyasi, kunlik hisobot. API alohida, ishlatilgan token uchun toʻlanadi (claude.ai obunasi bundan alohida). Narxlar 1 million token uchun, kirish/chiqish: Claude Opus 5.6 — $4/$20, Claude Sonnet 5.6 — $2/$10, Claude Haiku 5.5 — $0,10/$0,50 (100 000 tokengacha boʻlgan soʻrovlarda), Claude Fable 5.2 — $8/$40."
+          "text": "claude.ai — siz yozadigan chat. API esa dasturingiz Claude bilan gaplashadigan eshik: sayt, Telegram bot, 1C integratsiyasi, kunlik hisobot. API uchun alohida, ishlatilgan token miqdoriga qarab toʻlanadi; claude.ai obunasi bunga kirmaydi. Narxlar 1 million token uchun, kiruvchi/natija: Claude Opus 5.6 — $4/$20, Claude Sonnet 5.6 — $2/$10, Claude Haiku 5.5 — $0,10/$0,50 (100 000 tokengacha boʻlgan soʻrovlarda), Claude Fable 5.2 — $8/$40."
         },
         {
           "type": "heading",
@@ -28,11 +28,12 @@
         {
           "type": "list",
           "items": [
-            "platform.claude.com — Claude Console. Kiring yoki hisob oching.",
+            "platform.claude.com — Claude Console. Kiring yoki akkaunt oching.",
             "Billing sahifasida (platform.claude.com/spending/billing) “Buy credits” orqali kartadan kredit sotib oling. Bu oldindan toʻlov: kredit tugasa, soʻrovlar toʻxtaydi. Qaysi kartalar qabul qilinishini shu sahifada koʻrasiz. Max, Ultra va Team tariflarida har oy API krediti ham beriladi.",
-            "API keys sahifasida (platform.claude.com/keys/api-keys) “Create key”ni bosing: nom bering, muddatini tanlang, kalitni oʻzingizga bogʻlang.",
+            "API keys sahifasida (platform.claude.com/keys/api-keys) “Create key” tugmasini bosing: nom bering, muddatini tanlang, kalitni oʻzingizga bogʻlang.",
             "Console kalitni faqat bir marta koʻrsatadi. Darhol loyihangizdagi .env fayliga yozing: ANTHROPIC_API_KEY=… (.env esa .gitignore roʻyxatida).",
-            "Kalit chatga, kodga, skrinshotga yoki gitga tushsa, uni Consoleʼda oʻchiring va yangisini yarating."
+            "Kalit chatga, kodga, skrinshotga yoki gitga tushsa, uni Consoleʼda oʻchiring va yangisini yarating.",
+            "Oʻz kompyuteringizda boshqa yoʻl ham bor: ant CLI ichida ant auth login buyrugʻi brauzer orqali kiradi va SDK kalitsiz ishlaydi. Serverda baribir API kaliti kerak boʻladi."
           ]
         },
         {
@@ -40,14 +41,29 @@
           "text": "Birinchi soʻrov"
         },
         {
-          "type": "list",
-          "items": [
-            "mahorat-lab papkasida: npm init -y, keyin npm i @anthropic-ai/sdk",
-            "first.mjs: import Anthropic from \"@anthropic-ai/sdk\"; const client = new Anthropic();",
-            "const msg = await client.messages.create({ model: \"claude-sonnet-5-6\", max_tokens: 2000, messages: [{ role: \"user\", content: \"Bosmaxona uchun 3 ta shior yoz\" }] });",
-            "console.log(JSON.stringify({ model: msg.model, stop_reason: msg.stop_reason, usage: msg.usage, content: msg.content }, null, 2));",
-            "Ishga tushirish: node --env-file=.env first.mjs — SDK kalitni ANTHROPIC_API_KEY nomidan oʻzi oʻqiydi."
-          ]
+          "type": "code",
+          "lang": "powershell",
+          "code": "cd mahorat-lab\nnpm init -y\nnpm pkg set type=module\nnpm i @anthropic-ai/sdk",
+          "caption": "Loyihani tayyorlash: package.json va Claude SDK"
+        },
+        {
+          "type": "code",
+          "lang": "js",
+          "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic(); // kalitni ANTHROPIC_API_KEY oʻzgaruvchisidan oʻzi oʻqiydi\n\nconst msg = await client.messages.create({\n  model: \"claude-sonnet-5-6\",\n  max_tokens: 2000, // thinking ham shu chegaraga kiradi\n  output_config: { effort: \"low\" }, // oddiy vazifa: chuqur oʻylash shart emas\n  messages: [{ role: \"user\", content: \"Toshkentdagi bosmaxona uchun 3 ta shior yoz.\" }],\n});\n\nconsole.log(JSON.stringify({ model: msg.model, stop_reason: msg.stop_reason, usage: msg.usage, content: msg.content }, null, 2));\n\n// Narx: Sonnet 5.6 — 1 million kiruvchi token $2, 1 million natija tokeni $10\nconst cost = (msg.usage.input_tokens * 2 + msg.usage.output_tokens * 10) / 1_000_000;\nconsole.log(`cost: $${cost.toFixed(5)}`);",
+          "file": "first.mjs",
+          "caption": "Toʻliq fayl. model, max_tokens va messages — majburiy maydonlar; effort thinking chuqurligini belgilaydi."
+        },
+        {
+          "type": "code",
+          "lang": "powershell",
+          "code": "node --env-file=.env first.mjs",
+          "caption": "Ishga tushirish: .env faylidagi kalit oʻzgaruvchiga aylanadi, kodda kalit yoʻq."
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "code": "{\n  \"model\": \"claude-sonnet-5-6\",\n  \"stop_reason\": \"end_turn\",\n  \"usage\": { \"input_tokens\": 24, \"output_tokens\": 212 },\n  \"content\": [\n    { \"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"EqQB…\" },\n    { \"type\": \"text\", \"text\": \"1. Gʻoyangiz — qogʻozda mukammal. …\" }\n  ]\n}\ncost: $0.00217",
+          "caption": "Javob (qisqartirilgan). thinking bloki boʻsh keladi: Claude oʻyladi, lekin fikrlari koʻrsatilmaydi."
         },
         {
           "type": "diagram",
@@ -70,6 +86,10 @@
               "note": "usage × tarif"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Narxni usage oʻzi aytadi: 24 kiruvchi token × $2 / 1 000 000 + 212 natija tokeni × $10 / 1 000 000 ≈ $0,0022. Kuniga 500 ta shunday soʻrov oyiga taxminan 500 × $0,0022 × 30 ≈ $33. Thinking tokenlari natija tokenlari sifatida hisoblanadi, shuning uchun oddiy vazifada effort past boʻlsin."
         },
         {
           "type": "heading",
@@ -123,16 +143,48 @@
           "strong": "name: \"get_order_status\", description: \"Buyurtma holatini 1Cʼdan oladi. Buyurtma raqami kerak, masalan A-1024. Foydalanuvchi raqam bermagan boʻlsa, uni soʻra, taxmin qilma.\", input_schema: { order_id: string }"
         },
         {
+          "type": "code",
+          "lang": "json",
+          "code": "{\n  \"name\": \"get_order_status\",\n  \"description\": \"Buyurtma holatini 1Cʼdan oladi. Buyurtma raqami kerak, masalan A-1024. Foydalanuvchi raqam bermagan boʻlsa, uni soʻra, taxmin qilma. Buyurtmani oʻzgartirish uchun ishlatma.\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"order_id\": { \"type\": \"string\", \"description\": \"Buyurtma raqami, masalan A-1024\" }\n    },\n    \"required\": [\"order_id\"],\n    \"additionalProperties\": false\n  },\n  \"strict\": true\n}",
+          "caption": "Kuchli taʼrif toʻliq holda. strict: true — Claude input_schemaʼga aniq mos input beradi."
+        },
+        {
+          "type": "heading",
+          "text": "Siklning kodi: namunaviy dastur"
+        },
+        {
+          "type": "paragraph",
+          "text": "Quyidagi fayl tool use siklining toʻliq, ishlaydigan namunasi. Uni yuqoridan pastga oʻqing: soʻrov, stop_reason tekshiruvi, toolni bajarish, natijani tool_use_id bilan qaytarish, qadamlar chegarasi. Amaliy topshiriqda Claude Code yozgan kodni shu namuna bilan solishtirasiz."
+        },
+        {
+          "type": "code",
+          "lang": "js",
+          "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst ORDERS = { \"A-1024\": \"ready\", \"A-1025\": \"printing\" }; // 1C oʻrnida vaqtincha\nconst MAX_STEPS = 5;\n\nconst tools = [{\n  name: \"get_order_status\",\n  description: \"Gets an order's status from 1C. Needs the order number, for example A-1024. If the user gave no number, ask for it; never guess.\",\n  input_schema: {\n    type: \"object\",\n    properties: { order_id: { type: \"string\", description: \"The order number, for example A-1024\" } },\n    required: [\"order_id\"],\n    additionalProperties: false,\n  },\n  strict: true,\n}];\n\n// Toolni siz bajarasiz: avval inputni tekshiring, xatoni ham natija sifatida qaytaring\nfunction runTool(name, input) {\n  if (name !== \"get_order_status\") return { error: `unknown tool: ${name}` };\n  if (!/^A-\\d{4}$/.test(input.order_id ?? \"\")) return { error: \"order_id must look like A-1024\" };\n  const status = ORDERS[input.order_id];\n  return status ? { order_id: input.order_id, status } : { error: `no order ${input.order_id}` };\n}\n\nconst messages = [{ role: \"user\", content: process.argv[2] ?? \"What's the status of order A-1025?\" }];\n\nfor (let step = 1; step <= MAX_STEPS; step++) {\n  const res = await client.messages.create({\n    model: \"claude-sonnet-5-6\",\n    max_tokens: 4000,\n    output_config: { effort: \"low\" },\n    tools,\n    messages,\n  });\n  console.log(`step ${step}`, JSON.stringify({ stop_reason: res.stop_reason, content: res.content }));\n\n  if (res.stop_reason === \"end_turn\") process.exit(0); // javob tayyor\n  if (res.stop_reason !== \"tool_use\") throw new Error(`stopped early: ${res.stop_reason}`); // max_tokens, refusal…: tool bajarilmaydi\n\n  messages.push({ role: \"assistant\", content: res.content }); // Claudeʼning javobi oʻzgarishsiz qaytadi\n  const results = [];\n  for (const block of res.content) {\n    if (block.type !== \"tool_use\") continue;\n    const out = runTool(block.name, block.input);\n    const result = {\n      type: \"tool_result\",\n      tool_use_id: block.id, // natijani Claudeʼning soʻroviga bogʻlaydi\n      content: JSON.stringify(out),\n      is_error: \"error\" in out,\n    };\n    console.log(\"tool_result\", JSON.stringify(result));\n    results.push(result);\n  }\n  messages.push({ role: \"user\", content: results }); // barcha natijalar bitta xabarda\n}\nconsole.log(`stopped: the ${MAX_STEPS}-step limit was reached`);",
+          "file": "tools.mjs",
+          "caption": "SDKʼdagi tool runner shu siklni oʻzi aylantiradi; qoʻlda yozilgani har qadamni koʻrish va tasdiq qoʻyish imkonini beradi."
+        },
+        {
+          "type": "list",
+          "items": [
+            "tool_use_id: block.id — natija aynan qaysi soʻrovga javob ekanini bildiradi. Usiz API 400 xato qaytaradi.",
+            "Bir javobda bir nechta tool_use boʻlishi mumkin: hamma tool_result bitta user xabarida qaytadi.",
+            "Tool xatosi yashirilmaydi: is_error: true bilan qaytadi, Claude raqamni soʻrashi yoki boshqa yoʻl tanlashi mumkin.",
+            "Tool faqat stop_reason tool_use boʻlganda bajariladi. max_tokens, refusal yoki schema_enforcement_failed boʻlsa, javobdagi chaqiruv chala yoki ishonchsiz.",
+            "MAX_STEPS — cheksiz sikl va hisobning tugashidan himoya."
+          ]
+        },
+        {
           "type": "heading",
           "text": "Opus 5.6 va Sonnet 5.6 qoidalari"
         },
         {
           "type": "list",
           "items": [
-            "Thinking doim yoqiq, oʻchirib boʻlmaydi (oʻchirmoqchi boʻlgan soʻrov 400 xato oladi). Chuqurligini output_config.effort belgilaydi: low, medium (standart), high, xhigh, max.",
+            "Thinking doim yoqilgan, oʻchirib boʻlmaydi (oʻchirmoqchi boʻlgan soʻrov 400 xato oladi). Chuqurligini output_config.effort belgilaydi: low, medium (odatiy), high, xhigh, max.",
             "tool_choice faqat auto yoki none. any yoki tool bilan majburlash 400 xato beradi: qaysi tool kerakligini prompt va taʼrifda aniq yozing.",
             "temperature, top_p, top_k va oxirgi assistant xabarini oldindan toʻldirish (prefill) rad etiladi: natijani promptda boshqaring.",
-            "Opus 5.6 30 kunlik maʼlumot saqlashni talab qiladi (ZDR huquqi boʻlmasa). Oʻz Console hisobingizda bu standart holat.",
+            "Opus 5.6 30 kunlik maʼlumot saqlashni talab qiladi (Anthropic ruxsat bergan ZDR tashkilotlari bundan mustasno). Tashkilotingiz zero data retention ishlatsa, avval moslikni tekshiring yoki bunday talabi yoʻq claude-opus-5-5 modelini ishlating.",
+            "refusal kelganda ishonchli tizim foydalanuvchiga tushunarli xabar beradi. Production uchun server tomonidagi fallbacks parametri ham bor (beta server-side-fallback-2026-07-01, fallbacks: \"default\"): rad etilgan soʻrovni mos modelga oʻzi yoʻnaltiradi.",
             "Uzun javoblarda streaming ishlating; har soʻrovda takrorlanadigan uzun system prompt uchun prompt caching (cache_control)."
           ]
         },
@@ -154,7 +206,7 @@
           "text": "SDKʼda siklni oʻzi aylantiradigan tool runner bor. Baribir siklni bir marta qoʻlda yozing: shunda nima va nega boʻlayotganini tushunasiz va xatoni tez topasiz."
         }
       ],
-      "practice": "Ishingizdagi bitta real vazifa uchun tool taʼrifini yozing: name, aniq description (qachon ishlatish va qachon ishlatmaslik, maʼlumot yetmasa nima qilish) va input_schema. Keyin siklni soʻz bilan tushuntiring: Claude nima qaytaradi, siz nima qilasiz, tool_result qanday qaytadi, qachon toʻxtaydi, qaysi stop_reasonʼlarni tekshirasiz va qaysi amal tasdiq talab qiladi.",
+      "practice": "Ishingizdagi boshqa bir vazifa uchun (amaliy topshiriqdagi buyurtma holatidan farqli) tool taʼrifini JSON koʻrinishida yozing: name, aniq description (qachon ishlatish va qachon ishlatmaslik, maʼlumot yetmasa nima qilish) va turlari bilan input_schema. Keyin siklni soʻz bilan tushuntiring: Claude nima qaytaradi, kodingiz nimani tekshiradi, tool_result qanday qaytadi, qachon toʻxtaydi, qaysi stop_reasonʼlarni tekshirasiz va qaysi amal tasdiq talab qiladi.",
       "status": "reviewed",
       "teach": [
         {
@@ -166,24 +218,32 @@
           "focus": 4
         },
         {
-          "say": "Birinchi soʻrov bir necha qator. Javobni JSON qilib chiqaramiz, chunki stop_reason va usageʼni koʻrishimiz kerak.",
-          "focus": 6
+          "say": "Birinchi soʻrov bir necha qator: model, max_tokens va messages. Javobni JSON qilib chiqaramiz, chunki stop_reason va usageʼni koʻrishimiz kerak. Oxirgi ikki qator narxni hisoblaydi.",
+          "focus": 7
         },
         {
           "say": "Savol: javobda stop_reason max_tokens chiqdi. Matnni mijozga yuborasizmi? Oʻylab koʻring.",
-          "focus": 9
+          "focus": 13
         },
         {
           "say": "Yoʻq. Javob kesilgan: max_tokensʼni oshirib, qayta soʻraysiz. Thinking ham shu chegarani ishlatadi.",
-          "focus": 9
+          "focus": 13
         },
         {
           "say": "Tool use sikli: Claude soʻraydi, siz bajarasiz, natijani tool_use_id bilan qaytarasiz va u end_turn bilan tugatadi. Claudeʼning oʻzi hech narsani bajarmaydi.",
-          "focus": 11
+          "focus": 15
         },
         {
-          "say": "5.6 modellarida tool_choice any ishlamaydi va thinking doim yoqiq. Endi pastdagi ikki amaliy topshiriqni bajaring.",
-          "focus": 14
+          "say": "Namunaviy dasturda uch joyga eʼtibor bering: stop_reason tekshiruvi, tool_use_id: block.id qatori va MAX_STEPS chegarasi. Topshiriqdagi buglar aynan shu joylarda boʻladi.",
+          "focus": 20
+        },
+        {
+          "say": "5.6 modellarida tool_choice any ishlamaydi, thinking doim yoqilgan, temperature esa rad etiladi. Natijani prompt va aniq taʼrif bilan boshqarasiz.",
+          "focus": 23
+        },
+        {
+          "say": "Amaliy qism ikki bosqich. Avval first.mjs ishga tushadi va JSONʼni joylaysiz. Keyin Claude Code tools.mjs yozadi: kodini namunaga solishtiring, tool_result yasaladigan qatorlarni toping va logi bilan birga joylang. Kalitni hech qachon joylamang.",
+          "focus": -1
         }
       ],
       "checks": [
@@ -217,10 +277,10 @@
           "why": "Name, description va input_schema — taʼrifning uch qismi. Description Claude uchun yoʻriqnoma.",
           "optionWhy": [
             "Kalit hech qachon promptga yoki taʼrifga tushmaydi: uni faqat kodingiz ishlatadi.",
-            "Name, description va input_schema — taʼrifning uch qismi. Description Claude uchun yoʻriqnoma.",
-            "Name, description va input_schema — taʼrifning uch qismi. Description Claude uchun yoʻriqnoma.",
+            "Toʻgʻri: aniq nom Claudeʼga toolni boshqalaridan ajratishga yordam beradi.",
+            "Toʻgʻri: description — Claude uchun yoʻriqnoma; maʼlumot yetmasa nima qilishni ham aytadi.",
             "Bir xil taʼrifdan Claude qaysi toolni tanlashni bilmaydi.",
-            "Name, description va input_schema — taʼrifning uch qismi. Description Claude uchun yoʻriqnoma."
+            "Toʻgʻri: input_schema Claude qanday maydonlarni qaysi turda berishini belgilaydi."
           ]
         },
         {
@@ -236,9 +296,9 @@
           "why": "max_tokens — javob chegaraga yetib kesilgan degani. Thinking ham shu chegaraga kiradi, shuning uchun zaxira qoldiring.",
           "optionWhy": [
             "Javob kesilgan: oxiri yoʻq.",
-            "max_tokens — javob chegaraga yetib kesilgan degani. Thinking ham shu chegaraga kiradi, shuning uchun zaxira qoldiring.",
+            "Toʻgʻri: javob kesilgan, chegarani oshirib qayta soʻraysiz; thinking uchun zaxira qoldiring.",
             "Model emas, chegara muammosi.",
-            "5.6 modellari temperatureʼni qabul qilmaydi, u bilan ham bogʻliq emas."
+            "5.6 modellari temperatureʼni qabul qilmaydi, muammo bunda ham emas."
           ]
         },
         {
@@ -253,10 +313,10 @@
           "answer": 3,
           "why": "Opus 5.6 va Sonnet 5.6 faqat auto yoki none qabul qiladi. Toolni prompt va aniq description bilan yoʻnaltirasiz, tool_use boʻlmagan javobni ham qayta ishlaysiz.",
           "optionWhy": [
-            "400 — soʻrov xatosi: qayta yuborish natija bermaydi.",
+            "400 — soʻrovning oʻzidagi xato: oʻzgarishsiz qayta yuborish natija bermaydi.",
             "Kalit xatosi 401 boʻlardi.",
             "Thinkingʼni oʻchirib boʻlmaydi: bu ham 400 beradi.",
-            "Opus 5.6 va Sonnet 5.6 faqat auto yoki none qabul qiladi. Toolni prompt va aniq description bilan yoʻnaltirasiz, tool_use boʻlmagan javobni ham qayta ishlaysiz."
+            "Toʻgʻri: auto qoldirasiz, toolni prompt bilan nomlaysiz va tool_use kelmagan javobni ham qayta ishlaysiz."
           ]
         },
         {
@@ -271,22 +331,53 @@
           "answer": 0,
           "why": "Sizning kalitingiz faqat serverda. Yoki foydalanuvchi oʻz kalitini kiritadi va u faqat uning kompyuterida turadi.",
           "optionWhy": [
-            "Sizning kalitingiz faqat serverda. Yoki foydalanuvchi oʻz kalitini kiritadi va u faqat uning kompyuterida turadi.",
+            "Toʻgʻri: kalit serverda qoladi, ilova faqat serveringizga murojaat qiladi.",
             ".exe ichidagi kalitni har kim chiqarib oladi.",
-            "Bu ham foydalanuvchilarga ochiq.",
+            "Config fayl ham foydalanuvchining kompyuteriga tushadi: kalitni oʻqib olish oson.",
             "README hammaga koʻrinadi."
           ]
         },
         {
           "kind": "fill",
-          "q": "Claude tool ishlatmoqchi boʻlsa, stop_reason qiymati nima boʻladi?",
+          "q": "Bu kod tool chaqiruvlarini bajarishdan oldin stop_reasonʼni tekshiradi. ___ oʻrniga nima yoziladi?",
+          "snippet": {
+            "lang": "js",
+            "code": "const res = await client.messages.create({ model: \"claude-sonnet-5-6\", max_tokens: 4000, tools, messages });\n\nif (res.stop_reason === \"end_turn\") return finish(res);\nif (res.stop_reason !== \"___\") throw new Error(`stopped early: ${res.stop_reason}`);\n\nfor (const block of res.content) {\n  if (block.type === \"tool_use\") results.push(run(block));\n}"
+          },
           "accept": [
             "tool_use",
             "tooluse",
             "tool use"
           ],
-          "why": "stop_reason: \"tool_use\" — Claude tool natijasini kutyapti. end_turn — javob tugadi.",
-          "hint": "pastki chiziq bilan qoʻshilgan ikki soʻz"
+          "hint": "pastki chiziq bilan qoʻshilgan ikki soʻz",
+          "why": "stop_reason: \"tool_use\" — Claude tool natijasini kutyapti. Boshqa har qanday sabab (max_tokens, refusal, schema_enforcement_failed) boʻlsa, javobdagi chaqiruvni bajarmaysiz."
+        },
+        {
+          "kind": "multi",
+          "q": "Bu kod tool natijalarini Claudeʼga qaytaradi, lekin keyingi soʻrov 400 xato bilan qaytadi. Qaysi ikki xato bor?",
+          "snippet": {
+            "lang": "js",
+            "code": "messages.push({ role: \"assistant\", content: res.content });\nfor (const block of res.content) {\n  if (block.type !== \"tool_use\") continue;\n  const out = runTool(block.name, block.input);\n  messages.push({\n    role: \"user\",\n    content: [{ type: \"tool_result\", content: JSON.stringify(out) }],\n  });\n}"
+          },
+          "options": [
+            "assistant xabarini messagesʼga qoʻshish kerak emas edi",
+            "tool_resultʼda tool_use_id yoʻq",
+            "content ichida JSON.stringify ishlatib boʻlmaydi",
+            "Har natija alohida user xabarida, hammasi bitta xabarda boʻlishi kerak",
+            "tool_choice: any qoʻshish kerak"
+          ],
+          "answers": [
+            1,
+            3
+          ],
+          "why": "Natija tool_use_id bilan Claudeʼning soʻroviga bogʻlanadi va bir javobning barcha natijalari bitta user xabarida qaytadi. Namunaviy tools.mjs aynan shunday qiladi.",
+          "optionWhy": [
+            "Kerak: Claudeʼning tool_use bloki tarixda boʻlishi shart, aks holda natija nimaga javob ekani nomaʼlum.",
+            "Toʻgʻri: tool_use_id: block.id boʻlmasa, API natijani qaysi chaqiruvga bogʻlashni bilmaydi.",
+            "Mumkin: tool_result content matn boʻlishi mumkin, JSON matn ham shunday.",
+            "Toʻgʻri: bitta javobdagi barcha tool_use uchun natijalar bitta user xabarida qaytadi.",
+            "5.6 modellarida any 400 beradi, bu yerdagi muammo ham emas."
+          ]
         },
         {
           "kind": "lab",
@@ -294,7 +385,7 @@
           "steps": [
             "Consoleʼda kalit yarating va mahorat-lab/.env fayliga ANTHROPIC_API_KEY=… deb yozing (.env — .gitignoreʼda).",
             "Darsdagi first.mjs faylini yozing va node --env-file=.env first.mjs bilan ishga tushiring.",
-            "Terminalda chiqqan JSONʼni toʻliq shu yerga joylang. Kalitni joylamang."
+            "Terminalda chiqqan JSON va cost qatorini toʻliq shu yerga joylang. Kalitni joylamang."
           ],
           "who": "learner",
           "expect": [
@@ -328,16 +419,25 @@
             }
           ],
           "minChars": 200,
+          "exemplar": "{\n  \"model\": \"claude-sonnet-5-6\",\n  \"stop_reason\": \"end_turn\",\n  \"usage\": {\n    \"input_tokens\": 21,\n    \"output_tokens\": 188\n  },\n  \"content\": [\n    { \"type\": \"thinking\", \"thinking\": \"\" },\n    { \"type\": \"text\", \"text\": \"1. Your idea, printed perfectly. 2. Ink that works as hard as you do. 3. From one card to a billboard: we print it all.\" }\n  ]\n}\ncost: $0.00201",
+          "claudeCheck": {
+            "criteria": [
+              "Matn Messages API chaqiruvining haqiqiy natijasiga oʻxshaydi: content ichida soʻralgan shiorlar (yoki oʻquvchining oʻz savoliga javob) yozilgan text bloki bor, usage raqamlari matn uzunligiga mos.",
+              "stop_reason — end_turn, model — hozirgi model ID (masalan claude-sonnet-5-6); cost qatori boʻlsa, u usage raqamlaridan kelib chiqadi.",
+              "Matnda API kaliti, parol yoki boshqa sir yoʻq."
+            ],
+            "minScore": 7
+          },
           "why": "stop_reason va usage — har bir javobni tekshirish va narxini hisoblash uchun kerak boʻladigan ikki maydon."
         },
         {
           "kind": "lab",
           "q": "Tool use siklini qoʻlda yozing va uning logini joylang.",
           "steps": [
-            "Claude Codeʼga shu brifni bering: “tools.mjs yoz. Bitta tool: get_order_status(order_id), maʼlumot fayl ichidagi obyektdan olinadi (A-1024: tayyor, A-1025: bosmada). Siklni qoʻlda yoz: har javobdan keyin stop_reason va contentʼni JSON qilib chiqar, tool_use boʻlsa order_idʼni tekshirib, natijani tool_result qilib qaytar. 5 qadamdan keyin toʻxta.”",
-            "Kodni oʻqing: tool_use_id qayerda qaytarilishini toping.",
+            "Claude Codeʼga shu topshiriqni bering: “tools.mjs yoz. Bitta tool: get_order_status(order_id), maʼlumot fayl ichidagi obyektdan olinadi (A-1024: tayyor, A-1025: bosmada). Siklni qoʻlda yoz: har javobdan keyin stop_reason va contentʼni JSON qilib chiqar, tool_use boʻlsa order_idʼni tekshirib, natijani tool_result qilib qaytar va uni ham chiqar. 5 qadamdan keyin toʻxta.”",
+            "Kodni darsdagi tools.mjs bilan solishtiring: tool_use_id qayerda qaytariladi, qadamlar chegarasi va stop_reason tekshiruvi bormi?",
             "node --env-file=.env tools.mjs bilan “A-1025 buyurtmam qaysi holatda?” savolini bering.",
-            "Terminal logini toʻliq joylang."
+            "Avval kodingizdan tool_result yasaladigan 5–10 qatorni, keyin terminal logini toʻliq joylang."
           ],
           "who": "learner",
           "expect": [
@@ -363,6 +463,10 @@
               "re": "\\\"tool_use_id\\\"\\s*:\\s*\\\"toolu_[A-Za-z0-9_]+\\\""
             },
             {
+              "label": "kodingizda tool_use_id blokning id maydonidan olinadi",
+              "re": "tool_use_id\\s*:\\s*[A-Za-z_$][\\w$]*\\.id\\b"
+            },
+            {
               "label": "end_turn bilan yakun",
               "re": "\\\"stop_reason\\\"\\s*:\\s*\\\"end_turn\\\""
             },
@@ -371,14 +475,23 @@
               "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
             }
           ],
-          "minChars": 300,
+          "minChars": 400,
+          "exemplar": "const result = {\n  type: \"tool_result\",\n  tool_use_id: block.id,\n  content: JSON.stringify(out),\n  is_error: \"error\" in out,\n};\nresults.push(result);\n\nstep 1 {\"stop_reason\":\"tool_use\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\"},{\"type\":\"tool_use\",\"id\":\"toolu_01AbCdEf\",\"name\":\"get_order_status\",\"input\":{\"order_id\":\"A-1025\"}}]}\ntool_result {\"type\":\"tool_result\",\"tool_use_id\":\"toolu_01AbCdEf\",\"content\":\"{\\\"order_id\\\":\\\"A-1025\\\",\\\"status\\\":\\\"printing\\\"}\",\"is_error\":false}\nstep 2 {\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"Order A-1025 is currently being printed.\"}]}",
+          "claudeCheck": {
+            "criteria": [
+              "Log siklni toʻgʻri tartibda koʻrsatadi: get_order_status uchun A-1025 bilan tool_use bloki boʻlgan stop_reason tool_use javobi, keyin oʻsha blok idʼsiga teng tool_use_idʼli tool_result, keyin buyurtma bosmada ekanini aytgan end_turn javobi.",
+              "Joylangan kod qatorlari tool_resultʼni tool_use blokining id maydonidan yasaydi va tool faqat stop_reason tool_use boʻlganda bajariladi (yoki bunga ishora bor).",
+              "IDʼlar bir-biriga mos (toolu_ … qiymati tool_use bloki va tool_resultʼda bir xil); qoʻlda toʻqilgan, ichki qarama-qarshi log bu mezondan oʻtmaydi."
+            ],
+            "minScore": 7
+          },
           "why": "Log siklning har qadamini koʻrsatadi: Claude soʻradi, kodingiz bajardi, natija qaytdi va javob tugadi."
         }
       ]
     },
     "en": {
       "title": "The Claude API and tool use",
-      "goal": "You get an API key in the Console, call Claude from your own program, check each response’s stop_reason and usage, and write the tool use loop by hand.",
+      "goal": "You get an API key in the Console, call Claude from your own program, check each response’s stop_reason and usage and work out its cost, write the tool use loop by hand and compare it with reference code.",
       "blocks": [
         {
           "type": "tip",
@@ -403,7 +516,8 @@
             "On the Billing page (platform.claude.com/spending/billing), buy credits with a card via “Buy credits”. It’s prepaid: when credits run out, requests stop. The payment page shows which cards it accepts. Max, Ultra and Team plans also include monthly API credits.",
             "On the API keys page (platform.claude.com/keys/api-keys), click “Create key”: give it a name, pick an expiry and link it to yourself.",
             "The Console shows the key only once. Put it straight into your project’s .env file: ANTHROPIC_API_KEY=… (with .env listed in .gitignore).",
-            "If the key ends up in a chat, in code, in a screenshot or in git, delete it in the Console and create a new one."
+            "If the key ends up in a chat, in code, in a screenshot or in git, delete it in the Console and create a new one.",
+            "On your own computer there’s another way: the ant CLI’s ant auth login signs you in through the browser, and the SDK works with no key. A server still needs an API key."
           ]
         },
         {
@@ -411,14 +525,29 @@
           "text": "Your first request"
         },
         {
-          "type": "list",
-          "items": [
-            "In mahorat-lab: npm init -y, then npm i @anthropic-ai/sdk",
-            "first.mjs: import Anthropic from \"@anthropic-ai/sdk\"; const client = new Anthropic();",
-            "const msg = await client.messages.create({ model: \"claude-sonnet-5-6\", max_tokens: 2000, messages: [{ role: \"user\", content: \"Write 3 slogans for a print shop\" }] });",
-            "console.log(JSON.stringify({ model: msg.model, stop_reason: msg.stop_reason, usage: msg.usage, content: msg.content }, null, 2));",
-            "Run it: node --env-file=.env first.mjs. The SDK reads the key from ANTHROPIC_API_KEY by itself."
-          ]
+          "type": "code",
+          "lang": "powershell",
+          "code": "cd mahorat-lab\nnpm init -y\nnpm pkg set type=module\nnpm i @anthropic-ai/sdk",
+          "caption": "Set up the project: package.json and the Claude SDK"
+        },
+        {
+          "type": "code",
+          "lang": "js",
+          "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic(); // reads the key from ANTHROPIC_API_KEY by itself\n\nconst msg = await client.messages.create({\n  model: \"claude-sonnet-5-6\",\n  max_tokens: 2000, // thinking counts toward this limit too\n  output_config: { effort: \"low\" }, // a simple task: no deep thinking needed\n  messages: [{ role: \"user\", content: \"Write 3 slogans for a print shop in Tashkent.\" }],\n});\n\nconsole.log(JSON.stringify({ model: msg.model, stop_reason: msg.stop_reason, usage: msg.usage, content: msg.content }, null, 2));\n\n// Cost: Sonnet 5.6 is $2 per million input tokens and $10 per million output tokens\nconst cost = (msg.usage.input_tokens * 2 + msg.usage.output_tokens * 10) / 1_000_000;\nconsole.log(`cost: $${cost.toFixed(5)}`);",
+          "file": "first.mjs",
+          "caption": "The whole file. model, max_tokens and messages are required; effort sets how deeply it thinks."
+        },
+        {
+          "type": "code",
+          "lang": "powershell",
+          "code": "node --env-file=.env first.mjs",
+          "caption": "Run it: the key in .env becomes an environment variable; the code holds no key."
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "code": "{\n  \"model\": \"claude-sonnet-5-6\",\n  \"stop_reason\": \"end_turn\",\n  \"usage\": { \"input_tokens\": 24, \"output_tokens\": 212 },\n  \"content\": [\n    { \"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"EqQB…\" },\n    { \"type\": \"text\", \"text\": \"1. Your idea, printed perfectly. …\" }\n  ]\n}\ncost: $0.00217",
+          "caption": "The response (shortened). The thinking block comes back empty: Claude thought, but its reasoning isn’t shown."
         },
         {
           "type": "diagram",
@@ -441,6 +570,10 @@
               "note": "usage × price"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "usage tells you the cost: 24 input tokens × $2 / 1,000,000 + 212 output tokens × $10 / 1,000,000 ≈ $0.0022. 500 such requests a day come to about 500 × $0.0022 × 30 ≈ $33 a month. Thinking tokens are billed as output tokens, so keep effort low for simple tasks."
         },
         {
           "type": "heading",
@@ -494,6 +627,37 @@
           "strong": "name: \"get_order_status\", description: \"Gets an order’s status from 1C. Needs the order number, for example A-1024. If the user gave no number, ask for it; never guess.\", input_schema: { order_id: string }"
         },
         {
+          "type": "code",
+          "lang": "json",
+          "code": "{\n  \"name\": \"get_order_status\",\n  \"description\": \"Gets an order’s status from 1C. Needs the order number, for example A-1024. If the user gave no number, ask for it; never guess. Don’t use it to change an order.\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"order_id\": { \"type\": \"string\", \"description\": \"The order number, for example A-1024\" }\n    },\n    \"required\": [\"order_id\"],\n    \"additionalProperties\": false\n  },\n  \"strict\": true\n}",
+          "caption": "The strong definition in full. strict: true makes Claude’s input match input_schema exactly."
+        },
+        {
+          "type": "heading",
+          "text": "The loop in code: a reference program"
+        },
+        {
+          "type": "paragraph",
+          "text": "The file below is a complete, working tool use loop. Read it top to bottom: the request, the stop_reason check, running the tool, sending the result back with the tool_use_id, and the step limit. In the lab you compare what Claude Code writes with this reference."
+        },
+        {
+          "type": "code",
+          "lang": "js",
+          "code": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst ORDERS = { \"A-1024\": \"ready\", \"A-1025\": \"printing\" }; // a stand-in for 1C\nconst MAX_STEPS = 5;\n\nconst tools = [{\n  name: \"get_order_status\",\n  description: \"Gets an order's status from 1C. Needs the order number, for example A-1024. If the user gave no number, ask for it; never guess.\",\n  input_schema: {\n    type: \"object\",\n    properties: { order_id: { type: \"string\", description: \"The order number, for example A-1024\" } },\n    required: [\"order_id\"],\n    additionalProperties: false,\n  },\n  strict: true,\n}];\n\n// You run the tool: check the input first, and return errors as results too\nfunction runTool(name, input) {\n  if (name !== \"get_order_status\") return { error: `unknown tool: ${name}` };\n  if (!/^A-\\d{4}$/.test(input.order_id ?? \"\")) return { error: \"order_id must look like A-1024\" };\n  const status = ORDERS[input.order_id];\n  return status ? { order_id: input.order_id, status } : { error: `no order ${input.order_id}` };\n}\n\nconst messages = [{ role: \"user\", content: process.argv[2] ?? \"What's the status of order A-1025?\" }];\n\nfor (let step = 1; step <= MAX_STEPS; step++) {\n  const res = await client.messages.create({\n    model: \"claude-sonnet-5-6\",\n    max_tokens: 4000,\n    output_config: { effort: \"low\" },\n    tools,\n    messages,\n  });\n  console.log(`step ${step}`, JSON.stringify({ stop_reason: res.stop_reason, content: res.content }));\n\n  if (res.stop_reason === \"end_turn\") process.exit(0); // the answer is ready\n  if (res.stop_reason !== \"tool_use\") throw new Error(`stopped early: ${res.stop_reason}`); // max_tokens, refusal…: no tool runs\n\n  messages.push({ role: \"assistant\", content: res.content }); // Claude’s turn goes back unchanged\n  const results = [];\n  for (const block of res.content) {\n    if (block.type !== \"tool_use\") continue;\n    const out = runTool(block.name, block.input);\n    const result = {\n      type: \"tool_result\",\n      tool_use_id: block.id, // ties the result to Claude’s request\n      content: JSON.stringify(out),\n      is_error: \"error\" in out,\n    };\n    console.log(\"tool_result\", JSON.stringify(result));\n    results.push(result);\n  }\n  messages.push({ role: \"user\", content: results }); // all results in one message\n}\nconsole.log(`stopped: the ${MAX_STEPS}-step limit was reached`);",
+          "file": "tools.mjs",
+          "caption": "The SDK’s tool runner turns this loop for you; the hand-written one lets you see every step and add approvals."
+        },
+        {
+          "type": "list",
+          "items": [
+            "tool_use_id: block.id says exactly which request a result answers. Without it the API returns a 400 error.",
+            "One response can hold several tool_use blocks: every tool_result goes back in a single user message.",
+            "A tool error isn’t hidden: it goes back with is_error: true, so Claude can ask for the number or try another way.",
+            "A tool runs only when stop_reason is tool_use. On max_tokens, refusal or schema_enforcement_failed the call in the response may be cut off or unreliable.",
+            "MAX_STEPS protects you from an endless loop and an empty balance."
+          ]
+        },
+        {
           "type": "heading",
           "text": "Rules of Opus 5.6 and Sonnet 5.6"
         },
@@ -503,7 +667,8 @@
             "Thinking is always on and can’t be turned off (a request that tries gets a 400 error). output_config.effort sets its depth: low, medium (the default), high, xhigh, max.",
             "tool_choice is auto or none only. Forcing with any or tool returns a 400 error: say clearly in the prompt and the description which tool fits.",
             "temperature, top_p, top_k and a prefilled last assistant turn are rejected: steer the result with the prompt.",
-            "Opus 5.6 requires 30-day data retention (unless you’re eligible for ZDR). On a self-serve Console account that’s the default.",
+            "Opus 5.6 requires 30-day data retention (unless Anthropic has authorised your ZDR organisation). If your organisation uses zero data retention, check eligibility first, or use claude-opus-5-5, which has no such requirement.",
+            "On a refusal, a reliable system gives the user a clear message. For production there’s also the server-side fallbacks parameter (beta server-side-fallback-2026-07-01, fallbacks: \"default\"), which re-routes a refused request to a suitable model.",
             "Stream long answers; use prompt caching (cache_control) for a long system prompt repeated on every request."
           ]
         },
@@ -525,7 +690,7 @@
           "text": "The SDK has a tool runner that turns the loop for you. Write the loop by hand once anyway: then you understand what happens and why, and you find bugs fast."
         }
       ],
-      "practice": "Write a tool definition for one real task from your work: name, a clear description (when to use it and when not to, what to do when input is missing) and input_schema. Then explain the loop in words: what Claude returns, what you do, how the tool_result goes back, when it stops, which stop_reasons you check and which action needs approval.",
+      "practice": "For a different task from your work (not the order status from the lab), write a tool definition as JSON: name, a clear description (when to use it and when not to, what to do when input is missing) and an input_schema with types. Then explain the loop in words: what Claude returns, what your code checks, how the tool_result goes back, when it stops, which stop_reasons you check and which action needs approval.",
       "status": "reviewed",
       "teach": [
         {
@@ -537,24 +702,32 @@
           "focus": 4
         },
         {
-          "say": "The first request is a few lines. We print the answer as JSON because we need to see stop_reason and usage.",
-          "focus": 6
+          "say": "The first request is a few lines: model, max_tokens and messages. We print the answer as JSON because we need to see stop_reason and usage. The last two lines work out the cost.",
+          "focus": 7
         },
         {
           "say": "A question: the answer came back with stop_reason max_tokens. Do you send the text to a client? Think about it.",
-          "focus": 9
+          "focus": 13
         },
         {
           "say": "No. The answer was cut off: raise max_tokens and ask again. Thinking uses that limit too.",
-          "focus": 9
+          "focus": 13
         },
         {
           "say": "The tool use loop: Claude asks, you run it, you send the result back with the tool_use_id, and it finishes with end_turn. Claude itself runs nothing.",
-          "focus": 11
+          "focus": 15
         },
         {
-          "say": "On the 5.6 models tool_choice any doesn’t work and thinking is always on. Now do the two labs below.",
-          "focus": 14
+          "say": "In the reference program, look at three places: the stop_reason check, the tool_use_id: block.id line and the MAX_STEPS limit. The bugs in the checks below hide in exactly these places.",
+          "focus": 20
+        },
+        {
+          "say": "On the 5.6 models tool_choice any doesn’t work, thinking is always on and temperature is rejected. You steer the result with the prompt and a clear definition.",
+          "focus": 23
+        },
+        {
+          "say": "The lab has two parts. First you run first.mjs and paste the JSON. Then Claude Code writes tools.mjs: compare its code with the reference, find the lines that build the tool_result and paste them with the log. Never paste the key.",
+          "focus": -1
         }
       ],
       "checks": [
@@ -588,10 +761,10 @@
           "why": "Name, description and input_schema are a definition’s three parts. The description is Claude’s instructions.",
           "optionWhy": [
             "A key never goes into a prompt or a definition: only your code uses it.",
-            "Name, description and input_schema are a definition’s three parts. The description is Claude’s instructions.",
-            "Name, description and input_schema are a definition’s three parts. The description is Claude’s instructions.",
+            "Right: a specific name helps Claude tell this tool from the others.",
+            "Right: the description is Claude’s instructions, including what to do when input is missing.",
             "With identical descriptions Claude can’t tell which tool to pick.",
-            "Name, description and input_schema are a definition’s three parts. The description is Claude’s instructions."
+            "Right: input_schema sets which fields Claude sends and of which type."
           ]
         },
         {
@@ -607,9 +780,9 @@
           "why": "max_tokens means the answer hit the limit and was cut off. Thinking counts toward the limit too, so leave room.",
           "optionWhy": [
             "The answer was cut off: its end is missing.",
-            "max_tokens means the answer hit the limit and was cut off. Thinking counts toward the limit too, so leave room.",
+            "Right: the answer was cut off, so you raise the limit and ask again, leaving room for thinking.",
             "The problem is the limit, not the model.",
-            "The 5.6 models reject temperature, and it isn’t related anyway."
+            "The 5.6 models reject temperature, and it isn’t the problem anyway."
           ]
         },
         {
@@ -624,10 +797,10 @@
           "answer": 3,
           "why": "Opus 5.6 and Sonnet 5.6 accept only auto or none. You steer with the prompt and a clear description, and handle answers with no tool_use too.",
           "optionWhy": [
-            "A 400 is a request error: resending won’t help.",
+            "A 400 means the request itself is wrong: resending it unchanged won’t help.",
             "A key problem would be a 401.",
             "Thinking can’t be turned off; that’s a 400 too.",
-            "Opus 5.6 and Sonnet 5.6 accept only auto or none. You steer with the prompt and a clear description, and handle answers with no tool_use too."
+            "Right: keep auto, name the tool in the prompt, and handle answers that come back with no tool_use."
           ]
         },
         {
@@ -642,22 +815,53 @@
           "answer": 0,
           "why": "Your key stays on your server. Or users enter their own key, which stays on their own computer.",
           "optionWhy": [
-            "Your key stays on your server. Or users enter their own key, which stays on their own computer.",
+            "Right: the key stays on the server, and the app talks only to your server.",
             "Anyone can pull a key out of an .exe.",
-            "That’s open to every user too.",
+            "A config file lands on the user’s computer too: the key is easy to read there.",
             "Everyone can read the README."
           ]
         },
         {
           "kind": "fill",
-          "q": "When Claude wants to use a tool, what is the value of stop_reason?",
+          "q": "This code checks stop_reason before running tool calls. What goes in place of ___?",
+          "snippet": {
+            "lang": "js",
+            "code": "const res = await client.messages.create({ model: \"claude-sonnet-5-6\", max_tokens: 4000, tools, messages });\n\nif (res.stop_reason === \"end_turn\") return finish(res);\nif (res.stop_reason !== \"___\") throw new Error(`stopped early: ${res.stop_reason}`);\n\nfor (const block of res.content) {\n  if (block.type === \"tool_use\") results.push(run(block));\n}"
+          },
           "accept": [
             "tool_use",
             "tooluse",
             "tool use"
           ],
-          "why": "stop_reason: \"tool_use\" means Claude is waiting for a tool result. end_turn means the answer is finished.",
-          "hint": "two words joined by an underscore"
+          "hint": "two words joined by an underscore",
+          "why": "stop_reason: \"tool_use\" means Claude is waiting for a tool result. On any other reason (max_tokens, refusal, schema_enforcement_failed) you don’t run the call in the response."
+        },
+        {
+          "kind": "multi",
+          "q": "This code sends tool results back to Claude, but the next request fails with a 400 error. Which two mistakes does it have?",
+          "snippet": {
+            "lang": "js",
+            "code": "messages.push({ role: \"assistant\", content: res.content });\nfor (const block of res.content) {\n  if (block.type !== \"tool_use\") continue;\n  const out = runTool(block.name, block.input);\n  messages.push({\n    role: \"user\",\n    content: [{ type: \"tool_result\", content: JSON.stringify(out) }],\n  });\n}"
+          },
+          "options": [
+            "The assistant turn shouldn’t have been added to messages",
+            "The tool_result has no tool_use_id",
+            "You can’t use JSON.stringify inside content",
+            "Each result goes in its own user message; they belong in one",
+            "tool_choice: any should be added"
+          ],
+          "answers": [
+            1,
+            3
+          ],
+          "why": "A result is tied to Claude’s request by its tool_use_id, and all the results of one response go back in one user message. The reference tools.mjs does exactly that.",
+          "optionWhy": [
+            "It’s needed: Claude’s tool_use block must be in the history, or the result answers nothing.",
+            "Right: without tool_use_id: block.id the API can’t tie the result to a call.",
+            "You can: tool_result content can be text, and JSON text is text.",
+            "Right: the results for every tool_use in one response go back in a single user message.",
+            "On the 5.6 models any returns a 400, and it isn’t the problem here."
+          ]
         },
         {
           "kind": "lab",
@@ -665,7 +869,7 @@
           "steps": [
             "Create a key in the Console and put ANTHROPIC_API_KEY=… into mahorat-lab/.env (with .env in .gitignore).",
             "Write first.mjs from the lesson and run it with node --env-file=.env first.mjs.",
-            "Paste the whole JSON from the terminal here. Don’t paste the key."
+            "Paste the whole JSON and the cost line from the terminal here. Don’t paste the key."
           ],
           "who": "learner",
           "expect": [
@@ -699,16 +903,25 @@
             }
           ],
           "minChars": 200,
+          "exemplar": "{\n  \"model\": \"claude-sonnet-5-6\",\n  \"stop_reason\": \"end_turn\",\n  \"usage\": {\n    \"input_tokens\": 21,\n    \"output_tokens\": 188\n  },\n  \"content\": [\n    { \"type\": \"thinking\", \"thinking\": \"\" },\n    { \"type\": \"text\", \"text\": \"1. Your idea, printed perfectly. 2. Ink that works as hard as you do. 3. From one card to a billboard: we print it all.\" }\n  ]\n}\ncost: $0.00201",
+          "claudeCheck": {
+            "criteria": [
+              "The text looks like real output of a Messages API call: content holds a text block with the slogans asked for (or an answer to the learner’s own question), and the usage numbers fit the length of that text.",
+              "stop_reason is end_turn and model is a current model ID (for example claude-sonnet-5-6); the cost line, if present, follows from usage.",
+              "No API key, password or other secret appears in the text."
+            ],
+            "minScore": 7
+          },
           "why": "stop_reason and usage are the two fields you need to check each answer and work out its cost."
         },
         {
           "kind": "lab",
           "q": "Write the tool use loop by hand and paste its log.",
           "steps": [
-            "Give Claude Code this brief: “Write tools.mjs. One tool: get_order_status(order_id), data from an object in the file (A-1024: ready, A-1025: printing). Write the loop by hand: after every response print stop_reason and content as JSON; on tool_use check the order_id and send the result back as a tool_result. Stop after 5 steps.”",
-            "Read the code: find where the tool_use_id is sent back.",
+            "Give Claude Code this task: “Write tools.mjs. One tool: get_order_status(order_id), data from an object in the file (A-1024: ready, A-1025: printing). Write the loop by hand: after every response print stop_reason and content as JSON; on tool_use check the order_id, send the result back as a tool_result and print it too. Stop after 5 steps.”",
+            "Compare the code with tools.mjs in the lesson: where is the tool_use_id sent back, and are the step limit and the stop_reason check there?",
             "Run node --env-file=.env tools.mjs with the question “What’s the status of order A-1025?”",
-            "Paste the whole terminal log."
+            "Paste the 5–10 lines of your code that build the tool_result, then the whole terminal log."
           ],
           "who": "learner",
           "expect": [
@@ -734,6 +947,10 @@
               "re": "\\\"tool_use_id\\\"\\s*:\\s*\\\"toolu_[A-Za-z0-9_]+\\\""
             },
             {
+              "label": "in your code, tool_use_id is taken from the block’s id",
+              "re": "tool_use_id\\s*:\\s*[A-Za-z_$][\\w$]*\\.id\\b"
+            },
+            {
               "label": "a final end_turn",
               "re": "\\\"stop_reason\\\"\\s*:\\s*\\\"end_turn\\\""
             },
@@ -742,7 +959,16 @@
               "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
             }
           ],
-          "minChars": 300,
+          "minChars": 400,
+          "exemplar": "const result = {\n  type: \"tool_result\",\n  tool_use_id: block.id,\n  content: JSON.stringify(out),\n  is_error: \"error\" in out,\n};\nresults.push(result);\n\nstep 1 {\"stop_reason\":\"tool_use\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"\"},{\"type\":\"tool_use\",\"id\":\"toolu_01AbCdEf\",\"name\":\"get_order_status\",\"input\":{\"order_id\":\"A-1025\"}}]}\ntool_result {\"type\":\"tool_result\",\"tool_use_id\":\"toolu_01AbCdEf\",\"content\":\"{\\\"order_id\\\":\\\"A-1025\\\",\\\"status\\\":\\\"printing\\\"}\",\"is_error\":false}\nstep 2 {\"stop_reason\":\"end_turn\",\"content\":[{\"type\":\"text\",\"text\":\"Order A-1025 is currently being printed.\"}]}",
+          "claudeCheck": {
+            "criteria": [
+              "The log shows the loop in the right order: a stop_reason tool_use response with a tool_use block for get_order_status with A-1025, then a tool_result whose tool_use_id equals that block’s id, then an end_turn answer saying the order is being printed.",
+              "The pasted code lines build the tool_result from the tool_use block’s id, and tools run only when stop_reason is tool_use (or the code shows that check).",
+              "The ids agree (the same toolu_ … value in the tool_use block and the tool_result); a hand-made log that contradicts itself fails this criterion."
+            ],
+            "minScore": 7
+          },
           "why": "The log shows every step of the loop: Claude asked, your code ran it, the result went back and the answer finished."
         }
       ]
