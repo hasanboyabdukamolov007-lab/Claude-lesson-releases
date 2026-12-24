@@ -230,7 +230,7 @@
           "patterns": [
             {
               "label": "claude mcp list: ulangan server qatori",
-              "re": "^\\s*[\\w-]+\\s*:.*\\bconnected\\b",
+              "re": "^[ \\t]*[\\w-]+\\s*:.*\\bconnected\\b",
               "flags": "im"
             },
             {
@@ -473,7 +473,7 @@
           "patterns": [
             {
               "label": "claude mcp list: a connected server line",
-              "re": "^\\s*[\\w-]+\\s*:.*\\bconnected\\b",
+              "re": "^[ \\t]*[\\w-]+\\s*:.*\\bconnected\\b",
               "flags": "im"
             },
             {

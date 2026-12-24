@@ -247,7 +247,7 @@
             },
             {
               "label": "kamida 3 qator: sanab yozilgan fayllar",
-              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*(?:\\d+[.)]|[-•*–])\\s*\\S",
               "flags": "iu",
               "min": 3
             }
@@ -494,7 +494,7 @@
             },
             {
               "label": "at least 3 lines: the listed files",
-              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*(?:\\d+[.)]|[-•*–])\\s*\\S",
               "flags": "iu",
               "min": 3
             }

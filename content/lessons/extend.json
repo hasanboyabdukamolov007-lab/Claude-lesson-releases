@@ -237,17 +237,17 @@
             },
             {
               "label": "skill nomi qatori (name: ...)",
-              "re": "(?:^|\\n)\\s*(?:name|nomi?)\\s*:\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*(?:name|nomi?)[ \\t]*:\\s*\\S",
               "flags": "iu"
             },
             {
               "label": "skill tavsifi qatori (description: ...)",
-              "re": "(?:^|\\n)\\s*(?:description|tavsif(?:i)?)\\s*:\\s*\\S[^\\n]{20,}",
+              "re": "(?:^|\\n)[ \\t]*(?:description|tavsif(?:i)?)[ \\t]*:\\s*\\S[^\\n]{20,}",
               "flags": "iu"
             },
             {
               "label": "kamida 3 ta raqamlangan qadam",
-              "re": "(?:^|\\n)\\s*\\d+[.)]\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*\\d+[.)]\\s*\\S",
               "flags": "iu",
               "min": 3
             }
@@ -486,17 +486,17 @@
             },
             {
               "label": "a skill name line (name: …)",
-              "re": "(?:^|\\n)\\s*(?:name|nomi?)\\s*:\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*(?:name|nomi?)[ \\t]*:\\s*\\S",
               "flags": "iu"
             },
             {
               "label": "a skill description line (description: …)",
-              "re": "(?:^|\\n)\\s*(?:description|tavsif(?:i)?)\\s*:\\s*\\S[^\\n]{20,}",
+              "re": "(?:^|\\n)[ \\t]*(?:description|tavsif(?:i)?)[ \\t]*:\\s*\\S[^\\n]{20,}",
               "flags": "iu"
             },
             {
               "label": "at least 3 numbered steps",
-              "re": "(?:^|\\n)\\s*\\d+[.)]\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*\\d+[.)]\\s*\\S",
               "flags": "iu",
               "min": 3
             }

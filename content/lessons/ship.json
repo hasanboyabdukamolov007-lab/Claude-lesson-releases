@@ -281,27 +281,27 @@
           "patterns": [
             {
               "label": "Hosting: qatori",
-              "re": "^\\s*[-*]?\\s*hosting\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?hosting[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Sirlar: qatori",
-              "re": "^\\s*[-*]?\\s*(sirlar|secrets)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(sirlar|secrets)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Qayta ishga tushish: qatori",
-              "re": "^\\s*[-*]?\\s*(qayta ishga tushish|restart)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(qayta ishga tushish|restart)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Zaxira: qatori",
-              "re": "^\\s*[-*]?\\s*(zaxira|backup)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(zaxira|backup)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Rollback: qatori",
-              "re": "^\\s*[-*]?\\s*rollback\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?rollback[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -587,27 +587,27 @@
           "patterns": [
             {
               "label": "a Hosting: line",
-              "re": "^\\s*[-*]?\\s*hosting\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?hosting[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Secrets: line",
-              "re": "^\\s*[-*]?\\s*(sirlar|secrets)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(sirlar|secrets)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Restart: line",
-              "re": "^\\s*[-*]?\\s*(qayta ishga tushish|restart)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(qayta ishga tushish|restart)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Backup: line",
-              "re": "^\\s*[-*]?\\s*(zaxira|backup)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(zaxira|backup)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Rollback: line",
-              "re": "^\\s*[-*]?\\s*rollback\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?rollback[ \\t]*:",
               "flags": "im"
             }
           ],

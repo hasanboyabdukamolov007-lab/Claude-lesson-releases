@@ -231,27 +231,27 @@
           "patterns": [
             {
               "label": "--- qatorlari orasidagi bosh qism",
-              "re": "(?:^|\\n)\\s*---\\s*\\n[\\s\\S]*?\\n\\s*---",
+              "re": "(?:^|\\n)[ \\t]*---\\s*\\n[\\s\\S]*?\\n\\s*---",
               "flags": "u"
             },
             {
               "label": "name: kichik harf va chiziqcha bilan (masalan, tijorat-taklifi)",
-              "re": "(?:^|\\n)\\s*name\\s*:\\s*[a-z0-9]+(?:-[a-z0-9]+)*\\s*(?:\\n|$)",
+              "re": "(?:^|\\n)[ \\t]*name[ \\t]*:\\s*[a-z0-9]+(?:-[a-z0-9]+)*\\s*(?:\\n|$)",
               "flags": "u"
             },
             {
               "label": "description: kamida bitta toʻliq gap",
-              "re": "(?:^|\\n)\\s*description\\s*:\\s*\\S[^\\n]{50,1024}",
+              "re": "(?:^|\\n)[ \\t]*description[ \\t]*:\\s*\\S[^\\n]{50,1024}",
               "flags": "iu"
             },
             {
               "label": "tavsifda skill qachon ishlatilishi",
-              "re": "description\\s*:[^\\n]*(?:ishlat|so[ʻʼ‘’'`]?ral|qachon|kerak\\s*bo[ʻʼ‘’'`]?lganda|when|use\\s+(?:this|it|for|when)|whenever)",
+              "re": "description[ \\t]*:[^\\n]*(?:ishlat|so[ʻʼ‘’'`]?ral|qachon|kerak\\s*bo[ʻʼ‘’'`]?lganda|when|use\\s+(?:this|it|for|when)|whenever)",
               "flags": "iu"
             },
             {
               "label": "kamida 4 ta raqamlangan qadam",
-              "re": "(?:^|\\n)\\s*\\d+[.)]\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*\\d+[.)]\\s*\\S",
               "flags": "iu",
               "min": 4
             },
@@ -491,27 +491,27 @@
           "patterns": [
             {
               "label": "a header between --- lines",
-              "re": "(?:^|\\n)\\s*---\\s*\\n[\\s\\S]*?\\n\\s*---",
+              "re": "(?:^|\\n)[ \\t]*---\\s*\\n[\\s\\S]*?\\n\\s*---",
               "flags": "u"
             },
             {
               "label": "name: in lower case with hyphens (e.g. sales-proposal)",
-              "re": "(?:^|\\n)\\s*name\\s*:\\s*[a-z0-9]+(?:-[a-z0-9]+)*\\s*(?:\\n|$)",
+              "re": "(?:^|\\n)[ \\t]*name[ \\t]*:\\s*[a-z0-9]+(?:-[a-z0-9]+)*\\s*(?:\\n|$)",
               "flags": "u"
             },
             {
               "label": "description: at least one full sentence",
-              "re": "(?:^|\\n)\\s*description\\s*:\\s*\\S[^\\n]{50,1024}",
+              "re": "(?:^|\\n)[ \\t]*description[ \\t]*:\\s*\\S[^\\n]{50,1024}",
               "flags": "iu"
             },
             {
               "label": "the description says when to use the skill",
-              "re": "description\\s*:[^\\n]*(?:ishlat|so[ʻʼ‘’'`]?ral|qachon|kerak\\s*bo[ʻʼ‘’'`]?lganda|when|use\\s+(?:this|it|for|when)|whenever)",
+              "re": "description[ \\t]*:[^\\n]*(?:ishlat|so[ʻʼ‘’'`]?ral|qachon|kerak\\s*bo[ʻʼ‘’'`]?lganda|when|use\\s+(?:this|it|for|when)|whenever)",
               "flags": "iu"
             },
             {
               "label": "at least 4 numbered steps",
-              "re": "(?:^|\\n)\\s*\\d+[.)]\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*\\d+[.)]\\s*\\S",
               "flags": "iu",
               "min": 4
             },

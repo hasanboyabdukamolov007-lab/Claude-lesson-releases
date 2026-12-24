@@ -204,7 +204,7 @@
           "patterns": [
             {
               "label": "kamida 7 ta jadval qatori (sarlavha va 5 ta ish)",
-              "re": "^\\s*\\|.*\\|.*\\|",
+              "re": "^[ \\t]*\\|.*\\|.*\\|",
               "flags": "m",
               "min": 7
             }
@@ -415,7 +415,7 @@
           "patterns": [
             {
               "label": "at least 7 table lines (header and 5 tasks)",
-              "re": "^\\s*\\|.*\\|.*\\|",
+              "re": "^[ \\t]*\\|.*\\|.*\\|",
               "flags": "m",
               "min": 7
             }

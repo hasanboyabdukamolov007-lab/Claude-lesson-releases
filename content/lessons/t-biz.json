@@ -210,22 +210,22 @@
           "patterns": [
             {
               "label": "Kirish: qatori",
-              "re": "^\\s*[-*]?\\s*(kirish|input)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(kirish|input)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Natija: qatori",
-              "re": "^\\s*[-*]?\\s*(natija|output)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(natija|output)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Tekshiruv: qatori",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|check)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Menda qoladi: qatori",
-              "re": "^\\s*[-*]?\\s*(menda qoladi|stays with me)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(menda qoladi|stays with me)[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -440,22 +440,22 @@
           "patterns": [
             {
               "label": "an Input: line",
-              "re": "^\\s*[-*]?\\s*(kirish|input)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(kirish|input)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "an Output: line",
-              "re": "^\\s*[-*]?\\s*(natija|output)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(natija|output)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Check: line",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|check)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Stays with me: line",
-              "re": "^\\s*[-*]?\\s*(menda qoladi|stays with me)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(menda qoladi|stays with me)[ \\t]*:",
               "flags": "im"
             }
           ],

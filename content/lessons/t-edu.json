@@ -212,22 +212,22 @@
           "patterns": [
             {
               "label": "Oʻquvchilar: qatori",
-              "re": "^\\s*[-*]?\\s*(oʻquvchilar|o'quvchilar|oquvchilar|learners)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(oʻquvchilar|o'quvchilar|oquvchilar|learners)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Maqsad: qatori",
-              "re": "^\\s*[-*]?\\s*(maqsad|objective)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maqsad|objective)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Vaqt: qatori raqam bilan",
-              "re": "^\\s*[-*]?\\s*(vaqt|time)\\s*:.*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(vaqt|time)[ \\t]*:.*\\d",
               "flags": "im"
             },
             {
               "label": "Tekshiruv: qatori",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|check)[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -444,22 +444,22 @@
           "patterns": [
             {
               "label": "a Learners: line",
-              "re": "^\\s*[-*]?\\s*(oʻquvchilar|o'quvchilar|oquvchilar|learners)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(oʻquvchilar|o'quvchilar|oquvchilar|learners)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "an Objective: line",
-              "re": "^\\s*[-*]?\\s*(maqsad|objective)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maqsad|objective)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Time: line with a number",
-              "re": "^\\s*[-*]?\\s*(vaqt|time)\\s*:.*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(vaqt|time)[ \\t]*:.*\\d",
               "flags": "im"
             },
             {
               "label": "a Check: line",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|check)[ \\t]*:",
               "flags": "im"
             }
           ],

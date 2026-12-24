@@ -242,7 +242,7 @@
           "patterns": [
             {
               "label": "kamida 3 ta alohida qoida (har biri yangi qatorda)",
-              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*(?:\\d+[.)]|[-•*–])\\s*\\S",
               "flags": "iu",
               "min": 3
             }
@@ -482,7 +482,7 @@
           "patterns": [
             {
               "label": "at least 3 separate rules (each on its own line)",
-              "re": "(?:^|\\n)\\s*(?:\\d+[.)]|[-•*–])\\s*\\S",
+              "re": "(?:^|\\n)[ \\t]*(?:\\d+[.)]|[-•*–])\\s*\\S",
               "flags": "iu",
               "min": 3
             }

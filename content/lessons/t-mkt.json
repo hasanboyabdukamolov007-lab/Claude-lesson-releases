@@ -200,27 +200,27 @@
           "patterns": [
             {
               "label": "Segment: qatori",
-              "re": "^\\s*[-*]?\\s*segment\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?segment[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Muammo: qatori",
-              "re": "^\\s*[-*]?\\s*(muammo|problem)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(muammo|problem)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Taklif: qatori",
-              "re": "^\\s*[-*]?\\s*(taklif|offer)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(taklif|offer)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Dalil: qatori",
-              "re": "^\\s*[-*]?\\s*(dalil|proof)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(dalil|proof)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Kanal: qatori",
-              "re": "^\\s*[-*]?\\s*(kanal|channel)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(kanal|channel)[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -425,27 +425,27 @@
           "patterns": [
             {
               "label": "a Segment: line",
-              "re": "^\\s*[-*]?\\s*segment\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?segment[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Problem: line",
-              "re": "^\\s*[-*]?\\s*(muammo|problem)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(muammo|problem)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "an Offer: line",
-              "re": "^\\s*[-*]?\\s*(taklif|offer)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(taklif|offer)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Proof: line",
-              "re": "^\\s*[-*]?\\s*(dalil|proof)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(dalil|proof)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Channel: line",
-              "re": "^\\s*[-*]?\\s*(kanal|channel)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(kanal|channel)[ \\t]*:",
               "flags": "im"
             }
           ],

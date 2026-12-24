@@ -297,7 +297,7 @@
             },
             {
               "label": "git log --oneline qatori",
-              "re": "^\\s*[0-9a-f]{7,12}\\s+\\S",
+              "re": "^[ \\t]*[0-9a-f]{7,12}\\s+\\S",
               "flags": "m"
             },
             {
@@ -610,7 +610,7 @@
             },
             {
               "label": "a git log --oneline line",
-              "re": "^\\s*[0-9a-f]{7,12}\\s+\\S",
+              "re": "^[ \\t]*[0-9a-f]{7,12}\\s+\\S",
               "flags": "m"
             },
             {

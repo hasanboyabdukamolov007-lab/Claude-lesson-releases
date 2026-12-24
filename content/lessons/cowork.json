@@ -216,27 +216,27 @@
           "patterns": [
             {
               "label": "Manba: qatori",
-              "re": "^\\s*[-*]?\\s*(manba|source)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(manba|source)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Natija: qatori",
-              "re": "^\\s*[-*]?\\s*(natija|result)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(natija|result)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Saqlash: qatori",
-              "re": "^\\s*[-*]?\\s*(saqlash|save( to)?)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(saqlash|save( to)?)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Cheklov: qatori",
-              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|limits?)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(cheklov(lar)?|limits?)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Rejim: qatori",
-              "re": "^\\s*[-*]?\\s*(rejim|mode)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(rejim|mode)[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -457,27 +457,27 @@
           "patterns": [
             {
               "label": "a Source: line",
-              "re": "^\\s*[-*]?\\s*(manba|source)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(manba|source)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Result: line",
-              "re": "^\\s*[-*]?\\s*(natija|result)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(natija|result)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Save to: line",
-              "re": "^\\s*[-*]?\\s*(saqlash|save( to)?)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(saqlash|save( to)?)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Limits: line",
-              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|limits?)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(cheklov(lar)?|limits?)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Mode: line",
-              "re": "^\\s*[-*]?\\s*(rejim|mode)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(rejim|mode)[ \\t]*:",
               "flags": "im"
             }
           ],

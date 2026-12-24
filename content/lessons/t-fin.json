@@ -214,22 +214,22 @@
           "patterns": [
             {
               "label": "Maʼlumot: qatori",
-              "re": "^\\s*[-*]?\\s*(maʼlumot|ma'lumot|malumot|data)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maʼlumot|ma'lumot|malumot|data)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Hisob: qatori",
-              "re": "^\\s*[-*]?\\s*(hisob|calculation)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(hisob|calculation)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Farazlar: qatori",
-              "re": "^\\s*[-*]?\\s*(farazlar|assumptions)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(farazlar|assumptions)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Tekshiruv: qatori",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|check)[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -448,22 +448,22 @@
           "patterns": [
             {
               "label": "a Data: line",
-              "re": "^\\s*[-*]?\\s*(maʼlumot|ma'lumot|malumot|data)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maʼlumot|ma'lumot|malumot|data)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Calculation: line",
-              "re": "^\\s*[-*]?\\s*(hisob|calculation)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(hisob|calculation)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "an Assumptions: line",
-              "re": "^\\s*[-*]?\\s*(farazlar|assumptions)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(farazlar|assumptions)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Check: line",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|check)[ \\t]*:",
               "flags": "im"
             }
           ],

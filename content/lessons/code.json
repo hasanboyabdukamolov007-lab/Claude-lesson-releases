@@ -211,7 +211,7 @@
             },
             {
               "label": "CLAUDE.md sarlavhasi (# bilan)",
-              "re": "^\\s*#{1,3}\\s+\\S",
+              "re": "^[ \\t]*#{1,3}\\s+\\S",
               "flags": "m"
             },
             {
@@ -245,22 +245,22 @@
           "patterns": [
             {
               "label": "Maqsad: qatori",
-              "re": "^\\s*[-*]?\\s*(maqsad|goal)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maqsad|goal)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Qayerda: qatori",
-              "re": "^\\s*[-*]?\\s*(qayer(da|dan)?|where)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(qayer(da|dan)?|where)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Cheklov: qatori",
-              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|constraints?)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(cheklov(lar)?|constraints?)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Tekshiruv: qatori",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|tekshirish|check|verify|verification)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|tekshirish|check|verify|verification)[ \\t]*:",
               "flags": "im"
             }
           ],
@@ -476,7 +476,7 @@
             },
             {
               "label": "a CLAUDE.md heading (starting with #)",
-              "re": "^\\s*#{1,3}\\s+\\S",
+              "re": "^[ \\t]*#{1,3}\\s+\\S",
               "flags": "m"
             },
             {
@@ -510,22 +510,22 @@
           "patterns": [
             {
               "label": "a Goal: line",
-              "re": "^\\s*[-*]?\\s*(maqsad|goal)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maqsad|goal)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Where: line",
-              "re": "^\\s*[-*]?\\s*(qayer(da|dan)?|where)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(qayer(da|dan)?|where)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Constraints: line",
-              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|constraints?)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(cheklov(lar)?|constraints?)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Check: line",
-              "re": "^\\s*[-*]?\\s*(tekshiruv|tekshirish|check|verify|verification)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tekshiruv|tekshirish|check|verify|verification)[ \\t]*:",
               "flags": "im"
             }
           ],

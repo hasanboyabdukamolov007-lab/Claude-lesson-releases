@@ -235,27 +235,27 @@
           "patterns": [
             {
               "label": "Maqsad: qatori",
-              "re": "^\\s*[-*]?\\s*(maqsad|goal)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maqsad|goal)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Tugash: qatori",
-              "re": "^\\s*[-*]?\\s*(tugash|done)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tugash|done)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Toollar: qatori",
-              "re": "^\\s*[-*]?\\s*(toollar|tools)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(toollar|tools)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Tasdiq: qatori",
-              "re": "^\\s*[-*]?\\s*(tasdiq|approval)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tasdiq|approval)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Chegara: qatori raqam bilan",
-              "re": "^\\s*[-*]?\\s*(chegara|limits?)\\s*:.*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(chegara|limits?)[ \\t]*:.*\\d",
               "flags": "im"
             }
           ],
@@ -546,27 +546,27 @@
           "patterns": [
             {
               "label": "a Goal: line",
-              "re": "^\\s*[-*]?\\s*(maqsad|goal)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(maqsad|goal)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Done: line",
-              "re": "^\\s*[-*]?\\s*(tugash|done)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tugash|done)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Tools: line",
-              "re": "^\\s*[-*]?\\s*(toollar|tools)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(toollar|tools)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "an Approval: line",
-              "re": "^\\s*[-*]?\\s*(tasdiq|approval)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tasdiq|approval)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Limits: line with a number",
-              "re": "^\\s*[-*]?\\s*(chegara|limits?)\\s*:.*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(chegara|limits?)[ \\t]*:.*\\d",
               "flags": "im"
             }
           ],

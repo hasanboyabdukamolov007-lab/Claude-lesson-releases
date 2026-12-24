@@ -255,7 +255,7 @@
           "patterns": [
             {
               "label": "kamida 20 ta misol qatori bor Markdown jadval",
-              "re": "^\\s*\\|\\s*\\d+\\s*\\|.*\\|",
+              "re": "^[ \\t]*\\|\\s*\\d+\\s*\\|.*\\|",
               "flags": "m",
               "min": 20
             },
@@ -524,7 +524,7 @@
           "patterns": [
             {
               "label": "a Markdown table with at least 20 example rows",
-              "re": "^\\s*\\|\\s*\\d+\\s*\\|.*\\|",
+              "re": "^[ \\t]*\\|\\s*\\d+\\s*\\|.*\\|",
               "flags": "m",
               "min": 20
             },

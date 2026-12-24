@@ -182,32 +182,32 @@
           "patterns": [
             {
               "label": "Metrika: qatori raqam bilan",
-              "re": "^\\s*[-*]?\\s*(metrika|metric)\\s*:.*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(metrika|metric)[ \\t]*:.*\\d",
               "flags": "im"
             },
             {
               "label": "Model: qatori",
-              "re": "^\\s*[-*]?\\s*model\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?model[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Toollar: qatori",
-              "re": "^\\s*[-*]?\\s*(toollar|tools)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(toollar|tools)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Tasdiq: qatori",
-              "re": "^\\s*[-*]?\\s*(tasdiq|approval)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tasdiq|approval)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Xavflar: qatori",
-              "re": "^\\s*[-*]?\\s*(xavflar|risks)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(xavflar|risks)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "Narx: qatori hisob bilan",
-              "re": "^\\s*[-*]?\\s*(narx|cost)\\s*:.*\\d+[^\\n]*[×x*][^\\n]*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(narx|cost)[ \\t]*:.*\\d+[^\\n]*[×x*][^\\n]*\\d",
               "flags": "im"
             }
           ],
@@ -282,7 +282,7 @@
           "patterns": [
             {
               "label": "kamida 20 ta misol qatori bor Markdown jadval",
-              "re": "^\\s*\\|\\s*\\d+\\s*\\|.*\\|",
+              "re": "^[ \\t]*\\|\\s*\\d+\\s*\\|.*\\|",
               "flags": "m",
               "min": 20
             },
@@ -323,7 +323,7 @@
           "patterns": [
             {
               "label": "https …/health manzili yoki sanali ishga tushish logi",
-              "re": "https://(?!localhost\\b|127\\.)[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?::\\d+)?/health\\b|^\\s*\\[?\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}",
+              "re": "https://(?!localhost\\b|127\\.)[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?::\\d+)?/health\\b|^[ \\t]*\\[?\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}",
               "flags": "im"
             },
             {
@@ -586,32 +586,32 @@
           "patterns": [
             {
               "label": "a Metric: line with a number",
-              "re": "^\\s*[-*]?\\s*(metrika|metric)\\s*:.*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(metrika|metric)[ \\t]*:.*\\d",
               "flags": "im"
             },
             {
               "label": "a Model: line",
-              "re": "^\\s*[-*]?\\s*model\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?model[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Tools: line",
-              "re": "^\\s*[-*]?\\s*(toollar|tools)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(toollar|tools)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "an Approval: line",
-              "re": "^\\s*[-*]?\\s*(tasdiq|approval)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(tasdiq|approval)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Risks: line",
-              "re": "^\\s*[-*]?\\s*(xavflar|risks)\\s*:",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(xavflar|risks)[ \\t]*:",
               "flags": "im"
             },
             {
               "label": "a Cost: line with the arithmetic",
-              "re": "^\\s*[-*]?\\s*(narx|cost)\\s*:.*\\d+[^\\n]*[×x*][^\\n]*\\d",
+              "re": "^[ \\t]*(?:[-*][ \\t]*)?(narx|cost)[ \\t]*:.*\\d+[^\\n]*[×x*][^\\n]*\\d",
               "flags": "im"
             }
           ],
@@ -686,7 +686,7 @@
           "patterns": [
             {
               "label": "a Markdown table with at least 20 example rows",
-              "re": "^\\s*\\|\\s*\\d+\\s*\\|.*\\|",
+              "re": "^[ \\t]*\\|\\s*\\d+\\s*\\|.*\\|",
               "flags": "m",
               "min": 20
             },
@@ -727,7 +727,7 @@
           "patterns": [
             {
               "label": "an https …/health address or a dated run log",
-              "re": "https://(?!localhost\\b|127\\.)[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?::\\d+)?/health\\b|^\\s*\\[?\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}",
+              "re": "https://(?!localhost\\b|127\\.)[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?::\\d+)?/health\\b|^[ \\t]*\\[?\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}",
               "flags": "im"
             },
             {
