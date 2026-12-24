@@ -1,14 +1,18 @@
 {
   "id": "code",
   "level": 5,
-  "order": 13,
-  "minutes": 9,
-  "rubric": "Did the learner brief Claude Code like an agent rather than a chatbot? Look for: the goal and why, where in the project to look, constraints (what not to touch, libraries, style), how success is verified (tests to run, behaviour to check), a request to plan first for larger changes, and a step that reviews the diff before committing. Penalise 'fix the bug' with no symptom, location or check.",
+  "order": 14,
+  "minutes": 45,
+  "rubric": "Did the learner write a brief an agent can finish and a person can check? Look for: a specific goal and reason; where to look (file, folder, function); constraints (what not to touch, library, style); verification (which test or behaviour must pass, and a new test for the new case); for big work, a plan first and a diff review before commit; a CLAUDE.md with real commands. Penalise vague asks (“fix it”), no verification, and trusting the agent’s “done” without a test.",
   "locales": {
     "uz": {
       "title": "Claude Code: kod va fayllar bilan ishlaydigan agent",
-      "goal": "Claude Code oddiy chatdan nimasi bilan farq qilishini, unga qanday topshiriq berishni va natijani qanday nazorat qilishni o‘rganasiz.",
+      "goal": "Claude Codeʼni Windowsʼga oʻrnatasiz, uning chatdan farqini, unga qanday topshiriq berishni va natijani qanday nazorat qilishni oʻrganasiz.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Oldin: “Ishchi asboblar” darsi (terminal, Git for Windows). Kerak: pullik Claude tarifi (Pro yoki yuqori) yoki Claude Console hisobidagi API krediti."
+        },
         {
           "type": "heading",
           "text": "Claude Code nima"
@@ -27,17 +31,30 @@
             },
             {
               "title": "Ish",
-              "note": "fayllarni o‘qiydi, tahrirlaydi, buyruq ishlatadi"
+              "note": "fayllarni oʻqiydi, tahrirlaydi, buyruq ishga tushiradi"
             },
             {
               "title": "Tekshiruv",
-              "note": "testlar va siz ko‘rib chiqasiz"
+              "note": "testlar, keyin siz koʻrib chiqasiz"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Claude Code — loyihangizdagi kodni o‘qiydigan, fayllarni tahrirlaydigan, buyruqlarni ishga tushiradigan va git bilan ishlaydigan agent. U terminalda, VS Code va JetBrains’da, kompyuter ilovasidagi Code bo‘limida va brauzerda (claude.ai/code) ishlaydi. Oddiy chatdan farqi: u maslahat bermaydi, ishni o‘zi bajaradi."
+          "text": "Claude Code — loyihangizdagi kodni oʻqiydigan, fayllarni tahrirlaydigan, buyruqlarni ishga tushiradigan va git bilan ishlaydigan agent. U terminalda, VS Code va JetBrainsʼda, Claude kompyuter ilovasidagi Code boʻlimida va brauzerda (claude.ai/code) ishlaydi. Oddiy chatdan farqi: u maslahat bermaydi, ishni oʻzi bajaradi. Unga pullik Claude rejasi (Pro va undan yuqori) yoki Claude Console (API) hisobi kerak: bepul rejada Claude Code yoʻq."
+        },
+        {
+          "type": "heading",
+          "text": "Windowsʼga oʻrnatish"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Avval “Ishchi asboblar” darsini bajaring: terminal va Git for Windows tayyor boʻlsin. Git Bash boʻlsa, Claude Code undan foydalanadi; boʻlmasa, PowerShellʼda ishlaydi.",
+            "PowerShellʼda: irm https://claude.ai/install.ps1 | iex — administrator boʻlish shart emas, keyin oʻzi yangilanib turadi. Muqobil yoʻl: winget install Anthropic.ClaudeCode (bu usulda yangilashni oʻzingiz qilasiz).",
+            "Yangi terminal oching va tekshiring: claude --version — masalan, 2.1.211 (Claude Code) chiqadi. Muammo boʻlsa: claude doctor.",
+            "Loyiha papkasiga kiring (cd mahorat-lab), claude deb yozing va brauzerda hisobingizga kiring."
+          ]
         },
         {
           "type": "heading",
@@ -46,7 +63,7 @@
         {
           "type": "compare",
           "weak": "Xatoni tuzat.",
-          "strong": "Buyurtma formasida telefon raqami +998 bilan kiritilsa, “noto‘g‘ri raqam” xatosi chiqyapti. Tekshiruv src/forms/order.js faylida bo‘lsa kerak. +998 bilan ham, usiz ham qabul qilsin. Boshqa formalarga tegma. Tuzatgandan keyin testlarni ishga tushir va yangi holat uchun test qo‘sh."
+          "strong": "Buyurtma formasida telefon raqami +998 bilan kiritilsa, “notoʻgʻri raqam” xatosi chiqyapti. Tekshiruv src/forms/order.js faylida boʻlsa kerak. +998 bilan ham, usiz ham qabul qilsin. Boshqa formalarga tegma. Tuzatgandan keyin testlarni ishga tushir va yangi holat uchun test qoʻsh."
         },
         {
           "type": "list",
@@ -63,7 +80,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Loyiha ildiziga CLAUDE.md faylini qo‘ying. Claude Code uni har sessiya boshida o‘qiydi. Unga buyruqlar (test, build), kod uslubi, arxitektura qarorlari va taqiqlarni yozing. /init buyrug‘i bu faylning birinchi variantini o‘zi tuzib beradi."
+          "text": "Loyiha ildiziga CLAUDE.md faylini qoʻying. Claude Code uni har sessiya boshida oʻqiydi. Unga buyruqlar (test, build), kod uslubi, arxitektura qarorlari va taqiqlarni yozing. /init buyrugʻi bu faylning birinchi variantini oʻzi tuzib beradi."
         },
         {
           "type": "heading",
@@ -71,108 +88,196 @@
         },
         {
           "type": "paragraph",
-          "text": "Katta o‘zgarishda avval reja so‘rang (plan mode) va uni o‘qing. Rejada xato bo‘lsa, kod yozilmasdan tuzatasiz. Har bosqichdan keyin o‘zgarishlarni (diff) ko‘rib chiqing va faqat keyin commit qiling."
+          "text": "Katta oʻzgarishda avval reja soʻrang (plan mode) va uni oʻqing. Rejada xato boʻlsa, kod yozilmasdan tuzatasiz. Har bosqichdan keyin oʻzgarishlarni (diff) koʻrib chiqing va faqat keyin commit qiling."
         },
         {
           "type": "tip",
-          "text": "Vibecoding qilsangiz ham, testni Claude’ga yozdiring va har safar ishga tushirtiring. Test — agentning “to‘g‘ri ishladim” degan gapini tekshirishning yagona ishonchli yo‘li."
+          "text": "Vibecoding qilsangiz ham, testni Claudeʼga yozdiring va har safar ishga tushirtiring. Test — agentning “ishlayapti” degan gapini tekshirishning yagona ishonchli yoʻli."
         }
       ],
       "practice": "Loyihangizdagi bitta real vazifani oling (xato, yangi funksiya yoki tozalash). Uni Claude Code uchun topshiriq qilib yozing: maqsad, qayerdan qidirish, cheklovlar va qanday tekshiriladi.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Endi Claude Code bilan tanishamiz. Bu oddiy chat emas, loyihangiz ichida ishlaydigan agent. Unga qanday topshiriq berish va natijani qanday nazorat qilishni ko‘ramiz.",
+          "say": "Endi Claude Code bilan tanishamiz. Bu chat emas, loyihangiz ichida ishlaydigan agent.",
           "focus": -1
         },
         {
-          "say": "Agent to‘rt qadamda ishlaydi: topshiriq, reja, ish va tekshiruv. Sizning vazifangiz birinchi va oxirgi qadamni yaxshi qilish: aniq topshiriq berish va natijani tekshirish.",
-          "focus": 1
-        },
-        {
-          "say": "Claude Code kodingizni o‘qiydi, fayllarni tahrirlaydi, buyruqlarni ishga tushiradi va git bilan ishlaydi. U terminalda, VS Code’da, kompyuter ilovasida va brauzerda ishlaydi. Ya’ni u maslahat bermaydi, o‘zi bajaradi.",
-          "focus": 2
-        },
-        {
-          "say": "Misolga qarang. “Xatoni tuzat” bilan agent qidirishga vaqt yo‘qotadi. Kuchli topshiriqda xato qanday ko‘rinishi, qaysi faylda bo‘lishi mumkinligi, nima to‘g‘ri hisoblanishi va nimaga tegmaslik aytilgan.",
-          "focus": 4
-        },
-        {
-          "say": "Agentga topshiriqning to‘rt qismi: maqsad, qayerdan qidirish, cheklovlar va tekshiruv. Oxirgisi eng muhimi: qaysi test yoki xatti-harakat ishlashi kerakligini ayting.",
+          "say": "Oʻrnatish bitta buyruq: irm, keyin manzil, keyin iex. Soʻng claude --version bilan tekshirasiz.",
           "focus": 5
         },
         {
-          "say": "Loyiha ildiziga CLAUDE.md faylini qo‘ying. Claude Code uni har safar boshida o‘qiydi. Unga test buyruqlari, kod uslubi va taqiqlarni yozing. Init buyrug‘i birinchi variantini o‘zi tuzib beradi.",
+          "say": "Misolga qarang. “Xatoni tuzat” bilan agent qidirishga vaqt yoʻqotadi. Kuchli topshiriqda xato qanday koʻrinishi, qaysi fayl, nima toʻgʻri hisoblanishi va nimaga tegmaslik aytilgan.",
           "focus": 7
         },
         {
-          "say": "Katta o‘zgarishda avval reja so‘rang va o‘qing. Rejadagi xato kod yozilmasdan tuzatiladi. Har bosqichdan keyin o‘zgarishlarni ko‘rib chiqing, keyin commit qiling.",
-          "focus": 9
+          "say": "Savol: topshiriqning toʻrt qismidan qaysi biri eng koʻp unutiladi va eng qimmatga tushadi? Oʻylab koʻring, keyin davom eting.",
+          "focus": 8
         },
         {
-          "say": "Va vibecoding qilsangiz ham: testni Claude’ga yozdiring va har safar ishga tushirtiring. Test, agentning “tayyor” degan gapini tekshirishning eng ishonchli yo‘li. Mashqda agentga topshiriq yozib ko‘ring.",
+          "say": "Javob: tekshiruv. Qaysi test oʻtishi kerakligini aytmasangiz, agent “tayyor” deydi, lekin buni isbotlab boʻlmaydi.",
+          "focus": 8
+        },
+        {
+          "say": "CLAUDE.md — loyiha qoidalari. Claude Code uni har sessiya boshida oʻqiydi. /init birinchi variantni tuzib beradi.",
           "focus": 10
+        },
+        {
+          "say": "Katta oʻzgarishda avval reja, keyin kod. Har bosqichdan keyin diffni koʻring, keyin commit qiling. Endi pastda Claude Codeʼni oʻrnatib, birinchi topshiriqni yozing.",
+          "focus": 12
         }
       ],
       "checks": [
         {
-          "kind": "multi",
-          "q": "Claude Code uchun yaxshi topshiriqda nimalar bo‘ladi?",
+          "kind": "choice",
+          "q": "Bu topshiriqda nima yetishmaydi? “Buyurtma formasidagi telefon xatosini tuzat. src/forms/order.js faylidan qara. Boshqa formalarga tegma.”",
           "options": [
-            "Maqsad va sabab",
-            "Qayerga qarash: fayl, papka, funksiya",
-            "Cheklovlar: nimaga tegmaslik",
-            "Tekshirish: qaysi test o‘tishi kerak",
-            "“Tuzatib qo‘y, tushunding-ku”"
+            "Qayerdan qidirish",
+            "Cheklovlar",
+            "Tekshiruv: qaysi test yoki natija ishlashi kerak",
+            "Fayl nomi"
           ],
-          "answers": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "why": "Maqsad, joy, cheklov va tekshirish mavhum so‘rovni agent bajarib, siz tekshira oladigan ishga aylantiradi."
+          "answer": 2,
+          "why": "Tekshiruv yoʻq: qanday raqam qabul qilinishi va qaysi test oʻtishi aytilmagan. Bunday topshiriqda “tayyor”ni isbotlab boʻlmaydi.",
+          "optionWhy": [
+            "Fayl nomi berilgan: src/forms/order.js.",
+            "Cheklov bor: boshqa formalarga tegma.",
+            "Tekshiruv yoʻq: qanday raqam qabul qilinishi va qaysi test oʻtishi aytilmagan. Bunday topshiriqda “tayyor”ni isbotlab boʻlmaydi.",
+            "Fayl nomi bor, yetishmayotgani boshqa narsa."
+          ]
         },
         {
           "kind": "fill",
-          "q": "Claude Code har sessiya boshida loyiha ildizidagi qaysi faylni o‘qiydi?",
+          "q": "Claude Code har sessiya boshida loyiha ildizidagi qaysi faylni oʻqiydi?",
           "accept": [
             "CLAUDE.md",
             "claude.md"
           ],
-          "why": "CLAUDE.md’da buyruqlar, kod uslubi, arxitektura qarorlari va qochish kerak narsalar yoziladi. /init uni qoralama qilib beradi.",
-          "hint": "fayl nomi"
+          "why": "CLAUDE.mdʼda buyruqlar, kod uslubi, arxitektura qarorlari va qochish kerak boʻlgan narsalar yoziladi. /init uning qoralamasini tuzadi."
         },
         {
           "kind": "order",
-          "q": "Katta o‘zgarishni xavfsiz qilish tartibini joylashtiring.",
+          "q": "Katta oʻzgarishni xavfsiz qilish tartibini joylashtiring.",
           "items": [
-            "Reja so‘rash (plan mode)",
-            "Rejani o‘qib tuzatish",
+            "Reja soʻrash (plan mode)",
+            "Rejani oʻqib tuzatish",
             "Kod yozdirish",
-            "Diff’ni ko‘rib, testlarni ishlatish",
+            "Diffni koʻrib, testlarni ishga tushirish",
             "Commit qilish"
           ],
-          "why": "Reja, rejani tuzatish, kod, diff va testlarni ko‘rish, shundan keyingina commit."
+          "why": "Reja, rejani tuzatish, kod, diff va testlar, shundan keyingina commit."
         },
         {
           "kind": "choice",
-          "q": "Claude Code “Tayyor, ishlayapti” dedi. Tekshirishning yagona ishonchli yo‘li qaysi?",
+          "q": "Claude Code “Tayyor, ishlayapti” dedi. Buni qanday tekshirasiz?",
           "options": [
-            "Xabarga ishonish",
-            "Ishlab, o‘tadigan test",
-            "“Aniqmi?” deb so‘rash",
-            "Commit xabarini o‘qish"
+            "Testni ishga tushiraman va natijasini koʻraman",
+            "Xabarga ishonaman",
+            "“Aniqmi?” deb soʻrayman",
+            "Commit xabarini oʻqiyman"
           ],
-          "answer": 1,
-          "why": "Ishlaydigan test agent da’vosini tekshirishning yagona ishonchli yo‘li. Claude’ga test yozdirib, har safar ishlating."
+          "answer": 0,
+          "why": "Ishlaydigan test — agent daʼvosini tekshirishning yagona ishonchli yoʻli. Testni Claudeʼga yozdiring va har safar ishga tushiring.",
+          "optionWhy": [
+            "Ishlaydigan test — agent daʼvosini tekshirishning yagona ishonchli yoʻli. Testni Claudeʼga yozdiring va har safar ishga tushiring.",
+            "Agentning gapi dalil emas: u ham xato qiladi.",
+            "Qayta soʻrash yangi dalil bermaydi.",
+            "Commit xabarini ham agent yozgan."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Claude Codeʼni oʻrnating va loyihangizda birinchi CLAUDE.mdʼni yarating.",
+          "steps": [
+            "PowerShellʼda: irm https://claude.ai/install.ps1 | iex, keyin yangi oynada claude --version.",
+            "cd mahorat-lab, claude deb yozing va kiring. Claudeʼdan soʻrang: “Bugungi sanani chiqaradigan hello.mjs va npm start skriptli package.json yarat, keyin ishga tushir.”",
+            "/init buyrugʻini bering va hosil boʻlgan CLAUDE.mdʼni oʻqing.",
+            "claude --version natijasini va CLAUDE.mdʼning birinchi 10 qatorini shu yerga joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "CLAUDE.md",
+              "any": [
+                "#"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "claude --version natijasi",
+              "re": "\\d+\\.\\d+\\.\\d+\\s*\\(Claude Code\\)",
+              "flags": "i"
+            },
+            {
+              "label": "CLAUDE.md sarlavhasi (# bilan)",
+              "re": "^\\s*#{1,3}\\s+\\S",
+              "flags": "m"
+            },
+            {
+              "label": "matnda kalit yoʻq (sk-ant-… qoʻymang)",
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
+            }
+          ],
+          "minChars": 100,
+          "why": "Versiya va CLAUDE.md — Claude Code ishlayotgani va loyihangiz qoidalari yozila boshlaganining dalili."
+        },
+        {
+          "kind": "lab",
+          "q": "Haqiqiy vazifa uchun Claude Code topshirigʻini toʻrt qism bilan yozing.",
+          "steps": [
+            "Loyihangizdan bitta real vazifani tanlang: xato, kichik funksiya yoki tozalash.",
+            "Har qismni alohida qatordan, nomi bilan yozing: Maqsad:, Qayerda:, Cheklov:, Tekshiruv:",
+            "Topshiriqni shu yerga joylang. Keyin uni Claude Codeʼda sinab koʻring."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "tekshiruv",
+              "any": [
+                "test",
+                "tekshir",
+                "check",
+                "verify"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "Maqsad: qatori",
+              "re": "^\\s*[-*]?\\s*(maqsad|goal)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Qayerda: qatori",
+              "re": "^\\s*[-*]?\\s*(qayer(da|dan)?|where)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Cheklov: qatori",
+              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|constraints?)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Tekshiruv: qatori",
+              "re": "^\\s*[-*]?\\s*(tekshiruv|tekshirish|check|verify|verification)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "Toʻrt qismli topshiriq agentga aniq yakun beradi, sizga esa uni tekshirish yoʻlini."
         }
       ]
     },
     "en": {
       "title": "Claude Code: an agent for code and files",
-      "goal": "Learn how Claude Code differs from chat, how to brief it and how to keep control of the result.",
+      "goal": "You install Claude Code on Windows and learn how it differs from chat, how to brief it and how to keep control of the result.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: the “Your toolkit” lesson (terminal, Git for Windows). You need a paid Claude plan (Pro or higher) or API credit in a Claude Console account."
+        },
         {
           "type": "heading",
           "text": "What Claude Code is"
@@ -201,7 +306,20 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude Code is an agent that reads the code in your project, edits files, runs commands and works with git. It runs in the terminal, in VS Code and JetBrains, in the Code tab of the desktop app and in the browser (claude.ai/code). The difference from chat: it doesn’t advise, it does the work."
+          "text": "Claude Code is an agent that reads the code in your project, edits files, runs commands and works with git. It runs in the terminal, in VS Code and JetBrains, in the Code tab of the Claude desktop app and in the browser (claude.ai/code). The difference from chat: it doesn’t advise, it does the work. It needs a paid Claude plan (Pro or higher) or a Claude Console (API) account: the free plan doesn’t include Claude Code."
+        },
+        {
+          "type": "heading",
+          "text": "Installing on Windows"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Do the “Your toolkit” lesson first, so the terminal and Git for Windows are ready. With Git Bash installed Claude Code uses it; without it, Claude Code works through PowerShell.",
+            "In PowerShell: irm https://claude.ai/install.ps1 | iex — no administrator rights needed, and it updates itself afterwards. Alternative: winget install Anthropic.ClaudeCode (with this one you update it yourself).",
+            "Open a new terminal and check: claude --version prints something like 2.1.211 (Claude Code). If something is wrong: claude doctor.",
+            "Go into the project folder (cd mahorat-lab), type claude and sign in through the browser."
+          ]
         },
         {
           "type": "heading",
@@ -239,63 +357,59 @@
         },
         {
           "type": "tip",
-          "text": "Even when you vibe-code, have Claude write tests and run them every time. A test is the only reliable way to check an agent’s claim that it worked."
+          "text": "Even when you vibe-code, have Claude write tests and run them every time. A test is the only reliable way to check an agent’s claim that it works."
         }
       ],
       "practice": "Take one real task from your project (a bug, a new feature or a cleanup). Write it as a brief for Claude Code: the goal, where to look, the constraints and how it will be checked.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Now let's meet Claude Code. It isn't a chat, it's an agent that works inside your project. We'll see how to brief it and how to keep its work under control.",
+          "say": "Now let’s meet Claude Code. It isn’t a chat; it’s an agent that works inside your project.",
           "focus": -1
         },
         {
-          "say": "The agent works in four steps: task, plan, work, check. Your job is to do the first and last well: a clear brief and a real check of the result.",
-          "focus": 1
-        },
-        {
-          "say": "Claude Code reads your code, edits files, runs commands and works with git. It runs in the terminal, in VS Code, in the desktop app and in the browser. It doesn't just advise, it does the work.",
-          "focus": 2
-        },
-        {
-          "say": "Look at the example. With “fix the bug” the agent wastes time hunting. The strong brief says what the bug looks like, which file it's probably in, what counts as correct and what not to touch.",
-          "focus": 4
-        },
-        {
-          "say": "A brief for an agent has four parts: goal, where to look, constraints, and how to check. The last one matters most: say which test or behaviour must work.",
+          "say": "Installing is one command: irm, the address, then iex. Then check it with claude --version.",
           "focus": 5
         },
         {
-          "say": "Put a CLAUDE.md file at the root of your project. Claude Code reads it at the start of every session. Write your test commands, code style and don'ts there. The init command drafts the first version for you.",
+          "say": "Look at the example. With “fix the bug” the agent wastes time hunting. The strong brief says what the bug looks like, which file, what counts as correct and what not to touch.",
           "focus": 7
         },
         {
-          "say": "For big changes, ask for a plan first and read it. A mistake in the plan gets fixed before any code is written. Review the changes after each step, then commit.",
-          "focus": 9
+          "say": "A question: which of a brief’s four parts is forgotten most, and costs the most? Think, then go on.",
+          "focus": 8
         },
         {
-          "say": "And even if you're vibecoding: have Claude write tests and run them every time. Tests are the most reliable way to check an agent's “done”. Write a brief for the agent in the practice.",
+          "say": "Answer: verification. If you don’t say which test must pass, the agent says “done” and nobody can prove it.",
+          "focus": 8
+        },
+        {
+          "say": "CLAUDE.md holds the project’s rules. Claude Code reads it at the start of every session. /init drafts the first version.",
           "focus": 10
+        },
+        {
+          "say": "For big changes: plan first, then code. Review the diff after each stage, then commit. Now install Claude Code below and write your first brief.",
+          "focus": 12
         }
       ],
       "checks": [
         {
-          "kind": "multi",
-          "q": "What does a good brief for Claude Code include?",
+          "kind": "choice",
+          "q": "What is missing from this brief? “Fix the phone bug on the order form. Look in src/forms/order.js. Don’t touch the other forms.”",
           "options": [
-            "Goal and reason",
-            "Where to look: file, folder, function",
-            "Constraints: what not to touch",
-            "How to verify: which test must pass",
-            "“Just fix it, you know what I mean”"
+            "Where to look",
+            "Constraints",
+            "Verification: which test or behaviour must work",
+            "The file name"
           ],
-          "answers": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "why": "Goal, location, constraints and verification turn a vague ask into work an agent can finish and you can check."
+          "answer": 2,
+          "why": "There is no verification: it doesn’t say which numbers must be accepted or which test must pass, so “done” can’t be proved.",
+          "optionWhy": [
+            "The file is named: src/forms/order.js.",
+            "There is a constraint: don’t touch the other forms.",
+            "There is no verification: it doesn’t say which numbers must be accepted or which test must pass, so “done” can’t be proved.",
+            "The file name is there; something else is missing."
+          ]
         },
         {
           "kind": "fill",
@@ -304,8 +418,7 @@
             "CLAUDE.md",
             "claude.md"
           ],
-          "why": "CLAUDE.md holds your commands, style, architecture decisions and things to avoid. /init drafts it.",
-          "hint": "file name"
+          "why": "CLAUDE.md holds your commands, style, architecture decisions and things to avoid. /init drafts it."
         },
         {
           "kind": "order",
@@ -321,15 +434,104 @@
         },
         {
           "kind": "choice",
-          "q": "Claude Code says “Done, it works”. What is the only reliable way to check?",
+          "q": "Claude Code says “Done, it works”. How do you check?",
           "options": [
+            "Run the tests and look at the result",
             "Trust the message",
-            "A test that runs and passes",
             "Ask “are you sure?”",
             "Read the commit message"
           ],
-          "answer": 1,
-          "why": "A test that runs is the only reliable check of an agent’s claim. Have Claude write tests and run them every time."
+          "answer": 0,
+          "why": "A test that runs is the only reliable check of an agent’s claim. Have Claude write tests and run them every time.",
+          "optionWhy": [
+            "A test that runs is the only reliable check of an agent’s claim. Have Claude write tests and run them every time.",
+            "The agent’s word isn’t proof: it makes mistakes too.",
+            "Asking again produces no new evidence.",
+            "The agent wrote the commit message too."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Install Claude Code and create your first CLAUDE.md in your project.",
+          "steps": [
+            "In PowerShell: irm https://claude.ai/install.ps1 | iex, then claude --version in a new window.",
+            "cd mahorat-lab, type claude and sign in. Ask: “Create hello.mjs that prints today’s date and a package.json with an npm start script, then run it.”",
+            "Run /init and read the CLAUDE.md it creates.",
+            "Paste the claude --version output and the first 10 lines of CLAUDE.md here."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "CLAUDE.md",
+              "any": [
+                "#"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "claude --version output",
+              "re": "\\d+\\.\\d+\\.\\d+\\s*\\(Claude Code\\)",
+              "flags": "i"
+            },
+            {
+              "label": "a CLAUDE.md heading (starting with #)",
+              "re": "^\\s*#{1,3}\\s+\\S",
+              "flags": "m"
+            },
+            {
+              "label": "no key in the text (never paste sk-ant-…)",
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
+            }
+          ],
+          "minChars": 100,
+          "why": "The version and a CLAUDE.md prove Claude Code runs and your project’s rules are being written down."
+        },
+        {
+          "kind": "lab",
+          "q": "Write a Claude Code brief for a real task, in four labelled parts.",
+          "steps": [
+            "Pick one real task from your project: a bug, a small feature or a cleanup.",
+            "Write each part on its own line with its label: Goal:, Where:, Constraints:, Check:",
+            "Paste the brief here. Then try it in Claude Code."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "verification",
+              "any": [
+                "test",
+                "tekshir",
+                "check",
+                "verify"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "a Goal: line",
+              "re": "^\\s*[-*]?\\s*(maqsad|goal)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Where: line",
+              "re": "^\\s*[-*]?\\s*(qayer(da|dan)?|where)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Constraints: line",
+              "re": "^\\s*[-*]?\\s*(cheklov(lar)?|constraints?)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Check: line",
+              "re": "^\\s*[-*]?\\s*(tekshiruv|tekshirish|check|verify|verification)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "A four-part brief gives the agent a clear finish line and gives you a way to check it."
         }
       ]
     }

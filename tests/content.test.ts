@@ -5,9 +5,10 @@ import { dictionary, LOCALES, negotiate } from "@/lib/i18n";
 import { findPrice, plans } from "@/lib/plans";
 
 describe("lessons", () => {
-  it("has 29 valid lessons in Uzbek and English, in order, across 8 levels", () => {
+  it("has 30 valid lessons in Uzbek and English, in order, across 8 levels", () => {
     const list = allLessons();
-    expect(list).toHaveLength(29);
+    expect(list).toHaveLength(30);
+    expect(new Set(list.map((l) => l.order)).size).toBe(list.length);
     expect(new Set(list.map((l) => l.level))).toEqual(new Set([1, 2, 3, 4, 5, 6, 7, 8]));
     for (const l of list) {
       expect(l.locales.uz?.blocks.length).toBeGreaterThan(0);

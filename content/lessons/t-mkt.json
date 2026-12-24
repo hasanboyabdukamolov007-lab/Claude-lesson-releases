@@ -1,14 +1,18 @@
 {
   "id": "t-mkt",
   "level": 6,
-  "order": 18,
-  "minutes": 15,
-  "rubric": "Did the learner write a marketing or sales request grounded in a real audience and offer? Look for: a defined segment and its pain, the concrete offer with proof (numbers, cases), the channel and format constraints, tone shown with examples or rules, a call to action, and a step to verify claims before publishing. Penalise generic copy requests and invented facts about the product.",
+  "order": 19,
+  "minutes": 25,
+  "rubric": "Did the learner write a brief that produces copy for one specific reader? Look for: a concrete segment and its real problem; a specific offer with proof (numbers, warranty, past work) that answers that problem; the channel, format and word limit; tone and one clear call to action; a plan to check every claim and not use client names without permission. Penalise generic asks (“write an ad”), invented proof and vague audiences.",
   "locales": {
     "uz": {
-      "title": "Yo‘nalish: marketing va sotuv",
-      "goal": "Marketing va sotuvda Claude’dan umumiy reklama matni emas, mijozingizga mos, aniq va sotadigan natija olishni o‘rganasiz.",
+      "title": "Yoʻnalish: marketing va sotuv",
+      "goal": "Ixtiyoriy yoʻnalish. Marketing va sotuvda Claudeʼdan umumiy reklama matni emas, mijozingizga mos va sotadigan natija olishni oʻrganasiz.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Ixtiyoriy yoʻnalish: 6-darajadagi beshta yoʻnalishdan oʻz sohangizga mos 1–2 tasini tanlang, qolganini oʻtkazib yuborishingiz mumkin. Oldin: “Claudeʼni sohangizga joriy etish usuli” darsi."
+        },
         {
           "type": "heading",
           "text": "Umumiy matn nega sotmaydi"
@@ -27,7 +31,7 @@
             },
             {
               "title": "Kanal",
-              "note": "Instagram, Telegram, xat, qo‘ng‘iroq"
+              "note": "Instagram, Telegram, xat, qoʻngʻiroq"
             },
             {
               "title": "Tekshiruv",
@@ -37,7 +41,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude’ga “reklama yoz” desangiz, hamma uchun mos, hech kimni ushlamaydigan matn olasiz. Sotadigan matn uchun Claude bilishi kerak: kim o‘qiydi, uning muammosi nima, siz nimani aniq taklif qilasiz va nega sizga ishonish kerak."
+          "text": "Claudeʼga “reklama yoz” desangiz, hammaga mos, lekin hech kimni ushlamaydigan matn olasiz. Sotadigan matn uchun Claude bilishi kerak: kim oʻqiydi, uning muammosi nima, siz aniq nimani taklif qilasiz va nega sizga ishonish kerak."
         },
         {
           "type": "heading",
@@ -46,7 +50,7 @@
         {
           "type": "compare",
           "weak": "Restoranlar uchun reklama yoz.",
-          "strong": "Segment: Toshkentdagi yangi ochilayotgan restoranlar egasi. Muammo: ochilishgacha 2–3 hafta qolgan, peshlavha va menyu-bord kechikishidan qo‘rqadi. Taklif: 5 ish kunida tayyorlash va o‘rnatish, 1 yil kafolat, 40 dan ortiq restoran loyihasi. Kanal: Telegram’dagi shaxsiy xabar. 70 so‘zdan oshmasin, oxirida bitta aniq savol bilan tugasin."
+          "strong": "Segment: Toshkentda yangi ochilayotgan restoranlar egalari. Muammo: ochilishga 2–3 hafta qolgan, peshlavha va menyu-bord kechikishidan qoʻrqishadi. Taklif: 5 ish kunida tayyorlash va oʻrnatish, 1 yil kafolat, 40 dan ortiq restoran loyihasi. Kanal: Telegramʼdagi shaxsiy xabar. 70 soʻzdan oshmasin va bitta aniq savol bilan tugasin."
         },
         {
           "type": "heading",
@@ -54,27 +58,27 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude oylik kontent reja tuzadi: mavzu, format (reels, karusel, post), maqsad (ishonch, sotuv, jalb qilish). Avval 3 ta eng yaxshi postingizni namuna sifatida bering, shunda ohang sizniki bo‘ladi."
+          "text": "Claude oylik kontent reja tuzadi: mavzu, format (qisqa video, karusel, post) va maqsad (ishonch, sotuv, jalb qilish). Avval eng yaxshi 3 ta postingizni namuna sifatida bering, shunda ohang sizniki boʻladi."
         },
         {
           "type": "heading",
-          "text": "3. Sotuv xatlari va qo‘ng‘iroqqa tayyorgarlik"
+          "text": "3. Sotuv xatlari va qoʻngʻiroqqa tayyorgarlik"
         },
         {
           "type": "list",
           "items": [
             "Har mijoz turi uchun alohida birinchi xat va 2 ta eslatma.",
-            "Qo‘ng‘iroqdan oldin: mijoz sayti va ochiq ma’lumot asosida 5 ta savol va ehtimoliy e’tirozlar.",
-            "E’tirozlarga javob: “qimmat”, “o‘ylab ko‘ramiz”, “boshqa yetkazib beruvchimiz bor”."
+            "Qoʻngʻiroqdan oldin: mijoz sayti va ochiq maʼlumot asosida 5 ta savol va ehtimoliy eʼtirozlar.",
+            "Eʼtirozlarga javob: “qimmat”, “oʻylab koʻramiz”, “boshqa yetkazib beruvchimiz bor”."
           ]
         },
         {
           "type": "heading",
-          "text": "4. Raqobatchi tahlili"
+          "text": "4. Raqobatchilar tahlili"
         },
         {
           "type": "paragraph",
-          "text": "Veb-qidiruv yoki Research bilan raqobatchilarning taklifi, narxi (ochiq bo‘lsa) va mijoz sharhlarini jamlang. Natija: ular nimani va’da qiladi, sharhlarda nimadan norozi, siz qaysi bo‘shliqni egallay olasiz."
+          "text": "Veb-qidiruv yoki Research bilan raqobatchilarning taklifi, narxi (ochiq boʻlsa) va mijoz sharhlarini jamlang. Natija: ular nimani vaʼda qiladi, sharhlarda nimadan norozi va siz qaysi boʻshliqni egallay olasiz."
         },
         {
           "type": "heading",
@@ -82,148 +86,158 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude sizning mahsulotingiz haqida raqam, mijoz nomi yoki natijani o‘ylab topishi mumkin. Har bir da’voni tekshiring. Mijoz ruxsatisiz uning nomi va natijasini ishlatmang."
+          "text": "Claude mahsulotingiz haqida raqam, mijoz nomi yoki natijani oʻylab topishi mumkin. Har bir daʼvoni tekshiring. Mijoz ruxsatisiz uning nomi va natijasini ishlatmang."
         },
         {
           "type": "tip",
-          "text": "Brend ovozingizni skillga aylantiring: ohang qoidalari, taqiqlangan so‘zlar va 5 ta namuna. Shunda har bir matn bir xil ovozda chiqadi."
+          "text": "Brend ovozingizni skillga aylantiring: ohang qoidalari, taqiqlangan soʻzlar va 5 ta namuna. Shunda har bir matn bir xil ovozda chiqadi."
         }
       ],
-      "practice": "Bitta mijoz segmentingizni tanlang. Unga sotuv xabari uchun topshiriq yozing: segment va uning muammosi, aniq taklif va dalil, kanal va format, ohang va harakatga chaqiruv.",
+      "practice": "Bitta mijoz segmentingizni tanlang. Unga sotuv xabari uchun soʻrov yozing: segment va uning muammosi, aniq taklif va dalil, kanal va format, ohang va harakatga chaqiruv.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars marketing va sotuv uchun. Umumiy reklama emas, aynan sizning mijozingizga mos va sotadigan matn olishni o‘rganamiz.",
+          "say": "Bu ixtiyoriy yoʻnalish marketing va sotuv uchun. Umumiy reklama emas, mijozingizga mos va sotadigan matn olishni oʻrganamiz.",
           "focus": -1
         },
         {
-          "say": "Yo‘l to‘rt qadam: segment, taklif, kanal va tekshiruv. Ya’ni avval kimga, keyin nima, keyin qayerda, va oxirida rost ekanini tekshirish.",
-          "focus": 1
-        },
-        {
-          "say": "“Reklama yoz” desangiz, hamma uchun mos, hech kimni ushlamaydigan matn olasiz. Claude bilishi kerak: kim o‘qiydi, uning muammosi nima, siz aniq nima taklif qilasiz va nega sizga ishonish kerak.",
+          "say": "Yoʻl toʻrt qadam: segment, taklif, kanal va tekshiruv.",
           "focus": 2
         },
         {
-          "say": "Misolga qarang. Kuchli variantda mijoz juda aniq: ochilishiga ikki-uch hafta qolgan restoran egasi. Uning qo‘rquvi ham aytilgan: kechikish. Va taklif aynan shu qo‘rquvga javob beradi. Mana shunday matn sotadi.",
-          "focus": 4
+          "say": "Savol: kuchli misoldagi taklif nima uchun aynan “5 ish kuni”dan boshlanadi? Oʻylab koʻring.",
+          "focus": 5
         },
         {
-          "say": "Kontent rejani ham Claude tuzadi: mavzu, format va maqsad. Lekin avval o‘zingizning eng yaxshi uchta postingizni namuna qilib bering. Shunda ohang sizniki bo‘ladi, robotniki emas.",
-          "focus": 6
+          "say": "Javob: segmentning qoʻrquvi — kechikish. Taklif aynan shu qoʻrquvga javob beradi. Sotadigan matn shunday quriladi.",
+          "focus": 5
         },
         {
-          "say": "Sotuvda Claude har mijoz turi uchun birinchi xat va eslatmalar yozadi. Qo‘ng‘iroqdan oldin savollar va ehtimoliy e’tirozlarni tayyorlaydi. “Qimmat” yoki “o‘ylab ko‘ramiz” degan gaplarga javob ham mashq qildiradi.",
-          "focus": 8
+          "say": "Kontent rejadan oldin eng yaxshi 3 ta postingizni bering: ohang sizniki boʻladi.",
+          "focus": 7
         },
         {
-          "say": "Raqobatchilarni Research bilan o‘rganing: ular nima va’da qiladi, mijozlar nimadan norozi. Natijada siz egallay oladigan bo‘sh joyni ko‘rasiz.",
-          "focus": 10
-        },
-        {
-          "say": "Halollik qoidasi juda muhim. Claude raqam yoki mijoz nomini o‘ylab topishi mumkin. Har bir da’voni tekshiring va mijoz ruxsatisiz uning nomini ishlatmang.",
-          "focus": 12
-        },
-        {
-          "say": "Oxirida brend ovozingizni skillga aylantiring: ohang qoidalari va beshta namuna. Endi mashqda bitta segment uchun sotadigan taklif yozing.",
+          "say": "Halollik: Claude raqam yoki mijoz nomini oʻylab topishi mumkin. Har daʼvoni tekshiring. Endi pastda bitta segment uchun soʻrov yozing.",
           "focus": 13
         }
       ],
       "checks": [
         {
           "kind": "order",
-          "q": "Sotadigan matnning to‘rt qismini darsdagi tartibda joylashtiring.",
+          "q": "Sotadigan matnning toʻrt qismini darsdagi tartibda joylashtiring.",
           "items": [
             "Segment: kim va uning muammosi",
-            "Taklif: aniq foyda va isbot",
-            "Kanal: qayerga ketadi",
-            "Tekshirish: fakt va ohang"
+            "Taklif: aniq foyda va dalil",
+            "Kanal: qayerga boradi",
+            "Tekshiruv: faktlar va ohang"
           ],
-          "why": "Kim o‘qiydi va nima og‘ritadi, aniq nima taklif qilasiz va nega ishonish kerak, qayerga ketadi, keyin tekshirish."
+          "why": "Kim oʻqiydi va muammosi nima, siz aniq nima taklif qilasiz va nega ishonish kerak, qayerga boradi, keyin tekshiruv."
         },
         {
           "kind": "multi",
-          "q": "Savdo xabari topshiriqida nimalar bo‘ladi?",
+          "q": "Sotuv xabari uchun soʻrovda nimalar boʻlishi kerak?",
           "options": [
-            "Segment va uning muammosi",
-            "Isbotli aniq taklif",
-            "Kanal va uzunlik",
             "Bitta aniq yakuniy savol",
-            "Faqat “qiziqarli qil”"
+            "Kanal va uzunlik",
+            "Faqat “qiziqarli qil”",
+            "Segment va uning muammosi",
+            "Dalil bilan aniq taklif"
           ],
           "answers": [
             0,
             1,
-            2,
-            3
+            3,
+            4
           ],
-          "why": "Segment, taklif, isbot, kanal, uzunlik va aniq yakun Claude’ga sotish uchun kerak bo‘lgan hamma narsani beradi."
+          "why": "Segment, taklif, dalil, kanal, uzunlik va aniq yakun Claudeʼga sotadigan matn uchun kerakli hamma narsani beradi.",
+          "optionWhy": [
+            "Kerak: oʻquvchiga keyingi qadamni beradi.",
+            "Kerak: Telegram xabari va xat har xil yoziladi.",
+            "Bu Claudeʼga hech qanday maʼlumot bermaydi.",
+            "Kerak: kimga yozilayotgani.",
+            "Kerak: nega sizga ishonish kerak."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Claude qoralamasida “500 mijoz ishonadi” deyilgan. Sizda 40 ta. Nima qilasiz?",
+          "q": "Claude qoralamasida “500 dan ortiq mijoz ishonadi” deb yozilgan. Sizda 40 ta mijoz bor. Nima qilasiz?",
           "options": [
             "Qoldiraman, yaxshi eshitiladi",
-            "Haqiqiy raqamga tuzataman va har bir da’voni tekshiraman",
-            "100 ga yaxlitlayman",
-            "Hamma raqamni butunlay olib tashlayman"
+            "100 gacha yaxlitlayman",
+            "Haqiqiy raqamga tuzataman va har bir daʼvoni tekshiraman",
+            "Hamma raqamlarni butunlay olib tashlayman"
           ],
-          "answer": 1,
-          "why": "Claude raqam va natijalarni to‘qib qo‘yishi mumkin. Har bir da’voni tekshiring, mijoz ismi va natijasini ruxsatsiz ishlatmang."
+          "answer": 2,
+          "why": "Claude raqam va natijalarni oʻylab topishi mumkin. Har bir daʼvoni tekshiring va mijoz nomini ruxsatisiz ishlatmang.",
+          "optionWhy": [
+            "Yolgʻon raqam ishonchni va obroʻni yoʻqotadi.",
+            "Bu ham haqiqiy raqam emas.",
+            "Claude raqam va natijalarni oʻylab topishi mumkin. Har bir daʼvoni tekshiring va mijoz nomini ruxsatisiz ishlatmang.",
+            "Haqiqiy raqamlar kuchli dalil: ularni saqlang."
+          ]
         },
         {
           "kind": "lab",
-          "q": "Segmentga asoslangan xabar topshiriqini yozib, ishlating.",
+          "q": "Segmentga asoslangan xabar soʻrovini yozing va sinab koʻring.",
           "steps": [
-            "Siz sotadigan bitta haqiqiy mijoz turini tanlang.",
-            "Yozing: segment, muammosi, isbotli taklifingiz, kanal va so‘z cheklovi.",
-            "Claude’ga yuboring va topshiriqingizni shu yerga joylang."
+            "Sizdan xarid qiladigan bitta real mijoz turini tanlang.",
+            "Qismlarni nomi bilan yozing: Segment:, Muammo:, Taklif:, Dalil:, Kanal:, Uzunlik:",
+            "Soʻrovni Claudeʼga yuboring va uni shu yerga joylang."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "segment",
+              "label": "uzunlik",
               "any": [
-                "segment",
-                "owners",
-                "managers",
-                "egalari",
-                "mijoz",
-                "segment:"
-              ]
-            },
-            {
-              "label": "taklif",
-              "any": [
-                "offer",
-                "we make",
-                "warranty",
-                "taklif",
-                "kafolat",
-                "kun ichida",
-                "in 5"
-              ]
-            },
-            {
-              "label": "cheklov",
-              "any": [
-                "words",
-                "under",
-                "so‘z",
+                "soʻz",
                 "so'z",
+                "word",
                 "gacha",
-                "dan oshmasin"
+                "under"
               ]
             }
           ],
-          "minChars": 160,
-          "why": "Segment va taklifga qurilgan topshiriq hammaga emas, aniq bir o‘quvchiga kerakli matn beradi."
+          "patterns": [
+            {
+              "label": "Segment: qatori",
+              "re": "^\\s*[-*]?\\s*segment\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Muammo: qatori",
+              "re": "^\\s*[-*]?\\s*(muammo|problem)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Taklif: qatori",
+              "re": "^\\s*[-*]?\\s*(taklif|offer)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Dalil: qatori",
+              "re": "^\\s*[-*]?\\s*(dalil|proof)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Kanal: qatori",
+              "re": "^\\s*[-*]?\\s*(kanal|channel)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "Segment va taklifga qurilgan soʻrov hammaga emas, bitta aniq oʻquvchiga mos matn beradi."
         }
       ]
     },
     "en": {
       "title": "Track: marketing and sales",
-      "goal": "Learn to get marketing and sales output from Claude that fits your actual customer and sells, instead of generic ad copy.",
+      "goal": "Optional track. You learn to get marketing and sales output from Claude that fits your actual customer and sells, instead of generic ad copy.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Optional track: pick the 1–2 of level 6’s five tracks that fit your field; you can skip the rest. Before you start: the “A method for bringing Claude into your field” lesson."
+        },
         {
           "type": "heading",
           "text": "Why generic copy doesn’t sell"
@@ -308,39 +322,27 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "This lesson is for marketing and sales. We'll learn to get copy that fits your customer and sells, not generic ads.",
+          "say": "This optional track is for marketing and sales. We learn to get copy that fits your customer and sells, not generic ads.",
           "focus": -1
         },
         {
-          "say": "The path has four steps: segment, offer, channel and check. First who, then what, then where, and finally checking it's true.",
-          "focus": 1
-        },
-        {
-          "say": "Ask for “an ad” and you get copy that suits everyone and grabs no one. Claude needs to know who's reading, what their problem is, what exactly you offer, and why they should trust you.",
+          "say": "The path has four steps: segment, offer, channel and check.",
           "focus": 2
         },
         {
-          "say": "Look at the example. In the strong version the customer is very specific: a restaurant owner two or three weeks from opening. Their fear is named too: delays. And the offer answers exactly that fear. That's copy that sells.",
-          "focus": 4
+          "say": "A question: why does the offer in the strong example lead with “5 working days”? Think about it.",
+          "focus": 5
         },
         {
-          "say": "Claude can build the content plan too: topic, format and goal. But first give it your three best posts as examples. Then the tone is yours, not a robot's.",
-          "focus": 6
+          "say": "Answer: the segment’s fear is delay, and the offer answers exactly that fear. That’s how copy that sells is built.",
+          "focus": 5
         },
         {
-          "say": "In sales, Claude writes a first email and follow-ups for each customer type. Before a call it prepares questions and likely objections. It can even rehearse answers to “too expensive” or “we'll think about it”.",
-          "focus": 8
+          "say": "Before the content plan, give it your 3 best posts so the tone is yours.",
+          "focus": 7
         },
         {
-          "say": "Study competitors with Research: what they promise and what customers complain about. You'll see the gap you can own.",
-          "focus": 10
-        },
-        {
-          "say": "The honesty rule matters a lot. Claude can invent numbers or client names. Check every claim, and never use a client's name without their permission.",
-          "focus": 12
-        },
-        {
-          "say": "Finally, turn your brand voice into a skill: tone rules and five examples. Now write a selling offer for one segment in the practice.",
+          "say": "Honesty: Claude can invent numbers or client names. Check every claim. Now write a request for one segment below.",
           "focus": 13
         }
       ],
@@ -354,83 +356,101 @@
             "Channel: where it goes",
             "Check: facts and tone"
           ],
-          "why": "Who reads it and what hurts, what exactly you offer and why to trust you, where it goes, then a check."
+          "why": "Who reads it and what their problem is, what exactly you offer and why to trust you, where it goes, then a check."
         },
         {
           "kind": "multi",
           "q": "Which belong in a sales message brief?",
           "options": [
-            "The segment and their problem",
-            "A concrete offer with proof",
-            "The channel and length",
             "One specific closing question",
-            "“Make it catchy”, with nothing else"
+            "The channel and length",
+            "“Make it catchy”, with nothing else",
+            "The segment and their problem",
+            "A concrete offer with proof"
           ],
           "answers": [
             0,
             1,
-            2,
-            3
+            3,
+            4
           ],
-          "why": "Segment, offer, proof, channel, length and a clear ending give Claude what it needs to sell."
+          "why": "Segment, offer, proof, channel, length and a clear ending give Claude what it needs to sell.",
+          "optionWhy": [
+            "Needed: gives the reader a next step.",
+            "Needed: a direct message and an email read differently.",
+            "This tells Claude nothing.",
+            "Needed: who it’s written for.",
+            "Needed: why they should trust you."
+          ]
         },
         {
           "kind": "choice",
           "q": "Claude’s draft says “trusted by 500 clients”. You have 40. What do you do?",
           "options": [
             "Keep it, it sounds good",
+            "Round it to 100",
             "Fix it to the real number and check every claim",
-            "Round to 100",
             "Remove all numbers forever"
           ],
-          "answer": 1,
-          "why": "Claude can invent numbers and results. Check every claim, and never use a client’s name or results without permission."
+          "answer": 2,
+          "why": "Claude can invent numbers and results. Check every claim, and never use a client’s name or results without permission.",
+          "optionWhy": [
+            "A false number costs you trust and reputation.",
+            "That still isn’t the real number.",
+            "Claude can invent numbers and results. Check every claim, and never use a client’s name or results without permission.",
+            "Real numbers are strong proof: keep them."
+          ]
         },
         {
           "kind": "lab",
           "q": "Write a segment-based message brief and run it.",
           "steps": [
-            "Pick one real customer type you sell to.",
-            "Write: segment, their problem, your offer with proof, channel and a word limit.",
+            "Pick one real customer type who buys from you.",
+            "Write the parts with labels: Segment:, Problem:, Offer:, Proof:, Channel:, Length:",
             "Send it to Claude and paste your brief here."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "a segment",
+              "label": "length",
               "any": [
-                "segment",
-                "owners",
-                "managers",
-                "egalari",
-                "mijoz",
-                "segment:"
-              ]
-            },
-            {
-              "label": "an offer",
-              "any": [
-                "offer",
-                "we make",
-                "warranty",
-                "taklif",
-                "kafolat",
-                "kun ichida",
-                "in 5"
-              ]
-            },
-            {
-              "label": "a limit",
-              "any": [
-                "words",
-                "under",
-                "so‘z",
+                "soʻz",
                 "so'z",
+                "word",
                 "gacha",
-                "dan oshmasin"
+                "under"
               ]
             }
           ],
-          "minChars": 160,
+          "patterns": [
+            {
+              "label": "a Segment: line",
+              "re": "^\\s*[-*]?\\s*segment\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Problem: line",
+              "re": "^\\s*[-*]?\\s*(muammo|problem)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "an Offer: line",
+              "re": "^\\s*[-*]?\\s*(taklif|offer)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Proof: line",
+              "re": "^\\s*[-*]?\\s*(dalil|proof)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Channel: line",
+              "re": "^\\s*[-*]?\\s*(kanal|channel)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
           "why": "A brief built on segment and offer gives copy one specific reader wants, not copy that fits everyone."
         }
       ]

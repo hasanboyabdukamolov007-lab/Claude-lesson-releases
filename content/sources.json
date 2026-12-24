@@ -3,19 +3,23 @@
     "https://support.claude.com/en/articles/11817273"
   ],
   "research": [
-    "https://support.claude.com/en/articles/11088861"
+    "https://support.claude.com/en/articles/11088861",
+    "https://support.claude.com/en/articles/10684626"
   ],
   "cowork": [
     "https://support.claude.com/en/articles/13345190"
   ],
   "own-skill": [
-    "https://support.claude.com/en/articles/12512198"
+    "https://support.claude.com/en/articles/12512198",
+    "https://support.claude.com/en/articles/17740565"
   ],
   "extend": [
-    "https://support.claude.com/en/articles/12512198"
+    "https://support.claude.com/en/articles/12512198",
+    "https://support.claude.com/en/articles/17740565"
   ],
   "code": [
-    "https://code.claude.com/docs/en/overview"
+    "https://code.claude.com/docs/en/overview",
+    "https://code.claude.com/docs/en/setup"
   ],
   "formula": [
     "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
@@ -26,7 +30,14 @@
   "api": [
     "https://platform.claude.com/docs/en/api/messages",
     "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
-    "https://platform.claude.com/docs/en/about-claude/pricing"
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://www.anthropic.com/news/claude-opus-5-6",
+    "https://platform.claude.com/docs/en/get-api-key",
+    "https://support.claude.com/en/articles/8977456",
+    "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+    "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide"
   ],
   "agents": [
     "https://www.anthropic.com/engineering/building-effective-agents",
@@ -34,14 +45,41 @@
     "https://code.claude.com/docs/en/agent-sdk/overview"
   ],
   "mcp": [
-    "https://code.claude.com/docs/en/mcp"
+    "https://code.claude.com/docs/en/mcp",
+    "https://modelcontextprotocol.io/docs/tools/inspector"
   ],
   "automate": [
-    "https://platform.claude.com/docs/en/api/rate-limits"
+    "https://platform.claude.com/docs/en/api/rate-limits",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
   ],
   "reliable": [
     "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-    "https://platform.claude.com/docs/en/about-claude/pricing"
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/about-claude/models/overview"
+  ],
+  "basics": [
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://www.anthropic.com/news/claude-opus-5-6",
+    "https://www.anthropic.com/claude/fable"
+  ],
+  "toolkit": [
+    "https://platform.claude.com/docs/en/get-api-key",
+    "https://support.claude.com/en/articles/8977456"
+  ],
+  "t-dev": [
+    "https://code.claude.com/docs/en/hooks-guide"
+  ],
+  "artifacts": [
+    "https://support.claude.com/en/articles/17153992",
+    "https://support.claude.com/en/articles/9547008"
+  ],
+  "files": [
+    "https://support.claude.com/en/articles/10684626"
+  ],
+  "projects": [
+    "https://support.claude.com/en/articles/9517075"
   ]
 }

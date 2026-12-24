@@ -1,37 +1,41 @@
 {
   "id": "mcp",
   "level": 7,
-  "order": 24,
-  "minutes": 25,
-  "rubric": "Did the learner plan a safe, useful MCP server? Look for: 2-3 narrow tools with clear names, descriptions and typed input schemas; read-only by default, with writes separated and approved; a justified transport choice (stdio for local, HTTP with auth for remote); secrets in environment variables; input validation; a test plan with the MCP Inspector before connecting; logging to stderr for stdio. Penalise generic run-anything tools, secrets in code and remote servers without authorisation.",
+  "order": 25,
+  "minutes": 90,
+  "rubric": "Did the learner plan a safe, useful MCP server? Look for: 2-3 narrow tools with clear names, descriptions and typed input schemas; read-only by default, with writes separated and approved; a justified transport choice (stdio for local, Streamable HTTP with HTTPS and auth for remote); secrets in environment variables or --env; input validation; a test plan with the MCP Inspector before connecting and claude mcp list after; logging to stderr for stdio. Penalise generic run-anything tools, secrets in code and remote servers without authorisation.",
   "locales": {
     "uz": {
-      "title": "O‘z MCP serveringizni yozish",
-      "goal": "Claude’ni o‘z tizimingizga (1C, CRM, baza) xavfsiz ulaydigan MCP serverni yozishni, sinashni va ulashni o‘rganasiz.",
+      "title": "Oʻz MCP serveringizni yozish",
+      "goal": "Claudeʼni ichki tizimlaringizga (1C, CRM, baza) xavfsiz bogʻlaydigan MCP serverni yozasiz, MCP Inspectorʼda sinaysiz va Claude Codeʼga ulaysiz.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Oldin: “Claude Code” va “Claude API va tool use” darslari. Bu darsda tool taʼrifini endi bitta dastur ichida emas, Claude Code, Claude Desktop va boshqa ilovalar ishlata oladigan serverga joylaymiz."
+        },
         {
           "type": "heading",
           "text": "MCP nima"
         },
         {
           "type": "paragraph",
-          "text": "Model Context Protocol (MCP) — AI ilovalarni tool va ma’lumotlarga ulaydigan ochiq standart. Bitta MCP server Claude Code, Claude Desktop, Claude.ai’ning masofaviy connectorlari va boshqa klientlarda ishlaydi. Server uch narsa beradi: tools (amallar), resources (o‘qiladigan ma’lumot) va prompts (tayyor shablonlar)."
+          "text": "Model Context Protocol (MCP) — AI ilovalarini tool va maʼlumotlarga ulashning ochiq standarti. Bitta MCP server Claude Code, Claude Desktop, claude.aiʼdagi masofaviy connectorlar va boshqa mijoz ilovalarda ishlaydi. Server uch narsa beradi: tools (amallar), resources (oʻqiladigan maʼlumot) va prompts (tayyor shablonlar)."
         },
         {
           "type": "diagram",
           "layout": "flow",
           "items": [
             {
-              "title": "Klient",
-              "note": "Claude Code, Claude Desktop, Claude.ai"
+              "title": "Mijoz",
+              "note": "Claude Code, Claude Desktop, claude.ai"
             },
             {
               "title": "Transport",
-              "note": "stdio — kompyuterda; Streamable HTTP — masofadan"
+              "note": "kompyuteringizda stdio; masofadan Streamable HTTP"
             },
             {
-              "title": "Sizning serveringiz",
-              "note": "toollar, resurslar, promptlar"
+              "title": "Serveringiz",
+              "note": "tools, resources, prompts"
             },
             {
               "title": "Tizim",
@@ -46,10 +50,11 @@
         {
           "type": "list",
           "items": [
-            "npm i @modelcontextprotocol/sdk zod",
-            "const server = new McpServer({ name: \"orders\", version: \"1.0.0\" })",
-            "server.registerTool(\"get_order_status\", { description: \"Buyurtma holatini raqam bo‘yicha oladi\", inputSchema: { order_id: z.string() } }, async ({ order_id }) => ({ content: [{ type: \"text\", text: await statusFrom1C(order_id) }] }))",
-            "await server.connect(new StdioServerTransport())"
+            "mahorat-lab\\mcp papkasida: npm init -y, npm pkg set type=module, npm i @modelcontextprotocol/sdk zod",
+            "server.mjs: import { McpServer } from \"@modelcontextprotocol/sdk/server/mcp.js\"; import { StdioServerTransport } from \"@modelcontextprotocol/sdk/server/stdio.js\"; import { z } from \"zod\";",
+            "const server = new McpServer({ name: \"orders\", version: \"1.0.0\" });",
+            "server.registerTool(\"get_order_status\", { description: \"Buyurtma holatini raqami boʻyicha beradi, masalan A-1024\", inputSchema: { order_id: z.string().regex(/^A-\\d{4}$/) } }, async ({ order_id }) => ({ content: [{ type: \"text\", text: statusOf(order_id) }] }));",
+            "await server.connect(new StdioServerTransport());"
           ]
         },
         {
@@ -59,16 +64,17 @@
         {
           "type": "list",
           "items": [
-            "Avval MCP Inspector bilan sinang: npx @modelcontextprotocol/inspector node server.js — har toolni qo‘lda chaqirib ko‘rasiz.",
-            "Claude Code’ga: claude mcp add --transport stdio orders -- node server.js",
-            "Kalitlarni --env bilan bering: claude mcp add --env ONEC_TOKEN=... --transport stdio orders -- node server.js",
-            "Masofaviy server uchun: claude mcp add --transport http orders https://... — HTTPS va avtorizatsiya majburiy."
+            "Avval MCP Inspector bilan sinang: npx @modelcontextprotocol/inspector node server.mjs — brauzerda Tools boʻlimida har toolni qoʻlda chaqiring.",
+            "Claude Codeʼga qoʻshish (toʻliq yoʻl bilan): claude mcp add --transport stdio orders -- node C:\\Users\\Ali\\mahorat-lab\\mcp\\server.mjs",
+            "Tekshirish: claude mcp list — serveringiz va uning holati chiqadi. Sessiya ichida /mcp ham holatni koʻrsatadi.",
+            "Kalitlar --env bilan beriladi: claude mcp add --env ONEC_TOKEN=… --transport stdio orders -- node server.mjs (--env va server nomi orasida boshqa parametr turadi).",
+            "Masofaviy server: claude mcp add --transport http orders https://… — HTTPS va avtorizatsiya shart."
           ]
         },
         {
           "type": "compare",
-          "weak": "Bitta tool: run_sql(query) — model istalgan SQL yozadi.",
-          "strong": "Tor toollar: find_customer(phone), get_order_status(order_id). Faqat o‘qiydi, input zod bilan tekshiriladi, natijada faqat kerakli maydonlar."
+          "weak": "Bitta tool: run_sql(query) — model istagan SQLʼni yozadi.",
+          "strong": "Tor toollar: find_customer(phone), get_order_status(order_id). Faqat oʻqiydi, input zod bilan tekshiriladi, faqat kerakli maydonlar qaytadi."
         },
         {
           "type": "heading",
@@ -77,120 +83,186 @@
         {
           "type": "list",
           "items": [
-            "Eng kam ruxsat: avval faqat o‘qiydigan toollar. Yozish yoki o‘chirish alohida tool va alohida tasdiq bilan.",
-            "Har inputni sxema bilan tekshiring: uzunlik, format, ruxsat etilgan qiymatlar.",
-            "Kalit va parollar kodda emas, muhit o‘zgaruvchisida.",
-            "stdio serverda stdout faqat protokol uchun: loglarni stderr’ga yozing, aks holda klient bilan aloqa buziladi.",
-            "Masofaviy serverga kelgan har so‘rovni begona deb hisoblang: avtorizatsiya, so‘rovlar soniga chegara, log."
+            "Eng kam huquq: avval faqat oʻqiydigan toollar. Yozish yoki oʻchirish — alohida tool va alohida tasdiq.",
+            "Har inputni sxema boʻyicha tekshiring: uzunlik, format, ruxsat etilgan qiymatlar.",
+            "Kalit va parollar kodda emas, muhit oʻzgaruvchilarida.",
+            "stdio serverda stdout protokolga band: logni console.error bilan stderrʼga yozing, aks holda mijoz bilan aloqa buziladi.",
+            "Masofaviy serverga har bir soʻrovni begonaniki deb qarang: avtorizatsiya, soʻrovlar chegarasi, log."
           ]
         },
         {
           "type": "tip",
-          "text": "O‘zingiz yozishdan oldin tayyor connector bor-yo‘qligini qidiring. O‘z serveringiz faqat sizning ichki tizimingiz uchun kerak."
+          "text": "Oʻzingiz yozishdan oldin tayyor connector bor-yoʻqligini qidiring. Oʻz serveringiz — ichki tizimlaringiz uchun."
         }
       ],
-      "practice": "Ichki tizimingiz uchun MCP server rejasini yozing: 2-3 ta tor tool (nomi, tavsifi, input sxemasi, faqat o‘qiydimi yoki yozadimi), qaysi transport va nega, kalitlar qayerda turadi, va server qanday sinaladi.",
+      "practice": "Ichki tizimingiz uchun MCP server rejasini yozing: 2–3 ta tor tool (name, description, input sxemasi, faqat oʻqiydimi yoki yozadimi), qaysi transport va nega, kalitlar qayerda turadi, inputlar qanday tekshiriladi va serverni qanday sinaysiz.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda Claude’ni o‘z tizimingizga ulashni o‘rganamiz. Buning standart yo‘li — MCP server. Bir marta yozasiz, Claude Code’da ham, Desktop’da ham ishlaydi.",
+          "say": "Bu darsda Claudeʼni oʻz tizimlaringizga ulaymiz. Standart yoʻli — MCP server: bir marta yozasiz, u Claude Code va Desktop ilovasida ishlaydi.",
           "focus": -1
         },
         {
-          "say": "MCP — ochiq standart. Server uch narsa beradi: toollar — amallar, resurslar — o‘qiladigan ma’lumot, promptlar — tayyor shablonlar.",
-          "focus": 1
+          "say": "Sxema: mijoz, transport, serveringiz va uning ortidagi tizim. Kompyuteringizdagi server stdio orqali, masofaviysi Streamable HTTP orqali ulanadi.",
+          "focus": 3
         },
         {
-          "say": "Sxema: klient, transport, sizning serveringiz va orqasidagi tizim. Kompyuterdagi server stdio orqali, masofadagi esa Streamable HTTP orqali ulanadi.",
-          "focus": 2
+          "say": "Eng kichik server toʻrt qadam: SDK, server obyekti, registerTool bilan tool va stdio transport. Input sxemasi zod bilan.",
+          "focus": 5
         },
         {
-          "say": "Eng kichik server to‘rt qadam: SDK o‘rnatasiz, server yaratasiz, registerTool bilan tool qo‘shasiz va stdio transportga ulaysiz. Input sxemasi zod bilan yoziladi.",
-          "focus": 4
+          "say": "Dizayn: istalgan SQLʼni yozadigan tool xavfli. Tor, faqat oʻqiydigan toollar yaxshi.",
+          "focus": 8
         },
         {
-          "say": "Ulashdan oldin Inspector bilan sinang: har toolni qo‘lda chaqirib, javobini ko‘rasiz. Keyin claude mcp add buyrug‘i bilan Claude Code’ga qo‘shasiz. Kalitlar env orqali beriladi.",
-          "focus": 6
+          "say": "Savol: serveringiz console.log bilan “server ishga tushdi” deb yozdi va Claude Code unga ulanolmayapti. Nega? Oʻylab koʻring.",
+          "focus": 10
         },
         {
-          "say": "Dizayn haqida: model istalgan SQL yozadigan bitta tool xavfli. Tor, faqat o‘qiydigan toollar yaxshi: mijozni telefon bo‘yicha topish, buyurtma holatini olish.",
-          "focus": 7
-        },
-        {
-          "say": "Xavfsizlik: eng kam ruxsat, har inputni tekshirish, kalitlar muhitda. Muhim nozik joy: stdio serverda stdout faqat protokolga, loglar stderr’ga yoziladi.",
-          "focus": 9
-        },
-        {
-          "say": "Va oxirida: yozishdan oldin tayyor connectorni qidiring. Endi mashqda o‘z serveringiz rejasini tuzing.",
+          "say": "stdio serverda stdout protokolniki. Har qanday ortiqcha matn xabarlarni buzadi: log stderrʼga, console.error bilan. Endi pastda serveringizni quring va ulang.",
           "focus": 10
         }
       ],
       "checks": [
         {
           "kind": "multi",
-          "q": "MCP server Claude’ga qaysi uch narsani bera oladi?",
+          "q": "MCP server Claudeʼga qaysi uch narsani bera oladi?",
           "options": [
-            "Tools — amallar",
-            "Resources — o‘qiladigan ma’lumot",
             "Prompts — tayyor shablonlar",
-            "API kalitingiz",
-            "Claude’ning model og‘irliklari"
+            "Claude modelining vaznlari",
+            "Tools — amallar",
+            "Foydalanuvchilarning parollari",
+            "Resources — oʻqiladigan maʼlumot"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            4
           ],
-          "why": "MCP’ning uchta asosiy tushunchasi: tools, resources va prompts."
+          "why": "MCPʼning uch asosiy tushunchasi: tools, resources va prompts.",
+          "optionWhy": [
+            "MCPʼning uch asosiy tushunchasi: tools, resources va prompts.",
+            "Model Anthropic serverlarida, MCP unga tegmaydi.",
+            "MCPʼning uch asosiy tushunchasi: tools, resources va prompts.",
+            "Parollar hech qachon modelga berilmaydi.",
+            "MCPʼning uch asosiy tushunchasi: tools, resources va prompts."
+          ]
         },
         {
           "kind": "choice",
           "q": "Qaysi tool dizayni xavfsizroq?",
           "options": [
-            "run_sql(query): model istalgan so‘rov yozadi",
-            "find_customer(phone): faqat o‘qiydi, input tekshiriladi",
+            "run_sql(query): model istalgan soʻrovni yozadi",
             "admin(command): istalgan buyruq",
-            "delete_all(): tasdiqsiz"
+            "delete_all(): tasdiqsiz",
+            "find_customer(phone): faqat oʻqiydi, input tekshiriladi"
           ],
-          "answer": 1,
-          "why": "Tor va faqat o‘qiydigan tool modelning xatosi yoki yashirin buyruq zararini cheklaydi."
+          "answer": 3,
+          "why": "Tor va faqat oʻqiydigan tool model xatosi yoki yashirin buyruq zararini cheklaydi.",
+          "optionWhy": [
+            "Model xatosi yoki yashirin buyruq butun bazani buzishi mumkin.",
+            "Cheksiz huquq — cheksiz zarar.",
+            "Qaytarib boʻlmaydigan amal tasdiqsiz boʻlmaydi.",
+            "Tor va faqat oʻqiydigan tool model xatosi yoki yashirin buyruq zararini cheklaydi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Masofaviy MCP serverni jamoangiz uchun internetga chiqaryapsiz. Nima shart?",
+          "options": [
+            "stdio transport",
+            "Ochiq HTTP, parolsiz — ulanish oson boʻlsin",
+            "HTTPS, avtorizatsiya, soʻrovlar chegarasi va log",
+            "Kalitni tool descriptionʼiga yozish"
+          ],
+          "answer": 2,
+          "why": "Masofaviy serverga har bir soʻrov begonaniki: Streamable HTTP ustida HTTPS, avtorizatsiya, chegara va log.",
+          "optionWhy": [
+            "stdio faqat shu kompyuterdagi jarayon uchun.",
+            "Internetdagi har kim toollaringizni chaqira oladi.",
+            "Masofaviy serverga har bir soʻrov begonaniki: Streamable HTTP ustida HTTPS, avtorizatsiya, chegara va log.",
+            "Description modelga koʻrinadi: kalit u yerda turmaydi."
+          ]
         },
         {
           "kind": "fill",
-          "q": "stdio MCP serverda loglar qaysi oqimga yozilishi kerak?",
+          "q": "stdio MCP serverda loglar qaysi oqimga yoziladi?",
           "accept": [
             "stderr",
             "standard error",
             "std err"
           ],
-          "why": "stdout protokol xabarlari uchun band. U yerga log yozilsa, klient bilan aloqa buziladi.",
-          "hint": "bitta so‘z"
+          "why": "stdout protokol xabarlarini tashiydi. U yerga log yozilsa, mijoz bilan aloqa buziladi.",
+          "hint": "bitta soʻz"
         },
         {
           "kind": "order",
-          "q": "O‘z MCP serveringizni ishga tushirish qadamlarini tartiblang.",
+          "q": "Oʻz MCP serveringizni ishga tushirish bosqichlarini tartiblang.",
           "items": [
-            "Tor toollarni va ularning sxemasini loyihalash",
+            "Tor toollar va ularning sxemasini loyihalash",
             "Serverni SDK bilan yozish",
-            "MCP Inspector’da har toolni sinash",
-            "claude mcp add bilan Claude Code’ga ulash",
-            "Haqiqiy vazifada ishlatib, loglarni ko‘rish"
+            "Har toolni MCP Inspectorʼda sinash",
+            "claude mcp add bilan Claude Codeʼga ulash va claude mcp list bilan tekshirish",
+            "Real vazifada ishlatish va loglarni oʻqish"
           ],
-          "why": "Avval dizayn, keyin kod, keyin alohida sinov va shundan keyingina haqiqiy ishda foydalanish."
+          "why": "Avval dizayn, keyin kod, keyin alohida sinov va shundan soʻng real ish."
+        },
+        {
+          "kind": "lab",
+          "q": "Oʻz MCP serveringizni yozing, Claude Codeʼga ulang va natijani joylang.",
+          "steps": [
+            "Darsdagi server.mjs ni yozing: ikki tool — get_order_status(order_id) va list_orders(status), ikkalasi faqat oʻqiydi, maʼlumot fayldagi obyektdan.",
+            "MCP Inspectorʼda ikkala toolni qoʻlda chaqiring; notoʻgʻri raqam (masalan, 123) rad etilishini koʻring.",
+            "claude mcp add bilan ulang va claude mcp list buyrugʻini bering.",
+            "Claude Code sessiyasida soʻrang: “orders serveridan A-1025 holatini ber.” Ruxsat soʻralsa, bering.",
+            "claude mcp list natijasini va Claude Codeʼning javobini joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "buyurtma raqami",
+              "any": [
+                "A-1025",
+                "a1025"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "claude mcp list: ulangan server qatori",
+              "re": "^\\s*[\\w-]+\\s*:.*\\bconnected\\b",
+              "flags": "im"
+            },
+            {
+              "label": "server ishga tushirish buyrugʻi (node … .mjs yoki .js)",
+              "re": "\\bnode\\b[^\\n]*\\.(m?js)\\b",
+              "flags": "i"
+            },
+            {
+              "label": "toolingiz nomi",
+              "re": "\\b(get_order_status|list_orders)\\b"
+            }
+          ],
+          "minChars": 150,
+          "why": "claude mcp list ulanganini, Claude Code javobi esa toolingiz real chaqirilganini koʻrsatadi."
         }
       ]
     },
     "en": {
       "title": "Writing your own MCP server",
-      "goal": "You learn to write, test and connect an MCP server that links Claude safely to your own systems (1C, CRM, database).",
+      "goal": "You write an MCP server that links Claude safely to your internal systems (1C, CRM, database), test it in the MCP Inspector and connect it to Claude Code.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: the “Claude Code” and “Claude API and tool use” lessons. Here the tool definition moves out of one program and into a server that Claude Code, Claude Desktop and other apps can use."
+        },
         {
           "type": "heading",
           "text": "What MCP is"
         },
         {
           "type": "paragraph",
-          "text": "The Model Context Protocol (MCP) is an open standard for connecting AI apps to tools and data. One MCP server works in Claude Code, Claude Desktop, Claude.ai’s remote connectors and other clients. A server offers three things: tools (actions), resources (data to read) and prompts (ready-made templates)."
+          "text": "The Model Context Protocol (MCP) is an open standard for connecting AI apps to tools and data. One MCP server works in Claude Code, Claude Desktop, claude.ai’s remote connectors and other client apps. A server offers three things: tools (actions), resources (data to read) and prompts (ready-made templates)."
         },
         {
           "type": "diagram",
@@ -198,7 +270,7 @@
           "items": [
             {
               "title": "Client",
-              "note": "Claude Code, Claude Desktop, Claude.ai"
+              "note": "Claude Code, Claude Desktop, claude.ai"
             },
             {
               "title": "Transport",
@@ -221,10 +293,11 @@
         {
           "type": "list",
           "items": [
-            "npm i @modelcontextprotocol/sdk zod",
-            "const server = new McpServer({ name: \"orders\", version: \"1.0.0\" })",
-            "server.registerTool(\"get_order_status\", { description: \"Gets an order’s status by number\", inputSchema: { order_id: z.string() } }, async ({ order_id }) => ({ content: [{ type: \"text\", text: await statusFrom1C(order_id) }] }))",
-            "await server.connect(new StdioServerTransport())"
+            "In mahorat-lab\\mcp: npm init -y, npm pkg set type=module, npm i @modelcontextprotocol/sdk zod",
+            "server.mjs: import { McpServer } from \"@modelcontextprotocol/sdk/server/mcp.js\"; import { StdioServerTransport } from \"@modelcontextprotocol/sdk/server/stdio.js\"; import { z } from \"zod\";",
+            "const server = new McpServer({ name: \"orders\", version: \"1.0.0\" });",
+            "server.registerTool(\"get_order_status\", { description: \"Gets an order’s status by number, for example A-1024\", inputSchema: { order_id: z.string().regex(/^A-\\d{4}$/) } }, async ({ order_id }) => ({ content: [{ type: \"text\", text: statusOf(order_id) }] }));",
+            "await server.connect(new StdioServerTransport());"
           ]
         },
         {
@@ -234,10 +307,11 @@
         {
           "type": "list",
           "items": [
-            "Test with the MCP Inspector first: npx @modelcontextprotocol/inspector node server.js — call each tool by hand.",
-            "Add it to Claude Code: claude mcp add --transport stdio orders -- node server.js",
-            "Pass keys with --env: claude mcp add --env ONEC_TOKEN=... --transport stdio orders -- node server.js",
-            "For a remote server: claude mcp add --transport http orders https://... — HTTPS and authorisation are a must."
+            "Test with the MCP Inspector first: npx @modelcontextprotocol/inspector node server.mjs. In the browser, call each tool by hand under Tools.",
+            "Add it to Claude Code (with the full path): claude mcp add --transport stdio orders -- node C:\\Users\\Ali\\mahorat-lab\\mcp\\server.mjs",
+            "Check: claude mcp list shows your server and its status. Inside a session, /mcp shows the status too.",
+            "Pass keys with --env: claude mcp add --env ONEC_TOKEN=… --transport stdio orders -- node server.mjs (another option goes between --env and the server name).",
+            "For a remote server: claude mcp add --transport http orders https://… — HTTPS and authorisation are a must."
           ]
         },
         {
@@ -255,7 +329,7 @@
             "Least privilege: read-only tools first. Writing or deleting is a separate tool with separate approval.",
             "Check every input against a schema: length, format, allowed values.",
             "Keys and passwords live in environment variables, not in code.",
-            "In a stdio server stdout is reserved for the protocol: write logs to stderr, or you break the connection to the client.",
+            "In a stdio server stdout belongs to the protocol: write logs to stderr with console.error, or you break the connection to the client.",
             "Treat every request to a remote server as a stranger’s: authorisation, rate limits, logs."
           ]
         },
@@ -264,39 +338,31 @@
           "text": "Before writing your own, search for an existing connector. Your own server is for your internal systems."
         }
       ],
-      "practice": "Write a plan for an MCP server for an internal system: 2-3 narrow tools (name, description, input schema, read-only or writing), which transport and why, where keys live, and how you’ll test the server.",
+      "practice": "Write a plan for an MCP server for an internal system: 2–3 narrow tools (name, description, input schema, read-only or writing), which transport and why, where keys live, how inputs are checked and how you’ll test the server.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we connect Claude to your own systems. The standard way is an MCP server. You write it once and it works in Claude Code and in the Desktop app.",
+          "say": "In this lesson we connect Claude to your own systems. The standard way is an MCP server: you write it once and it works in Claude Code and in the Desktop app.",
           "focus": -1
         },
         {
-          "say": "MCP is an open standard. A server offers three things: tools, which are actions; resources, data to read; and prompts, ready-made templates.",
-          "focus": 1
-        },
-        {
           "say": "The diagram: client, transport, your server and the system behind it. A server on your machine connects over stdio; a remote one over Streamable HTTP.",
-          "focus": 2
+          "focus": 3
         },
         {
-          "say": "The smallest server is four steps: install the SDK, create the server, add a tool with registerTool, and connect a stdio transport. The input schema is written with zod.",
-          "focus": 4
+          "say": "The smallest server is four steps: the SDK, a server object, a tool via registerTool, and a stdio transport. The input schema uses zod.",
+          "focus": 5
         },
         {
-          "say": "Before connecting, test with the Inspector: call each tool by hand and see what comes back. Then add it to Claude Code with claude mcp add. Keys go in through env.",
-          "focus": 6
+          "say": "On design: a tool that writes any SQL is dangerous. Narrow, read-only tools are good.",
+          "focus": 8
         },
         {
-          "say": "On design: one tool where the model writes any SQL is dangerous. Narrow, read-only tools are good: find a customer by phone, get an order’s status.",
-          "focus": 7
+          "say": "A question: your server prints “server started” with console.log and Claude Code can’t connect to it. Why? Think about it.",
+          "focus": 10
         },
         {
-          "say": "Security: least privilege, check every input, keys in the environment. One subtle point: in a stdio server stdout belongs to the protocol, and logs go to stderr.",
-          "focus": 9
-        },
-        {
-          "say": "Finally: before writing, look for a ready-made connector. Now plan your own server in the practice task.",
+          "say": "In a stdio server stdout belongs to the protocol. Any extra text breaks the messages: logs go to stderr, with console.error. Now build and connect your server below.",
           "focus": 10
         }
       ],
@@ -305,30 +371,61 @@
           "kind": "multi",
           "q": "Which three things can an MCP server offer Claude?",
           "options": [
-            "Tools — actions",
-            "Resources — data to read",
-            "Prompts — ready-made templates",
-            "Your API key",
-            "Claude’s model weights"
+            "Prompts: ready-made templates",
+            "Claude’s model weights",
+            "Tools: actions",
+            "Users’ passwords",
+            "Resources: data to read"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            4
           ],
-          "why": "MCP’s three core concepts are tools, resources and prompts."
+          "why": "MCP’s three core concepts are tools, resources and prompts.",
+          "optionWhy": [
+            "MCP’s three core concepts are tools, resources and prompts.",
+            "The model runs at Anthropic; MCP doesn’t touch it.",
+            "MCP’s three core concepts are tools, resources and prompts.",
+            "Passwords are never handed to the model.",
+            "MCP’s three core concepts are tools, resources and prompts."
+          ]
         },
         {
           "kind": "choice",
           "q": "Which tool design is safer?",
           "options": [
             "run_sql(query): the model writes any query",
-            "find_customer(phone): read-only, input checked",
             "admin(command): any command",
-            "delete_all(): no approval"
+            "delete_all(): no approval",
+            "find_customer(phone): read-only, input checked"
           ],
-          "answer": 1,
-          "why": "A narrow, read-only tool limits the damage from a model mistake or a hidden instruction."
+          "answer": 3,
+          "why": "A narrow, read-only tool limits the damage from a model mistake or a hidden instruction.",
+          "optionWhy": [
+            "A model mistake or a hidden instruction can damage the whole database.",
+            "Unlimited rights, unlimited damage.",
+            "An irreversible action never runs without approval.",
+            "A narrow, read-only tool limits the damage from a model mistake or a hidden instruction."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "You’re putting an MCP server on the internet for your team. What is a must?",
+          "options": [
+            "The stdio transport",
+            "Plain HTTP with no password, so it’s easy to connect",
+            "HTTPS, authorisation, rate limits and logs",
+            "Writing the key into the tool description"
+          ],
+          "answer": 2,
+          "why": "Every request to a remote server is a stranger’s: HTTPS over Streamable HTTP, authorisation, limits and logs.",
+          "optionWhy": [
+            "stdio is only for a process on the same machine.",
+            "Anyone on the internet could call your tools.",
+            "Every request to a remote server is a stranger’s: HTTPS over Streamable HTTP, authorisation, limits and logs.",
+            "The model sees the description: a key never goes there."
+          ]
         },
         {
           "kind": "fill",
@@ -348,10 +445,49 @@
             "Design narrow tools and their schemas",
             "Write the server with the SDK",
             "Test every tool in the MCP Inspector",
-            "Connect it to Claude Code with claude mcp add",
+            "Connect it with claude mcp add and check with claude mcp list",
             "Use it on a real task and read the logs"
           ],
           "why": "Design first, then code, then a separate test, and only then real work."
+        },
+        {
+          "kind": "lab",
+          "q": "Write your own MCP server, connect it to Claude Code and paste the result.",
+          "steps": [
+            "Write server.mjs from the lesson with two tools, get_order_status(order_id) and list_orders(status), both read-only, data from an object in the file.",
+            "Call both tools by hand in the MCP Inspector; check that a wrong number (such as 123) is rejected.",
+            "Connect it with claude mcp add and run claude mcp list.",
+            "In a Claude Code session, ask: “Get the status of A-1025 from the orders server.” Allow it when asked.",
+            "Paste the claude mcp list output and Claude Code’s answer."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "order number",
+              "any": [
+                "A-1025",
+                "a1025"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "claude mcp list: a connected server line",
+              "re": "^\\s*[\\w-]+\\s*:.*\\bconnected\\b",
+              "flags": "im"
+            },
+            {
+              "label": "the server command (node … .mjs or .js)",
+              "re": "\\bnode\\b[^\\n]*\\.(m?js)\\b",
+              "flags": "i"
+            },
+            {
+              "label": "your tool’s name",
+              "re": "\\b(get_order_status|list_orders)\\b"
+            }
+          ],
+          "minChars": 150,
+          "why": "claude mcp list proves the server is connected; Claude Code’s answer proves your tool was really called."
         }
       ]
     }
