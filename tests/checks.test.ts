@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Check } from "@/lib/content-schema";
-import { allPassed, checkProblems, grade, gradeLab, normalize, shuffled } from "@/lib/checks";
+import { CheckSchema, type Check } from "@/lib/content-schema";
+import { allPassed, answerPositions, checkProblems, checkWarnings, feedback, grade, gradeLab, keywordTokens, LAB_MAX_CHARS, normalize, shuffled } from "@/lib/checks";
 import { allLessons } from "@/lib/content";
 
 const choice: Check = { kind: "choice", q: "q", options: ["a", "b", "c"], answer: 1, why: "w" };
@@ -46,9 +46,10 @@ describe("grading checks", () => {
   });
 
   it("checks a pasted lab result for each required part", () => {
-    expect(gradeLab(lab, "You are a teacher. Here is a table of results.").ok).toBe(true);
-    const r = gradeLab(lab, "You are a teacher and nothing else here");
+    expect(gradeLab(lab, "You are a maths teacher for adults. Explain fractions with a short table of three examples and one practice question.").ok).toBe(true);
+    const r = gradeLab(lab, "You are a maths teacher for adults. Explain fractions with three short examples and one practice question.");
     expect(r.ok).toBe(false);
+    expect(r.issue).toBe("missing");
     expect(r.found).toEqual([true, false]);
     expect(gradeLab(lab, "role table").tooShort).toBe(true);
   });
@@ -105,4 +106,166 @@ describe("lab hints", () => {
         for (const c of loc.checks ?? [])
           if (c.kind === "lab") expect(gradeLab(c, "").found.some(Boolean), l.id).toBe(false);
   });
+});
+
+describe("lab grading: evidence, length and keyword stuffing", () => {
+  const spec = CheckSchema.parse({
+    kind: "lab",
+    q: "Write an agent spec",
+    steps: ["Write it yourself"],
+    expect: [
+      { label: "A goal and a done criterion", any: ["goal", "done", "maqsad"], min: 2 },
+      { label: "An approval step", any: ["approval", "approve", "tasdiq"] },
+    ],
+    patterns: [{ label: "A cost limit in dollars", re: "\\$\\s?\\d+" }, { label: "Three numbered steps", re: "^\\s*\\d+[.)]", flags: "m", min: 3 }],
+    minChars: 120,
+    minWords: 30,
+    who: "learner",
+    why: "w",
+  }) as Extract<Check, { kind: "lab" }>;
+
+  const real = [
+    "Goal: sort the incoming supplier invoices each morning and file them in the right folder.",
+    "Done means every invoice from yesterday has a folder and a line in the register sheet.",
+    "1. Read the new mail with attachments.",
+    "2. Extract supplier, amount and due date.",
+    "3. Ask me for approval before moving anything that is over the usual amount.",
+    "Stop after 20 steps or when the run has cost $2, and write a short report of what was left.",
+  ].join("\n");
+
+  it("accepts a real piece of work that shows every part", () => {
+    const r = gradeLab(spec, real);
+    expect(r).toMatchObject({ ok: true, issue: undefined, found: [true, true], matched: [true, true] });
+  });
+
+  it("needs `min` different words from a group", () => {
+    const r = gradeLab(spec, real.replace("Done means", "Finished means"));
+    expect(r.found[0]).toBe(false);
+    expect(r.issue).toBe("missing");
+  });
+
+  it("needs each pattern, the given number of times", () => {
+    expect(gradeLab(spec, real.replace("$2", "two dollars")).matched).toEqual([false, true]);
+    expect(gradeLab(spec, real.replace("3. Ask", "Then ask")).matched).toEqual([true, false]);
+  });
+
+  it("needs minWords words", () => {
+    const short = "Goal: file invoices. Done when filed. Ask approval first.\n1. Read\n2. Sort\n3. File\nBudget $2 per run, no more than that please.";
+    const r = gradeLab(spec, short);
+    expect(r.issue).toBe("words");
+    expect(r.needWords).toBe(30);
+  });
+
+  it("rejects a list of the expected keywords", () => {
+    const stuffed = "goal done approval approve goal done tasdiq maqsad goal done approval $5\n1. goal\n2. done\n3. approval goal done approval approve goal done approval approve goal done tasdiq maqsad approval approve goal done approval";
+    const r = gradeLab(spec, stuffed);
+    expect(r.ok).toBe(false);
+    expect(r.issue).toBe("stuffed");
+    expect(r.stuffed).toBe(true);
+  });
+
+  it("rejects filler text and one sentence pasted many times", () => {
+    expect(gradeLab(spec, `${real}\nlorem ipsum dolor sit amet`).issue).toBe("filler");
+    const same = Array(12).fill("Goal done approval $3 for 1. 2. 3. steps of the work.").join("\n1. 2. 3. ");
+    expect(gradeLab(spec, same).ok).toBe(false);
+  });
+
+  it("does not count common words inside hints as keywords", () => {
+    const l = CheckSchema.parse({ kind: "lab", q: "q", steps: ["s"], expect: [{ label: "x", any: ["for the", "used by"] }], minChars: 10, why: "w" });
+    expect(keywordTokens(l as Extract<Check, { kind: "lab" }>)).toEqual(["used"]);
+  });
+
+  it("rejects the junk that passed the old capstone check", () => {
+    for (const loc of ["uz", "en"]) {
+      const cap = allLessons().find((l) => l.id === "capstone")?.locales[loc].checks?.find((c) => c.kind === "lab");
+      if (!cap || cap.kind !== "lab") continue;
+      const junk = "metric tool approval cost eval lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi";
+      expect(gradeLab(cap, junk).ok, loc).toBe(false);
+      expect(gradeLab(cap, "metric minute tool mcp api approval approve cost $ cent eval example test misol ".repeat(4)).ok, loc).toBe(false);
+    }
+  });
+
+  it("says when the text is too long", () => {
+    const r = gradeLab(spec, real + " x".repeat(LAB_MAX_CHARS));
+    expect(r.issue).toBe("long");
+    expect(grade(spec, { kind: "lab", text: real + " x".repeat(LAB_MAX_CHARS) })).toBe(false);
+  });
+});
+
+describe("schema contract", () => {
+  it("keeps every existing lesson valid", () => {
+    expect(allLessons().length).toBeGreaterThan(20);
+  });
+
+  it("takes optionWhy, lab patterns, minWords, expect.min and who", () => {
+    expect(CheckSchema.safeParse({ ...choice, optionWhy: ["a is not", "b is", "c is not"] }).success).toBe(true);
+    expect(CheckSchema.safeParse({ kind: "lab", q: "q", steps: ["s"], expect: [{ label: "l", any: ["a"], min: 1 }], patterns: [{ label: "p", re: "x", flags: "i", min: 2 }], minWords: 10, who: "claude", why: "w" }).success).toBe(true);
+    expect(CheckSchema.safeParse({ kind: "lab", q: "q", steps: ["s"], expect: [{ label: "l", any: ["a"] }], patterns: [{ label: "p", re: "x", flags: "g" }], why: "w" }).success).toBe(false);
+    expect(CheckSchema.safeParse({ kind: "lab", q: "q", steps: ["s"], expect: [{ label: "l", any: ["a"] }], who: "teacher", why: "w" }).success).toBe(false);
+  });
+
+  it("finds mistakes the schema cannot see", () => {
+    expect(checkProblems([{ ...choice, optionWhy: ["only one"] }])).toEqual(["check 0: optionWhy must have one entry per option"]);
+    const badLab = CheckSchema.parse({ kind: "lab", q: "q", steps: ["s"], expect: [{ label: "l", any: ["a"], min: 3 }], patterns: [{ label: "p", re: "(" }, { label: "e", re: "x*" }], why: "w" });
+    expect(checkProblems([badLab])).toEqual([
+      "check 0: expect 0 needs more words than it lists",
+      "check 0: pattern 0 is not a valid regular expression",
+      "check 0: pattern 1 matches an empty text",
+    ]);
+  });
+
+  it("warns about weak checks without failing the lesson", () => {
+    const allRight: Check = { kind: "multi", q: "q", options: ["a", "b", "c"], answers: [0, 1, 2], why: "w" };
+    expect(checkProblems([allRight])).toEqual([]);
+    expect(checkWarnings([allRight])).toContain("check 0: every option is right");
+  });
+
+  it("measures where the right answers sit", () => {
+    const at = (n: number): Check => ({ ...choice, answer: n });
+    expect(answerPositions([at(1), at(1), at(0), at(2)])).toEqual({ count: 4, share: [0.25, 0.5, 0.25] });
+  });
+});
+
+describe("feedback after a submit", () => {
+  const c: Check = { ...choice, optionWhy: ["a is a trap", "b is right", "c is a trap too"] };
+  const m: Check = { ...multi, optionWhy: ["a is right", "b is wrong", "c is right", "d is wrong"] };
+
+  it("explains why only once the answer is right", () => {
+    expect(feedback(c, { kind: "choice", pick: 1 })).toEqual({ ok: true, why: "w" });
+    expect(feedback(c, { kind: "choice", pick: 2 })).toEqual({ ok: false, notes: ["c is a trap too"] });
+  });
+
+  it("counts wrong and missed options, and names the missed ones only from the second try", () => {
+    expect(feedback(m, { kind: "multi", picks: [0, 1] }, 1)).toEqual({ ok: false, wrong: 1, missed: 1, notes: ["b is wrong"] });
+    expect(feedback(m, { kind: "multi", picks: [0, 1] }, 2)).toEqual({ ok: false, wrong: 1, missed: 1, notes: ["b is wrong", "c is right"] });
+  });
+
+  it("points to the first step out of place", () => {
+    expect(feedback(order, { kind: "order", items: ["one", "three", "two"] })).toEqual({ ok: false, firstWrong: 2 });
+  });
+
+  it("never gives a fill answer away", () => {
+    expect(JSON.stringify(feedback(fill, { kind: "fill", text: "nope" }))).not.toMatch(/claude/i);
+  });
+});
+
+describe("real answers to the course's labs still pass", () => {
+  const lab = (id: string, loc = "en") => {
+    const c = allLessons().find((l) => l.id === id)?.locales[loc].checks?.find((x) => x.kind === "lab");
+    if (!c || c.kind !== "lab") throw new Error(`no lab in ${id}`);
+    return c;
+  };
+  const samples: Record<string, string> = {
+    formula:
+      "You are an experienced HR manager at a printing company in Tashkent. Write a job post for a large-format print operator. Give it as a bulleted list under 150 words: duties, requirements, pay range and how to apply. Do not use clichés like 'dynamic team', and only mention benefits we actually offer.",
+    "own-skill":
+      "---\nname: weekly-sales-report\ndescription: Builds the Monday sales summary from the 1C export when someone asks for the weekly report.\n---\n1. Open the latest export in the shared folder.\n2. Total sales by manager and by product group.\n3. Compare with last week and flag any drop over 10%.\n4. Write five short bullet points and a table for the boss.",
+    basics:
+      "Dear Mr. Karimov,\nI am writing regarding your order of 200 banners for the March campaign. Because our supplier delayed the vinyl, we can deliver on 14 March instead of 10 March. We will add free installation to make up for the wait.\nPlease contact me if this date does not work for you.\nKind regards,\nAziza",
+  };
+  for (const [id, text] of Object.entries(samples))
+    it(id, () => {
+      const r = gradeLab(lab(id), text);
+      expect(r.issue, JSON.stringify(r)).toBeUndefined();
+    });
 });

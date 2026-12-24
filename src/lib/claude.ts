@@ -23,14 +23,19 @@ export function billingMode(): BillingMode {
 export const platformConfigured = () => process.env.MAHORAT_DESKTOP !== "1" && Boolean(process.env.ANTHROPIC_API_KEY);
 
 /**
- * Claude Opus 5.6 (announced 2026-12-21) is the default. What changed in its API, and how this file handles it:
+ * Claude Opus 5.6 (announced 2026-12-21; checked against platform.claude.com/docs on 2026-12-24: the current Opus,
+ * `claude-opus-5-6`, $4 / $20 per MTok, 1M context, 128K output) is the default. What changed in its API, and how
+ * this file handles it:
  *  - thinking is always on: we send `thinking: {type: "adaptive"}` (sending "disabled" or a token budget is a 400);
  *  - effort defaults to "medium" on the API side, so every request sets `output_config.effort` explicitly;
  *  - structured output can end with `stop_reason: "schema_enforcement_failed"`: that answer is discarded and the
  *    request is sent once more (gradePractice);
  *  - it needs 30-day data retention: an organization on zero data retention gets a 400, and we then retry on
  *    Claude Opus 5.5 (same family and price), which has no such requirement;
- *  - refusals: server-side fallbacks ("default") stay on, and `stop_reason: "refusal"` is still handled.
+ *  - refusals: server-side fallbacks ("default", beta server-side-fallback-2026-07-01) stay on, and
+ *    `stop_reason: "refusal"` is still handled;
+ *  - thinking counts toward max_tokens even though it is not returned (display "omitted" by default), so the limits
+ *    below leave room for it: only tokens actually used are billed.
  * CLAUDE_MODEL overrides the model (for example to pin claude-opus-5-5); CLAUDE_EFFORT and CLAUDE_GRADE_EFFORT the effort.
  */
 export const DEFAULT_MODEL = "claude-opus-5-6";
@@ -246,7 +251,7 @@ export async function* tutorStream(
   const open = (model: string) =>
     client.beta.messages.stream({
       model,
-      max_tokens: 4000,
+      max_tokens: 16000,
       betas: BETAS,
       fallbacks: "default",
       thinking: { type: "adaptive" },
@@ -307,7 +312,7 @@ export async function gradePractice(client: Anthropic, args: { task: string; rub
   const request = (model: string) =>
     client.beta.messages.parse({
       model,
-      max_tokens: 8000,
+      max_tokens: 16000,
       betas: BETAS,
       fallbacks: "default",
       thinking: { type: "adaptive" },

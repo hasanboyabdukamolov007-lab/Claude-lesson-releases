@@ -185,15 +185,13 @@
   "ch_checking": "Tekshirilmoqda…",
   "ch_recheck": "Baʼzi javoblar qayta tekshiruvdan oʻtmadi. Ochilgan savollarga yana javob bering.",
   "a_key_invalid": "Claude API kalitingiz qabul qilinmadi: u oʻchirilgan yoki notoʻgʻri. Akkaunt sahifasida yangi kalit kiriting.",
-  "a_no_credit": "Claude hisobingizda mablagʻ qolmagan. console.anthropic.com saytida hisobni toʻldiring va qayta urinib koʻring.",
+  "a_no_credit": "Claude hisobingizda mablagʻ qolmagan. platform.claude.com (Claude Console) saytida hisobni toʻldiring va qayta urinib koʻring.",
   "a_busy": "Claude hozir band. Bir daqiqadan keyin qayta urinib koʻring.",
   "a_offline": "Claudeʼga ulanib boʻlmadi. Internet aloqasini tekshirib, qayta urinib koʻring.",
-  "a_model_unavailable": "Kalitingiz bilan kerakli Claude modeli ochiq emas. Anthropic Console sozlamalarini tekshiring.",
-  "a_retention": "Claude hisobingiz maʼlumotlarni saqlamaslik (ZDR) rejimida, shuning uchun bu model ishlamadi. Keyinroq qayta urinib koʻring.",
+  "a_model_unavailable": "Kalitingiz bilan kerakli Claude modeli ochiq emas. Claude Console sozlamalarini tekshiring.",
+  "a_retention": "Claude hisobingiz maʼlumotlarni saqlamaslik (ZDR) rejimida, bu model esa 30 kunlik saqlashni talab qiladi. Claude Consoleʼdagi maʼlumot saqlash sozlamasini tekshiring.",
   "a_pro_only": "Umumiy yordamchi Pro tarifida ochiq. Bepul darslarda Ustozdan dars boʻyicha soʻrashingiz mumkin.",
   "a_unparsed": "Claude javobini oʻqib boʻlmadi. Qayta urinib koʻring.",
   "lic_revoked": "Bu litsenziya bekor qilingan. Savollar boʻlsa, sotuvchiga murojaat qiling.",
-  "lic_owner": "Litsenziya egasi: {name}",
-  "lic_until": "{date} gacha amal qiladi",
-  "lic_forever": "Muddatsiz"
+  "ch_lab_long": "Matn juda uzun: eng muhim qismini (20 000 belgigacha) joylang."
 }

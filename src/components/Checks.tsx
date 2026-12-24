@@ -10,7 +10,7 @@ export const CHECK_STRING_KEYS = [
   "ch_fill_ph", "ch_lab_paste", "ch_lab_steps", "ch_lab_missing", "ch_lab_short", "ch_multi", "ch_order",
   "ch_finish", "ch_need", "ch_login", "ch_saved", "done", "done_btn", "err", "ch_lab_found", "limit",
   "ch_lab_paste_own", "ch_lab_short_own", "ch_lab_missing_own", "ch_lab_words", "ch_lab_filler", "ch_lab_stuffed",
-  "ch_lab_after", "ch_multi_count", "ch_order_first", "ch_reread", "ch_checking", "ch_recheck",
+  "ch_lab_after", "ch_lab_long", "ch_multi_count", "ch_order_first", "ch_reread", "ch_checking", "ch_recheck",
 ] as const;
 export type CheckStrings = Record<(typeof CHECK_STRING_KEYS)[number], string>;
 
@@ -199,6 +199,8 @@ function labMessage(c: Extract<CheckView, { kind: "lab" }>, fb: CheckFeedback, s
   switch (fb.lab?.issue) {
     case "short":
       return own ? s.ch_lab_short_own : s.ch_lab_short;
+    case "long":
+      return s.ch_lab_long;
     case "words":
       return fill(s.ch_lab_words, { n: fb.lab.needWords, have: fb.lab.words });
     case "filler":

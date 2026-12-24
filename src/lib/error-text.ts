@@ -5,7 +5,7 @@
 export const ERROR_TEXT = {
   uz: {
     title: "Nimadir notoʻgʻri ketdi",
-    body: "Sahifani ochib boʻlmadi. Bu sizning xatoingiz emas: taraqqiyotingiz saqlangan.",
+    body: "Bu sahifani ochib boʻlmadi. Bunda sizning aybingiz yoʻq. Qayta urinib koʻring yoki darslar roʻyxatiga qayting.",
     retry: "Qayta urinish",
     home: "Darslarga qaytish",
     log: "Muammo takrorlansa, ilovani qayta oching. Jurnal fayli:",
@@ -13,7 +13,7 @@ export const ERROR_TEXT = {
   },
   en: {
     title: "Something went wrong",
-    body: "This page could not be opened. It is not your fault, and your progress is saved.",
+    body: "This page could not be opened. It is not your fault. Try again, or go back to the list of lessons.",
     retry: "Try again",
     home: "Back to the lessons",
     log: "If it keeps happening, restart the app. Log file:",

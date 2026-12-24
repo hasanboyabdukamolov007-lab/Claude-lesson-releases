@@ -57,15 +57,37 @@ Auto-update reads releases from this repository, so the repository's releases mu
 
 ### License keys
 
-Licenses are signed with an Ed25519 key. The private key never goes in the repository.
+Pro (levels 3–8) in the Windows app opens with a license key: `MH1.<payload>.<signature>`, where the payload (license id, buyer's name, optional end date) is signed with the owner's Ed25519 private key. The private key never goes in the repository; the app only holds the public key.
+
+**Once, before the first release:**
 
 ```bash
-npm run license:keygen          # once: private key to ~/.mahorat/license-private.pem, public key to content/license-public.pem
-git add content/license-public.pem   # commit the public key, then build
-npm run license:issue -- --name "Learner name" --days 365   # prints a key starting MH1.
+npm run license:keygen               # private key to ~/.mahorat/license-private.pem, public key to content/license-public.pem
+git add content/license-public.pem   # commit the public key
 ```
 
-Leave out `--days` for a license that does not expire. Keep a copy of the private key somewhere safe: without it no new licenses can be issued, and a new key pair makes every old license invalid. A license is not tied to one computer.
+Back up `~/.mahorat/` (the private key and the issued-keys log) somewhere safe and offline. Without the private key no new licenses can be issued, and a new key pair makes every old license invalid (`keygen` refuses to overwrite an existing key).
+
+**How the key gets into the app:** `desktop/build-standalone.mjs` reads `content/license-public.pem` (or `MAHORAT_LICENSE_PUBLIC_KEY`), checks that it is Ed25519, and compiles it into the server code for that build (`src/lib/license-public-key.ts`, restored afterwards). Nothing in the install folder can swap it. Release builds set `MAHORAT_REQUIRE_LICENSE_KEY=1`, so a build without a key fails instead of shipping an app where Pro can never be unlocked. Check without building: `node desktop/build-standalone.mjs --check-license-key`.
+
+**Selling a license:**
+
+```bash
+npm run license:issue -- --name "Buyer's full name" --days 365 --note "Telegram @buyer, paid 2027-01-12"
+```
+
+It prints the key to send to the buyer and adds a line (id, name, issued, expires, note) to `~/.mahorat/issued-licenses.csv`. Leave out `--days` for a license with no end date. The buyer's name is shown on their Account page ("Litsenziya egasi: …").
+
+**Revoking a license** (for example, a key posted in a public group):
+
+```bash
+npx tsx scripts/license.ts revoke --id lic_0123456789abcdef   # id from issued-licenses.csv
+git add content/license-revoked.json                           # commit, then release an update
+```
+
+The revocation list ships inside every update: once a learner's app updates, a revoked key can no longer be activated, and Pro ends on the next start for a copy that already used it. To see what a key says and whether it is valid: `npx tsx scripts/license.ts show MH1....`.
+
+Limits to know: a license is not tied to one computer, revocation reaches only apps that update, and the check uses the computer's clock. Online activation with a seat count would need a server, which Mahorat does not have yet.
 
 The installer is not code-signed yet, so Windows SmartScreen shows a warning on first install. Signing needs a code-signing certificate.
 

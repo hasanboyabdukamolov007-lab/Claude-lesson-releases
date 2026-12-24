@@ -181,7 +181,8 @@ export async function enforceLicenseRevocations(userId: string, revoked: Readonl
 }
 
 export type LicenseInfo = {
-  /** The buyer's name from the signed license, if it has one. */
+  /** The buyer's name from the signed license, if it has one. `holder` is the same value. */
+  name: string | undefined;
   holder: string | null;
   /** When the license ends; null for a license with no end date. */
   expires: Date | null;
@@ -192,8 +193,9 @@ export type LicenseInfo = {
 };
 
 /**
- * The learner's active license, for the Account page: "Litsenziya egasi: {holder}" and "{date} gacha"
- * (strings lic_owner, lic_until, lic_forever). Returns null when no license is active, or after revocation.
+ * The learner's active license, for the Account page ("Litsenziya egasi: {name}", "{date}gacha").
+ * Call it as `await licenseInfo(userId)`; it returns null when no license is active (none activated, expired or
+ * revoked). It also ends Pro from any license on the shipped revocation list before answering.
  */
 export async function licenseInfo(userId: string, now = new Date()): Promise<LicenseInfo | null> {
   await enforceLicenseRevocations(userId);
@@ -207,6 +209,7 @@ export async function licenseInfo(userId: string, now = new Date()): Promise<Lic
   if (!row) return null;
   const forever = row.currentPeriodEnd.getTime() >= NO_END.getTime();
   return {
+    name: row.holder ?? undefined,
     holder: row.holder,
     expires: forever ? null : row.currentPeriodEnd,
     id: row.providerRef ?? "",

@@ -4,8 +4,9 @@ const dev = process.env.NODE_ENV === "development";
 
 /**
  * Content-Security-Policy for every page. Everything loads from the app itself: scripts, styles, fonts (bundled
- * with @fontsource), the three.js teacher (WebGL needs no CSP source; textures may use blob:/data: URLs) and every
- * fetch (connect-src 'self', so nothing on a page can send data elsewhere). Lesson videos may come from https hosts.
+ * with @fontsource), images (plus data: URLs used by the stylesheet's patterns) and every fetch (connect-src 'self',
+ * so nothing on a page can send data elsewhere; Claude is called by the server, never by the browser). Lesson
+ * videos and their caption tracks may come from https hosts (<video>, never an iframe, so frames stay blocked).
  * 'unsafe-inline' for scripts is needed for Next's inline bootstrap scripts without per-request nonces; external
  * scripts, plugins (object-src), <base> tricks and framing stay blocked. Development also needs 'unsafe-eval'.
  */
@@ -17,7 +18,7 @@ const csp = [
   "font-src 'self' data:",
   `connect-src 'self'${dev ? " ws: wss:" : ""}`,
   "media-src 'self' blob: https:",
-  "worker-src 'self' blob:",
+  "worker-src 'self'",
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",

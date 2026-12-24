@@ -48,22 +48,34 @@ export function hintFound(hint: string, text: string, normalizedText = normalize
 }
 
 /** Words that are only there to fill space. A lab text containing them is not a real result. */
-const FILLER = new Set(["lorem", "ipsum", "dolor", "asdf", "asdfgh", "qwerty", "blah", "bla", "blabla"]);
+const FILLER = new Set(["lorem", "ipsum", "dolor", "asdf", "asdfgh", "qwerty", "blah", "bla", "blabla", "xyz", "test123"]);
+
+/**
+ * Short, common words that a keyword hint may contain ("used by", "for the", "dan ") but that say nothing about
+ * the work, so the anti-stuffing rule never counts them as keywords.
+ */
+const COMMON = new Set([
+  "the", "and", "for", "you", "are", "from", "not", "with", "this", "that", "your", "our", "its", "has", "have", "was",
+  "va", "bu", "ham", "bilan", "dan", "uchun", "esa", "yoki", "har", "bir", "siz", "sen", "men",
+]);
 
 /**
  * The anti-stuffing rule, applied to every lab:
  *  - "filler": the text contains filler words such as "lorem ipsum" or "asdf";
  *  - "stuffed": more than half of the words are the lab's own keywords, or fewer than 10 different words are left
- *    once the keywords are taken out, or (in texts of 30+ words) fewer than 1 word in 5 is different from the rest.
- * A real prompt, spec or answer easily passes all three; a list of the checklist's keywords does not.
+ *    once the keywords are taken out, or (in texts of 30+ words) fewer than 1 word in 5 is different from the rest
+ *    (the same sentence pasted over and over).
+ * A keyword is a word of 3+ letters from the lab's hints (not a common word such as "the" or "bilan"); words of
+ * 4+ letters also match with an ending ("tasdiq" in "tasdiqlang"). A real prompt, spec or answer easily passes all
+ * three; a list of the checklist's keywords does not, and the learner is told so (issue "stuffed").
  */
 export const STUFFING = { maxKeywordShare: 0.5, minOtherDistinct: 10, minDistinctRatio: 0.2, ratioFromWords: 30 } as const;
 
-export type LabIssue = "short" | "words" | "filler" | "stuffed" | "missing";
+export type LabIssue = "short" | "long" | "words" | "filler" | "stuffed" | "missing";
 
 export type LabResult = {
   ok: boolean;
-  /** The first problem to tell the learner about, in this order: short, words, filler, stuffed, missing. */
+  /** The first problem to tell the learner about, in this order: short, long, words, filler, stuffed, missing. */
   issue?: LabIssue;
   tooShort: boolean;
   tooFewWords: boolean;
@@ -76,6 +88,7 @@ export type LabResult = {
   needWords: number;
 };
 
+/** Patterns come from lesson files, but are still compiled defensively: a broken one never matches. */
 function patternMatches(p: { re: string; flags?: string; min?: number }, text: string): boolean {
   let re: RegExp;
   try {
@@ -92,30 +105,34 @@ function patternMatches(p: { re: string; flags?: string; min?: number }, text: s
   return false;
 }
 
-function keywordTokens(check: Lab): string[] {
+/** The words of a lab's hints that count as keywords for the anti-stuffing rule. */
+export function keywordTokens(check: Pick<Lab, "expect">): string[] {
   const out = new Set<string>();
-  for (const e of check.expect) for (const w of e.any) for (const t of words(w)) if (t.length >= 2) out.add(t);
+  for (const e of check.expect) for (const w of e.any) for (const t of words(w)) if (t.length >= 3 && !COMMON.has(t)) out.add(t);
   return [...out];
 }
 
+const isKeyword = (t: string, kw: string[]) => kw.some((k) => t === k || (k.length >= 4 && t.startsWith(k)));
+
 export function gradeLab(check: Lab, text: string): LabResult {
-  const norm = normalize(text);
+  const tooLong = text.length > LAB_MAX_CHARS;
+  const body = tooLong ? text.slice(0, LAB_MAX_CHARS) : text;
+  const norm = normalize(body);
   const tokens = norm ? norm.split(" ") : [];
   const found = check.expect.map((e) => {
-    const hits = new Set(e.any.filter((w) => hintFound(w, text, norm)).map((w) => normalize(w) || w.trim()));
+    const hits = new Set(e.any.filter((w) => hintFound(w, body, norm)).map((w) => normalize(w) || w.trim()));
     return hits.size >= Math.min(e.min ?? 1, e.any.length);
   });
-  const matched = (check.patterns ?? []).map((p) => patternMatches(p, text));
+  const matched = (check.patterns ?? []).map((p) => patternMatches(p, body));
 
-  const tooShort = text.trim().length < check.minChars;
+  const tooShort = body.trim().length < check.minChars;
   const needWords = check.minWords ?? 0;
   const tooFewWords = tokens.length < needWords;
 
   const filler = tokens.some((t) => FILLER.has(t));
   const kw = keywordTokens(check);
-  const isKw = (t: string) => kw.some((k) => t.startsWith(k));
-  const kwCount = tokens.filter(isKw).length;
-  const otherDistinct = new Set(tokens.filter((t) => !isKw(t))).size;
+  const kwCount = tokens.filter((t) => isKeyword(t, kw)).length;
+  const otherDistinct = new Set(tokens.filter((t) => !isKeyword(t, kw))).size;
   const distinctRatio = tokens.length ? new Set(tokens).size / tokens.length : 0;
   const stuffed =
     tokens.length > 0 &&
@@ -124,8 +141,20 @@ export function gradeLab(check: Lab, text: string): LabResult {
       (tokens.length >= STUFFING.ratioFromWords && distinctRatio < STUFFING.minDistinctRatio));
 
   const missing = !found.every(Boolean) || !matched.every(Boolean);
-  const issue: LabIssue | undefined = tooShort ? "short" : tooFewWords ? "words" : filler ? "filler" : stuffed ? "stuffed" : missing ? "missing" : undefined;
-  return { ok: !issue && text.length <= LAB_MAX_CHARS, issue, tooShort, tooFewWords, stuffed: stuffed || filler, found, matched, words: tokens.length, needWords };
+  const issue: LabIssue | undefined = tooShort
+    ? "short"
+    : tooLong
+      ? "long"
+      : tooFewWords
+        ? "words"
+        : filler
+          ? "filler"
+          : stuffed
+            ? "stuffed"
+            : missing
+              ? "missing"
+              : undefined;
+  return { ok: !issue, issue, tooShort, tooFewWords, stuffed: stuffed || filler, found, matched, words: tokens.length, needWords };
 }
 
 /** True when the answer is right. Unknown or mismatched answers are simply wrong. */
@@ -151,7 +180,7 @@ export function grade(check: Check, answer: unknown): boolean {
       return given.length > 0 && check.accept.some((x) => normalize(x) === given);
     }
     case "lab":
-      return typeof a.text === "string" && a.text.length <= LAB_MAX_CHARS && gradeLab(check, a.text).ok;
+      return typeof a.text === "string" && gradeLab(check, a.text).ok;
   }
 }
 
@@ -204,8 +233,8 @@ export function feedback(check: Check, answer: unknown, attempt = 1): CheckFeedb
     }
     case "lab": {
       const text = typeof a.text === "string" ? a.text : "";
-      const r = gradeLab(check, text.slice(0, LAB_MAX_CHARS));
-      out.lab = { issue: text.length > LAB_MAX_CHARS ? "short" : r.issue, found: r.found, matched: r.matched, words: r.words, needWords: r.needWords };
+      const r = gradeLab(check, text);
+      out.lab = { issue: r.issue, found: r.found, matched: r.matched, words: r.words, needWords: r.needWords };
       break;
     }
   }
@@ -233,7 +262,6 @@ export function checkProblems(checks: Check[]): string[] {
     if (c.kind === "multi") {
       if (c.answers.some((x) => x >= c.options.length)) out.push(`check ${i}: answer out of range`);
       if (new Set(c.answers).size !== c.answers.length) out.push(`check ${i}: repeated answer`);
-      if (c.answers.length === c.options.length) out.push(`check ${i}: every option is right`);
     }
     if ((c.kind === "choice" || c.kind === "multi") && new Set(c.options).size !== c.options.length) out.push(`check ${i}: repeated option`);
     if ((c.kind === "choice" || c.kind === "multi") && c.optionWhy && c.optionWhy.length !== c.options.length) out.push(`check ${i}: optionWhy must have one entry per option`);
@@ -253,6 +281,32 @@ export function checkProblems(checks: Check[]): string[] {
     }
   });
   return out;
+}
+
+/**
+ * Weaknesses a lesson file can have that do not break it, for authors (content tests may choose to enforce them):
+ * a multi-select where every option is right teaches nothing, and an option note that is the same as the `why`.
+ */
+export function checkWarnings(checks: Check[]): string[] {
+  const out: string[] = [];
+  checks.forEach((c, i) => {
+    if (c.kind === "multi" && c.answers.length === c.options.length) out.push(`check ${i}: every option is right`);
+    if ((c.kind === "choice" || c.kind === "multi") && c.optionWhy?.some((w) => w === c.why)) out.push(`check ${i}: an optionWhy repeats why`);
+    if (c.kind === "lab" && !c.patterns?.length && !c.minWords) out.push(`check ${i}: lab has keywords only (add patterns or minWords)`);
+  });
+  return out;
+}
+
+/**
+ * Where the right answers sit in the stored order, over many checks: share[k] is the fraction of single-choice
+ * checks whose answer is option k. Learners see options shuffled, but a lesson file with most answers at one
+ * position still reads as careless, so content tests can keep the largest share low.
+ */
+export function answerPositions(checks: Check[]): { count: number; share: number[] } {
+  const choice = checks.filter((c): c is Extract<Check, { kind: "choice" }> => c.kind === "choice");
+  const counts: number[] = [];
+  for (const c of choice) counts[c.answer] = (counts[c.answer] ?? 0) + 1;
+  return { count: choice.length, share: Array.from(counts, (n) => (n ?? 0) / Math.max(1, choice.length)) };
 }
 
 function seededHash(seed: string): () => number {

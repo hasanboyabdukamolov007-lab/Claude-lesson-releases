@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { canOpen } from "@/lib/billing";
 import { gradeFromView, lessonChecks, viewerOf } from "@/lib/check-server";
+import { LAB_MAX_CHARS } from "@/lib/checks";
 import { getLesson } from "@/lib/content";
 import { json, sameOrigin } from "@/lib/http";
 import { hit } from "@/lib/rate-limit";
@@ -24,12 +25,15 @@ export async function POST(req: Request) {
   if (!parsed.success || !lesson) return json({ error: "invalid" }, 400);
   const user = await currentUser();
   if (!(await canOpen(lesson, user?.id))) return json({ error: "locked" }, 403);
-  if (!(await hit(`check:${user?.id ?? await clientKey()}`, 120, 600))) return json({ error: "rate" }, 429);
+  // Grading is cheap and local, so the limit only stops scripted guessing. Visitors who are not signed in may share
+  // one key (no trusted proxy configured), so theirs is wider.
+  const limited = user ? await hit(`check:${user.id}`, 120, 600) : await hit(`check:anon:${await clientKey()}`, 1200, 600);
+  if (!limited) return json({ error: "rate" }, 429);
   const checks = lessonChecks(lesson, await currentLocale());
   const { index, answer, attempt } = parsed.data;
   const check = checks[index];
   if (!check) return json({ error: "invalid" }, 400);
   const text = answer && typeof answer === "object" ? (answer as { text?: unknown }).text : undefined;
-  if (typeof text === "string" && text.length > 20000) return json({ error: "invalid" }, 400);
+  if (typeof text === "string" && text.length > LAB_MAX_CHARS) return json({ error: "invalid" }, 400);
   return json(gradeFromView(check, answer, viewerOf(user?.id), lesson.id, index, attempt ?? 1));
 }
