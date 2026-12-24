@@ -1,21 +1,25 @@
 {
   "id": "automate",
   "level": 8,
-  "order": 26,
-  "minutes": 25,
-  "rubric": "Did the learner design a reliable automation? Look for: a task that truly repeats with clear input and output; a named trigger and data source; a prompt with categories or rules and a defined JSON output; validation of Claude's answer before acting; model choice matched to volume and difficulty; idempotency, retries with backoff and failure alerts; human approval before outward actions; secrets kept out of workflow text; logging. Penalise designs that act on unvalidated free text or fail silently.",
+  "order": 27,
+  "minutes": 90,
+  "rubric": "Did the learner design a reliable automation? Look for: a task that truly repeats with clear input and output; a named trigger and data source; a prompt with categories or rules and a defined JSON schema (structured outputs); checking stop_reason (end_turn vs schema_enforcement_failed, max_tokens, refusal) and validating the answer before acting; model choice matched to volume and difficulty; idempotency, retries with backoff and failure alerts; human approval before outward actions; secrets kept out of workflow text; logging. Penalise designs that act on unvalidated free text or fail silently.",
   "locales": {
     "uz": {
-      "title": "Avtomatizatsiya: n8n, webhook va jadval",
-      "goal": "Takroriy ishni Claude bilan barqaror ishlaydigan avtomatizatsiyaga aylantirishni o‘rganasiz: trigger, strukturali javob, tekshiruv va xatolarga chidamlilik.",
+      "title": "Avtomatlashtirish: n8n, webhook va jadvallar",
+      "goal": "Takroriy ishni Claude bilan ishonchli ishlaydigan avtomatlashtirishga aylantirasiz: trigger, sxemaga mos JSON, stop_reason tekshiruvi, takrorlarga va xatolarga chidamlilik.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Oldin: “Claude API va tool use” darsi (soʻrov, stop_reason, usage). Bu darsdagi skript keyingi darsda (evallar) ham ishlatiladi — saqlab qoʻying."
+        },
         {
           "type": "heading",
           "text": "Qachon avtomatlashtirish kerak"
         },
         {
           "type": "paragraph",
-          "text": "Vazifa har hafta yoki undan tez-tez takrorlansa, kirish ma’lumoti va natijasi aniq bo‘lsa — avtomatlashtiring. Misollar: 1C’dan kunlik savdo hisobotini Telegram’ga yuborish, tender e’lonlarini kuzatish, kelgan xatlarni toifaga ajratish."
+          "text": "Vazifa haftada bir yoki undan koʻp takrorlansa va kirishi hamda natijasi aniq boʻlsa, uni avtomatlashtiring. Misollar: 1Cʼdan kunlik savdo hisobotini Telegramʼga yuborish, tender eʼlonlarini kuzatish, kelgan xatlarni toifalarga ajratish."
         },
         {
           "type": "diagram",
@@ -26,19 +30,19 @@
               "note": "jadval, webhook, yangi xat"
             },
             {
-              "title": "Ma’lumot olish",
+              "title": "Maʼlumot olish",
               "note": "HTTP, API, baza"
             },
             {
               "title": "Claude",
-              "note": "tasniflash, xulosa, JSON"
+              "note": "toifalash, xulosa, JSON"
             },
             {
               "title": "Tekshiruv",
               "note": "sxema va qoidalar"
             },
             {
-              "title": "Harakat",
+              "title": "Amal",
               "note": "Telegram, Sheets, CRM"
             },
             {
@@ -57,39 +61,39 @@
           "items": [
             {
               "title": "n8n",
-              "note": "vizual konstruktor, o‘z serveringizda ishlaydi, Anthropic node bor"
+              "note": "vizual konstruktor, oʻz serveringizda ishlaydi, Anthropic tuguni bor"
             },
             {
               "title": "Skript + cron yoki systemd timer",
-              "note": "kod bilan to‘liq nazorat, Git’da saqlanadi"
+              "note": "kodda toʻliq nazorat, Gitʼda saqlanadi"
             },
             {
-              "title": "Claude Code yoki Cowork’dagi jadval",
-              "note": "oddiy shaxsiy vazifalar uchun tez yo‘l"
+              "title": "Claude Code yoki Coworkʼdagi jadval",
+              "note": "oddiy shaxsiy vazifalar uchun tez yoʻl"
             },
             {
-              "title": "Managed Agents: scheduled deployments",
-              "note": "agentni jadval bo‘yicha ishga tushirish, klient tomonda cron kerak emas"
+              "title": "Managed Agents: scheduled deployments (jadvalli ishga tushirish)",
+              "note": "agentni jadval boʻyicha ishga tushiradi, oʻzingizda cron kerak emas"
             }
           ]
         },
         {
           "type": "heading",
-          "text": "Claude’dan barqaror natija olish"
+          "text": "Claudeʼdan barqaror natija olish"
         },
         {
           "type": "list",
           "items": [
-            "Kod o‘qiy oladigan javob so‘rang: strukturali chiqish (output_config.format bilan JSON sxema) yoki aniq JSON namunasi.",
-            "Toifalar, qoidalar va 2-3 ta misolni promptga yozing: natija har safar bir xil bo‘ladi.",
-            "Ko‘p sonli oddiy tasniflash uchun Haiku 5.5, murakkab xulosa uchun Opus 5.5.",
-            "Javobni sxema bo‘yicha tekshiring; mos kelmasa — qayta so‘rang yoki “ko‘rib chiqish kerak” deb belgilang."
+            "Kod oʻqiy oladigan javob soʻrang: structured outputs — output_config: { format: { type: \"json_schema\", schema } }. Claude sxemaga mos JSONʼni text blokida qaytaradi.",
+            "JSONʼni oʻqishdan oldin stop_reasonʼni tekshiring: end_turn boʻlsa oʻqiysiz; schema_enforcement_failed, max_tokens yoki refusal boʻlsa — javobni tashlab, qayta soʻraysiz yoki koʻrib chiqishga belgilaysiz.",
+            "Promptga toifalar, qoidalar va 2–3 ta misolni yozing: natija har safar bir xil chiqadi.",
+            "Koʻp va oddiy toifalashga Haiku 5.5, murakkab xulosaga Sonnet 5.6 yoki Opus 5.6."
           ]
         },
         {
           "type": "compare",
-          "weak": "Xatni o‘qib, nima qilish kerakligini ayt.",
-          "strong": "Xatni 4 toifadan biriga ajrat: buyurtma, shikoyat, hisob, boshqa. Faqat JSON qaytar: {\"category\": ..., \"urgency\": 1-3, \"summary\": \"20 so‘zgacha\"}. Ishonching past bo‘lsa, category: \"boshqa\"."
+          "weak": "Xatni oʻqi va nima qilish kerakligini ayt.",
+          "strong": "Xatni 4 toifadan biriga ajrat: order, complaint, invoice, other. JSON sxema: {\"category\": …, \"urgency\": 1–3, \"summary\": \"20 soʻzgacha\"}. Ishonching komil boʻlmasa, category: \"other\"."
         },
         {
           "type": "heading",
@@ -98,142 +102,190 @@
         {
           "type": "list",
           "items": [
-            "Idempotentlik: bir xabar ikki marta kelsa, ikki marta ishlanmasin — ID’ni saqlab, tekshiring.",
-            "429 yoki 5xx xatoda kutib qayta urinish (har safar kutish ikki baravar uzayadi).",
-            "Avtomatizatsiya yiqilsa, sizga xabar kelsin: jim yiqilish eng yomoni.",
-            "Tashqariga chiqadigan harakatdan oldin inson tasdig‘i: mijozga xat, to‘lov.",
-            "Kalitlar n8n credentials yoki .env’da; workflow eksportida ko‘rinmasin.",
-            "Har ishga tushish logi: nima keldi, Claude nima dedi, nima qilindi."
+            "Idempotentlik: bitta xabar ikki marta kelsa, bir marta qayta ishlanadi — IDʼni saqlab, tekshirasiz.",
+            "429 yoki 5xx xatoda kutib, qayta urinasiz (har safar kutishni ikki baravar oshirib).",
+            "Avtomatlashtirish ishdan chiqsa, sizga xabar keladi: jimgina ishdan chiqish — eng yomoni.",
+            "Tashqariga chiqadigan har amaldan oldin odam tasdigʻi: mijozga xat, toʻlov.",
+            "Kalitlar n8n credentials yoki .envʼda; workflow eksportida koʻrinmasligi kerak.",
+            "Har ishga tushishning logi: nima keldi, Claude nima dedi, nima qilindi."
           ]
         },
         {
           "type": "tip",
-          "text": "Yangi avtomatizatsiyani avval ikki hafta “faqat xabar ber” rejimida ishlating. Natijalarni ko‘rib chiqib ishonch hosil qilgandan keyingina harakat qilishga ruxsat bering."
+          "text": "Yangi avtomatlashtirishni avval ikki hafta “faqat xabar berish” rejimida ishlating. Natijalarni koʻrib, ishonch hosil qilgandan keyingina amal qilishga ruxsat bering."
         }
       ],
-      "practice": "O‘z ishingizdagi bitta takroriy vazifa uchun avtomatizatsiya sxemasini yozing: trigger, ma’lumot manbai, Claude’ga beriladigan prompt va kutilgan JSON, tekshiruv, harakat, xatolarda nima bo‘ladi, qaysi qadam tasdiq talab qiladi.",
+      "practice": "Ishingizdagi bitta takroriy vazifa uchun avtomatlashtirish loyihasini yozing: trigger, maʼlumot manbai, Claudeʼga prompt va JSON sxema, tekshiruv (stop_reason va qoidalar), amal, xatoda nima boʻladi va qaysi qadam tasdiq talab qiladi.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars takroriy ishlarni avtomatlashtirish haqida. Maqsad — bir marta qurib, keyin o‘zi barqaror ishlaydigan tizim.",
+          "say": "Bu dars takroriy ishni avtomatlashtirish haqida: bir marta qurasiz, keyin tizim oʻzi ishonchli ishlaydi.",
           "focus": -1
         },
         {
-          "say": "Qachon avtomatlashtirish kerak? Vazifa tez-tez takrorlansa va kirishi hamda natijasi aniq bo‘lsa. Masalan, 1C’dan kunlik hisobot yoki xatlarni saralash.",
-          "focus": 1
+          "say": "Har avtomatlashtirish shu zanjir: trigger, maʼlumot, Claude, tekshiruv, amal va log. Koʻpchilik tekshiruvni tashlab ketadi — tizimni ishonchli qiladigan aynan shu.",
+          "focus": 3
         },
         {
-          "say": "Har avtomatizatsiya shu zanjir: trigger, ma’lumot olish, Claude, tekshiruv, harakat va log. Tekshiruv bo‘g‘inini ko‘pchilik tashlab ketadi, aynan u tizimni barqaror qiladi.",
-          "focus": 2
-        },
-        {
-          "say": "Asboblar: n8n vizual va o‘z serveringizda ishlaydi. Skript va cron to‘liq nazorat beradi. Oddiy shaxsiy ishlar uchun Claude’ning o‘z jadvallari, agent uchun esa Managed Agents’ning jadvalli ishga tushirishi bor.",
-          "focus": 4
-        },
-        {
-          "say": "Barqaror natija uchun Claude’dan JSON so‘rang, toifalar va misollarni yozing, javobni sxema bo‘yicha tekshiring. Oddiy ommaviy ishga Haiku, murakkabiga Opus.",
-          "focus": 6
-        },
-        {
-          "say": "Misolga qarang: “nima qilish kerakligini ayt” har safar boshqacha javob beradi. Kuchli promptda toifalar, JSON shakli va ishonch past bo‘lganda nima qilish yozilgan.",
+          "say": "Barqaror natija uchun structured outputs ishlatamiz va JSONʼni faqat stop_reason end_turn boʻlganda oʻqiymiz.",
           "focus": 7
         },
         {
-          "say": "Ishonchlilik: bir xabar ikki marta ishlanmasin, xatoda kutib qayta urinish, yiqilsa sizga xabar, tashqariga chiqadigan harakatda tasdiq va har ishga tushish logi.",
-          "focus": 9
+          "say": "Savol: Telegram webhook bir xabarni ikki marta yubordi. Mijozga ikkita xat ketadimi? Oʻylab koʻring.",
+          "focus": 10
         },
         {
-          "say": "Va maslahat: yangi tizimni avval ikki hafta faqat xabar berish rejimida sinang. Endi mashqda o‘z avtomatizatsiyangiz sxemasini chizing.",
+          "say": "Idempotentlik boʻlsa, yoʻq: IDʼni saqlaysiz va takrorini oʻtkazib yuborasiz. Xatoda qayta urinish, ishdan chiqsa xabar va har ishga tushishning logi ham shart.",
           "focus": 10
+        },
+        {
+          "say": "Yangi tizimni ikki hafta “faqat xabar berish” rejimida ishlating. Endi pastda oʻz toifalash skriptingizni quring.",
+          "focus": 11
         }
       ],
       "checks": [
         {
           "kind": "order",
-          "q": "Avtomatizatsiya zanjirini tartiblang.",
+          "q": "Avtomatlashtirish zanjirini tartiblang.",
           "items": [
             "Trigger: jadval yoki webhook",
-            "Ma’lumot olish",
-            "Claude’dan JSON javob",
-            "Javobni sxema bo‘yicha tekshirish",
-            "Harakat va log"
+            "Maʼlumot olish",
+            "Claudeʼdan JSON javob",
+            "stop_reason va sxema boʻyicha tekshiruv",
+            "Amal va log"
           ],
-          "why": "Tekshiruv harakatdan oldin turadi: noto‘g‘ri javob hech qachon mijozga yoki bazaga yetib bormasligi kerak."
+          "why": "Tekshiruv amaldan oldin keladi: notoʻgʻri javob mijozga yoki bazaga tushmasligi kerak."
         },
         {
           "kind": "multi",
-          "q": "Avtomatizatsiyani ishonchli qiladigan qoidalar qaysilar?",
+          "q": "Qaysi qoidalar avtomatlashtirishni ishonchli qiladi?",
           "options": [
-            "Bir xabarni ikki marta ishlamaslik (ID bo‘yicha)",
-            "429 yoki 5xx’da kutib qayta urinish",
-            "Yiqilganda xabar berish",
-            "Xatolarni jimgina o‘tkazib yuborish",
-            "Kalitni workflow matniga yozish"
+            "Xatolarni jimgina oʻtkazib yuborish",
+            "Xabarni ID boʻyicha bir marta qayta ishlash",
+            "Kalitni workflow matniga yozish",
+            "429 yoki 5xxʼda kutib qayta urinish",
+            "Ishdan chiqsa xabar yuborish"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": "Idempotentlik, qayta urinish va ogohlantirish — asos. Jim yiqilish va ochiq kalit esa xavf."
+          "why": "Idempotentlik, qayta urinish va xabar — asos. Jim xato va ochiq kalit — xavf.",
+          "optionWhy": [
+            "Jimgina ishdan chiqqan tizimni haftalab hech kim sezmaydi.",
+            "Idempotentlik, qayta urinish va xabar — asos. Jim xato va ochiq kalit — xavf.",
+            "Eksport qilingan workflow bilan kalit ham tarqaladi.",
+            "Idempotentlik, qayta urinish va xabar — asos. Jim xato va ochiq kalit — xavf.",
+            "Idempotentlik, qayta urinish va xabar — asos. Jim xato va ochiq kalit — xavf."
+          ]
         },
         {
           "kind": "choice",
           "q": "Kuniga 10 000 ta xatni 4 toifaga ajratish uchun qaysi model mos?",
           "options": [
-            "Claude Haiku 5.5",
             "Claude Fable 5.2",
-            "Har xatga uchta modelni solishtirish",
-            "Faqat qo‘lda"
+            "Har xatda uch modelni solishtirish",
+            "Claude Haiku 5.5",
+            "Faqat qoʻlda"
+          ],
+          "answer": 2,
+          "why": "Koʻp va oddiy toifalash uchun Haiku 5.5 tez va juda arzon. Kuchli modelni murakkab ishga saqlang, tanlovni esa eval bilan tekshiring.",
+          "optionWhy": [
+            "Eng qimmat model oddiy toifalash uchun ortiqcha.",
+            "Narx uch baravar oshadi, foyda yoʻq.",
+            "Koʻp va oddiy toifalash uchun Haiku 5.5 tez va juda arzon. Kuchli modelni murakkab ishga saqlang, tanlovni esa eval bilan tekshiring.",
+            "Takroriy va aniq ish — avtomatlashtirish uchun."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Structured outputs bilan soʻrov stop_reason: \"schema_enforcement_failed\" qaytardi. Nima qilasiz?",
+          "options": [
+            "Javobni tashlayman, tool chaqiruvlarini bajarmayman va cheklangan marta qayta soʻrayman",
+            "JSONʼni baribir oʻqib, amalni bajaraman",
+            "Sxemani butunlay olib tashlayman",
+            "Cheksiz qayta urinaman"
           ],
           "answer": 0,
-          "why": "Oddiy va ommaviy tasniflash uchun Haiku 5.5 tez va juda arzon. Eng kuchli modelni murakkab ishlarga qoldiring."
+          "why": "Bu holat kam uchraydi, lekin uni kodda albatta ushlash kerak: javobni tashlab, qayta soʻrash yoki odamga yuborish.",
+          "optionWhy": [
+            "Bu holat kam uchraydi, lekin uni kodda albatta ushlash kerak: javobni tashlab, qayta soʻrash yoki odamga yuborish.",
+            "Javob sxemaga mos emas: unga tayanib boʻlmaydi.",
+            "Sxemasiz har javob har xil chiqadi.",
+            "Cheklovsiz qayta urinish budjetni yeydi: bir necha urinishdan keyin koʻrib chiqishga belgilang."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Kunlik hisobot avtomatlashtirishingiz uch kundan beri ishlamayapti va buni hech kim sezmadi. Qaysi qoida buni oldini olardi?",
+          "options": [
+            "Kattaroq model",
+            "Ishdan chiqsa yoki kutilgan vaqtda ishga tushmasa, sizga xabar keladi",
+            "Promptni uzunroq qilish",
+            "Logni oʻchirib qoʻyish"
+          ],
+          "answer": 1,
+          "why": "Jimgina ishdan chiqish — eng yomoni. Xato boʻlsa ham, ishga tushmasa ham xabar keladigan qilib quring.",
+          "optionWhy": [
+            "Model ishga tushmagan tizimni tuzatmaydi.",
+            "Jimgina ishdan chiqish — eng yomoni. Xato boʻlsa ham, ishga tushmasa ham xabar keladigan qilib quring.",
+            "Muammo promptda emas, kuzatuvda.",
+            "Log boʻlmasa, sababini ham topolmaysiz."
+          ]
         },
         {
           "kind": "lab",
-          "q": "Claude bilan avtomatizatsiya uchun JSON sxema tuzing.",
+          "q": "Xatlarni toifalaydigan skript quring va ishga tushirish logini joylang.",
           "steps": [
-            "Claude’ga avtomatlashtirmoqchi bo‘lgan vazifangizni yozing.",
-            "Undan har bir kirish uchun qaytariladigan JSON sxemani va 2 ta misol javobni so‘rang.",
-            "Javobni shu yerga qo‘ying."
+            "Claude Codeʼga brif bering: “classify.mjs yoz. emails.jsonʼdagi 6 ta xatni (bittasi takroriy id bilan) Haiku 5.5 bilan toifala: order, complaint, invoice, other. output_config.format bilan JSON sxema ishlat. stop_reason end_turn boʻlmasa, javobni tashla. Takroriy idʼni oʻtkazib yuborib, duplicate deb yoz. Har xat uchun bitta JSON qatorini chiqar: id, category, urgency, summary.”",
+            "emails.jsonʼni oʻzingiz yozing: ishingizga oʻxshagan 5 ta real xat va bitta takror.",
+            "node --env-file=.env classify.mjs bilan ishga tushiring.",
+            "Butun logni joylang."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "JSON tuzilmasi",
+              "label": "xulosa maydoni",
               "any": [
-                "{",
-                "json"
-              ]
-            },
-            {
-              "label": "Toifa yoki maydon nomlari",
-              "any": [
-                "category",
-                "toifa",
-                "type",
-                "status",
-                "field",
-                "maydon"
-              ]
-            },
-            {
-              "label": "Misol",
-              "any": [
-                "misol",
-                "example",
-                "namuna"
+                "summary"
               ]
             }
           ],
-          "minChars": 150,
-          "why": "Kod o‘qiy oladigan aniq sxema avtomatizatsiyaning asosiy qismi: usiz har javob boshqacha bo‘ladi."
+          "patterns": [
+            {
+              "label": "kamida 5 ta toifalangan xat",
+              "re": "\\\"category\\\"\\s*:\\s*\\\"(order|complaint|invoice|other)\\\"",
+              "min": 5
+            },
+            {
+              "label": "urgency maydoni (1–3)",
+              "re": "\\\"urgency\\\"\\s*:\\s*[1-3]\\b",
+              "min": 5
+            },
+            {
+              "label": "takroriy xat oʻtkazib yuborilgani",
+              "re": "\\bduplicate\\b",
+              "flags": "i"
+            },
+            {
+              "label": "matnda API kaliti yoʻq",
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
+            }
+          ],
+          "minChars": 300,
+          "why": "Log sxemaga mos JSON, takrorni oʻtkazib yuborish va stop_reason tekshiruvi ishlayotganini koʻrsatadi."
         }
       ]
     },
     "en": {
       "title": "Automation: n8n, webhooks and schedules",
-      "goal": "You learn to turn repetitive work into an automation that runs reliably with Claude: a trigger, structured answers, checks and resilience to errors.",
+      "goal": "You turn repetitive work into an automation that runs reliably with Claude: a trigger, schema-shaped JSON, a stop_reason check, and resilience to repeats and errors.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: the “Claude API and tool use” lesson (requests, stop_reason, usage). The script you build here is used again in the next lesson, on evals, so keep it."
+        },
         {
           "type": "heading",
           "text": "When to automate"
@@ -294,7 +346,7 @@
             },
             {
               "title": "Managed Agents: scheduled deployments",
-              "note": "runs an agent on a schedule, no client-side cron"
+              "note": "runs an agent on a schedule, no cron of your own"
             }
           ]
         },
@@ -305,16 +357,16 @@
         {
           "type": "list",
           "items": [
-            "Ask for an answer code can read: structured output (a JSON schema via output_config.format) or a precise JSON example.",
-            "Put the categories, rules and 2-3 examples in the prompt: the result is the same every time.",
-            "Haiku 5.5 for high-volume simple classification, Opus 5.5 for hard summaries.",
-            "Check the answer against the schema; if it doesn’t match, ask again or flag it for review."
+            "Ask for an answer code can read: structured outputs, output_config: { format: { type: \"json_schema\", schema } }. Claude returns JSON that follows the schema in a text block.",
+            "Check stop_reason before parsing: on end_turn you parse; on schema_enforcement_failed, max_tokens or refusal you discard the answer and retry or flag it for review.",
+            "Put the categories, rules and 2–3 examples in the prompt: the result is the same every time.",
+            "Haiku 5.5 for high-volume simple classification, Sonnet 5.6 or Opus 5.6 for hard summaries."
           ]
         },
         {
           "type": "compare",
           "weak": "Read the email and tell me what to do.",
-          "strong": "Put the email into one of 4 categories: order, complaint, invoice, other. Return only JSON: {\"category\": ..., \"urgency\": 1-3, \"summary\": \"up to 20 words\"}. If you’re not confident, use category: \"other\"."
+          "strong": "Put the email into one of 4 categories: order, complaint, invoice, other. JSON schema: {\"category\": …, \"urgency\": 1–3, \"summary\": \"up to 20 words\"}. If you’re not confident, use category: \"other\"."
         },
         {
           "type": "heading",
@@ -325,7 +377,7 @@
           "items": [
             "Idempotency: if a message arrives twice, process it once — store the ID and check it.",
             "On a 429 or 5xx error, wait and retry (doubling the wait each time).",
-            "If the automation fails, you get notified: silent failure is the worst kind.",
+            "If the automation breaks, you get notified: failing silently is the worst kind.",
             "Human approval before any outward action: an email to a client, a payment.",
             "Keys live in n8n credentials or .env; they must not show in a workflow export.",
             "A log for every run: what came in, what Claude said, what was done."
@@ -336,40 +388,32 @@
           "text": "Run a new automation in “notify only” mode for two weeks first. Let it act only after you’ve reviewed the results and trust them."
         }
       ],
-      "practice": "Write an automation design for one repetitive task from your work: the trigger, the data source, the prompt to Claude and the expected JSON, the check, the action, what happens on errors, and which step needs approval.",
+      "practice": "Write an automation design for one repetitive task from your work: the trigger, the data source, the prompt to Claude and the JSON schema, the check (stop_reason and rules), the action, what happens on errors, and which step needs approval.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "This lesson is about automating repetitive work. The goal: build it once and have a system that then runs reliably on its own.",
+          "say": "This lesson is about automating repetitive work: build it once, and the system then runs reliably on its own.",
           "focus": -1
         },
         {
-          "say": "When should you automate? When a task repeats often and its input and result are clear. For example, a daily report from 1C, or sorting emails.",
-          "focus": 1
+          "say": "Every automation is this chain: trigger, data, Claude, check, act and log. Most people skip the check, and that’s exactly what makes it reliable.",
+          "focus": 3
         },
         {
-          "say": "Every automation is this chain: trigger, fetch data, Claude, check, act and log. Most people skip the check, and that’s exactly what makes the system reliable.",
-          "focus": 2
-        },
-        {
-          "say": "Tools: n8n is visual and runs on your own server. A script with cron gives full control. Claude’s own schedules suit simple personal tasks, and Managed Agents can run an agent on a schedule.",
-          "focus": 4
-        },
-        {
-          "say": "For stable output, ask Claude for JSON, write out the categories and examples, and check the answer against the schema. Haiku for simple bulk work, Opus for hard work.",
-          "focus": 6
-        },
-        {
-          "say": "Look at the example: “tell me what to do” gives a different answer every time. A strong prompt states the categories, the JSON shape and what to do when unsure.",
+          "say": "For stable output we use structured outputs, and we parse the JSON only when stop_reason is end_turn.",
           "focus": 7
         },
         {
-          "say": "Reliability: never process a message twice, retry with a wait on errors, get notified on failure, approve outward actions, and log every run.",
-          "focus": 9
+          "say": "A question: a Telegram webhook delivered the same message twice. Does the client get two emails? Think about it.",
+          "focus": 10
         },
         {
-          "say": "And a tip: run a new system in notify-only mode for two weeks. Now sketch your own automation in the practice task.",
+          "say": "With idempotency, no: you store the ID and skip the repeat. Retries on errors, an alert when it breaks and a log of every run are a must too.",
           "focus": 10
+        },
+        {
+          "say": "Run a new system in notify-only mode for two weeks. Now build your own classification script below.",
+          "focus": 11
         }
       ],
       "checks": [
@@ -380,7 +424,7 @@
             "Trigger: schedule or webhook",
             "Fetch data",
             "JSON answer from Claude",
-            "Check the answer against the schema",
+            "Check stop_reason and the schema",
             "Act and log"
           ],
           "why": "The check comes before the action: a wrong answer must never reach a client or the database."
@@ -389,70 +433,121 @@
           "kind": "multi",
           "q": "Which rules make an automation reliable?",
           "options": [
-            "Never process a message twice (by ID)",
-            "Wait and retry on 429 or 5xx",
-            "Notify on failure",
-            "Skip errors silently",
-            "Write the key into the workflow text"
+            "Skipping errors silently",
+            "Processing a message once, by ID",
+            "Writing the key into the workflow text",
+            "Waiting and retrying on 429 or 5xx",
+            "Alerting when it breaks"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": "Idempotency, retries and alerts are the basics. Silent failures and exposed keys are risks."
+          "why": "Idempotency, retries and alerts are the basics. Silent failures and exposed keys are risks.",
+          "optionWhy": [
+            "Nobody notices a silently broken system for weeks.",
+            "Idempotency, retries and alerts are the basics. Silent failures and exposed keys are risks.",
+            "The key leaks with every exported workflow.",
+            "Idempotency, retries and alerts are the basics. Silent failures and exposed keys are risks.",
+            "Idempotency, retries and alerts are the basics. Silent failures and exposed keys are risks."
+          ]
         },
         {
           "kind": "choice",
           "q": "Which model fits sorting 10,000 emails a day into 4 categories?",
           "options": [
-            "Claude Haiku 5.5",
             "Claude Fable 5.2",
             "Comparing three models on every email",
+            "Claude Haiku 5.5",
             "Only by hand"
           ],
+          "answer": 2,
+          "why": "For simple, high-volume classification Haiku 5.5 is fast and very cheap. Save the stronger models for hard work, and check the choice with an eval.",
+          "optionWhy": [
+            "The most expensive model is overkill for simple sorting.",
+            "Triple the cost, no gain.",
+            "For simple, high-volume classification Haiku 5.5 is fast and very cheap. Save the stronger models for hard work, and check the choice with an eval.",
+            "Repetitive, well-defined work is what automation is for."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "A structured outputs request returned stop_reason: \"schema_enforcement_failed\". What do you do?",
+          "options": [
+            "Discard it, run none of its tool calls, and retry a limited number of times",
+            "Parse the JSON anyway and act on it",
+            "Remove the schema altogether",
+            "Retry forever"
+          ],
           "answer": 0,
-          "why": "For simple, high-volume classification Haiku 5.5 is fast and very cheap. Save the strongest model for hard work."
+          "why": "It’s rare, but your code must catch it: discard the answer, retry, or send it to a person.",
+          "optionWhy": [
+            "It’s rare, but your code must catch it: discard the answer, retry, or send it to a person.",
+            "The answer doesn’t match the schema: you can’t rely on it.",
+            "Without a schema every answer comes out different.",
+            "Unlimited retries eat the budget: after a few tries, flag it for review."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Your daily report automation stopped three days ago and nobody noticed. Which rule would have prevented that?",
+          "options": [
+            "A bigger model",
+            "An alert when it fails or doesn’t run on time",
+            "A longer prompt",
+            "Turning the log off"
+          ],
+          "answer": 1,
+          "why": "Failing silently is the worst kind. Build it to alert you both when it errors and when it doesn’t run at all.",
+          "optionWhy": [
+            "A model can’t fix a job that never ran.",
+            "Failing silently is the worst kind. Build it to alert you both when it errors and when it doesn’t run at all.",
+            "The problem isn’t the prompt, it’s monitoring.",
+            "Without a log you can’t even find the cause."
+          ]
         },
         {
           "kind": "lab",
-          "q": "Build a JSON schema for an automation with Claude.",
+          "q": "Build an email classification script and paste its run log.",
           "steps": [
-            "Describe the task you want to automate to Claude.",
-            "Ask it for the JSON schema each input should return, and 2 example answers.",
-            "Paste the answer here."
+            "Give Claude Code a brief: “Write classify.mjs. Classify the 6 emails in emails.json (one with a repeated id) with Haiku 5.5 into order, complaint, invoice, other. Use a JSON schema via output_config.format. If stop_reason isn’t end_turn, discard the answer. Skip the repeated id and print duplicate. Print one JSON line per email: id, category, urgency, summary.”",
+            "Write emails.json yourself: 5 realistic emails like the ones you get, plus one repeat.",
+            "Run it with node --env-file=.env classify.mjs.",
+            "Paste the whole log."
           ],
+          "who": "learner",
           "expect": [
             {
-              "label": "JSON structure",
+              "label": "summary field",
               "any": [
-                "{",
-                "json"
-              ]
-            },
-            {
-              "label": "Category or field names",
-              "any": [
-                "category",
-                "type",
-                "status",
-                "field",
-                "toifa",
-                "maydon"
-              ]
-            },
-            {
-              "label": "Example",
-              "any": [
-                "example",
-                "sample",
-                "misol",
-                "namuna"
+                "summary"
               ]
             }
           ],
-          "minChars": 150,
-          "why": "A precise schema that code can read is the core of an automation: without it every answer comes out different."
+          "patterns": [
+            {
+              "label": "at least 5 classified emails",
+              "re": "\\\"category\\\"\\s*:\\s*\\\"(order|complaint|invoice|other)\\\"",
+              "min": 5
+            },
+            {
+              "label": "an urgency field (1–3)",
+              "re": "\\\"urgency\\\"\\s*:\\s*[1-3]\\b",
+              "min": 5
+            },
+            {
+              "label": "the repeated email skipped",
+              "re": "\\bduplicate\\b",
+              "flags": "i"
+            },
+            {
+              "label": "no API key in the text",
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
+            }
+          ],
+          "minChars": 300,
+          "why": "The log shows schema-shaped JSON, the skipped repeat and the stop_reason check all working."
         }
       ]
     }

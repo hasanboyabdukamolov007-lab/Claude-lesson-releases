@@ -10,6 +10,10 @@
       "goal": "Oʻz sohangizda Claude eng koʻp vaqt tejaydigan joylarni topasiz va 30 kunlik joriy etish rejasini tuzasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Oldin: 1–5-darajalar. Bu darsdan keyin 6-darajadagi beshta yoʻnalishdan oʻzingizga mos 1–2 tasini tanlang: ular ixtiyoriy, 7-darajaga ularsiz ham oʻtasiz."
+        },
+        {
           "type": "heading",
           "text": "4 qadamli usul"
         },
@@ -81,23 +85,23 @@
         },
         {
           "say": "Har vazifa toʻrt guruhdan biriga tushadi: toʻliq bajaradi, qoralama, fikrlashga yordam yoki mos emas.",
-          "focus": 1
-        },
-        {
-          "say": "Sinab koʻring: “xodimni ishdan boʻshatish haqida gaplashish” qaysi guruhga kiradi? Oʻylab koʻring.",
-          "focus": 1
-        },
-        {
-          "say": "Javob: mos emas. Bu shaxsiy munosabat va yakuniy masʼuliyat. Claude matnni tayyorlashga yordam beradi, suhbatni esa siz qilasiz. Usul toʻrt qadam: xarita, saralash, muhit, oʻlchash.",
           "focus": 2
         },
         {
+          "say": "Sinab koʻring: “xodimni ishdan boʻshatish haqida gaplashish” qaysi guruhga kiradi? Oʻylab koʻring.",
+          "focus": 2
+        },
+        {
+          "say": "Javob: mos emas. Bu shaxsiy munosabat va yakuniy masʼuliyat. Claude matnni tayyorlashga yordam beradi, suhbatni esa siz qilasiz. Usul toʻrt qadam: xarita, saralash, muhit, oʻlchash.",
+          "focus": 3
+        },
+        {
           "say": "Keyingi beshta soha darsi ixtiyoriy: oʻzingizga mosini tanlang.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "Eng koʻp uchraydigan xato — hammasini birdan boshlash. Haftasiga 6 soat oladigan bitta vazifadan boshlang va 2 hafta oʻlchang. Endi pastda haftangiz xaritasini tuzing.",
-          "focus": 6
+          "focus": 7
         }
       ],
       "checks": [
@@ -146,6 +150,24 @@
             "Oson, lekin atigi 2 soat: foydasi kichik.",
             "Eng koʻp vaqt oladigan va Claudeʼga mos vazifadan boshlang: bu yerda hisobotlar, 6 soat.",
             "Hammasini birdan boshlash odatda bir haftada soʻnadi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Ikki haftadan keyin hisobotlar uchun ochgan Projectʼingiz kutilgan 4 soat oʻrniga 1 soat tejadi. Keyingi qadam qaysi?",
+          "options": [
+            "Claudeʼdan voz kechaman",
+            "Vaqt qaysi qadamda ketayotganini oʻlchab, oʻsha qadamni oʻzgartiraman; ishlagan qismini skillga aylantiraman",
+            "Endi qolgan barcha vazifalarni birdaniga qoʻshaman",
+            "Hech narsani oʻlchamay, yana bir oy kutaman"
+          ],
+          "answer": 1,
+          "why": "Toʻrtinchi qadam — oʻlchash: ishlaganini skillga aylantiring, ishlamaganini oʻzgartiring va yana oʻlchang.",
+          "optionWhy": [
+            "Bir soat ham natija: qaerda vaqt ketganini topsangiz, koʻpaytirish mumkin.",
+            "Toʻrtinchi qadam — oʻlchash: ishlaganini skillga aylantiring, ishlamaganini oʻzgartiring va yana oʻlchang.",
+            "Birinchi vazifa hali joyiga tushmagan: hammasini birdan boshlash odatda bir haftada soʻnadi.",
+            "Oʻlchovsiz nima yordam berayotganini bilmaysiz."
           ]
         },
         {
@@ -202,6 +224,10 @@
       "title": "A method for bringing Claude into your field",
       "goal": "You find where Claude saves you the most time in your field, and build a 30-day rollout plan.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: levels 1–5. After this lesson, pick the 1–2 of level 6’s five tracks that fit you: they’re optional, and you can go on to level 7 without them."
+        },
         {
           "type": "heading",
           "text": "A four-step method"
@@ -274,23 +300,23 @@
         },
         {
           "say": "Every task falls into one of four groups: does it fully, drafts, helps you think, or not a fit.",
-          "focus": 1
-        },
-        {
-          "say": "Try it: “telling an employee they’re let go” — which group? Think about it.",
-          "focus": 1
-        },
-        {
-          "say": "Answer: not a fit. It takes a personal relationship and final accountability. Claude can help prepare the words; you hold the conversation. The method has four steps: map, sort, set up, measure.",
           "focus": 2
         },
         {
+          "say": "Try it: “telling an employee they’re let go” — which group? Think about it.",
+          "focus": 2
+        },
+        {
+          "say": "Answer: not a fit. It takes a personal relationship and final accountability. Claude can help prepare the words; you hold the conversation. The method has four steps: map, sort, set up, measure.",
+          "focus": 3
+        },
+        {
           "say": "The next five field tracks are optional: pick the one that fits you.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "The most common mistake is starting everything at once. Start with one task that takes 6 hours a week and measure it for two weeks. Now map your week below.",
-          "focus": 6
+          "focus": 7
         }
       ],
       "checks": [
@@ -339,6 +365,24 @@
             "Easy, but only 2 hours: a small win.",
             "Start with the task that takes the most time and suits Claude: here, reports at 6 hours.",
             "Starting everything at once usually fades within a week."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "After two weeks, the Project you set up for reports saved 1 hour instead of the 4 you expected. What’s next?",
+          "options": [
+            "Give up on Claude",
+            "Measure which step still eats the time and change it; turn the part that works into a skill",
+            "Add all the other tasks at once now",
+            "Wait another month without measuring"
+          ],
+          "answer": 1,
+          "why": "The fourth step is measuring: turn what works into a skill, change what doesn’t, and measure again.",
+          "optionWhy": [
+            "An hour is still a result: find where the time goes and you can grow it.",
+            "The fourth step is measuring: turn what works into a skill, change what doesn’t, and measure again.",
+            "The first task isn’t settled yet: starting everything at once usually fades within a week.",
+            "Without measuring you won’t know what helps."
           ]
         },
         {

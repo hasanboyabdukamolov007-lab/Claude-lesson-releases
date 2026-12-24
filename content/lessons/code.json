@@ -10,6 +10,10 @@
       "goal": "Claude Codeʼni Windowsʼga oʻrnatasiz, uning chatdan farqini, unga qanday topshiriq berishni va natijani qanday nazorat qilishni oʻrganasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Oldin: “Ishchi asboblar” darsi (terminal, Git for Windows). Kerak: pullik Claude tarifi (Pro yoki yuqori) yoki Claude Console hisobidagi API krediti."
+        },
+        {
           "type": "heading",
           "text": "Claude Code nima"
         },
@@ -100,27 +104,27 @@
         },
         {
           "say": "Oʻrnatish bitta buyruq: irm, keyin manzil, keyin iex. Soʻng claude --version bilan tekshirasiz.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Misolga qarang. “Xatoni tuzat” bilan agent qidirishga vaqt yoʻqotadi. Kuchli topshiriqda xato qanday koʻrinishi, qaysi fayl, nima toʻgʻri hisoblanishi va nimaga tegmaslik aytilgan.",
-          "focus": 6
+          "focus": 7
         },
         {
           "say": "Savol: topshiriqning toʻrt qismidan qaysi biri eng koʻp unutiladi va eng qimmatga tushadi? Oʻylab koʻring, keyin davom eting.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "Javob: tekshiruv. Qaysi test oʻtishi kerakligini aytmasangiz, agent “tayyor” deydi, lekin buni isbotlab boʻlmaydi.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "CLAUDE.md — loyiha qoidalari. Claude Code uni har sessiya boshida oʻqiydi. /init birinchi variantni tuzib beradi.",
-          "focus": 9
+          "focus": 10
         },
         {
           "say": "Katta oʻzgarishda avval reja, keyin kod. Har bosqichdan keyin diffni koʻring, keyin commit qiling. Endi pastda Claude Codeʼni oʻrnatib, birinchi topshiriqni yozing.",
-          "focus": 11
+          "focus": 12
         }
       ],
       "checks": [
@@ -212,7 +216,7 @@
             },
             {
               "label": "matnda kalit yoʻq (sk-ant-… qoʻymang)",
-              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)"
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
             }
           ],
           "minChars": 100,
@@ -270,6 +274,10 @@
       "title": "Claude Code: an agent for code and files",
       "goal": "You install Claude Code on Windows and learn how it differs from chat, how to brief it and how to keep control of the result.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: the “Your toolkit” lesson (terminal, Git for Windows). You need a paid Claude plan (Pro or higher) or API credit in a Claude Console account."
+        },
         {
           "type": "heading",
           "text": "What Claude Code is"
@@ -361,27 +369,27 @@
         },
         {
           "say": "Installing is one command: irm, the address, then iex. Then check it with claude --version.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Look at the example. With “fix the bug” the agent wastes time hunting. The strong brief says what the bug looks like, which file, what counts as correct and what not to touch.",
-          "focus": 6
+          "focus": 7
         },
         {
           "say": "A question: which of a brief’s four parts is forgotten most, and costs the most? Think, then go on.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "Answer: verification. If you don’t say which test must pass, the agent says “done” and nobody can prove it.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "CLAUDE.md holds the project’s rules. Claude Code reads it at the start of every session. /init drafts the first version.",
-          "focus": 9
+          "focus": 10
         },
         {
           "say": "For big changes: plan first, then code. Review the diff after each stage, then commit. Now install Claude Code below and write your first brief.",
-          "focus": 11
+          "focus": 12
         }
       ],
       "checks": [
@@ -473,7 +481,7 @@
             },
             {
               "label": "no key in the text (never paste sk-ant-…)",
-              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)"
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
             }
           ],
           "minChars": 100,

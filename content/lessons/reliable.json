@@ -1,29 +1,33 @@
 {
   "id": "reliable",
   "level": 8,
-  "order": 27,
-  "minutes": 20,
+  "order": 28,
+  "minutes": 90,
   "rubric": "Did the learner write a usable eval plan? Look for: 20 or more real examples including hard and edge cases, with a named source; a grading method per criterion (exact code checks where possible, a rubric-based Claude judge for quality, human spot checks); tracked metrics including cost per task; a clear ship threshold; a plan to add real failures to the set; security basics (server-side keys, prompt injection, least privilege, rate limits). Penalise plans that rely on a few hand-picked examples or have no ship criterion.",
   "locales": {
     "uz": {
-      "title": "Sifat, narx va xavfsizlik: eval bilan ishlash",
-      "goal": "AI tizimingiz haqiqatan yaxshi ishlashini raqam bilan isbotlashni, narxini boshqarishni va asosiy xavflardan himoyalanishni o‘rganasiz.",
+      "title": "Sifat, narx va xavfsizlik: evallar bilan ishlash",
+      "goal": "AI tizimingiz haqiqatan ishlashini 20 dan ortiq real misolda raqam bilan isbotlaysiz, bitta vazifa narxini hisoblaysiz va asosiy xavflardan himoyalanasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Oldin: “Avtomatlashtirish” darsidagi classify.mjs skripti. Bu darsda uni 20 dan ortiq real misolda oʻlchaymiz."
+        },
+        {
           "type": "heading",
-          "text": "“Ishlayapti” degani yetarli emas"
+          "text": "“Ishlayapti” yetarli emas"
         },
         {
           "type": "paragraph",
-          "text": "Ikki-uch misolda yaxshi ishlagan prompt yuzinchi misolda adashishi mumkin. Ishga tushirishdan oldin eval kerak: real kirishlar to‘plami va har biri uchun kutilgan natija yoki baholash mezoni. Promptni, modelni yoki toolni o‘zgartirgan har safar evalni qayta ishga tushirasiz va natijani solishtirasiz."
+          "text": "Ikki-uch misolda ishlagan prompt yuzinchisida adashishi mumkin. Ishga tushirishdan oldin eval kerak: real kirishlar toʻplami, har birining kutilgan natijasi yoki baholash mezoni bilan. Prompt, model yoki tool oʻzgargan har safar evalni qayta ishga tushirib, solishtirasiz."
         },
         {
           "type": "diagram",
           "layout": "flow",
           "items": [
             {
-              "title": "20-50 ta real misol",
-              "note": "oddiy, qiyin va g‘alati holatlar"
+              "title": "20–50 ta real misol",
+              "note": "oson, qiyin va gʻalati holatlar"
             },
             {
               "title": "Kutilgan natija",
@@ -34,12 +38,12 @@
               "note": "kod yoki Claude-hakam"
             },
             {
-              "title": "Natija jadvali",
+              "title": "Natijalar jadvali",
               "note": "ball, xatolar, narx"
             },
             {
-              "title": "O‘zgartirish",
-              "note": "keyin qayta ishga tushirish"
+              "title": "Oʻzgarish",
+              "note": "keyin yana ishga tushirish"
             }
           ]
         },
@@ -52,151 +56,232 @@
           "layout": "grid",
           "items": [
             {
-              "title": "Aniq tekshiruv kod bilan",
-              "note": "JSON to‘g‘rimi, toifa mosmi, raqam to‘g‘rimi — eng arzon va ishonchli"
+              "title": "Koddagi aniq tekshiruv",
+              "note": "JSON toʻgʻrimi, toifa mosmi, raqam toʻgʻrimi — eng arzon va ishonchli"
             },
             {
               "title": "Claude-hakam",
-              "note": "alohida so‘rov rubrika bilan baholaydi: matn sifati, ohang, to‘liqlik"
+              "note": "alohida soʻrov rubrika boʻyicha baholaydi: matn sifati, ohang, toʻliqlik"
             },
             {
-              "title": "Inson",
-              "note": "tanlangan namunalarni ko‘rib chiqadi va hakamni tekshiradi"
+              "title": "Odam",
+              "note": "tanlab koʻrib chiqadi va hakamni ham tekshiradi"
             }
           ]
         },
         {
           "type": "heading",
-          "text": "Narxni boshqarish"
+          "text": "Narxni nazorat qilish"
         },
         {
           "type": "list",
           "items": [
-            "Har javobdagi usage (kirish va chiqish tokenlari) ni logga yozing va vazifa boshiga narxni hisoblang: so‘rov boshiga emas.",
-            "Takrorlanadigan uzun system prompt uchun prompt caching: keshdan o‘qish oddiy kirishdan ancha arzon.",
-            "Oddiy vazifada effort’ni pasaytiring yoki Haiku 5.5 ishlating.",
-            "Shoshilinch bo‘lmagan ommaviy ishlar uchun Batch API: narxi 50% arzon, natija 24 soat ichida.",
-            "Har o‘zgarishdan keyin sifat tushmaganini eval bilan tekshiring: arzon, lekin xato javob qimmatga tushadi."
+            "Har javobning usageʼini (input va output tokenlar) yozing va narxni soʻrov emas, vazifa boʻyicha hisoblang.",
+            "Uzun va takrorlanadigan system prompt uchun prompt caching: Opus va Sonnet 5.6 da keshdan oʻqish oddiy kirish narxining 5 foizi, Haiku 5.5 da 10 foizi.",
+            "Oddiy ishda effortʼni pasaytiring yoki Haiku 5.5 ishlating.",
+            "Shoshilinch boʻlmagan katta hajmga Batch API: 50% arzon, natijalar 24 soat ichida.",
+            "Har tejashdan keyin sifat tushmaganini eval bilan tekshiring: arzon notoʻgʻri javob qimmatroqqa tushadi."
           ]
         },
         {
           "type": "heading",
-          "text": "Xavfsizlik ro‘yxati"
+          "text": "Xavfsizlik roʻyxati"
         },
         {
           "type": "list",
           "items": [
-            "Kalitlar faqat serverda, vaqti-vaqti bilan yangilanadi; har loyihaga alohida kalit.",
-            "Foydalanuvchi, sayt va xat matni — ma’lumot, buyruq emas (prompt injection).",
-            "Toollarga eng kam ruxsat; yozish va yuborish tasdiq bilan.",
-            "O‘z API manzilingizga so‘rovlar soniga chegara qo‘ying: aks holda kimdir hisobingizni sarflaydi.",
-            "Shaxsiy ma’lumotni keragidan ortiq logga yozmang.",
-            "stop_reason: refusal va xatolarni to‘g‘ri qayta ishlang, foydalanuvchiga tushunarli xabar bering."
+            "Kalitlar faqat serverda, vaqti-vaqti bilan almashtiriladi; har loyihaga alohida kalit.",
+            "Foydalanuvchi, sayt va xatlardan kelgan matn — buyruq emas, maʼlumot (prompt injection).",
+            "Toollarga eng kam huquq; yozish va yuborish tasdiq bilan.",
+            "Oʻz API manzilingizga soʻrovlar chegarasi qoʻying, aks holda kimdir balansingizni sarflaydi.",
+            "Logga keragidan ortiq shaxsiy maʼlumot yozmang.",
+            "stop_reason: refusal va xatolarni toʻgʻri qayta ishlang, foydalanuvchiga tushunarli xabar bering."
           ]
         },
         {
           "type": "compare",
-          "weak": "Promptni o‘zgartirdim, ikki misolda yaxshi ishladi — chiqaraman.",
-          "strong": "Promptni o‘zgartirdim: 40 ta eval misolida 36 dan 39 ga oshdi, vazifa boshiga narx 0.8 dan 0.6 sentga tushdi, qolgan 1 ta xato ko‘rib chiqildi va evalga yangi misol qo‘shildi."
+          "weak": "Promptni oʻzgartirdim, ikki misolda ishladi — chiqaraman.",
+          "strong": "Promptni oʻzgartirdim: 40 ta eval misolida 36 tadan 39 taga chiqdi, vazifa narxi 0,8 sentdan 0,6 sentga tushdi, qolgan xato koʻrib chiqildi va evalga yangi misol qoʻshildi."
         },
         {
           "type": "tip",
-          "text": "Haqiqiy foydalanuvchida chiqqan har bir xatoni eval to‘plamiga qo‘shing. Vaqt o‘tib to‘plam sizning eng qimmatli boyligingizga aylanadi."
+          "text": "Real foydalanuvchi duch kelgan har xatoni eval toʻplamiga qoʻshing. Vaqt oʻtib, bu toʻplam eng qimmatli boyligingizga aylanadi."
         }
       ],
-      "practice": "O‘z AI tizimingiz (yoki rejalashtirilgan loyiha) uchun eval rejasini yozing: qaysi 20+ misolni olasiz va qayerdan, har birini qanday baholaysiz (kod, Claude-hakam yoki inson), qaysi ko‘rsatkichni kuzatasiz (sifat, narx, tezlik), va qaysi natijada chiqarishga ruxsat berasiz.",
+      "practice": "AI tizimingiz (yoki rejalashtirilgan loyiha) uchun eval rejasini yozing: qaysi 20+ misol va ular qayerdan olinadi, har biri qanday baholanadi (kod, Claude-hakam yoki odam), qaysi koʻrsatkichlar kuzatiladi (sifat, narx, tezlik) va qanday natijada ishga tushirasiz.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars professional va havaskor ishni ajratadigan narsa haqida: eval. Tizim yaxshi ishlashini his bilan emas, raqam bilan isbotlaymiz.",
+          "say": "Bu dars professional ishni havaskorlikdan ajratadigan narsa haqida: eval. Tizim ishlashini his bilan emas, raqam bilan isbotlaymiz.",
           "focus": -1
         },
         {
-          "say": "Ikki misolda yaxshi ishlagan prompt yuzinchisida adashadi. Shuning uchun eval kerak: real misollar va kutilgan natijalar to‘plami. Har o‘zgarishdan keyin qayta ishga tushirasiz.",
-          "focus": 1
+          "say": "Sikl: misollar, kutilgan natija, avtomatik baholash, natijalar jadvali, oʻzgarish va yana. Jadval qaysi oʻzgarish yordam berganini aniq koʻrsatadi.",
+          "focus": 3
         },
         {
-          "say": "Sikl: misollar, kutilgan natija, avtomatik baholash, natija jadvali, o‘zgartirish va yana qayta. Bu jadval sizga qaysi o‘zgarish yaxshilaganini aniq ko‘rsatadi.",
-          "focus": 2
+          "say": "Baholashning uch usuli: koddagi aniq tekshiruv eng arzon va ishonchli, Claude-hakam matn sifati uchun, odam esa namunalarni va hakamni tekshiradi.",
+          "focus": 5
         },
         {
-          "say": "Baholash uch xil: kod bilan aniq tekshiruv eng arzon va ishonchli. Matn sifati uchun rubrikali Claude-hakam. Inson esa namunalarni va hakamning o‘zini tekshiradi.",
-          "focus": 4
+          "say": "Savol: modelni Haikuʼga almashtirdingiz va narx 5 baravar tushdi. Ishga tushirasizmi? Oʻylab koʻring.",
+          "focus": 7
         },
         {
-          "say": "Narx: har vazifaning token narxini yozing. Takroriy promptni keshlang, oddiy ishga Haiku yoki past effort, shoshilinch bo‘lmagan ommaviy ishga Batch, u ikki baravar arzon. Lekin har tejamdan keyin sifatni eval bilan tekshiring.",
-          "focus": 6
+          "say": "Avval evalni qayta ishga tushirasiz. Ball chegaradan yuqori boʻlsa — ha. Arzon, lekin notoʻgʻri javob qimmatroqqa tushadi.",
+          "focus": 7
         },
         {
-          "say": "Xavfsizlik ro‘yxati: kalitlar serverda, o‘qilgan matn buyruq emas, toollarga minimal ruxsat, o‘z API’ingizga chegara va shaxsiy ma’lumotni ortiqcha logga yozmaslik.",
-          "focus": 8
-        },
-        {
-          "say": "Farqqa qarang: “ikki misolda ishladi” va “40 misolda 36 dan 39 ga oshdi, narx tushdi”. Ikkinchisi bilan siz qaror qabul qila olasiz. Endi mashqda o‘z eval rejangizni yozing.",
-          "focus": 9
+          "say": "Farqni koʻring: “ikki misolda ishladi” va “40 tadan 39 ta, narx tushdi”. Ikkinchisi qaror qabul qilishga imkon beradi. Endi pastda oʻz eval jadvalingizni tuzing.",
+          "focus": 10
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Eval nima?",
+          "q": "Hamkasbingiz: “Promptni yaxshiladim, uchta misolda zoʻr ishladi.” Ishga tushirishdan oldin nima qilasiz?",
           "options": [
-            "Bir marta qo‘lda sinab ko‘rish",
-            "Real kirishlar va kutilgan natijalar to‘plami, har o‘zgarishdan keyin qayta ishga tushiriladi",
-            "Modelning reklama sahifasi",
-            "Foydalanuvchilar sonini hisoblash"
+            "Uchta misol yetadi, chiqaramiz",
+            "Uni yana bir marta qoʻlda sinab koʻraman",
+            "Modelni eng qimmatiga almashtiraman",
+            "Eski va yangi promptni bir xil 20+ real misolda solishtiraman"
           ],
-          "answer": 1,
-          "why": "Eval — takrorlanadigan o‘lchov. U o‘zgarish yaxshiladimi yoki buzdimi, shuni ko‘rsatadi."
+          "answer": 3,
+          "why": "Eval — qaytariladigan oʻlchov: bir xil misollarda eski va yangisini solishtirib, oʻzgarish yordam berdimi yoki buzdimi, bilasiz.",
+          "optionWhy": [
+            "Uchta misol yuzinchi holatdagi xatoni koʻrsatmaydi.",
+            "Qoʻlda sinash qaytarib boʻlmaydigan oʻlchov emas.",
+            "Model oʻlchovning oʻrnini bosmaydi.",
+            "Eval — qaytariladigan oʻlchov: bir xil misollarda eski va yangisini solishtirib, oʻzgarish yordam berdimi yoki buzdimi, bilasiz."
+          ]
         },
         {
           "kind": "multi",
-          "q": "Sifatni saqlagan holda narxni nima kamaytiradi?",
+          "q": "Qaysilar sifatni saqlagan holda narxni tushiradi?",
           "options": [
-            "Takroriy system prompt uchun prompt caching",
-            "Oddiy vazifaga Haiku 5.5 yoki past effort",
-            "Shoshilinch bo‘lmagan ishga Batch API",
-            "Evalni o‘chirib qo‘yish",
-            "Har so‘rovga max_tokens’ni maksimal qo‘yish"
+            "Har soʻrovda max_tokensʼni maksimumga qoʻyish",
+            "Takrorlanadigan system prompt uchun prompt caching",
+            "Evalni oʻchirib qoʻyish",
+            "Oddiy vazifalarga Haiku 5.5 yoki past effort",
+            "Shoshilinch boʻlmagan ishga Batch API"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": "Kesh, mos model va Batch — haqiqiy tejash. Evalsiz esa sifat tushganini bilmay qolasiz."
+          "why": "Kesh, mos model va Batch — haqiqiy tejash. Har tejashdan keyin eval bilan sifatni tekshirasiz.",
+          "optionWhy": [
+            "max_tokens faqat chegara: u narxni tushirmaydi.",
+            "Kesh, mos model va Batch — haqiqiy tejash. Har tejashdan keyin eval bilan sifatni tekshirasiz.",
+            "Evalsiz sifat tushganini sezmaysiz.",
+            "Kesh, mos model va Batch — haqiqiy tejash. Har tejashdan keyin eval bilan sifatni tekshirasiz.",
+            "Kesh, mos model va Batch — haqiqiy tejash. Har tejashdan keyin eval bilan sifatni tekshirasiz."
+          ]
         },
         {
           "kind": "order",
           "q": "Eval siklini tartiblang.",
           "items": [
-            "Real misollarni yig‘ish",
-            "Kutilgan natija yoki rubrika yozish",
+            "Real misollarni yigʻish",
+            "Kutilgan natija yoki rubrikani yozish",
             "Tizimni misollarda ishga tushirib baholash",
-            "Natija va xatolarni ko‘rib chiqish",
-            "O‘zgartirib, qayta ishga tushirish"
+            "Natijalar va xatolarni koʻrib chiqish",
+            "Oʻzgartirib, yana ishga tushirish"
           ],
-          "why": "Eval — sikl. Har aylanishda tizim o‘lchab turib yaxshilanadi."
+          "why": "Eval — sikl. Har aylanishda tizim yaxshilanadi, siz esa uni oʻlchab borasiz."
         },
         {
-          "kind": "fill",
-          "q": "Batch API oddiy narxdan necha foiz arzon?",
-          "accept": [
-            "50",
-            "50%",
-            "50 foiz",
-            "50 percent",
-            "ellik"
+          "kind": "choice",
+          "q": "Har kecha 5 000 ta shoshilinch boʻlmagan hisobot tayyorlanadi, natija ertalab kerak. Eng katta tejash qaysi?",
+          "options": [
+            "Har birini alohida, eng tez rejimda yuborish",
+            "Batch API: 50% arzon, natijalar 24 soat ichida",
+            "Kechasi evalni oʻchirish",
+            "Promptni uzaytirish"
           ],
-          "why": "Batch API shoshilinch bo‘lmagan ishlar uchun 50% chegirma beradi, natija 24 soat ichida keladi.",
-          "hint": "son"
+          "answer": 1,
+          "why": "Shoshilinch boʻlmagan katta hajm — Batch APIʼning ishi: kirish va chiqish tokenlari yarim narxda.",
+          "optionWhy": [
+            "Tezlik bu yerda kerak emas, narx oshadi.",
+            "Shoshilinch boʻlmagan katta hajm — Batch APIʼning ishi: kirish va chiqish tokenlari yarim narxda.",
+            "Sifatni bilmay qolasiz, tejash yoʻq.",
+            "Uzun prompt narxni oshiradi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Toifalash natijasi toʻgʻrimi — qanday baholaysiz?",
+          "options": [
+            "Kodda: natija toifasini kutilgan toifa bilan solishtirish",
+            "Claude-hakamdan matn chiroyliligini soʻrash",
+            "Har javobni odam oʻqib chiqishi",
+            "Baholash shart emas"
+          ],
+          "answer": 0,
+          "why": "Aniq qiymatni (toifa, JSON, raqam) kod tekshiradi. Claude-hakam matn sifati uchun, odam esa namunalar va hakamning oʻzi uchun.",
+          "optionWhy": [
+            "Aniq qiymatni (toifa, JSON, raqam) kod tekshiradi. Claude-hakam matn sifati uchun, odam esa namunalar va hakamning oʻzi uchun.",
+            "Toifa aniq qiymat: uni kod arzonroq va ishonchliroq tekshiradi.",
+            "Odam namunalarni tekshiradi; har javob uchun bu qimmat va sekin.",
+            "Baholashsiz eval boʻlmaydi."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "classify.mjs uchun 20+ misolli eval jadvalini tuzing va natijani joylang.",
+          "steps": [
+            "20 tadan kam boʻlmagan real xat yigʻing (shaxsiy maʼlumotni oʻchirib), har biriga kutilgan toifani yozing. Kamida 5 tasi qiyin yoki gʻalati boʻlsin.",
+            "Claude Codeʼga brif bering: “eval.mjs yoz: eval.jsonʼdagi har misolni classify funksiyasidan oʻtkaz, kutilgan bilan solishtir, usageʼdan narxni hisobla va Markdown jadval chiqar: | # | kutilgan | natija | mos |, oxirida toʻgʻri javoblar ulushi va bitta vazifa narxi.”",
+            "Ishga tushiring, xato chiqqan qatorlarni oʻqing va bittasini nima uchun xato boʻlganini yozing.",
+            "Jadvalni, yakuniy qatorlarni va izohingizni joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "xato tahlili",
+              "any": [
+                "xato",
+                "sabab",
+                "chunki",
+                "fail",
+                "because",
+                "wrong",
+                "notoʻgʻri",
+                "noto'g'ri"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "kamida 20 ta misol qatori bor Markdown jadval",
+              "re": "^\\s*\\|\\s*\\d+\\s*\\|.*\\|",
+              "flags": "m",
+              "min": 20
+            },
+            {
+              "label": "toʻgʻri javoblar ulushi (masalan, 18/20 yoki 90%)",
+              "re": "\\b\\d{1,3}\\s*/\\s*\\d{1,3}\\b|\\b\\d{1,3}(?:[.,]\\d+)?\\s*%"
+            },
+            {
+              "label": "bitta vazifa narxi ($ yoki sent)",
+              "re": "\\$\\s?\\d+(?:[.,]\\d+)?|\\b\\d+(?:[.,]\\d+)?\\s*(?:cents?|sent)\\b",
+              "flags": "i"
+            }
+          ],
+          "minChars": 600,
+          "why": "Jadval sizga his emas, raqam beradi: qaysi misollar oʻtdi, qaysilari xato va bitta vazifa qancha turadi."
         }
       ]
     },
     "en": {
       "title": "Quality, cost and security: working with evals",
-      "goal": "You learn to prove with numbers that your AI system really works, to control its cost, and to defend against the main risks.",
+      "goal": "You prove with numbers, on 20+ real examples, that your AI system really works, work out the cost per task, and defend against the main risks.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: the classify.mjs script from the “Automation” lesson. In this lesson we measure it on 20+ real examples."
+        },
         {
           "type": "heading",
           "text": "“It works” is not enough"
@@ -210,7 +295,7 @@
           "layout": "flow",
           "items": [
             {
-              "title": "20-50 real examples",
+              "title": "20–50 real examples",
               "note": "easy, hard and odd cases"
             },
             {
@@ -261,10 +346,10 @@
           "type": "list",
           "items": [
             "Log the usage (input and output tokens) of every response and work out cost per task, not per request.",
-            "Prompt caching for a long, repeated system prompt: cached reads cost much less than normal input.",
+            "Prompt caching for a long, repeated system prompt: on Opus and Sonnet 5.6 a cache read costs 5% of normal input, on Haiku 5.5 10%.",
             "For simple work, lower the effort or use Haiku 5.5.",
             "For non-urgent bulk work, the Batch API: 50% cheaper, results within 24 hours.",
-            "After every change, check with the eval that quality didn’t drop: a cheap wrong answer costs more."
+            "After every saving, check with the eval that quality didn’t drop: a cheap wrong answer costs more."
           ]
         },
         {
@@ -300,59 +385,68 @@
           "focus": -1
         },
         {
-          "say": "A prompt that worked on two examples goes wrong on the hundredth. So you need an eval: a set of real examples and expected results. You rerun it after every change.",
-          "focus": 1
+          "say": "The loop: examples, expected result, automatic grading, results table, change, and again. The table shows exactly which change helped.",
+          "focus": 3
         },
         {
-          "say": "The loop: examples, expected result, automatic grading, results table, change, and again. That table shows you exactly which change helped.",
-          "focus": 2
+          "say": "Three ways to grade: exact checks in code are cheapest and most reliable, a Claude judge for text quality, and a person checks samples and the judge.",
+          "focus": 5
         },
         {
-          "say": "Three ways to grade: exact checks in code are cheapest and most reliable. A Claude judge with a rubric for text quality. And a person checks samples and the judge itself.",
-          "focus": 4
+          "say": "A question: you switched to Haiku and the cost fell fivefold. Do you ship it? Think about it.",
+          "focus": 7
         },
         {
-          "say": "Cost: log the token cost of every task. Cache repeated prompts, use Haiku or lower effort for simple work, and Batch for non-urgent bulk work, which is half price. But check quality with the eval after every saving.",
-          "focus": 6
+          "say": "First you rerun the eval. If the score stays above your threshold, yes. A cheap wrong answer costs more.",
+          "focus": 7
         },
         {
-          "say": "The security checklist: keys on the server, text you read is not a command, minimal tool permissions, a limit on your own API, and no excess personal data in logs.",
-          "focus": 8
-        },
-        {
-          "say": "See the difference: “worked on two examples” versus “went from 36 to 39 out of 40 and the cost fell”. The second lets you make a decision. Now write your eval plan in the practice task.",
-          "focus": 9
+          "say": "See the difference: “worked on two examples” versus “39 out of 40 and the cost fell”. The second lets you decide. Now build your own eval table below.",
+          "focus": 10
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "What is an eval?",
+          "q": "A colleague says: “I improved the prompt; it worked great on three examples.” What do you do before launch?",
           "options": [
-            "Trying it once by hand",
-            "A set of real inputs and expected results, rerun after every change",
-            "A model’s marketing page",
-            "Counting your users"
+            "Three examples are enough, ship it",
+            "Try it by hand once more",
+            "Switch to the most expensive model",
+            "Compare the old and new prompt on the same 20+ real examples"
           ],
-          "answer": 1,
-          "why": "An eval is a repeatable measurement. It shows whether a change helped or broke things."
+          "answer": 3,
+          "why": "An eval is a repeatable measurement: comparing old and new on the same examples shows whether a change helped or broke things.",
+          "optionWhy": [
+            "Three examples won’t show the mistake on the hundredth case.",
+            "A manual try isn’t a repeatable measurement.",
+            "A model doesn’t replace measuring.",
+            "An eval is a repeatable measurement: comparing old and new on the same examples shows whether a change helped or broke things."
+          ]
         },
         {
           "kind": "multi",
           "q": "What lowers cost while keeping quality?",
           "options": [
+            "Setting max_tokens to the maximum on every request",
             "Prompt caching for a repeated system prompt",
-            "Haiku 5.5 or lower effort for simple tasks",
-            "The Batch API for non-urgent work",
             "Turning off the eval",
-            "Setting max_tokens to the maximum on every request"
+            "Haiku 5.5 or lower effort for simple tasks",
+            "The Batch API for non-urgent work"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": "Caching, the right model and Batch are real savings. Without an eval you won’t notice quality dropping."
+          "why": "Caching, the right model and Batch are real savings. After each saving you check quality with the eval.",
+          "optionWhy": [
+            "max_tokens is only a limit: it doesn’t lower cost.",
+            "Caching, the right model and Batch are real savings. After each saving you check quality with the eval.",
+            "Without an eval you won’t notice quality dropping.",
+            "Caching, the right model and Batch are real savings. After each saving you check quality with the eval.",
+            "Caching, the right model and Batch are real savings. After each saving you check quality with the eval."
+          ]
         },
         {
           "kind": "order",
@@ -367,17 +461,85 @@
           "why": "An eval is a loop. Each turn, the system improves while you measure it."
         },
         {
-          "kind": "fill",
-          "q": "By what percentage is the Batch API cheaper than the standard price?",
-          "accept": [
-            "50",
-            "50%",
-            "50 percent",
-            "50 foiz",
-            "fifty"
+          "kind": "choice",
+          "q": "Every night 5,000 non-urgent reports are prepared, needed by morning. Which saves the most?",
+          "options": [
+            "Send each one separately, in the fastest mode",
+            "The Batch API: 50% cheaper, results within 24 hours",
+            "Turning the eval off at night",
+            "Making the prompt longer"
           ],
-          "why": "The Batch API gives a 50% discount for non-urgent work, with results within 24 hours.",
-          "hint": "a number"
+          "answer": 1,
+          "why": "Non-urgent bulk work is what the Batch API is for: input and output tokens at half price.",
+          "optionWhy": [
+            "Speed isn’t needed here and costs more.",
+            "Non-urgent bulk work is what the Batch API is for: input and output tokens at half price.",
+            "You lose sight of quality and save nothing.",
+            "A longer prompt costs more."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "How do you grade whether a classification is right?",
+          "options": [
+            "In code: compare the returned category with the expected one",
+            "Ask a Claude judge whether the text looks nice",
+            "Have a person read every answer",
+            "No grading needed"
+          ],
+          "answer": 0,
+          "why": "Code checks exact values (a category, JSON, a number). A Claude judge is for text quality, and a person for samples and the judge itself.",
+          "optionWhy": [
+            "Code checks exact values (a category, JSON, a number). A Claude judge is for text quality, and a person for samples and the judge itself.",
+            "A category is an exact value: code checks it cheaper and more reliably.",
+            "A person checks samples; doing every answer is slow and costly.",
+            "Without grading there is no eval."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Build an eval table with 20+ examples for classify.mjs and paste the result.",
+          "steps": [
+            "Collect at least 20 real emails (with personal data removed) and write the expected category for each. At least 5 should be hard or odd.",
+            "Give Claude Code a brief: “Write eval.mjs: run every example in eval.json through the classify function, compare with the expected category, work out the cost from usage, and print a Markdown table: | # | expected | got | match |, ending with the pass rate and the cost per task.”",
+            "Run it, read the rows that failed, and write why one of them failed.",
+            "Paste the table, the summary lines and your note."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "error analysis",
+              "any": [
+                "xato",
+                "sabab",
+                "chunki",
+                "fail",
+                "because",
+                "wrong",
+                "notoʻgʻri",
+                "noto'g'ri"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "a Markdown table with at least 20 example rows",
+              "re": "^\\s*\\|\\s*\\d+\\s*\\|.*\\|",
+              "flags": "m",
+              "min": 20
+            },
+            {
+              "label": "a pass rate (for example 18/20 or 90%)",
+              "re": "\\b\\d{1,3}\\s*/\\s*\\d{1,3}\\b|\\b\\d{1,3}(?:[.,]\\d+)?\\s*%"
+            },
+            {
+              "label": "cost per task ($ or cents)",
+              "re": "\\$\\s?\\d+(?:[.,]\\d+)?|\\b\\d+(?:[.,]\\d+)?\\s*(?:cents?|sent)\\b",
+              "flags": "i"
+            }
+          ],
+          "minChars": 600,
+          "why": "The table gives you numbers, not a feeling: which examples pass, which fail, and what one task costs."
         }
       ]
     }

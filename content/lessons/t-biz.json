@@ -10,6 +10,10 @@
       "goal": "Ixtiyoriy yoʻnalish. Rahbar ishida Claude eng koʻp foyda beradigan 5 ta jarayonni oʻrganasiz va oʻzingizniki uchun tayyor soʻrov yozasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Ixtiyoriy yoʻnalish: 6-darajadagi beshta yoʻnalishdan oʻz sohangizga mos 1–2 tasini tanlang, qolganini oʻtkazib yuborishingiz mumkin. Oldin: “Claudeʼni sohangizga joriy etish usuli” darsi."
+        },
+        {
           "type": "heading",
           "text": "Rahbar vaqti qayerga ketadi"
         },
@@ -94,23 +98,23 @@
         },
         {
           "say": "Yigʻilishdan keyin uch narsani soʻrang: qarorlar, kim nimani qachongacha qiladi va ochiq savollar.",
-          "focus": 3
+          "focus": 4
         },
         {
           "say": "Savol: yigʻilishda masʼul aytilmagan boʻlsa, Claude nima qilishi kerak? Oʻylab koʻring.",
-          "focus": 3
+          "focus": 4
         },
         {
           "say": "Javob: “belgilanmagan” deb yozadi va oʻylab topmaydi. Aks holda hech kim kelishmagan masʼul paydo boʻladi.",
-          "focus": 3
+          "focus": 4
         },
         {
           "say": "Hisobotda hisob-kitobni kod bilan qildiring va asosiy raqamlarni manbadan tekshiring.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "Qarorda Claude eʼtiroz va xavflarni topadi. Lekin ishga olish, boʻshatish va baholash qarori sizniki. Endi pastda oʻz topshirigʻingizni yozing.",
-          "focus": 9
+          "focus": 10
         }
       ],
       "checks": [
@@ -236,6 +240,10 @@
       "goal": "Optional track. You learn the 5 workflows where Claude helps managers most, and write a ready-to-use request for your own.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Optional track: pick the 1–2 of level 6’s five tracks that fit your field; you can skip the rest. Before you start: the “A method for bringing Claude into your field” lesson."
+        },
+        {
           "type": "heading",
           "text": "Where a manager’s time goes"
         },
@@ -320,23 +328,23 @@
         },
         {
           "say": "After a meeting, ask for three things: decisions, who does what by when, and open questions.",
-          "focus": 3
+          "focus": 4
         },
         {
           "say": "A question: if nobody was named as owner in the meeting, what should Claude do? Think about it.",
-          "focus": 3
+          "focus": 4
         },
         {
           "say": "Answer: write “not set” and invent nothing. Otherwise an owner appears whom nobody agreed on.",
-          "focus": 3
+          "focus": 4
         },
         {
           "say": "For reports, have it calculate with code and check the key figures against the source.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "For decisions, Claude finds objections and risks. But hiring, firing and ratings are your call. Now write your own request below.",
-          "focus": 9
+          "focus": 10
         }
       ],
       "checks": [

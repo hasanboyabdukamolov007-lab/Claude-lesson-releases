@@ -10,6 +10,10 @@
       "goal": "Agentga qancha erkinlik berishni xavf darajasiga qarab hal qilishni va natijani tekshirish tizimini qurishni oʻrganasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Oldin: “Claude Code” va “Cowork” darslari: bu dars ikkalasidagi ruxsatlarni bir joyga yigʻadi."
+        },
+        {
           "type": "heading",
           "text": "Ishonch bosqichma-bosqich oʻsadi"
         },
@@ -91,27 +95,27 @@
         },
         {
           "say": "Ishonch toʻrt bosqichda oʻsadi: kuzatish, qoralama, cheklangan erkinlik va nazorat. Birdaniga oxirgi bosqichga sakramang.",
-          "focus": 1
+          "focus": 2
         },
         {
           "say": "Xavfni ikki savol bilan baholang: orqaga qaytarsa boʻladimi va kim koʻradi?",
-          "focus": 4
-        },
-        {
-          "say": "Sinab koʻring: “mijozga chegirma haqida xat yuborish” — qaysi guruhga kiradi? Oʻylab koʻring.",
-          "focus": 4
-        },
-        {
-          "say": "Javob: qaytarib boʻlmaydi va mijoz koʻradi, demak faqat tasdiq bilan. Misoldagidek: agent qoralama yozadi, yuborishni siz qilasiz.",
           "focus": 5
         },
         {
+          "say": "Sinab koʻring: “mijozga chegirma haqida xat yuborish” — qaysi guruhga kiradi? Oʻylab koʻring.",
+          "focus": 5
+        },
+        {
+          "say": "Javob: qaytarib boʻlmaydi va mijoz koʻradi, demak faqat tasdiq bilan. Misoldagidek: agent qoralama yozadi, yuborishni siz qilasiz.",
+          "focus": 6
+        },
+        {
           "say": "Tekshirish tizimi: kodda test va diff, jadvalda manba bilan solishtirish, uzun ishda oraliq hisobot. Agentdan nimani qilmaganini ham soʻrang.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "Agent notanish manzilga yubormoqchi boʻlsa, toʻxtating: u yashirin buyruqni oʻqigan boʻlishi mumkin. Endi pastda oʻz agentingiz uchun ruxsatlar jadvalini tuzing.",
-          "focus": 9
+          "focus": 10
         }
       ],
       "checks": [
@@ -216,6 +220,10 @@
       "goal": "You learn to set how much freedom an agent gets based on risk, and to build a way of checking its work.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Before you start: the “Claude Code” and “Cowork” lessons; this one brings the permissions from both together."
+        },
+        {
           "type": "heading",
           "text": "Trust grows in stages"
         },
@@ -297,27 +305,27 @@
         },
         {
           "say": "Trust grows in four stages: watch, drafts, limited freedom and oversight. Don’t jump straight to the last one.",
-          "focus": 1
+          "focus": 2
         },
         {
           "say": "Judge risk with two questions: can it be undone, and who sees it?",
-          "focus": 4
-        },
-        {
-          "say": "Try it: “send a client an email about a discount” — which group is it in? Think about it.",
-          "focus": 4
-        },
-        {
-          "say": "Answer: it can’t be undone and the client sees it, so it needs your approval. As in the example: the agent drafts, you send.",
           "focus": 5
         },
         {
+          "say": "Try it: “send a client an email about a discount” — which group is it in? Think about it.",
+          "focus": 5
+        },
+        {
+          "say": "Answer: it can’t be undone and the client sees it, so it needs your approval. As in the example: the agent drafts, you send.",
+          "focus": 6
+        },
+        {
           "say": "A checking system: tests and the diff for code, comparison with the source for sheets, checkpoints for long work. Ask what it didn’t do, too.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "If the agent wants to send to an unknown address, stop it: it may have read a hidden instruction. Now build a permissions table for your own agent below.",
-          "focus": 9
+          "focus": 10
         }
       ],
       "checks": [

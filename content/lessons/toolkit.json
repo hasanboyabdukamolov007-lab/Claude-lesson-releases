@@ -89,7 +89,16 @@
         },
         {
           "type": "paragraph",
-          "text": "API kalit — pullik hisobingizning paroli: kimda kalit boʻlsa, sizning pulingizni sarflaydi. Shuning uchun u kodda, chatda, skrinshotda va gitda emas, muhit oʻzgaruvchisida yoki .env faylida turadi. Kalitni qayerdan va qanday olish API darsida (7-daraja) bosqichma-bosqich koʻrsatilgan."
+          "text": "API kalit — pullik hisobingizning paroli: kimda kalit boʻlsa, sizning pulingizni sarflaydi. Shuning uchun u kodda, chatda, skrinshotda va gitda emas, muhit oʻzgaruvchisida yoki .env faylida turadi. Kalit Claude Consoleʼda olinadi, API esa claude.ai obunasidan alohida, ishlatilgan token uchun toʻlanadi."
+        },
+        {
+          "type": "list",
+          "items": [
+            "platform.claude.com saytida Claude Consoleʼga kiring yoki hisob oching.",
+            "Billing sahifasida (platform.claude.com/spending/billing) “Buy credits” bilan kartadan oldindan kredit sotib olasiz; kredit tugasa, soʻrovlar toʻxtaydi. Qaysi kartalar qabul qilinishini shu sahifada koʻrasiz.",
+            "API keys sahifasida (platform.claude.com/keys/api-keys) “Create key”: nom, muddat, oʻzingizga bogʻlash. Kalit faqat bir marta koʻrsatiladi — darhol quyidagi usulda saqlang.",
+            "Kalit oqib chiqsa (chat, skrinshot, git), Consoleʼda oʻchirib, yangisini yarating."
+          ]
         },
         {
           "type": "list",
@@ -157,15 +166,15 @@
         },
         {
           "say": "Javob: begona odam uni topib, pulingizni sarflaydi. Ochiq kodlardan kalit qidiradigan dasturlar bor. Shuning uchun kalit faqat muhit oʻzgaruvchisida yoki .env faylida turadi.",
-          "focus": 11
+          "focus": 12
         },
         {
           "say": "JSON — dasturlarning tili: kalit va qiymat, obyekt jingalak qavsda, roʻyxat kvadrat qavsda.",
-          "focus": 13
+          "focus": 14
         },
         {
           "say": "HTTP — soʻrov va javob. Holat kodini oʻqishni oʻrganing: 200 yaxshi, 401 kalit muammosi, 429 juda tez. Endi pastdagi amaliy topshiriqni bajaring.",
-          "focus": 15
+          "focus": 16
         }
       ],
       "checks": [
@@ -301,7 +310,7 @@
             },
             {
               "label": "matnda kalit yoʻq (sk-ant-… qoʻymang)",
-              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)"
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
             }
           ],
           "minChars": 120,
@@ -393,7 +402,16 @@
         },
         {
           "type": "paragraph",
-          "text": "An API key is the password to your paid account: whoever has it spends your money. So it lives in an environment variable or a .env file, never in code, chat, screenshots or git. Where and how to get a key is shown step by step in the API lesson (level 7)."
+          "text": "An API key is the password to your paid account: whoever has it spends your money. So it lives in an environment variable or a .env file, never in code, chat, screenshots or git. You get a key in the Claude Console, and the API is paid separately from a claude.ai subscription, per token used."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sign in to the Claude Console at platform.claude.com, or create an account.",
+            "On the Billing page (platform.claude.com/spending/billing) you buy prepaid credit with a card via “Buy credits”; when it runs out, requests stop. The page shows which cards it accepts.",
+            "On the API keys page (platform.claude.com/keys/api-keys), “Create key”: a name, an expiry, linked to you. The key is shown only once: store it right away as below.",
+            "If the key leaks (a chat, a screenshot, git), delete it in the Console and create a new one."
+          ]
         },
         {
           "type": "list",
@@ -461,15 +479,15 @@
         },
         {
           "say": "Answer: a stranger finds it and spends your money. Programs search public code for keys. That’s why a key lives only in an environment variable or a .env file.",
-          "focus": 11
+          "focus": 12
         },
         {
           "say": "JSON is the language programs share: keys and values, objects in curly braces, lists in square brackets.",
-          "focus": 13
+          "focus": 14
         },
         {
           "say": "HTTP is request and response. Learn to read the status code: 200 good, 401 a key problem, 429 too fast. Now do the lab below.",
-          "focus": 15
+          "focus": 16
         }
       ],
       "checks": [
@@ -605,7 +623,7 @@
             },
             {
               "label": "no key in the text (never paste sk-ant-…)",
-              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)"
+              "re": "(?<![\\s\\S])(?![\\s\\S]*sk-ant-)[\\s\\S]"
             }
           ],
           "minChars": 120,

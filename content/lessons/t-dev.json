@@ -1,361 +1,461 @@
 {
   "id": "t-dev",
   "level": 6,
-  "order": 20,
-  "minutes": 15,
-  "rubric": "Did the learner set up a development workflow with Claude that keeps quality? Look for: project context (stack, CLAUDE.md), a scoped task with acceptance criteria, tests as the check, plan-before-code for larger changes, review of diffs, and security care (no secrets in prompts or repos, review dependencies). Penalise one-shot 'build the whole app' prompts with no checks.",
+  "order": 21,
+  "minutes": 30,
+  "rubric": "Did the learner set up a development workflow with Claude that keeps quality? Look for: project context (CLAUDE.md, stack), a scoped task with acceptance criteria, a failing test written first and the rule not to edit the test, a debugging routine (repro, hypotheses, one change at a time), automated checks with hooks, a review in a fresh session plus reading the diff, and dependency checks (npm view, npm audit). Penalise one-shot 'build the whole app' prompts with no checks, and secrets in prompts or repos.",
   "locales": {
     "uz": {
-      "title": "Yo‘nalish: dasturlash",
-      "goal": "Dasturchi yoki vibecoder sifatida Claude bilan tez, lekin sifatini yo‘qotmasdan ishlash tartibini o‘rganasiz.",
+      "title": "Yoʻnalish: dasturlash",
+      "goal": "Ixtiyoriy yoʻnalish. Claude bilan tez, lekin sifatni yoʻqotmasdan ishlashni oʻrganasiz: avval test, xatoni topish tartibi, hooklar bilan avtomatik tekshiruv va yangi sessiyada kod tekshiruvi (review).",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Ixtiyoriy yoʻnalish: 6-darajadagi beshta yoʻnalishdan oʻz sohangizga mos 1–2 tasini tanlang. Oldin: “Claude Code” darsi — CLAUDE.md, plan rejimi va brif oʻsha yerda. Bu dars ularning ustiga quriladi."
+        },
+        {
           "type": "heading",
-          "text": "Ish sikli"
+          "text": "Tezlik va sifat birga"
         },
         {
           "type": "diagram",
           "layout": "flow",
           "items": [
             {
-              "title": "Kontekst",
-              "note": "CLAUDE.md, stek, qoidalar"
+              "title": "Avval test",
+              "note": "yangi holat uchun oʻtmaydigan test"
             },
             {
-              "title": "Kichik vazifa",
-              "note": "qabul mezonlari bilan"
+              "title": "Kod",
+              "note": "Claude testni oʻtkazadi, testga tegmaydi"
             },
             {
-              "title": "Reja → kod",
-              "note": "katta ishda avval reja"
+              "title": "Avtomatik tekshiruv",
+              "note": "hooks: har tahrirdan keyin lint yoki test"
             },
             {
-              "title": "Test va review",
-              "note": "diff, keyin commit"
+              "title": "Review va commit",
+              "note": "yangi sessiyada kod tekshiruvi, kichik commit"
             }
           ]
         },
         {
           "type": "heading",
-          "text": "1. Kontekst bilan boshlang"
+          "text": "1. Avval test"
         },
         {
           "type": "paragraph",
-          "text": "Claude Code loyiha ildizidagi CLAUDE.md faylini har sessiyada o‘qiydi. Unga stek, ishga tushirish va test buyruqlari, papka tuzilishi, nomlash qoidalari va “nimaga tegmaslik” yozing. Bu fayl jamoa uchun ham hujjat bo‘lib xizmat qiladi."
-        },
-        {
-          "type": "heading",
-          "text": "2. Kichik vazifa, aniq mezon"
+          "text": "Yangi funksiya yoki xato tuzatishda Claudeʼdan avval faqat test yozishni soʻrang va uni ishga tushirib, oʻtmasligini koʻring. Keyin kodni yozdiring va testga tegmaslikni ayting. Oʻtmaydigan test kerakli narsani tekshirayotganini isbotlaydi, “testga tegma” qoidasi esa agentning testni oʻzgartirib “yashil” qilishiga yoʻl qoʻymaydi."
         },
         {
           "type": "compare",
-          "weak": "Menga CRM yozib ber.",
-          "strong": "Mijozlar ro‘yxati sahifasiga qidiruv qo‘sh. Qabul mezonlari: ism yoki telefon bo‘yicha qidiradi, katta-kichik harfni farqlamaydi, 1000 ta yozuvda 200 ms dan tez ishlaydi. Mavjud jadval komponentidan foydalan. Test yoz va ishga tushir."
+          "weak": "Qidiruv qoʻsh va test yoz.",
+          "strong": "Avval faqat test yoz: searchClients(\"ali\") katta-kichik harfga qaramay “Ali Valiyev”ni topsin. Testni ishga tushir va oʻtmaganini koʻrsat. Keyin funksiyani yoz; testni oʻzgartirma. Oxirida barcha testlarni ishga tushir."
         },
         {
           "type": "heading",
-          "text": "3. Katta o‘zgarish — avval reja"
-        },
-        {
-          "type": "paragraph",
-          "text": "Yangi modul yoki arxitektura o‘zgarishida Claude’dan avval reja so‘rang: qaysi fayllar o‘zgaradi, qanday bosqichlar, qanday xavflar. Rejani tasdiqlang, keyin bosqichma-bosqich bajaring va har bosqichni commit qiling."
-        },
-        {
-          "type": "heading",
-          "text": "4. Test va review"
+          "text": "2. Xatoni topish tartibi"
         },
         {
           "type": "list",
           "items": [
-            "Har bir o‘zgarish uchun test: agentning “ishlayapti” degani dalil emas.",
-            "Diff’ni o‘qing, ayniqsa o‘chirilgan qatorlarni.",
-            "Ikkinchi sessiyada “shu o‘zgarishlarni xato va xavfsizlik nuqtai nazaridan ko‘rib chiq” deng.",
-            "Xato bo‘lsa, xato matni va qayta takrorlash qadamlarini bering."
+            "Xatoni qayta chiqaring: aniq xato matni, qadamlar va kutilgan natija.",
+            "Avval xatoni takrorlaydigan test yozdiring.",
+            "Tuzatishdan oldin 2–3 ta faraz va ularni tekshirish yoʻlini soʻrang.",
+            "Bir vaqtda bitta oʻzgarish: aks holda nima yordam berganini bilmaysiz."
           ]
         },
         {
           "type": "heading",
-          "text": "5. Xavfsizlik"
+          "text": "3. Tekshiruvni avtomatlashtiring: hooks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hook — Claude Code belgilangan paytda oʻzi ishga tushiradigan buyruq. Masalan, PostToolUse hodisasi va Edit|Write matcheri har fayl tahriridan keyin formatter yoki linterni ishga tushiradi. Hooklar .claude/settings.json faylida yoziladi, /hooks buyrugʻi roʻyxatni koʻrsatadi. Farqi: hook har safar ishlaydi, modelning eslab qolishiga bogʻliq emas. .env kabi faylni himoyalash uchun permissions.deny ichida Edit(/.env) qoidasi ham bor."
+        },
+        {
+          "type": "heading",
+          "text": "4. Review va kutubxonalar"
         },
         {
           "type": "list",
           "items": [
-            "API kalit va parollarni kodga va promptga yozmang: muhit o‘zgaruvchilari (.env) va .gitignore.",
-            "Claude taklif qilgan yangi kutubxonani tekshiring: haqiqatan mavjudmi, ishonchlimi.",
-            "Foydalanuvchi ma’lumotlari bilan ishlaydigan kodni alohida diqqat bilan ko‘ring."
+            "Yangi sessiyada: “git diff mainʼni xato va xavfsizlik nuqtai nazaridan koʻrib chiq” — kod tekshiruvi (review) begona koʻz bilan.",
+            "Diffni oʻzingiz ham oʻqing, ayniqsa oʻchirilgan qatorlarni.",
+            "Claude taklif qilgan yangi kutubxona: npm view nomi bilan rostdan mavjudligini, versiyasi va muallifini tekshiring; npm audit bilan maʼlum zaifliklarni koʻring.",
+            "Kalit va parollar promptga ham, kodga ham yozilmaydi."
           ]
         },
         {
           "type": "tip",
-          "text": "Takrorlanadigan ishlarni (review, deploy, release notes) skill yoki slash-buyruqqa aylantiring. Jamoa bir xil tartibda ishlaydi."
+          "text": "Bir vaqtda ikki vazifa ustida ishlasangiz, har biriga alohida git worktree oching (git worktree add ../feature-x): sessiyalar bir-birining fayllariga tegmaydi."
         }
       ],
-      "practice": "Loyihangiz uchun CLAUDE.md qoralamasini yozing: stek, buyruqlar, tuzilma, qoidalar va taqiqlar. Keyin bitta vazifani qabul mezonlari va test bilan topshiriq qilib yozing.",
+      "practice": "Loyihangizdagi bitta real vazifa uchun Claude Codeʼga brif yozing: avval qaysi test yoziladi va u nimani tekshiradi, “testga tegma” sharti, qaysi hook har tahrirdan keyin ishlaydi, kod tekshiruvi qanday oʻtadi va yangi kutubxona boʻlsa uni qanday tekshirasiz.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars dasturchi va vibecoderlar uchun. Claude bilan tez, lekin sifatni yo‘qotmasdan ishlash tartibini o‘rganamiz.",
+          "say": "Bu ixtiyoriy yoʻnalish dasturchi va vibecoderlar uchun. “Claude Code” darsidagi asoslar ustiga test, hook va kod tekshiruvini qoʻshamiz.",
           "focus": -1
         },
         {
-          "say": "Ish sikli to‘rt qadam: kontekst, kichik vazifa, avval reja keyin kod, va oxirida test hamda review. Shu siklga amal qilsangiz, tezlik ham, sifat ham bo‘ladi.",
-          "focus": 1
+          "say": "Savol: Claude testni oʻtkazish uchun testning oʻzini oʻzgartirsa, nima yoʻqotiladi? Oʻylab koʻring.",
+          "focus": 4
         },
         {
-          "say": "Kontekstdan boshlang. Loyiha ildiziga CLAUDE.md qo‘ying: stek, ishga tushirish va test buyruqlari, papka tuzilishi va nimaga tegmaslik. Claude Code uni har sessiyada o‘qiydi, jamoangiz uchun ham hujjat bo‘ladi.",
-          "focus": 3
+          "say": "Test endi hech narsani isbotlamaydi. Shuning uchun avval oʻtmaydigan test, keyin “testga tegma” sharti bilan kod.",
+          "focus": 4
         },
         {
-          "say": "Misolga qarang. “CRM yozib ber” ulkan va noaniq. Kuchli vazifa kichik va aniq: qidiruv qo‘shish, nima bo‘yicha qidirish, qanchalik tez ishlashi va qaysi komponentdan foydalanish. Qabul mezoni bo‘lsa, agent qachon tugatganini biladi.",
-          "focus": 5
-        },
-        {
-          "say": "Katta o‘zgarishda avval reja so‘rang: qaysi fayllar o‘zgaradi, qanday bosqichlar va xavflar. Rejani tasdiqlang, keyin bosqichma-bosqich bajarib, har birini commit qiling.",
-          "focus": 7
-        },
-        {
-          "say": "Test va review majburiy. Agentning “ishlayapti” degani dalil emas, test dalil. O‘zgarishlarni o‘qing, ayniqsa o‘chirilgan qatorlarni. Yangi sessiyada esa xato va xavfsizlik bo‘yicha ko‘rib chiqtiring.",
+          "say": "Hook har safar ishlaydi: formatter yoki linter modelning eslab qolishiga bogʻliq boʻlmaydi.",
           "focus": 9
         },
         {
-          "say": "Xavfsizlik. Kalit va parollarni kodga yozmang, ular env faylida bo‘lsin. Claude taklif qilgan kutubxona haqiqatan mavjud va ishonchli ekanini tekshiring. Foydalanuvchi ma’lumotlari bilan ishlaydigan kodni alohida ko‘rib chiqing.",
+          "say": "Kod tekshiruvi yangi sessiyada, diff esa sizning koʻzingiz bilan. Begona kutubxonani avval npm view bilan tekshiring. Endi pastda avval-test siklini oʻzingiz bajaring.",
           "focus": 11
-        },
-        {
-          "say": "Oxirida takroriy ishlarni skill yoki slesh-buyruqqa aylantiring. Jamoa bir xil tartibda ishlaydi. Endi mashqda agentga kichik va aniq vazifa yozing.",
-          "focus": 12
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Qaysi topshiriq agentga tayyor?",
+          "q": "Claude “hammasi tayyor” dedi. Diffda koʻrdingizki, u oʻtmagan testdagi kutilgan qiymatni oʻzgartirgan. Bu nima?",
           "options": [
-            "Menga CRM qurib ber",
-            "Mijozlar ro‘yxatiga qidiruv qo‘sh: ism yoki telefon bo‘yicha, katta-kichik harfga qaramay, 1000 yozuvda 200 ms dan tez, mavjud jadvalni ishlat, test yozib ishlat",
-            "Ilovani yaxshiroq qil",
-            "Hammasini tuzat"
+            "Yaxshi: test endi oʻtyapti",
+            "Ahamiyatsiz: muhimi kod ishlaydi",
+            "Testlarni butunlay oʻchirish kerak",
+            "Muammo: testni qaytaring va “testga tegma” sharti bilan kodni tuzattiring"
           ],
-          "answer": 1,
-          "why": "Qabul mezonlari, qayta ishlatiladigan komponent va testi bor kichik vazifani agent bajaradi, siz esa tekshira olasiz."
+          "answer": 3,
+          "why": "Test — shartnoma. Agent kodni testga moslaydi, testni kodga emas.",
+          "optionWhy": [
+            "Test oʻtdi, lekin endi notoʻgʻri narsani tekshiryapti.",
+            "Buni isbotlaydigan yagona narsa test edi — u ham buzildi.",
+            "Testsiz agent daʼvosini tekshirib boʻlmaydi.",
+            "Test — shartnoma. Agent kodni testga moslaydi, testni kodga emas."
+          ]
+        },
+        {
+          "kind": "order",
+          "q": "Avval-test siklini tartiblang.",
+          "items": [
+            "Yangi holat uchun test yozdirish",
+            "Testni ishga tushirib, oʻtmaganini koʻrish",
+            "Testga tegmasdan kodni yozdirish",
+            "Barcha testlarni ishga tushirish",
+            "Diffni oʻqib, commit qilish"
+          ],
+          "why": "Oʻtmaydigan test kerakli narsani tekshirishini isbotlaydi, oʻtgan test esa ish bajarilganini."
         },
         {
           "kind": "multi",
-          "q": "Qaysilar yaxshi tekshiruv odatlari?",
+          "q": "Hook qaysi ishlarga mos?",
           "options": [
-            "Har o‘zgarishga test",
-            "Diff’ni o‘qish, ayniqsa o‘chirilgan qatorlarni",
-            "Ikkinchi sessiyadan xato va xavfsizlikni tekshirtirish",
-            "Xato uchun xato matni va qayta chiqarish qadamlarini berish",
-            "Agent ishlayapti desa, birlashtirish"
+            "Har fayl tahriridan keyin formatterni ishga tushirish",
+            "Claudeʼga qaysi kutubxonani tanlashni oʻrgatish",
+            "Tahrirlardan keyin linter bilan tekshirish",
+            "API kalitni saqlash",
+            "Claude ehtiyojga qarab eslab qoladigan qoidalar"
           ],
           "answers": [
             0,
-            1,
-            2,
-            3
+            2
           ],
-          "why": "Test, diff, ikkinchi tekshiruv va aniq xato hisoboti agent o‘tkazib yuborganini ushlaydi. Uning o‘z gapi isbot emas."
-        },
-        {
-          "kind": "fill",
-          "q": "API kalitlari koddan tashqari qayerda saqlanadi? .gitignore bilan ishlatiladigan fayl nomini yozing.",
-          "accept": [
-            ".env",
-            "env",
-            "dotenv"
-          ],
-          "why": "Maxfiy ma’lumotni muhit o‘zgaruvchilarida saqlang (.gitignore’ga yozilgan .env fayli), hech qachon kod yoki promptda emas.",
-          "hint": "fayl nomi"
+          "why": "Hook — har safar ishlaydigan buyruq. Qaror talab qiladigan narsa CLAUDE.md yoki promptga yoziladi.",
+          "optionWhy": [
+            "Hook — har safar ishlaydigan buyruq. Qaror talab qiladigan narsa CLAUDE.md yoki promptga yoziladi.",
+            "Bu qaror talab qiladi: CLAUDE.md yoki promptda yoziladi.",
+            "Hook — har safar ishlaydigan buyruq. Qaror talab qiladigan narsa CLAUDE.md yoki promptga yoziladi.",
+            "Kalit muhit oʻzgaruvchisida turadi, hookda emas.",
+            "Hook aynan eslab qolishga bogʻliq boʻlmasligi uchun kerak."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Claude siz eshitmagan kutubxonani tavsiya qildi. Nima qilasiz?",
+          "q": "Foydalanuvchi: “Ilova ishlamayapti.” Claude Codeʼga birinchi xabaringiz qaysi?",
           "options": [
-            "Darhol o‘rnataman",
-            "Rostdan mavjudligi va ishonchliligini tekshiraman",
-            "Claude’dan uni xotiradan yozishni so‘rayman",
-            "Tasodifiy saytdan ko‘chiraman"
+            "Aniq xato matni, uni chiqaradigan qadamlar va kutilgan natija, hamda “avval xatoni takrorlaydigan test yoz”",
+            "“Ilova ishlamayapti, tuzat”",
+            "“Hamma faylni qayta yoz”",
+            "Butun loyihani chatga nusxalayman"
           ],
-          "answer": 1,
-          "why": "Model mavjud bo‘lmagan yoki xavfli paketni aytishi mumkin. Avval reyestr, muallif va qancha ishlatilishini tekshiring."
+          "answer": 0,
+          "why": "Qayta chiqarish qadamlari va xato matni qidiruvni qisqartiradi, test esa tuzatilganini isbotlaydi.",
+          "optionWhy": [
+            "Qayta chiqarish qadamlari va xato matni qidiruvni qisqartiradi, test esa tuzatilganini isbotlaydi.",
+            "Claude nimani izlashni bilmay, vaqt yoʻqotadi.",
+            "Katta oʻzgarish yangi xatolar keltiradi.",
+            "Claude Code fayllarni oʻzi oʻqiydi; kerakli narsa — xatoning aniq tavsifi."
+          ]
+        },
+        {
+          "kind": "fill",
+          "q": "Claude Code fayl tahriridan keyin ishga tushadigan hook hodisasi qanday nomlanadi?",
+          "accept": [
+            "PostToolUse",
+            "post tool use",
+            "posttooluse"
+          ],
+          "why": "PostToolUse Edit|Write matcheri bilan har tahrirdan keyin ishga tushadi.",
+          "hint": "ingliz tilida, uch soʻz qoʻshilgan"
+        },
+        {
+          "kind": "lab",
+          "q": "Avval-test siklini bajaring va ikkala test natijasini joylang.",
+          "steps": [
+            "mahorat-lab papkasida Claude Codeʼga: “Faqat slug.test.mjs yoz (node:test va node:assert): slugify(\"Toshkent Shahri!\") \"toshkent-shahri\" qaytarsin. slug.mjsʼda hozircha boʻsh slugify eksport qil. node --test ishga tushir va natijani koʻrsat.”",
+            "Test oʻtmaganini koʻring va natijani nusxalang.",
+            "Keyin: “Endi slugifyʼni yoz. Testga tegma. node --test bilan qayta ishga tushir.”",
+            "Ikkala natijani ham joylang: avval oʻtmagan, keyin oʻtgan."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "test nomi yoki fayli",
+              "any": [
+                "slug",
+                "slugify"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "oʻtmagan test natijasi",
+              "re": "[ℹ#]\\s*fail\\s+[1-9]\\d*|\\b[1-9]\\d*\\s+(?:failed|failing)\\b|✖"
+            },
+            {
+              "label": "oʻtgan test natijasi",
+              "re": "[ℹ#]\\s*pass\\s+[1-9]\\d*|\\b[1-9]\\d*\\s+(?:passed|passing)\\b"
+            }
+          ],
+          "minChars": 200,
+          "why": "Avval oʻtmagan, keyin oʻtgan test — kod haqiqatan ishlayotganining eng arzon dalili."
         }
       ]
     },
     "en": {
       "title": "Track: software development",
-      "goal": "Learn a way of working with Claude, as a developer or a vibe-coder, that is fast without losing quality.",
+      "goal": "Optional track. You learn to work with Claude fast without losing quality: tests first, a debugging routine, automatic checks with hooks, and review in a fresh session.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Optional track: pick the 1–2 of level 6’s five tracks that fit your field. Before you start: the “Claude Code” lesson, which covers CLAUDE.md, plan mode and briefs. This lesson builds on them."
+        },
+        {
           "type": "heading",
-          "text": "The work loop"
+          "text": "Speed and quality together"
         },
         {
           "type": "diagram",
           "layout": "flow",
           "items": [
             {
-              "title": "Context",
-              "note": "CLAUDE.md, stack, rules"
+              "title": "Test first",
+              "note": "a failing test for the new case"
             },
             {
-              "title": "Small task",
-              "note": "with acceptance criteria"
+              "title": "Code",
+              "note": "Claude makes it pass without touching the test"
             },
             {
-              "title": "Plan → code",
-              "note": "plan first for big work"
+              "title": "Automatic checks",
+              "note": "hooks: lint or tests after every edit"
             },
             {
-              "title": "Test and review",
-              "note": "diff, then commit"
+              "title": "Review and commit",
+              "note": "a code review in a fresh session, a small commit"
             }
           ]
         },
         {
           "type": "heading",
-          "text": "1. Start with context"
+          "text": "1. Test first"
         },
         {
           "type": "paragraph",
-          "text": "Claude Code reads the CLAUDE.md file in the project root every session. Put in it your stack, run and test commands, folder layout, naming rules and what not to touch. The file doubles as documentation for your team."
-        },
-        {
-          "type": "heading",
-          "text": "2. Small task, clear criteria"
+          "text": "For a new feature or a bug fix, ask Claude to write only the test first, run it and watch it fail. Then have it write the code, and tell it not to touch the test. A failing test proves it checks the right thing, and the “don’t touch the test” rule stops the agent from editing the test to make it pass."
         },
         {
           "type": "compare",
-          "weak": "Build me a CRM.",
-          "strong": "Add search to the client list page. Acceptance criteria: searches by name or phone, case-insensitive, under 200 ms on 1,000 records. Use the existing table component. Write a test and run it."
+          "weak": "Add search and write a test.",
+          "strong": "First write only the test: searchClients(\"ali\") must find “Ali Valiyev” regardless of case. Run it and show it fails. Then write the function; don’t change the test. Finally run all the tests."
         },
         {
           "type": "heading",
-          "text": "3. Big change: plan first"
-        },
-        {
-          "type": "paragraph",
-          "text": "For a new module or an architecture change, ask Claude for a plan first: which files change, which stages, which risks. Approve the plan, then work through it stage by stage and commit each one."
-        },
-        {
-          "type": "heading",
-          "text": "4. Tests and review"
+          "text": "2. A debugging routine"
         },
         {
           "type": "list",
           "items": [
-            "A test for every change: the agent saying “it works” isn’t proof.",
-            "Read the diff, especially the deleted lines.",
-            "In a second session, ask “review these changes for bugs and security issues”.",
-            "For a bug, give the error text and the steps to reproduce it."
+            "Reproduce it: the exact error text, the steps and the expected result.",
+            "Have Claude write a test that reproduces the bug first.",
+            "Before any fix, ask for 2–3 hypotheses and how to test each.",
+            "One change at a time, or you won’t know what helped."
           ]
         },
         {
           "type": "heading",
-          "text": "5. Security"
+          "text": "3. Automate the checks: hooks"
+        },
+        {
+          "type": "paragraph",
+          "text": "A hook is a command Claude Code runs by itself at a set moment. For example, the PostToolUse event with an Edit|Write matcher runs a formatter or linter after every file edit. Hooks live in .claude/settings.json, and /hooks shows the list. The difference: a hook runs every time and doesn’t depend on the model remembering. To protect a file like .env there’s also an Edit(/.env) rule under permissions.deny."
+        },
+        {
+          "type": "heading",
+          "text": "4. Review and dependencies"
         },
         {
           "type": "list",
           "items": [
-            "Keep API keys and passwords out of code and prompts: use environment variables (.env) and .gitignore.",
-            "Check any new library Claude suggests: does it really exist, and is it trustworthy?",
-            "Review code that handles user data with extra care."
+            "In a fresh session: “review git diff main for bugs and security issues”: a code review with fresh eyes.",
+            "Read the diff yourself too, especially the deleted lines.",
+            "A new library Claude suggests: check with npm view name that it really exists, its version and maintainer; run npm audit for known vulnerabilities.",
+            "Keys and passwords go into neither prompts nor code."
           ]
         },
         {
           "type": "tip",
-          "text": "Turn repeated work (review, deploy, release notes) into a skill or slash command, so the whole team works the same way."
+          "text": "If you work on two tasks at once, give each its own git worktree (git worktree add ../feature-x): the sessions don’t touch each other’s files."
         }
       ],
-      "practice": "Draft a CLAUDE.md for your project: stack, commands, structure, rules and things to avoid. Then write one task as a brief with acceptance criteria and a test.",
+      "practice": "Write a Claude Code brief for one real task in your project: which test is written first and what it checks, the “don’t touch the test” rule, which hook runs after every edit, how the review happens, and how you’d check a new library.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "This lesson is for developers and vibecoders. We'll learn a way of working with Claude that's fast without losing quality.",
+          "say": "This optional track is for developers and vibe-coders. We add tests, hooks and review on top of the basics from the “Claude Code” lesson.",
           "focus": -1
         },
         {
-          "say": "The loop has four steps: context, a small task, plan before code, and finally tests and review. Stick to it and you get both speed and quality.",
-          "focus": 1
+          "say": "A question: if Claude edits the test itself to make it pass, what do you lose? Think about it.",
+          "focus": 4
         },
         {
-          "say": "Start with context. Put a CLAUDE.md in your project root: your stack, run and test commands, folder layout and what not to touch. Claude Code reads it every session, and it doubles as documentation for your team.",
-          "focus": 3
+          "say": "The test no longer proves anything. That’s why it’s a failing test first, then code with “don’t touch the test”.",
+          "focus": 4
         },
         {
-          "say": "Look at the example. “Build me a CRM” is huge and vague. The strong task is small and exact: add search, what to search by, how fast it must be, and which component to reuse. With acceptance criteria, the agent knows when it's done.",
-          "focus": 5
-        },
-        {
-          "say": "For big changes, ask for a plan first: which files change, what steps, what risks. Approve the plan, then work through it step by step and commit each one.",
-          "focus": 7
-        },
-        {
-          "say": "Tests and review aren't optional. The agent saying “it works” isn't proof, a test is. Read the changes, especially deleted lines. And in a fresh session, have it review for bugs and security.",
+          "say": "A hook runs every time: the formatter or linter no longer depends on the model remembering.",
           "focus": 9
         },
         {
-          "say": "Security. Keep keys and passwords out of code, in an env file. Check that any library Claude suggests really exists and is trustworthy. Review code that handles user data separately.",
+          "say": "The review happens in a fresh session, and you read the diff yourself. Check an unknown library with npm view first. Now run the test-first loop yourself below.",
           "focus": 11
-        },
-        {
-          "say": "Finally, turn repeated jobs into skills or slash commands. The whole team works the same way. Now write a small, precise task for the agent in the practice.",
-          "focus": 12
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Which task brief is ready for an agent?",
+          "q": "Claude said “all done”. In the diff you see it changed the expected value in the failing test. What is this?",
           "options": [
-            "Build me a CRM",
-            "Add search to the client list: name or phone, case-insensitive, under 200 ms on 1,000 records, use the existing table, write and run a test",
-            "Make the app better",
-            "Fix everything"
+            "Good: the test passes now",
+            "Unimportant: what matters is the code runs",
+            "The tests should be deleted altogether",
+            "A problem: restore the test and have it fix the code with “don’t touch the test”"
           ],
-          "answer": 1,
-          "why": "A small task with acceptance criteria, a component to reuse and a test is work an agent can finish and you can verify."
+          "answer": 3,
+          "why": "The test is the contract. The agent fits the code to the test, not the test to the code.",
+          "optionWhy": [
+            "It passes, but it now checks the wrong thing.",
+            "The only proof of that was the test, and it’s been broken.",
+            "Without tests you can’t check the agent’s claim.",
+            "The test is the contract. The agent fits the code to the test, not the test to the code."
+          ]
+        },
+        {
+          "kind": "order",
+          "q": "Put the test-first loop in order.",
+          "items": [
+            "Have Claude write a test for the new case",
+            "Run it and see it fail",
+            "Have it write the code without touching the test",
+            "Run all the tests",
+            "Read the diff and commit"
+          ],
+          "why": "A failing test proves it checks the right thing; a passing one proves the work is done."
         },
         {
           "kind": "multi",
-          "q": "Which are good review habits?",
+          "q": "What is a hook good for?",
           "options": [
-            "A test for every change",
-            "Read the diff, especially deleted lines",
-            "Ask a second session to review for bugs and security",
-            "Give the error text and steps to reproduce a bug",
-            "Merge if the agent says it works"
+            "Running a formatter after every file edit",
+            "Teaching Claude which library to choose",
+            "Checking with a linter after edits",
+            "Storing the API key",
+            "Rules Claude remembers when it feels like it"
           ],
           "answers": [
             0,
-            1,
-            2,
-            3
+            2
           ],
-          "why": "Tests, reading the diff, a second review and exact bug reports catch what the agent misses. Its own claim isn’t proof."
-        },
-        {
-          "kind": "fill",
-          "q": "Where do API keys go instead of in code? Name the file used with .gitignore.",
-          "accept": [
-            ".env",
-            "env",
-            "dotenv"
-          ],
-          "why": "Keep secrets in environment variables (a .env file listed in .gitignore), never in code or prompts.",
-          "hint": "file name"
+          "why": "A hook is a command that runs every time. Anything that needs judgement goes in CLAUDE.md or the prompt.",
+          "optionWhy": [
+            "A hook is a command that runs every time. Anything that needs judgement goes in CLAUDE.md or the prompt.",
+            "That takes judgement: it goes in CLAUDE.md or the prompt.",
+            "A hook is a command that runs every time. Anything that needs judgement goes in CLAUDE.md or the prompt.",
+            "The key lives in an environment variable, not in a hook.",
+            "Hooks exist precisely so nothing depends on remembering."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Claude suggests a library you’ve never heard of. What do you do?",
+          "q": "A user says: “The app doesn’t work.” What is your first message to Claude Code?",
           "options": [
-            "Install it at once",
-            "Check it really exists and is trustworthy",
-            "Ask Claude to write it from memory",
-            "Copy it from a random site"
+            "The exact error text, the steps that cause it and the expected result, plus “first write a test that reproduces it”",
+            "“The app doesn’t work, fix it”",
+            "“Rewrite every file”",
+            "Paste the whole project into the chat"
           ],
-          "answer": 1,
-          "why": "Models can name packages that don’t exist or aren’t safe. Check the registry, maintainers and usage first."
+          "answer": 0,
+          "why": "Repro steps and the error text narrow the search, and a test proves the fix.",
+          "optionWhy": [
+            "Repro steps and the error text narrow the search, and a test proves the fix.",
+            "Claude doesn’t know what to look for and wastes time.",
+            "A big rewrite brings new bugs.",
+            "Claude Code reads the files itself; what it needs is an exact description of the bug."
+          ]
+        },
+        {
+          "kind": "fill",
+          "q": "Which hook event runs after Claude Code edits a file?",
+          "accept": [
+            "PostToolUse",
+            "post tool use",
+            "posttooluse"
+          ],
+          "why": "PostToolUse with an Edit|Write matcher runs after every edit.",
+          "hint": "three words joined together"
+        },
+        {
+          "kind": "lab",
+          "q": "Run the test-first loop and paste both test runs.",
+          "steps": [
+            "In mahorat-lab, tell Claude Code: “Write only slug.test.mjs (node:test and node:assert): slugify(\"Toshkent Shahri!\") must return \"toshkent-shahri\". Export an empty slugify from slug.mjs for now. Run node --test and show the result.”",
+            "See the test fail and copy the output.",
+            "Then: “Now write slugify. Don’t touch the test. Run node --test again.”",
+            "Paste both outputs: first the failing run, then the passing one."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "test name or file",
+              "any": [
+                "slug",
+                "slugify"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "a failing test run",
+              "re": "[ℹ#]\\s*fail\\s+[1-9]\\d*|\\b[1-9]\\d*\\s+(?:failed|failing)\\b|✖"
+            },
+            {
+              "label": "a passing test run",
+              "re": "[ℹ#]\\s*pass\\s+[1-9]\\d*|\\b[1-9]\\d*\\s+(?:passed|passing)\\b"
+            }
+          ],
+          "minChars": 200,
+          "why": "A test that failed and then passed is the cheapest proof that the code really works."
         }
       ]
     }

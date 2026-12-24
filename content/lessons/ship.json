@@ -1,17 +1,21 @@
 {
   "id": "ship",
   "level": 8,
-  "order": 25,
-  "minutes": 25,
-  "rubric": "Did the learner write a realistic deploy plan? Look for: a justified hosting choice (including local hosting if personal data of Uzbek residents is stored); secrets only in server env and CI secrets, never in the repo or chat; HTTPS; automatic restart (systemd, Docker restart policy or platform equivalent); a health check; migrations; backups with a tested restore; CI running tests and build on PRs; a rollback method. Penalise plans that put secrets in git or chat, skip backups, or deploy untested code.",
+  "order": 26,
+  "minutes": 120,
+  "rubric": "Did the learner write a realistic deploy plan? Look for: a justified hosting choice (including local hosting if personal data of Uzbek residents is stored); secrets only in server env and CI secrets, never in the repo or chat; HTTPS; automatic restart (systemd Restart=always, Docker restart policy or platform equivalent); a /health check; migrations; backups with a tested restore; CI running tests and build on PRs; a rollback method. Penalise plans that put secrets in git or chat, skip backups, or deploy untested code.",
   "locales": {
     "uz": {
-      "title": "Sayt qurish va deploy: boshidan oxirigacha",
-      "goal": "Claude Code bilan saytni rejadan to ishlab turgan serverga yetkazishni, xavfsiz deploy va avtomatik tekshiruvni o‘rganasiz.",
+      "title": "Saytni qurish va internetga chiqarish",
+      "goal": "Claude Code bilan kichik ilovani rejadan ishlab turgan HTTPS manzilga olib chiqasiz, /health bilan tekshirasiz va ishdan chiqqan kun uchun deploy yoʻriqnomasini yozasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Oldin: “Ishchi asboblar” (git, GitHub) va “Claude Code” darslari. Server yoki hosting platformasida hisob kerak; koʻp platformada bepul yoki arzon boshlangʻich tarif bor, narxini oʻzingiz tekshiring."
+        },
+        {
           "type": "heading",
-          "text": "Yo‘l xaritasi"
+          "text": "Yoʻl xaritasi"
         },
         {
           "type": "diagram",
@@ -19,7 +23,7 @@
           "items": [
             {
               "title": "Reja",
-              "note": "sahifalar, ma’lumot, qabul mezonlari"
+              "note": "sahifalar, maʼlumot, qabul mezonlari"
             },
             {
               "title": "Kod",
@@ -27,15 +31,15 @@
             },
             {
               "title": "Tekshiruv",
-              "note": "build, test, ekranda ko‘rish"
+              "note": "build, testlar, ekranga qarash"
             },
             {
               "title": "Deploy",
               "note": "server, domen, HTTPS"
             },
             {
-              "title": "Kuzatish",
-              "note": "log, xatolar, backup"
+              "title": "Kuzatuv",
+              "note": "/health, loglar, xatolar, zaxira"
             }
           ]
         },
@@ -45,7 +49,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Sinalgan, “zerikarli” stek tanlang: masalan Next.js va Postgres. Claude Code’da avval reja rejimida ishlang: sahifalar, ma’lumot modeli, qabul mezonlari. Loyiha ildiziga CLAUDE.md qo‘ying: buyruqlar, tuzilma, qoidalar. Har bosqichdan keyin npm test va npm run build o‘tishi kerak."
+          "text": "Sinalgan, “zerikarli” stek tanlang: masalan, Node.js yoki Next.js va Postgres. Claude Codeʼda plan rejimidan boshlang, CLAUDE.md va testlar “Claude Code” darsidagidek. Yangi narsa: birinchi kundan /health manzili — ilova ishlayotganini bitta soʻrov bilan koʻrsatadi."
         },
         {
           "type": "heading",
@@ -56,37 +60,37 @@
           "layout": "grid",
           "items": [
             {
-              "title": "Vercel yoki Netlify",
-              "note": "eng oson: git push qilsangiz deploy bo‘ladi; serverless cheklovlari va narxini oldindan ko‘ring"
+              "title": "Platforma (Vercel, Render va boshqalar)",
+              "note": "eng oson: git push qilasiz, oʻzi deploy qiladi; cheklov va narxlarni oldindan oʻqing"
             },
             {
-              "title": "VPS (Hetzner, mahalliy VDS)",
-              "note": "to‘liq nazorat va arzon; yangilash, xavfsizlik va backup o‘zingizda"
+              "title": "VPS (mahalliy VDS, Hetzner)",
+              "note": "toʻliq nazorat va arzon; yangilanish, xavfsizlik va zaxira sizning zimmangizda"
             },
             {
               "title": "Docker",
-              "note": "bir xil muhit: kompyuterda ham, serverda ham bir xil ishlaydi"
+              "note": "hamma joyda bir xil muhit: kompyuteringizda va serverda bir xil ishlaydi"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "O‘zbekiston foydalanuvchilarining shaxsiy ma’lumotlari (ism, telefon, pochta) qonun bo‘yicha O‘zbekistondagi serverda saqlanishi kerak. Bunday ma’lumot yig‘adigan sayt uchun mahalliy VDS tanlang yoki ma’lumot bazasini mahalliy serverda saqlang."
+          "text": "Oʻzbekiston qonunchiligiga koʻra, fuqarolarning shaxsiy maʼlumotlari (ism, telefon, email) Oʻzbekistondagi serverlarda saqlanishi kerak. Bunday maʼlumot yigʻadigan sayt uchun mahalliy VDS tanlang yoki bazani mahalliy serverda saqlang."
         },
         {
           "type": "heading",
-          "text": "3. VPS’ga deploy tartibi"
+          "text": "3. VPSʼga deploy"
         },
         {
           "type": "list",
           "items": [
-            "Avval kompyuterda npm run build va testlar o‘tsin.",
-            "Serverda alohida foydalanuvchi, SSH faqat kalit bilan, firewall’da faqat 22, 80 va 443 portlar ochiq.",
-            "Maxfiy sozlamalar serverdagi .env faylida; repoda faqat .env.example bo‘ladi.",
-            "Caddy reverse proxy sifatida: HTTPS sertifikatni o‘zi oladi va yangilaydi.",
-            "systemd xizmati: ilova yiqilsa yoki server qayta yoqilsa, o‘zi qayta ishga tushadi.",
-            "Ishga tushishdan oldin baza migratsiyalari; /health manzili ishlayotganini tekshirish uchun.",
-            "Har kuni baza backup’i, va undan tiklashni bir marta haqiqatan sinab ko‘ring."
+            "Avval kompyuteringizda npm run build va testlar oʻtadi.",
+            "Serverda: alohida foydalanuvchi, faqat kalit bilan SSH, firewallʼda faqat 22, 80 va 443 portlari ochiq.",
+            "Maxfiy sozlamalar serverdagi .env faylida; repoda faqat .env.example.",
+            "Caddy reverse proxy sifatida: HTTPS sertifikatini oʻzi oladi va yangilaydi.",
+            "systemd xizmati (Restart=always): ilova ishdan chiqsa yoki server qayta yuklansa, oʻzi qayta ishga tushadi.",
+            "Ishga tushirishdan oldin baza migratsiyalari; keyin curl -i https://…/health bilan tekshiruv.",
+            "Har kuni baza zaxirasi (backup) va undan tiklashni bir marta haqiqatan sinab koʻring."
           ]
         },
         {
@@ -95,110 +99,226 @@
         },
         {
           "type": "paragraph",
-          "text": "GitHub Actions har PR’da testlar va build’ni ishga tushiradi: xato kod main’ga tushmaydi. main’ga merge bo‘lganda deploy ishlaydi. Kalitlar GitHub Secrets’da turadi. Muammo bo‘lsa — oldingi versiyani qayta deploy qilish (rollback)."
+          "text": "GitHub Actions har PRʼda testlar va buildʼni ishga tushiradi, shuning uchun buzilgan kod mainʼga tushmaydi. mainʼga merge deployni boshlaydi. Kalitlar GitHub Secretsʼda turadi. Muammo chiqsa, oldingi versiyani qayta deploy qilasiz (rollback)."
         },
         {
           "type": "compare",
-          "weak": "Claude, mana root parolim, saytni serverga o‘zing qo‘yib ber.",
-          "strong": "Deploy uchun skript va README yoz: Caddy, systemd, .env.example. Parol va kalitlarni serverda o‘zim kiritaman. Har qadamdan keyin uni tekshiradigan buyruqni ham ko‘rsat."
+          "weak": "Claude, mana root parolim, saytni serverga oʻzing qoʻyib qoʻy.",
+          "strong": "Deploy skripti va README yoz: Caddy, systemd, .env.example. Parol va kalitlarni serverda oʻzim kiritaman. Har qadamdan keyin uni tekshiradigan buyruqni ham koʻrsat."
         },
         {
           "type": "tip",
-          "text": "Birinchi deployni qo‘lda qiling va har qadamni yozib boring. Ikkinchisini shu yozuv asosida avtomatlashtiring: shunda skript nima qilayotganini bilasiz."
+          "text": "Birinchi deployni qoʻlda qiling va har qadamni yozib boring. Ikkinchisini shu yozuvlardan avtomatlashtiring: shunda skript nima qilishini bilasiz."
         }
       ],
-      "practice": "O‘z saytingiz (yoki Mahorat kabi loyiha) uchun deploy rejasini yozing: hosting va nega, maxfiy sozlamalar qayerda, HTTPS qanday olinadi, ilova yiqilsa nima bo‘ladi, backup va tiklash, CI qaysi tekshiruvlarni bajaradi, rollback qanday qilinadi.",
+      "practice": "Oʻz saytingiz (yoki Mahorat kabi loyiha) uchun deploy rejasini yozing: qaysi hosting va nega, sirlar qayerda turadi, HTTPS qanday sozlanadi, ilova ishdan chiqsa nima boʻladi, zaxira va undan tiklash, CI qaysi tekshiruvlarni bajaradi va qanday qilib orqaga qaytasiz (rollback).",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda saytni rejadan ishlab turgan serverga olib chiqamiz. Ko‘p loyiha aynan shu bosqichda to‘xtab qoladi, biz esa uni tartib bilan o‘tamiz.",
+          "say": "Bu darsda saytni rejadan ishlab turgan serverga olib chiqamiz. Koʻp loyiha aynan shu joyda toʻxtab qoladi.",
           "focus": -1
         },
         {
-          "say": "Yo‘l besh bosqich: reja, kod, tekshiruv, deploy va kuzatish. Deploy oxirgi qadam emas, undan keyin kuzatish boshlanadi.",
-          "focus": 1
+          "say": "Yoʻl besh bosqich: reja, kod, tekshiruv, deploy va kuzatuv. Deploy oxirgi qadam emas: undan keyin kuzatuv boshlanadi.",
+          "focus": 2
         },
         {
-          "say": "Stek zerikarli va sinalgan bo‘lsin. Claude Code bilan avval reja tuzing, CLAUDE.md yozing va har bosqichda test hamda build o‘tishini talab qiling.",
-          "focus": 3
+          "say": "Hosting: platforma eng oson, VPS arzon va toʻliq nazorat beradi. Shaxsiy maʼlumot yigʻsangiz, maʼlumot mahalliy serverda turadi.",
+          "focus": 6
         },
         {
-          "say": "Hosting: Vercel eng oson, VPS arzon va to‘liq nazorat beradi, Docker esa muhitni bir xil qiladi. Shaxsiy ma’lumot yig‘sangiz, O‘zbekiston qonunini unutmang: ma’lumot mahalliy serverda saqlanadi.",
-          "focus": 5
+          "say": "Savol: tunda ilovangiz xotira tugab ishdan chiqdi. Ertalabgacha sayt ishlamay turadimi? Javobni oʻylab koʻring.",
+          "focus": 9
         },
         {
-          "say": "VPS tartibi: avval kompyuterda build, serverda SSH faqat kalit bilan, maxfiy sozlamalar .env’da, Caddy HTTPS’ni o‘zi oladi, systemd ilovani qayta ishga tushiradi. Va backup: undan tiklashni albatta sinab ko‘ring.",
-          "focus": 8
+          "say": "systemd Restart=always boʻlsa, yoʻq: xizmat oʻzi qayta ishga tushadi, /health esa buni tekshirish imkonini beradi. Zaxiradan tiklashni ham oldindan sinang.",
+          "focus": 9
         },
         {
-          "say": "CI/CD: har PR’da testlar avtomatik ishlaydi, xato kod main’ga tushmaydi. Kalitlar GitHub Secrets’da. Muammo bo‘lsa, oldingi versiyaga qaytasiz.",
-          "focus": 10
-        },
-        {
-          "say": "Va eng muhimi: parolni chatga yozmang. Claude’dan skript va yo‘riqnoma so‘rang, maxfiy narsalarni o‘zingiz kiriting. Endi mashqda deploy rejangizni yozing.",
-          "focus": 11
+          "say": "Eng muhimi: parolni chatga yozmang. Claudeʼdan skript va yoʻriqnoma soʻrang, maxfiy qiymatlarni oʻzingiz kiriting. Endi pastda birinchi deployingizni qiling.",
+          "focus": 12
         }
       ],
       "checks": [
         {
           "kind": "order",
-          "q": "VPS’ga deploy qadamlarini tartiblang.",
+          "q": "VPSʼga deploy qadamlarini tartiblang.",
           "items": [
-            "Kompyuterda build va testlar o‘tadi",
-            "Serverni tayyorlash: foydalanuvchi, SSH kalit, firewall",
-            "Kodni yuklab, serverda .env yozish",
-            "Migratsiya va systemd xizmatini ishga tushirish",
+            "Kompyuteringizda build va testlar oʻtadi",
+            "Serverni tayyorlash: foydalanuvchi, SSH kaliti, firewall",
+            "Kodni yuklash va serverda .env yozish",
+            "Migratsiyalar va systemd xizmatini ishga tushirish",
             "Caddy bilan HTTPS va /health tekshiruvi"
           ],
-          "why": "Avval kod ishlashini tasdiqlaysiz, keyin xavfsiz server, keyin sozlamalar va ilova, oxirida tashqi kirish."
+          "why": "Avval kod ishlashini isbotlang, keyin xavfsiz server, keyin sozlamalar va ilova, eng oxirida tashqi kirish."
         },
         {
           "kind": "multi",
-          "q": "Qaysilar hech qachon git repoga tushmasligi kerak?",
+          "q": "Git repoga nima hech qachon tushmasligi kerak?",
           "options": [
-            ".env fayli",
-            "API kalitlar",
-            "Server paroli",
+            "README",
+            "API kalitlari",
             ".env.example (qiymatlarsiz)",
-            "README"
+            "Server paroli",
+            ".env fayli"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": ".env.example faqat qaysi sozlamalar kerakligini ko‘rsatadi, qiymatlarsiz. Haqiqiy qiymatlar faqat serverda va GitHub Secrets’da."
+          "why": "Haqiqiy qiymatlar faqat serverda va GitHub Secretsʼda. .env.example va README repoda boʻladi.",
+          "optionWhy": [
+            "README repoda boʻlishi kerak: qanday ishga tushirish yoziladi.",
+            "Haqiqiy qiymatlar faqat serverda va GitHub Secretsʼda. .env.example va README repoda boʻladi.",
+            ".env.example faqat qaysi sozlamalar kerakligini koʻrsatadi: u repoda turadi.",
+            "Haqiqiy qiymatlar faqat serverda va GitHub Secretsʼda. .env.example va README repoda boʻladi.",
+            "Haqiqiy qiymatlar faqat serverda va GitHub Secretsʼda. .env.example va README repoda boʻladi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "GitHub Actions deploy uchun server kalitini qayerdan oladi?",
+          "q": "Deploydan keyin sayt ochilmayapti. Avval nimani tekshirasiz?",
           "options": [
-            "Workflow faylida ochiq yoziladi",
-            "GitHub Secrets’dan",
-            "README’dan",
-            "Commit xabaridan"
+            "Kodni noldan qayta yozaman",
+            "Xizmat holati va loglari (systemctl status, journalctl), keyin curl -i …/health",
+            "Domenni oʻzgartiraman",
+            "Serverga root parolni Claudeʼga beraman"
           ],
           "answer": 1,
-          "why": "Secrets shifrlangan saqlanadi va logda yashiriladi. Workflow faylining o‘zi hammaga ko‘rinadi."
+          "why": "Loglar va /health qayerda uzilganini koʻrsatadi: ilova ishga tushmadimi, proxy notoʻgʻrimi yoki sertifikat yoʻqmi.",
+          "optionWhy": [
+            "Avval sababini toping: koʻpincha bitta sozlama.",
+            "Loglar va /health qayerda uzilganini koʻrsatadi: ilova ishga tushmadimi, proxy notoʻgʻrimi yoki sertifikat yoʻqmi.",
+            "Domen sababini bilmasdan almashtirish yordam bermaydi.",
+            "Parol hech qachon chatga tushmaydi."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "GitHub Actions deployi server kalitini qayerdan oladi?",
+          "options": [
+            "Workflow faylida ochiq yozilgan",
+            "README faylidan",
+            "Commit xabaridan",
+            "GitHub Secretsʼdan"
+          ],
+          "answer": 3,
+          "why": "Secrets shifrlangan holda saqlanadi va loglarda yashiriladi.",
+          "optionWhy": [
+            "Workflow fayli repo koʻradigan hammaga ochiq.",
+            "README hammaga ochiq.",
+            "Commit tarixi hech qachon oʻchmaydi.",
+            "Secrets shifrlangan holda saqlanadi va loglarda yashiriladi."
+          ]
         },
         {
           "kind": "fill",
-          "q": "Har PR’da test va build’ni avtomatik ishga tushiradigan tizimning qisqa nomi nima?",
+          "q": "Har PRʼda testlar va buildʼni ishga tushiradigan tizimning qisqa nomi nima?",
           "accept": [
             "CI",
             "CI/CD",
             "continuous integration",
             "uzluksiz integratsiya"
           ],
-          "why": "CI (continuous integration) xato kodni main’ga tushishidan oldin ushlaydi.",
+          "why": "CI (uzluksiz integratsiya) buzilgan kodni mainʼga tushmasdan ushlaydi.",
           "hint": "ikki harf"
+        },
+        {
+          "kind": "lab",
+          "q": "/health manzili bor kichik ilovani internetga chiqaring va tekshiruvni joylang.",
+          "steps": [
+            "Claude Codeʼga brif bering: “server.mjs yoz: node:http, PORT muhit oʻzgaruvchisidan; GET /health {\"status\":\"ok\",\"version\":…} qaytaradi; README va .env.example qoʻsh.”",
+            "Kodni GitHubʼga push qiling va tanlagan hostingingizga (platforma yoki VPS + Caddy + systemd) deploy qiling.",
+            "Kompyuteringizda: curl.exe -i https://sizning-manzil/health",
+            "Buyruqni va uning toʻliq natijasini joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "ilova javobi",
+              "any": [
+                "status"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "internetdagi https manzil, /health bilan tugaydi",
+              "re": "https://(?!localhost\\b|127\\.)[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?::\\d+)?/health\\b",
+              "flags": "i"
+            },
+            {
+              "label": "HTTP 200 holat qatori",
+              "re": "HTTP/[\\d.]+\\s+200\\b"
+            },
+            {
+              "label": "\"status\": \"ok\" javobi",
+              "re": "\\\"status\\\"\\s*:\\s*\\\"ok\\\""
+            }
+          ],
+          "minChars": 120,
+          "why": "HTTPS manzildagi 200 javob va status: ok ilovangiz haqiqatan internetda ishlayotganini koʻrsatadi."
+        },
+        {
+          "kind": "lab",
+          "q": "Deploy yoʻriqnomangizni (runbook) yozing.",
+          "steps": [
+            "Har qismni alohida qatorda, nomi bilan yozing: Hosting:, Sirlar:, HTTPS:, Qayta ishga tushish:, Zaxira:, CI:, Rollback:",
+            "Har qatorda aniq buyruq yoki sozlamani koʻrsating (masalan, Restart=always).",
+            "Yoʻriqnomani joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "zaxiradan tiklash",
+              "any": [
+                "tikla",
+                "restore"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "Hosting: qatori",
+              "re": "^\\s*[-*]?\\s*hosting\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Sirlar: qatori",
+              "re": "^\\s*[-*]?\\s*(sirlar|secrets)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Qayta ishga tushish: qatori",
+              "re": "^\\s*[-*]?\\s*(qayta ishga tushish|restart)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Zaxira: qatori",
+              "re": "^\\s*[-*]?\\s*(zaxira|backup)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Rollback: qatori",
+              "re": "^\\s*[-*]?\\s*rollback\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 45,
+          "minChars": 250,
+          "why": "Yoʻriqnoma ilova ishdan chiqqan kuni nima qilishni oldindan belgilaydi."
         }
       ]
     },
     "en": {
       "title": "Building and deploying a site, end to end",
-      "goal": "You learn to take a site from plan to a running server with Claude Code, with a safe deploy and automatic checks.",
+      "goal": "With Claude Code you take a small app from plan to a running HTTPS address, check it with /health, and write a deploy runbook for the day it breaks.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Before you start: the “Your toolkit” (git, GitHub) and “Claude Code” lessons. You need an account with a server or hosting platform; many have a free or cheap starter tier, so check the price yourself."
+        },
         {
           "type": "heading",
           "text": "The road map"
@@ -225,7 +345,7 @@
             },
             {
               "title": "Monitor",
-              "note": "logs, errors, backups"
+              "note": "/health, logs, errors, backups"
             }
           ]
         },
@@ -235,7 +355,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Pick a proven, “boring” stack: for example Next.js and Postgres. In Claude Code, start in plan mode: pages, data model, acceptance criteria. Put a CLAUDE.md at the project root: commands, structure, rules. After every stage, npm test and npm run build must pass."
+          "text": "Pick a proven, “boring” stack: for example Node.js or Next.js and Postgres. Start in plan mode in Claude Code, with CLAUDE.md and tests as in the “Claude Code” lesson. What’s new: a /health address from day one, which shows in one request that the app is running."
         },
         {
           "type": "heading",
@@ -246,11 +366,11 @@
           "layout": "grid",
           "items": [
             {
-              "title": "Vercel or Netlify",
-              "note": "easiest: git push and it deploys; check serverless limits and pricing first"
+              "title": "A platform (Vercel, Render and others)",
+              "note": "easiest: git push and it deploys; read the limits and prices first"
             },
             {
-              "title": "VPS (Hetzner, local VDS)",
+              "title": "VPS (local VDS, Hetzner)",
               "note": "full control and cheap; updates, security and backups are on you"
             },
             {
@@ -261,7 +381,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Uzbekistan’s law requires personal data of its residents (name, phone, email) to be stored on servers in Uzbekistan. For a site that collects such data, choose a local VDS or keep the database on a local server."
+          "text": "Under Uzbekistan’s law, citizens’ personal data (name, phone, email) must be stored on servers in Uzbekistan. For a site that collects such data, choose a local VDS or keep the database on a local server."
         },
         {
           "type": "heading",
@@ -274,8 +394,8 @@
             "On the server: a separate user, SSH with keys only, firewall open only on ports 22, 80 and 443.",
             "Secrets live in a .env file on the server; the repo holds only .env.example.",
             "Caddy as the reverse proxy: it gets and renews the HTTPS certificate itself.",
-            "A systemd service: if the app crashes or the server reboots, it restarts on its own.",
-            "Database migrations before start; a /health address to check it’s running.",
+            "A systemd service (Restart=always): if the app crashes or the server reboots, it starts again on its own.",
+            "Database migrations before start; then a check with curl -i https://…/health.",
             "A daily database backup, and actually test restoring from it once."
           ]
         },
@@ -301,32 +421,28 @@
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we take a site from plan to a running server. Many projects stall right here; we’ll go through it step by step.",
+          "say": "In this lesson we take a site from plan to a running server. Many projects stall right here.",
           "focus": -1
         },
         {
           "say": "The road has five stages: plan, code, check, deploy and monitor. Deploy isn’t the last step; monitoring starts after it.",
-          "focus": 1
+          "focus": 2
         },
         {
-          "say": "Keep the stack boring and proven. With Claude Code, plan first, write a CLAUDE.md, and require tests and build to pass at every stage.",
-          "focus": 3
+          "say": "Hosting: a platform is easiest, a VPS is cheap and gives full control. If you collect personal data, it stays on a local server.",
+          "focus": 6
         },
         {
-          "say": "Hosting: Vercel is easiest, a VPS is cheap and gives full control, Docker keeps the environment the same. If you collect personal data, remember Uzbekistan’s law: the data stays on a local server.",
-          "focus": 5
+          "say": "A question: overnight your app ran out of memory and crashed. Is the site down until morning? Think about it.",
+          "focus": 9
         },
         {
-          "say": "The VPS routine: build on your machine first, SSH with keys only, secrets in .env, Caddy gets HTTPS itself, systemd restarts the app. And backups: be sure to test restoring from one.",
-          "focus": 8
+          "say": "With systemd Restart=always, no: the service starts again by itself, and /health lets you check it. Test restoring from a backup ahead of time too.",
+          "focus": 9
         },
         {
-          "say": "CI/CD: tests run automatically on every PR, so broken code never reaches main. Keys go in GitHub Secrets. If something breaks, you roll back to the previous version.",
-          "focus": 10
-        },
-        {
-          "say": "Most important: never paste a password into the chat. Ask Claude for a script and instructions, and enter secrets yourself. Now write your deploy plan in the practice task.",
-          "focus": 11
+          "say": "Most important: never paste a password into the chat. Ask Claude for a script and instructions, and enter secrets yourself. Now do your first deploy below.",
+          "focus": 12
         }
       ],
       "checks": [
@@ -346,30 +462,61 @@
           "kind": "multi",
           "q": "What must never go into a git repo?",
           "options": [
-            "The .env file",
+            "README",
             "API keys",
-            "The server password",
             ".env.example (without values)",
-            "README"
+            "The server password",
+            "The .env file"
           ],
           "answers": [
-            0,
             1,
-            2
+            3,
+            4
           ],
-          "why": ".env.example only shows which settings are needed, without values. Real values live only on the server and in GitHub Secrets."
+          "why": "Real values live only on the server and in GitHub Secrets. .env.example and README belong in the repo.",
+          "optionWhy": [
+            "README belongs in the repo: it says how to run things.",
+            "Real values live only on the server and in GitHub Secrets. .env.example and README belong in the repo.",
+            ".env.example only lists the settings needed: it belongs in the repo.",
+            "Real values live only on the server and in GitHub Secrets. .env.example and README belong in the repo.",
+            "Real values live only on the server and in GitHub Secrets. .env.example and README belong in the repo."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "After a deploy the site won’t open. What do you check first?",
+          "options": [
+            "Rewrite the code from scratch",
+            "The service status and logs (systemctl status, journalctl), then curl -i …/health",
+            "Change the domain",
+            "Give Claude the server’s root password"
+          ],
+          "answer": 1,
+          "why": "Logs and /health show where it breaks: the app didn’t start, the proxy is wrong, or there’s no certificate.",
+          "optionWhy": [
+            "Find the cause first: it’s usually one setting.",
+            "Logs and /health show where it breaks: the app didn’t start, the proxy is wrong, or there’s no certificate.",
+            "Changing the domain without knowing the cause won’t help.",
+            "A password never goes into a chat."
+          ]
         },
         {
           "kind": "choice",
           "q": "Where does a GitHub Actions deploy get the server key from?",
           "options": [
             "Written plainly in the workflow file",
-            "GitHub Secrets",
             "The README",
-            "A commit message"
+            "A commit message",
+            "GitHub Secrets"
           ],
-          "answer": 1,
-          "why": "Secrets are stored encrypted and masked in logs. The workflow file itself is visible to everyone who can see the repo."
+          "answer": 3,
+          "why": "Secrets are stored encrypted and masked in logs.",
+          "optionWhy": [
+            "Everyone who can see the repo can read the workflow file.",
+            "The README is public too.",
+            "Commit history never goes away.",
+            "Secrets are stored encrypted and masked in logs."
+          ]
         },
         {
           "kind": "fill",
@@ -382,6 +529,91 @@
           ],
           "why": "CI (continuous integration) catches broken code before it reaches main.",
           "hint": "two letters"
+        },
+        {
+          "kind": "lab",
+          "q": "Put a small app with a /health address on the internet and paste the check.",
+          "steps": [
+            "Give Claude Code a brief: “Write server.mjs: node:http, PORT from the environment; GET /health returns {\"status\":\"ok\",\"version\":…}; add a README and .env.example.”",
+            "Push it to GitHub and deploy it to the hosting you chose (a platform, or a VPS with Caddy and systemd).",
+            "On your computer: curl.exe -i https://your-address/health",
+            "Paste the command and its full output."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "app response",
+              "any": [
+                "status"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "a public https address ending in /health",
+              "re": "https://(?!localhost\\b|127\\.)[a-z0-9-]+(?:\\.[a-z0-9-]+)+(?::\\d+)?/health\\b",
+              "flags": "i"
+            },
+            {
+              "label": "an HTTP 200 status line",
+              "re": "HTTP/[\\d.]+\\s+200\\b"
+            },
+            {
+              "label": "a \"status\": \"ok\" body",
+              "re": "\\\"status\\\"\\s*:\\s*\\\"ok\\\""
+            }
+          ],
+          "minChars": 120,
+          "why": "A 200 answer from an HTTPS address with status: ok shows your app really runs on the internet."
+        },
+        {
+          "kind": "lab",
+          "q": "Write your deploy runbook.",
+          "steps": [
+            "Write each part on its own line with its label: Hosting:, Secrets:, HTTPS:, Restart:, Backup:, CI:, Rollback:",
+            "On each line, give the exact command or setting (for example, Restart=always).",
+            "Paste the runbook."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "restoring from backup",
+              "any": [
+                "tikla",
+                "restore"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "a Hosting: line",
+              "re": "^\\s*[-*]?\\s*hosting\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Secrets: line",
+              "re": "^\\s*[-*]?\\s*(sirlar|secrets)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Restart: line",
+              "re": "^\\s*[-*]?\\s*(qayta ishga tushish|restart)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Backup: line",
+              "re": "^\\s*[-*]?\\s*(zaxira|backup)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Rollback: line",
+              "re": "^\\s*[-*]?\\s*rollback\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 45,
+          "minChars": 250,
+          "why": "A runbook decides in advance what you do on the day the app breaks."
         }
       ]
     }

@@ -1,80 +1,84 @@
 {
   "id": "t-fin",
   "level": 6,
-  "order": 21,
-  "minutes": 15,
+  "order": 22,
+  "minutes": 25,
   "rubric": "Did the learner build a finance or economics request that is checkable? Look for: the source data provided (not recalled), calculations done with code and formulas shown, clear assumptions listed, scenarios or sensitivity where relevant, reconciliation against totals or the source, and the human keeping sign-off on figures and advice. Penalise asking Claude for figures from memory or treating its output as final financial advice.",
   "locales": {
     "uz": {
-      "title": "Yo‘nalish: moliya va iqtisod",
-      "goal": "Moliya, buxgalteriya va iqtisodiy tahlilda Claude’dan to‘g‘ri, tekshiriladigan natija olishni o‘rganasiz.",
+      "title": "Yoʻnalish: moliya va iqtisod",
+      "goal": "Ixtiyoriy yoʻnalish. Moliya, buxgalteriya va iqtisodiy tahlilda Claudeʼdan toʻgʻri va tekshiriladigan natija olishni oʻrganasiz: maʼlumot sizdan, hisob kodda, farazlar ochiq.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Ixtiyoriy yoʻnalish: 6-darajadagi beshta yoʻnalishdan oʻz sohangizga mos 1–2 tasini tanlang, qolganini oʻtkazib yuborishingiz mumkin. Oldin: “Claudeʼni sohangizga joriy etish usuli” darsi."
+        },
+        {
           "type": "heading",
-          "text": "Moliyada asosiy qoida"
+          "text": "Moliyadagi asosiy qoida"
         },
         {
           "type": "diagram",
           "layout": "flow",
           "items": [
             {
-              "title": "Ma’lumotni siz berasiz",
-              "note": "eksport, hisobot, bayonot"
+              "title": "Maʼlumotni siz berasiz",
+              "note": "eksport, hisobot, koʻchirma"
             },
             {
               "title": "Claude kod bilan hisoblaydi",
-              "note": "formula ko‘rinadi"
+              "note": "formulalar koʻrinib turadi"
             },
             {
-              "title": "Farazlar ochiq yoziladi",
+              "title": "Farazlar yoziladi",
               "note": "nima taxmin qilindi"
             },
             {
               "title": "Siz tasdiqlaysiz",
-              "note": "jami va manba bilan solishtirish"
+              "note": "jami va manba bilan solishtirib"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Moliyada xato qimmatga tushadi. Shuning uchun raqamni hech qachon Claude’ning xotirasidan olmang: ma’lumotni fayl sifatida bering, hisobni kod bilan qildiring va natijani manba bilan solishtiring."
+          "text": "Moliyada xato qimmatga tushadi. Shuning uchun hech qachon raqamni Claudeʼning xotirasidan olmang: maʼlumotni fayl qilib bering, hisobni kod bilan qildiring va natijani manba bilan solishtiring."
         },
         {
           "type": "heading",
-          "text": "1. Hisobot tahlili"
+          "text": "1. Hisobotni tahlil qilish"
         },
         {
           "type": "compare",
-          "weak": "Shu hisobotni tahlil qil.",
-          "strong": "Biriktirilgan fayl — 2026-yil yanvar–iyun foyda va zarar hisoboti. Kod bilan hisobla: oyma-oy daromad o‘sishi, yalpi marja, eng katta 3 ta xarajat moddasi va ularning ulushi. Har bir raqam yonida formulasini ko‘rsat. Oxirida rahbar uchun 5 qatorlik xulosa va tekshirish kerak bo‘lgan 3 ta savol."
+          "weak": "Bu hisobotni tahlil qil.",
+          "strong": "Biriktirilgan fayl — 2026-yil yanvar–iyun foyda va zarar hisoboti. Kod bilan hisobla: daromadning oyma-oy oʻsishi, yalpi marja, eng katta 3 ta xarajat moddasi va ulushi. Har raqam yonida formulasini koʻrsat. Oxirida rahbariyat uchun 5 qatorli xulosa va tekshirish kerak boʻlgan 3 ta savol yoz."
         },
         {
           "type": "heading",
-          "text": "2. Ssenariy va sezuvchanlik tahlili"
+          "text": "2. Ssenariylar va sezgirlik"
         },
         {
           "type": "paragraph",
-          "text": "“Agar xomashyo narxi 10% oshsa va sotuv 5% kamaysa, sof foyda qanday o‘zgaradi?” Claude jadval va formulalar bilan bir necha ssenariyni hisoblaydi. Har bir farazni alohida ro‘yxatga yozdiring: ular natijadan ham muhim."
+          "text": "“Xomashyo narxi 10% oshsa va savdo 5% tushsa, sof foyda qanday oʻzgaradi?” Claude bir nechta ssenariyni jadval va formulalar bilan hisoblaydi. Har bir farazni alohida roʻyxat qildiring: ular natijadan ham muhimroq."
         },
         {
           "type": "heading",
-          "text": "3. Bank ko‘chirmasi va jadvallar"
+          "text": "3. Bank koʻchirmalari va jadvallar"
         },
         {
           "type": "list",
           "items": [
-            "Ko‘chirmadagi tranzaksiyalarni toifalarga ajratish.",
-            "Ikki jadvalni solishtirish: qaysi to‘lovlar mos kelmaydi.",
-            "Natijani doim jami summa bilan tekshirish: toifalar yig‘indisi ko‘chirmadagi jami bilan teng bo‘lishi kerak."
+            "Koʻchirmadagi tranzaksiyalarni toifalarga ajratish.",
+            "Ikki jadvalni solishtirish: qaysi toʻlovlar mos kelmaydi.",
+            "Har doim jami bilan tekshiring: toifalar yigʻindisi koʻchirma jamiga teng boʻlishi kerak."
           ]
         },
         {
           "type": "heading",
-          "text": "4. Iqtisodiy tushunchalar va o‘qish"
+          "text": "4. Iqtisodiy tushunchalar va oʻqish"
         },
         {
           "type": "paragraph",
-          "text": "Talaba yoki tahlilchi sifatida: “elastiklikni bizning bozor misolida tushuntir”, “mana mening hisob-kitobim, xatoni top”. Rasmiy statistik raqamlar kerak bo‘lsa, veb-qidiruv bilan rasmiy manbadan oling va havolani saqlang."
+          "text": "Talaba yoki tahlilchi sifatida: “elastiklikni bizning bozor misolida tushuntir”, “mana mening hisobim, xatoni top”. Rasmiy statistika kerak boʻlsa, uni veb-qidiruv bilan rasmiy manbadan oling va havolasini saqlang."
         },
         {
           "type": "heading",
@@ -82,47 +86,35 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude soliq maslahatchisi, auditor yoki investitsiya maslahatchisi o‘rnini bosmaydi. U tahlil va qoralamani tezlashtiradi, yakuniy raqamlar va qarorlar esa mas’ul mutaxassis tomonidan tasdiqlanadi. Hisob raqamlari va shaxsiy moliyaviy ma’lumotlarni kerakmas joyda bermang."
+          "text": "Claude soliq maslahatchisi, auditor yoki investitsiya maslahatchisining oʻrnini bosmaydi. U tahlil va qoralamalarni tezlashtiradi; yakuniy raqam va qarorni masʼul mutaxassis tasdiqlaydi. Hisob raqamlari va shaxsiy moliyaviy maʼlumotlarni kerak boʻlmagan joyda bermang."
         },
         {
           "type": "tip",
-          "text": "Moliya Project’iga hisoblar rejasi (schyotlar), xarajat toifalari va hisobot shablonini qo‘ying. Har oy bir xil formatda natija olasiz."
+          "text": "Hisoblar rejasi, xarajat toifalari va hisobot shablonini moliya Projectʼiga joylang. Har oy natija bir xil formatda chiqadi."
         }
       ],
-      "practice": "Ishingiz yoki o‘qishingizdagi bitta moliyaviy savolni tanlang. Unga topshiriq yozing: qaysi ma’lumot beriladi, nima hisoblanadi va kod bilan qanday ko‘rsatiladi, qaysi farazlar va natija qanday tekshiriladi.",
+      "practice": "Ishingiz yoki oʻqishingizdan bitta moliyaviy savolni tanlang va unga soʻrov yozing: qaysi maʼlumotni berasiz, nima va qanday kod bilan hisoblanadi, qaysi farazlar va natija qanday tekshiriladi.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu dars moliya, buxgalteriya va iqtisod uchun. Bu yerda xato qimmat, shuning uchun to‘g‘ri va tekshiriladigan natija olishni o‘rganamiz.",
+          "say": "Bu ixtiyoriy yoʻnalish moliya, buxgalteriya va iqtisod uchun. Bu yerda xato qimmat, shuning uchun toʻgʻri va tekshiriladigan natija olishni oʻrganamiz.",
           "focus": -1
         },
         {
-          "say": "Moliyada to‘rtta qadam bor. Ma’lumotni siz berasiz. Claude kod bilan hisoblaydi. Farazlar ochiq yoziladi. Va siz tasdiqlaysiz. Hech bir qadamni tashlab ketmang.",
-          "focus": 1
-        },
-        {
-          "say": "Asosiy qoida: raqamni hech qachon Claude’ning xotirasidan olmang. Ma’lumotni fayl qilib bering, hisobni kod bilan qildiring va natijani manba bilan solishtiring.",
+          "say": "Toʻrt qadam: maʼlumotni siz berasiz, Claude kod bilan hisoblaydi, farazlar yoziladi va siz tasdiqlaysiz.",
           "focus": 2
         },
         {
-          "say": "Misolga qarang. Kuchli topshiriqda qaysi davr, qanday hisobot, nimani kod bilan hisoblash va har bir raqam yonida formula yozish aytilgan. Bunday natijani buxgalter bir qarashda tekshira oladi.",
-          "focus": 4
+          "say": "Kuchli soʻrov davr, hisobot, kod bilan nima hisoblanishini aytadi va har raqam yonida formulani soʻraydi.",
+          "focus": 5
         },
         {
-          "say": "Ssenariy tahlili juda foydali. “Xomashyo o‘n foiz qimmatlasa va sotuv besh foiz kamaysa, foyda qanday o‘zgaradi?” Claude bir necha ssenariyni hisoblaydi. Lekin farazlarni alohida ro‘yxat qilib yozdiring, ular natijadan ham muhim.",
-          "focus": 6
+          "say": "Savol: koʻchirmani toifaladingiz, toifalar yigʻindisi jamidan 1,2 million soʻm kam chiqdi. Nima boʻlgan boʻlishi mumkin? Oʻylab koʻring.",
+          "focus": 9
         },
         {
-          "say": "Bank ko‘chirmasi bilan ishlashda Claude tranzaksiyalarni toifalaydi va ikki jadvalni solishtiradi. Oltin qoida: toifalar yig‘indisi ko‘chirmadagi jami summaga teng bo‘lishi kerak. Teng bo‘lmasa, xato bor.",
-          "focus": 8
-        },
-        {
-          "say": "Talaba va tahlilchilar uchun: tushunchani o‘z bozoringiz misolida tushuntirtiring yoki hisobingizdagi xatoni toptiring. Rasmiy statistikani esa veb-qidiruv bilan rasmiy manbadan oling.",
-          "focus": 10
-        },
-        {
-          "say": "Chegarani biling. Claude soliq maslahatchisi yoki auditor o‘rnini bosmaydi. U tahlilni tezlashtiradi, yakuniy qarorni esa mas’ul mutaxassis tasdiqlaydi. Endi mashqda tekshiriladigan moliyaviy topshiriq yozing.",
-          "focus": 12
+          "say": "Biror tranzaksiya tushib qolgan yoki ikki marta sanalgan. Jami yolgʻon gapirmaydi: farq topilmaguncha natijani ishlatmang. Endi pastda tekshiriladigan soʻrov yozing.",
+          "focus": 9
         }
       ],
       "checks": [
@@ -130,59 +122,131 @@
           "kind": "order",
           "q": "Moliyaviy ish tartibini joylashtiring.",
           "items": [
-            "Ma’lumotni fayl qilib siz berasiz",
+            "Maʼlumotni fayl qilib berasiz",
             "Claude kod bilan hisoblaydi",
-            "Farazlar alohida yoziladi",
-            "Siz jami va manba bilan solishtirasiz"
+            "Farazlar yoziladi",
+            "Jami va manba bilan solishtirib tasdiqlaysiz"
           ],
-          "why": "Ma’lumot sizdan, hisob kodda, farazlar ochiq va manba bilan solishtirgandan keyin sizning tasdig‘ingiz."
+          "why": "Maʼlumot sizdan, hisob kodda, farazlar ochiq, tasdiq esa manba bilan solishtirgandan keyin."
         },
         {
           "kind": "choice",
           "q": "Moliyaviy hisobotdagi raqam qayerdan olinishi kerak?",
           "options": [
-            "Claude xotirasidan",
-            "Sizning ma’lumot faylingizdan, kod bilan hisoblanib",
-            "Taxminiy baho bilan",
-            "To‘g‘ri eshitiladigan istalgan joydan"
+            "Taxminiy baho",
+            "Claudeʼning xotirasi",
+            "Sizning faylingizdan, kod bilan hisoblangan",
+            "Toʻgʻri koʻringan raqam"
           ],
-          "answer": 1,
-          "why": "Raqamni hech qachon Claude xotirasidan olmang. Ma’lumot bering, kod bilan hisoblatib, manba bilan solishtiring."
+          "answer": 2,
+          "why": "Hech qachon raqamni Claudeʼning xotirasidan olmang: maʼlumotni bering, kod bilan hisoblating va manba bilan solishtiring.",
+          "optionWhy": [
+            "Taxmin faqat farazlar roʻyxatida, belgilangan holda.",
+            "Model raqamni ishonarli, lekin notoʻgʻri aytishi mumkin.",
+            "Hech qachon raqamni Claudeʼning xotirasidan olmang: maʼlumotni bering, kod bilan hisoblating va manba bilan solishtiring.",
+            "“Toʻgʻri koʻrinish” tekshiruv emas."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Bank ko‘chirmasini toifalarga ajratdingiz. Asosiy tekshiruv qaysi?",
+          "q": "Bank koʻchirmasini toifalarga ajratdingiz. Asosiy tekshiruv qaysi?",
           "options": [
-            "Toifalar mantiqiy ko‘rinadi",
-            "Toifalar yig‘indisi ko‘chirma jamiga teng",
-            "Claude to‘g‘ri deydi",
-            "Aynan 10 ta toifa bor"
+            "Toifalar yigʻindisi koʻchirma jamiga teng",
+            "Toifalar mantiqiy koʻrinadi",
+            "Claude toʻgʻri deydi",
+            "Roppa-rosa 10 ta toifa bor"
           ],
-          "answer": 1,
-          "why": "Jami yolg‘on gapirmaydi: toifalar ko‘chirma jamiga teng bo‘lmasa, nimadir tushib qolgan yoki ikki marta sanalgan."
+          "answer": 0,
+          "why": "Jami yolgʻon gapirmaydi: toifalar koʻchirma jamiga teng boʻlmasa, nimadir tushib qolgan yoki ikki marta sanalgan.",
+          "optionWhy": [
+            "Jami yolgʻon gapirmaydi: toifalar koʻchirma jamiga teng boʻlmasa, nimadir tushib qolgan yoki ikki marta sanalgan.",
+            "Mantiqiy koʻrinish tushib qolgan tranzaksiyani koʻrsatmaydi.",
+            "Modelning daʼvosi tekshiruv emas.",
+            "Toifalar soni toʻgʻrilikni koʻrsatmaydi."
+          ]
         },
         {
           "kind": "multi",
           "q": "Ssenariy tahlilida Claude nimalarni alohida yozishi kerak?",
           "options": [
             "Har bir faraz",
+            "Bank hisob raqamingiz",
             "Har raqam ortidagi formula",
             "Ssenariylarning kirish qiymatlari",
-            "Bank hisob raqamingiz"
+            "Yakuniy investitsiya tavsiyasi"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            3
           ],
-          "why": "Farazlar ko‘pincha natijadan muhimroq. Formula va kirish qiymatlari tekshirishga imkon beradi. Hisob raqami kerak emas."
+          "why": "Farazlar koʻpincha natijadan muhimroq. Formula va kirish qiymatlari natijani tekshiriladigan qiladi.",
+          "optionWhy": [
+            "Farazlar koʻpincha natijadan muhimroq. Formula va kirish qiymatlari natijani tekshiriladigan qiladi.",
+            "Hisob raqami tahlil uchun kerak emas: uni bermang.",
+            "Farazlar koʻpincha natijadan muhimroq. Formula va kirish qiymatlari natijani tekshiriladigan qiladi.",
+            "Farazlar koʻpincha natijadan muhimroq. Formula va kirish qiymatlari natijani tekshiriladigan qiladi.",
+            "Yakuniy qarorni masʼul mutaxassis qabul qiladi."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Tekshiriladigan moliyaviy soʻrov yozing.",
+          "steps": [
+            "Ishingiz yoki oʻqishingizdan bitta moliyaviy savolni tanlang.",
+            "Har qismni alohida qatorda, nomi bilan yozing: Maʼlumot:, Hisob:, Farazlar:, Tekshiruv:",
+            "Tekshiruv qatorida natija nima bilan solishtirilishini yozing (jami, manba, oldingi oy).",
+            "Soʻrovni shu yerga joylang."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "kod yoki formula",
+              "any": [
+                "kod",
+                "code",
+                "formula",
+                "python",
+                "excel"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "Maʼlumot: qatori",
+              "re": "^\\s*[-*]?\\s*(maʼlumot|ma'lumot|malumot|data)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Hisob: qatori",
+              "re": "^\\s*[-*]?\\s*(hisob|calculation)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Farazlar: qatori",
+              "re": "^\\s*[-*]?\\s*(farazlar|assumptions)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "Tekshiruv: qatori",
+              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "Maʼlumot manbasi, kod bilan hisob va solishtirish yozilgan soʻrov tekshiriladigan natija beradi."
         }
       ]
     },
     "en": {
       "title": "Track: finance and economics",
-      "goal": "Learn to get correct, checkable results from Claude in finance, accounting and economic analysis.",
+      "goal": "Optional track. You learn to get correct, checkable results from Claude in finance, accounting and economic analysis: data from you, calculation in code, assumptions in the open.",
       "blocks": [
+        {
+          "type": "tip",
+          "text": "Optional track: pick the 1–2 of level 6’s five tracks that fit your field; you can skip the rest. Before you start: the “A method for bringing Claude into your field” lesson."
+        },
         {
           "type": "heading",
           "text": "The core rule in finance"
@@ -263,40 +327,28 @@
           "text": "Put your chart of accounts, expense categories and report template in a finance Project. You’ll get results in the same format every month."
         }
       ],
-      "practice": "Pick one financial question from your work or studies. Write a request for it: what data you provide, what is calculated and how code shows it, which assumptions, and how the result is checked.",
+      "practice": "Pick one financial question from your work or studies. Write a request for it: what data you provide, what is calculated and with what code, which assumptions, and how the result is checked.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "This lesson is for finance, accounting and economics. Mistakes are expensive here, so we'll learn to get results that are correct and checkable.",
+          "say": "This optional track is for finance, accounting and economics. Mistakes are expensive here, so we learn to get results that are correct and checkable.",
           "focus": -1
         },
         {
-          "say": "Finance work has four steps. You provide the data. Claude calculates with code. Assumptions are written out. And you sign off. Don't skip any of them.",
-          "focus": 1
-        },
-        {
-          "say": "The core rule: never take a number from Claude's memory. Give it the data as a file, have it calculate with code, and compare the result with the source.",
+          "say": "Four steps: you supply the data, Claude calculates with code, assumptions are written out, and you sign off.",
           "focus": 2
         },
         {
-          "say": "Look at the example. The strong brief names the period, the report, what to calculate with code, and asks for the formula next to each number. An accountant can check a result like that at a glance.",
-          "focus": 4
+          "say": "The strong brief names the period, the report and what to calculate with code, and asks for the formula next to each figure.",
+          "focus": 5
         },
         {
-          "say": "Scenario analysis is very useful. “If raw materials rise ten percent and sales fall five percent, what happens to profit?” Claude works out several scenarios. But have it list the assumptions separately, they matter more than the result.",
-          "focus": 6
+          "say": "A question: you categorised a statement and the categories come to 1.2 million soum less than the total. What could have happened? Think about it.",
+          "focus": 9
         },
         {
-          "say": "With bank statements, Claude sorts transactions into categories and compares two tables. The golden rule: the categories must add up to the statement total. If they don't, something's wrong.",
-          "focus": 8
-        },
-        {
-          "say": "For students and analysts: have it explain a concept using your own market, or find the mistake in your calculation. Get official statistics through web search, from the official source.",
-          "focus": 10
-        },
-        {
-          "say": "Know the limits. Claude doesn't replace a tax adviser or an auditor. It speeds up analysis, and a responsible professional signs off the final numbers. Now write a checkable finance brief in the practice.",
-          "focus": 12
+          "say": "A transaction was missed or counted twice. Totals don’t lie: don’t use the result until the gap is found. Now write a checkable request below.",
+          "focus": 9
         }
       ],
       "checks": [
@@ -307,7 +359,7 @@
             "You supply the data as a file",
             "Claude calculates with code",
             "Assumptions are written out",
-            "You reconcile with totals and source"
+            "You reconcile with totals and source and sign off"
           ],
           "why": "Data from you, calculation in code, assumptions in the open, and your sign-off after reconciling with the source."
         },
@@ -315,41 +367,109 @@
           "kind": "choice",
           "q": "Where should a figure in a financial report come from?",
           "options": [
+            "A rough estimate",
             "Claude’s memory",
             "Your data file, calculated with code",
-            "A rough estimate",
-            "Whatever sounds right"
+            "Whatever looks right"
           ],
-          "answer": 1,
-          "why": "Never take a figure from Claude’s memory. Give it the data, have it calculate with code and reconcile with the source."
+          "answer": 2,
+          "why": "Never take a figure from Claude’s memory: give it the data, have it calculate with code and reconcile with the source.",
+          "optionWhy": [
+            "An estimate belongs only in the assumptions list, labelled as such.",
+            "A model can state a figure confidently and wrongly.",
+            "Never take a figure from Claude’s memory: give it the data, have it calculate with code and reconcile with the source.",
+            "“Looks right” isn’t a check."
+          ]
         },
         {
           "kind": "choice",
           "q": "You sorted a bank statement into categories. What is the key check?",
           "options": [
-            "The categories look sensible",
             "The categories add up to the statement total",
+            "The categories look sensible",
             "Claude says it’s correct",
             "There are exactly 10 categories"
           ],
-          "answer": 1,
-          "why": "Totals don’t lie: if the categories don’t add up to the statement total, something was missed or counted twice."
+          "answer": 0,
+          "why": "Totals don’t lie: if the categories don’t add up to the statement total, something was missed or counted twice.",
+          "optionWhy": [
+            "Totals don’t lie: if the categories don’t add up to the statement total, something was missed or counted twice.",
+            "Looking sensible won’t reveal a missing transaction.",
+            "The model’s claim isn’t a check.",
+            "The number of categories says nothing about correctness."
+          ]
         },
         {
           "kind": "multi",
           "q": "In a scenario analysis, what should Claude list separately?",
           "options": [
             "Every assumption",
-            "The formulas behind each figure",
+            "Your bank account number",
+            "The formula behind each figure",
             "The scenarios’ inputs",
-            "Your bank account number"
+            "A final investment recommendation"
           ],
           "answers": [
             0,
-            1,
-            2
+            2,
+            3
           ],
-          "why": "Assumptions often matter more than the result. Formulas and inputs make it checkable. Account numbers aren’t needed."
+          "why": "Assumptions often matter more than the result. Formulas and inputs make it checkable.",
+          "optionWhy": [
+            "Assumptions often matter more than the result. Formulas and inputs make it checkable.",
+            "Account numbers aren’t needed for analysis: don’t share them.",
+            "Assumptions often matter more than the result. Formulas and inputs make it checkable.",
+            "Assumptions often matter more than the result. Formulas and inputs make it checkable.",
+            "The responsible professional makes the final call."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Write a checkable finance request.",
+          "steps": [
+            "Pick one financial question from your work or studies.",
+            "Write each part on its own line with its label: Data:, Calculation:, Assumptions:, Check:",
+            "In the Check line, say what the result is reconciled against (the total, the source, last month).",
+            "Paste the request here."
+          ],
+          "who": "learner",
+          "expect": [
+            {
+              "label": "code or formula",
+              "any": [
+                "kod",
+                "code",
+                "formula",
+                "python",
+                "excel"
+              ]
+            }
+          ],
+          "patterns": [
+            {
+              "label": "a Data: line",
+              "re": "^\\s*[-*]?\\s*(maʼlumot|ma'lumot|malumot|data)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Calculation: line",
+              "re": "^\\s*[-*]?\\s*(hisob|calculation)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "an Assumptions: line",
+              "re": "^\\s*[-*]?\\s*(farazlar|assumptions)\\s*:",
+              "flags": "im"
+            },
+            {
+              "label": "a Check: line",
+              "re": "^\\s*[-*]?\\s*(tekshiruv|check)\\s*:",
+              "flags": "im"
+            }
+          ],
+          "minWords": 35,
+          "minChars": 200,
+          "why": "A request that names the data, calculates with code and says how to reconcile gives a result you can check."
         }
       ]
     }

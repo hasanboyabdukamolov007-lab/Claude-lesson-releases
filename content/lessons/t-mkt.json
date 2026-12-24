@@ -10,6 +10,10 @@
       "goal": "Ixtiyoriy yoʻnalish. Marketing va sotuvda Claudeʼdan umumiy reklama matni emas, mijozingizga mos va sotadigan natija olishni oʻrganasiz.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Ixtiyoriy yoʻnalish: 6-darajadagi beshta yoʻnalishdan oʻz sohangizga mos 1–2 tasini tanlang, qolganini oʻtkazib yuborishingiz mumkin. Oldin: “Claudeʼni sohangizga joriy etish usuli” darsi."
+        },
+        {
           "type": "heading",
           "text": "Umumiy matn nega sotmaydi"
         },
@@ -98,23 +102,23 @@
         },
         {
           "say": "Yoʻl toʻrt qadam: segment, taklif, kanal va tekshiruv.",
-          "focus": 1
+          "focus": 2
         },
         {
           "say": "Savol: kuchli misoldagi taklif nima uchun aynan “5 ish kuni”dan boshlanadi? Oʻylab koʻring.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Javob: segmentning qoʻrquvi — kechikish. Taklif aynan shu qoʻrquvga javob beradi. Sotadigan matn shunday quriladi.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Kontent rejadan oldin eng yaxshi 3 ta postingizni bering: ohang sizniki boʻladi.",
-          "focus": 6
+          "focus": 7
         },
         {
           "say": "Halollik: Claude raqam yoki mijoz nomini oʻylab topishi mumkin. Har daʼvoni tekshiring. Endi pastda bitta segment uchun soʻrov yozing.",
-          "focus": 12
+          "focus": 13
         }
       ],
       "checks": [
@@ -231,6 +235,10 @@
       "goal": "Optional track. You learn to get marketing and sales output from Claude that fits your actual customer and sells, instead of generic ad copy.",
       "blocks": [
         {
+          "type": "tip",
+          "text": "Optional track: pick the 1–2 of level 6’s five tracks that fit your field; you can skip the rest. Before you start: the “A method for bringing Claude into your field” lesson."
+        },
+        {
           "type": "heading",
           "text": "Why generic copy doesn’t sell"
         },
@@ -319,23 +327,23 @@
         },
         {
           "say": "The path has four steps: segment, offer, channel and check.",
-          "focus": 1
+          "focus": 2
         },
         {
           "say": "A question: why does the offer in the strong example lead with “5 working days”? Think about it.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Answer: the segment’s fear is delay, and the offer answers exactly that fear. That’s how copy that sells is built.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Before the content plan, give it your 3 best posts so the tone is yours.",
-          "focus": 6
+          "focus": 7
         },
         {
           "say": "Honesty: Claude can invent numbers or client names. Check every claim. Now write a request for one segment below.",
-          "focus": 12
+          "focus": 13
         }
       ],
       "checks": [
