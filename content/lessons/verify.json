@@ -58,6 +58,12 @@
           "strong": "Oʻzbekistonda tashqi reklama oʻrnatish uchun qanday ruxsatnomalar kerakligini veb-qidiruv orqali aniqla. Har bir talab uchun rasmiy manba havolasini ber. Rasmiy manbada topolmagan narsani alohida “tasdiqlanmagan” deb belgila. Oxirida men yuristdan aniq nimani soʻrashim kerakligini yoz."
         },
         {
+          "type": "code",
+          "lang": "text",
+          "code": "[Savol] boʻyicha veb-qidiruv orqali maʼlumot top.\nHar bir fakt uchun manba havolasini ber.\nBilmasang yoki rasmiy manbada topolmasang, “tasdiqlanmagan” deb yoz — oʻylab topma.\nJavobni ikki qismga ajrat:\n1) manbaga asoslangan faktlar;\n2) sening xulosa va taxminlaring.\nOxirida men mutaxassisdan nimani aniqlashtirishim kerakligini yoz.",
+          "caption": "Tekshirib boʻladigan savol shabloni: manba, “bilmayman” ruxsati va fakt/taxmin ajratilgan."
+        },
+        {
           "type": "heading",
           "text": "Tekshirish usullari"
         },
@@ -102,11 +108,11 @@
         },
         {
           "say": "Tekshirish usullari: iqtibos soʻrang, fakt va taxminni ajrating, javobni yangi chatda tekshirtiring, hisobni kod bilan qildiring.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "Qoida: pul, shartnoma, sogʻliq yoki mijoz bogʻliq boʻlsa, koʻproq tekshiring. Yakuniy qaror sizniki. Endi mashqqa oʻting.",
-          "focus": 8
+          "focus": 9
         }
       ],
       "checks": [
@@ -156,7 +162,7 @@
             4,
             5
           ],
-          "why": "Aniq faktlar, yangi voqealar, tor mavzular va “xayolda” qilingan uzun hisob — xavfli joylar. Matnni tahrirlash va qisqartirish esa kuchli tomoni.",
+          "why": "Aniq faktlar, yangi voqealar, tor mavzular va “xayolda” qilingan uzun hisob — xavfli joylar. Matnni tahrirlash va qisqartirish esa uning kuchli tomoni.",
           "optionWhy": [
             "Imloni tuzatish — Claudeʼning kuchli tomoni; bu yerda xato kam.",
             "Aniq raqam va iqtiboslarni Claude ishonch bilan notoʻgʻri yozishi mumkin.",
@@ -186,7 +192,7 @@
         },
         {
           "kind": "choice",
-          "q": "Hamkasbingiz Claudeʼdan bozor hajmini soʻradi va javobdagi “1,2 trillion soʻm” raqamini rahbar uchun taqdimotga qoʻydi. Javobda manba yoʻq edi. Asosiy xato nima?",
+          "q": "Hamkasbingiz Claudeʼdan bozor hajmini soʻradi va quyidagi javobni rahbar uchun taqdimotga koʻchirdi. Asosiy xato nima?",
           "options": [
             "Raqam juda katta",
             "Manbasiz va tekshirilmagan raqam qaror hujjatiga qoʻyilgan",
@@ -200,7 +206,11 @@
             "Toʻgʻri: muhim raqam manbasiz va tekshiruvsiz ishlatilgan.",
             "Til bu yerda sabab emas; har qanday tilda manba soʻrash kerak.",
             "Jadval boʻlishi tekshirilmagan raqamni toʻgʻri qilib qoʻymaydi."
-          ]
+          ],
+          "snippet": {
+            "lang": "text",
+            "code": "Oʻzbekistonda tashqi reklama bozori 2026-yilda taxminan 1,2 trillion soʻmga yetdi va yiliga 18% oʻsmoqda. Bozorning yarmidan koʻpi Toshkentga toʻgʻri keladi."
+          }
         },
         {
           "kind": "lab",
@@ -229,6 +239,25 @@
                 "permit",
                 "tax"
               ]
+            },
+            {
+              "label": "doira: hudud, sana yoki obyekt",
+              "any": [
+                "oʻzbekiston",
+                "toshkent",
+                "viloyat",
+                "shahar",
+                "tuman",
+                "yil",
+                "2025",
+                "2026",
+                "2027",
+                "uzbekistan",
+                "tashkent",
+                "region",
+                "city",
+                "year"
+              ]
             }
           ],
           "minChars": 150,
@@ -251,7 +280,17 @@
               "flags": "iu"
             }
           ],
-          "minWords": 30
+          "minWords": 30,
+          "exemplar": "Oʻzbekistonda bino fasadiga 3×6 m reklama banneri oʻrnatish uchun 2026-yil holatiga koʻra qanday ruxsatnoma kerak va uni qaysi idora beradi? Veb-qidiruv orqali top va har bir talab uchun rasmiy manba havolasini ber (lex.uz yoki hokimiyat sayti). Bilmasang yoki rasmiy manbada topolmasang, “tasdiqlanmagan” deb yoz, oʻylab topma. Javobni ikki qismga ajrat: 1) manbaga asoslangan faktlar, 2) sening taxmin va xulosalaring. Oxirida men yuristdan aniq nimani soʻrashim kerakligini 3 ta savol qilib yoz.",
+          "claudeCheck": {
+            "criteria": [
+              "Savol ishga oid aniq faktga tegishli (narx, qonun talabi, bozor hajmi va hokazo) va doirasi (hudud, sana yoki obyekt) aniq.",
+              "Manba yoki havola talab qilingan.",
+              "Claudeʼga bilmasa yoki topolmasa, shuni aytishga ochiq ruxsat berilgan.",
+              "Faktlarni taxmin va xulosalardan ajratish soʻralgan."
+            ],
+            "minScore": 7
+          }
         }
       ]
     },
@@ -308,6 +347,12 @@
           "strong": "Use web search to find which permits are needed to install outdoor advertising in my city. Give an official source link for each requirement. Mark anything you couldn’t find in an official source as “unconfirmed”. End with what exactly I should ask a lawyer."
         },
         {
+          "type": "code",
+          "lang": "text",
+          "code": "Use web search to find out [question].\nGive a source link for every fact.\nIf you don’t know or can’t find it in an official source, write “unconfirmed”; don’t make it up.\nSplit the answer in two:\n1) facts backed by a source;\n2) your own conclusions and assumptions.\nAt the end, say what I should check with an expert.",
+          "caption": "A template for a checkable question: a source, permission to say “I don’t know”, and facts kept apart from guesses."
+        },
+        {
           "type": "heading",
           "text": "Ways to check"
         },
@@ -352,11 +397,11 @@
         },
         {
           "say": "Ways to check: ask for quotes, separate facts from guesses, have a fresh chat look for mistakes, and redo maths with code.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "The rule: when money, contracts, health or a client depend on it, check more. The final call is yours. Now go to the practice.",
-          "focus": 8
+          "focus": 9
         }
       ],
       "checks": [
@@ -436,7 +481,7 @@
         },
         {
           "kind": "choice",
-          "q": "A colleague asked Claude for a market size and put “1.2 trillion som” from the answer into a slide for the director. The answer gave no source. What is the main mistake?",
+          "q": "A colleague asked Claude for the market size and copied this answer into a slide for the director. What is the main mistake?",
           "options": [
             "The number is too big",
             "An unsourced, unchecked number went into a decision document",
@@ -450,7 +495,11 @@
             "Right: a key number was used without a source or a check.",
             "Language isn’t the cause; ask for sources in any language.",
             "A table doesn’t make an unchecked number correct."
-          ]
+          ],
+          "snippet": {
+            "lang": "text",
+            "code": "Uzbekistan’s outdoor advertising market reached about 1.2 trillion som in 2026 and is growing 18% a year. More than half of it is in Tashkent."
+          }
         },
         {
           "kind": "lab",
@@ -478,6 +527,25 @@
                 "ruxsat",
                 "soliq"
               ]
+            },
+            {
+              "label": "scope: place, date or object",
+              "any": [
+                "oʻzbekiston",
+                "toshkent",
+                "viloyat",
+                "shahar",
+                "tuman",
+                "yil",
+                "2025",
+                "2026",
+                "2027",
+                "uzbekistan",
+                "tashkent",
+                "region",
+                "city",
+                "year"
+              ]
             }
           ],
           "minChars": 150,
@@ -500,7 +568,17 @@
               "flags": "iu"
             }
           ],
-          "minWords": 30
+          "minWords": 30,
+          "exemplar": "As of 2026, what permit do I need in Uzbekistan to put a 3×6 m advertising banner on a building’s front, and which office issues it? Use web search and give an official source link for each requirement (lex.uz or the city administration’s site). If you don’t know or can’t find it in an official source, write “unconfirmed”; don’t make it up. Split the answer in two: 1) facts backed by a source, 2) your own assumptions and conclusions. At the end, write 3 questions I should ask a lawyer.",
+          "claudeCheck": {
+            "criteria": [
+              "The question is about a concrete fact for work (a price, a legal requirement, a market size and so on) and its scope (place, date or object) is clear.",
+              "It asks for a source or link.",
+              "It openly allows Claude to say it doesn’t know or couldn’t find something.",
+              "It asks Claude to keep facts apart from assumptions and conclusions."
+            ],
+            "minScore": 7
+          }
         }
       ]
     }

@@ -46,7 +46,7 @@
         {
           "type": "list",
           "items": [
-            "Chat pastidagi “+” tugmasi → Research. Telefonda koʻrinmasa, avval “More”ni bosing.",
+            "Chat pastidagi “+” tugmasi → Research. Telefonda koʻrinmasa, avval “More” tugmasini bosing.",
             "Research veb-qidiruvsiz ishlamaydi. “+” menyusida Web search bandi boʻlsa, uni yoqing; yangi koʻrinishda bunday tugma yoʻq — Claude oʻzi qidiradi.",
             "Faqat pullik tariflarda ishlaydi va koʻp manba oʻqigani uchun limitni oddiy chatdan tezroq sarflaydi.",
             "Telefonda boshlangan Research faqat vebni qidiradi. Connectorlaringiz ham kerak boʻlsa, veb yoki kompyuter ilovasida boshlang. Kompyuter ilovasidagi lokal MCP serverlarini Research ishlatmaydi.",

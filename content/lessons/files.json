@@ -53,6 +53,12 @@
           "strong": "Biriktirilgan fayl — reklama agentligi bilan 2027-yilga tuziladigan shartnoma loyihasi. Men buyurtmachi tomondanman. Menga 3 narsa kerak: 1) toʻlov muddatlari va jarimalar, 2) shartnomani bekor qilish shartlari, 3) bizga xavfli boʻlgan bandlar. Natijani “band raqami | aniq iqtibos | nega muhim” jadvali qilib ber. Agar biror narsa shartnomada yozilmagan boʻlsa, “yozilmagan” deb ayt."
         },
         {
+          "type": "code",
+          "lang": "text",
+          "code": "Biriktirilgan fayl — [hujjat turi va mavzusi]. Men [kim tomondan / qaysi rolda]man.\nMenga [N] narsa kerak:\n1) [birinchi savol]\n2) [ikkinchi savol]\n3) [uchinchi savol]\nNatijani “[ustun] | aniq iqtibos | [ustun]” jadvali qilib ber.\nHar bir fikr uchun fayldan iqtibos yoki band/sahifa raqamini keltir.\nFaylda yozilmagan narsa uchun “yozilmagan” deb yoz, taxmin qilma.",
+          "caption": "Hujjat bilan ishlash shabloni: kvadrat qavslarni oʻz faylingizga moslang."
+        },
+        {
           "type": "heading",
           "text": "Rasm va skrinshotlar"
         },
@@ -70,7 +76,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claudeʼning bilimi maʼlum sanagacha. Narx, valyuta kursi, qonun, yangilik yoki raqobatchi saytidagi maʼlumot kerak boʻlsa, veb-qidiruv kerak. Yangi interfeysda alohida tugma yoʻq: Claude foydali boʻlganda oʻzi qidiradi. Chatingizdagi “+” menyusida Web search bandi boʻlsa, uni yoqing. Javobdagi havolalarni oching: Claude manbani toʻgʻri tushunganini tekshirish sizning ishingiz."
+          "text": "Claudeʼning bilimi maʼlum sanagacha. Narx, valyuta kursi, qonun, yangilik yoki raqobatchi saytidagi maʼlumot kerak boʻlsa, veb-qidiruv kerak. Koʻp akkauntlarda u chat pastidagi “+” menyusidagi “Web search” bandi bilan yoqiladi. Pro, Max va Ultra tariflaridagi yangi birlashgan Claudeʼda (chat va Cowork bitta xabar oynasida) bunday tugma yoʻq: Claude foydali boʻlganda oʻzi qidiradi. Ikkala holatda ham topshiriqqa “veb-qidiruvdan foydalan” deb yozsangiz, Claude qidiradi. Javobdagi havolalarni oching: Claude manbani toʻgʻri tushunganini tekshirish sizning ishingiz."
         },
         {
           "type": "tip",
@@ -98,15 +104,15 @@
         },
         {
           "say": "Rasmlar ham foydali: xato oynasining skrinshoti, sotuv grafigi yoki qogʻozdagi jadval surati. Raqamlarni keyin asl nusxa bilan solishtiring.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "Yangi narx, kurs yoki qonun uchun veb-qidiruv kerak. Javobdagi havolalarni ochib koʻring.",
-          "focus": 9
+          "focus": 10
         },
         {
           "say": "Muhim hujjatda doim “har bir fikr uchun iqtibos keltir” deb yozing. Iqtibos yoʻq joyda ehtiyot boʻling. Endi mashqqa oʻtamiz.",
-          "focus": 10
+          "focus": 11
         }
       ],
       "checks": [
@@ -201,6 +207,28 @@
           "hint": "bitta soʻz"
         },
         {
+          "kind": "choice",
+          "q": "Claude shartnoma boʻyicha shunday javob berdi. Qaysi qatorni birinchi navbatda faylning oʻzidan tekshirasiz?",
+          "snippet": {
+            "lang": "text",
+            "code": "Xulosa: shartnoma umuman olganda buyurtmachi uchun qulay.\n— Toʻlov xizmat koʻrsatilgandan keyin 30 kun ichida (4.2-band: “...dalolatnoma imzolangan kundan boshlab 30 kalendar kun ichida...”).\n— Kechikish uchun jarima kuniga 0,5%, lekin jami 10% dan oshmaydi.\n— Bekor qilish uchun 10 kun oldin yozma ogohlantirish kerak (7.1-band: “...10 kalendar kun oldin yozma ravishda...”)."
+          },
+          "options": [
+            "Toʻlov muddati qatorini",
+            "Jarima qatorini",
+            "Bekor qilish qatorini",
+            "Hech birini: hammasi aniq yozilgan"
+          ],
+          "answer": 1,
+          "why": "Jarima qatorida band raqami ham, iqtibos ham yoʻq — bu Claudeʼning xulosasi boʻlishi mumkin. Pulga tegishli va manbasi koʻrsatilmagan fikrni birinchi boʻlib fayldan tekshiring.",
+          "optionWhy": [
+            "Bu qatorda band raqami va aniq iqtibos bor: uni fayldan tez topasiz.",
+            "Toʻgʻri: band raqami ham, iqtibos ham yoʻq, ustiga pulga tegishli.",
+            "Bu qatorda 7.1-band va iqtibos bor, tekshirish oson.",
+            "Jarima qatori hech narsaga tayanmagan; aniq koʻringani uning toʻgʻriligini isbotlamaydi."
+          ]
+        },
+        {
           "kind": "lab",
           "q": "Oʻzingiz tez-tez ishlaydigan hujjat uchun aniq topshiriq yozing.",
           "steps": [
@@ -238,12 +266,41 @@
                 "summary",
                 "xulosa"
               ]
+            },
+            {
+              "label": "siz kim tomondasiz yoki rolingiz",
+              "any": [
+                "tomondan",
+                "tomondaman",
+                "tomonda",
+                "buyurtmachi",
+                "ijrochi",
+                "sotuvchi",
+                "xaridor",
+                "rahbar",
+                "menejer",
+                "yurist",
+                "side",
+                "client",
+                "supplier",
+                "buyer",
+                "seller",
+                "manager",
+                "lawyer",
+                "role"
+              ]
             }
           ],
           "minChars": 180,
           "why": "Faylni tavsiflagan, aniq savol bergan, iqtibos soʻragan va “faylda yoʻq” holatini oldindan aytgan topshiriq tekshirsa boʻladigan javob beradi.",
           "who": "learner",
           "patterns": [
+            {
+              "label": "sanab yozilgan kamida 2 ta aniq savol",
+              "re": "(?:^|\\n)[ \\t]*\\d+[.)][ \\t]*\\S",
+              "flags": "u",
+              "min": 2
+            },
             {
               "label": "iqtibos, band yoki sahifa raqamini soʻrash",
               "re": "iqtibos|sitata|quote|cite|band\\s*raqam|sahifa\\s*raqam|clause\\s*number|page\\s*number",
@@ -255,7 +312,17 @@
               "flags": "iu"
             }
           ],
-          "minWords": 40
+          "minWords": 40,
+          "exemplar": "Biriktirilgan fayl — “Media Plus” reklama agentligi bilan 2027-yilga tuziladigan xizmat koʻrsatish shartnomasi loyihasi (12 sahifa). Men buyurtmachi tomondanman: imzolashdan oldin xavflarni koʻrib, yuristimizga aniq savollar bermoqchiman.\n\nMenga 3 narsa kerak:\n1) toʻlov muddatlari va kechikish jarimalari;\n2) shartnomani muddatidan oldin bekor qilish shartlari;\n3) reklama joylashtirilmasa yoki kechiktirilsa, agentlik qanday javob beradi.\n\nNatijani “band raqami | aniq iqtibos | biz uchun nega muhim” jadvali qilib ber, oxirida 3 gaplik xulosa yoz. Har bir fikr uchun shartnomadan aynan iqtibos keltir. Agar biror narsa shartnomada yozilmagan boʻlsa, “yozilmagan” deb yoz va taxmin qilma.",
+          "claudeCheck": {
+            "criteria": [
+              "Topshiriq qaysi hujjat ekanini va oʻquvchi kim tomonda yoki qaysi rolda ekanini aytadi.",
+              "Hujjatdan kerak boʻlgan 2–3 aniq savol sanab berilgan.",
+              "Natija formati (masalan, jadval ustunlari) berilgan va har bir fikr uchun iqtibos yoki band/sahifa raqami soʻralgan.",
+              "Faylda yoʻq maʼlumot uchun nima qilish kerakligi yozilgan."
+            ],
+            "minScore": 7
+          }
         }
       ]
     },
@@ -307,6 +374,12 @@
           "strong": "The attached file is a draft 2027 contract with an advertising agency. I’m on the client side. I need three things: 1) payment terms and penalties, 2) termination conditions, 3) clauses that put us at risk. Give the result as a table “clause number | exact quote | why it matters”. If something isn’t in the contract, say “not covered”."
         },
         {
+          "type": "code",
+          "lang": "text",
+          "code": "The attached file is [type of document and what it’s about]. I am [whose side / my role].\nI need [N] things:\n1) [first question]\n2) [second question]\n3) [third question]\nGive the result as a table: “[column] | exact quote | [column]”.\nFor every point, quote the file or give the clause/page number.\nIf something isn’t in the file, write “not stated”; don’t guess.",
+          "caption": "A template for working with a document: fit the square brackets to your own file."
+        },
+        {
           "type": "heading",
           "text": "Images and screenshots"
         },
@@ -324,7 +397,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude’s knowledge stops at a certain date. For prices, exchange rates, laws, news or a competitor’s website, you need web search. In the new interface there is no switch: Claude searches when it helps. If your chat shows a Web search item in the “+” menu, turn it on. Open the links in the answer: checking that Claude read the source correctly is your job."
+          "text": "Claude’s knowledge stops at a certain date. For prices, exchange rates, laws, news or a competitor’s website, you need web search. On many accounts you turn it on with the “Web search” item in the “+” menu below the chat. The new unified Claude on Pro, Max and Ultra (chat and Cowork in one message box) has no such switch: Claude searches when it helps. Either way, writing “use web search” in your request makes Claude search. Open the links in the answer: checking that Claude read the source correctly is your job."
         },
         {
           "type": "tip",
@@ -352,15 +425,15 @@
         },
         {
           "say": "Images help too: a screenshot of an error, a sales chart, a photo of a paper table. Then check the numbers against the original.",
-          "focus": 7
+          "focus": 8
         },
         {
           "say": "For current prices, rates or laws you need web search. Open the links in the answer.",
-          "focus": 9
+          "focus": 10
         },
         {
           "say": "For anything important, write “quote the file for every point”. Where there's no quote, be careful. On to the practice.",
-          "focus": 10
+          "focus": 11
         }
       ],
       "checks": [
@@ -455,6 +528,28 @@
           "hint": "one word"
         },
         {
+          "kind": "choice",
+          "q": "Claude gave this answer about a contract. Which line do you check against the file first?",
+          "snippet": {
+            "lang": "text",
+            "code": "Summary: overall the contract favours the client.\n— Payment within 30 days of service (clause 4.2: “...within 30 calendar days of the date the acceptance certificate is signed...”).\n— Late penalty is 0.5% per day, capped at 10% in total.\n— Termination needs 10 days’ written notice (clause 7.1: “...10 calendar days in advance in writing...”)."
+          },
+          "options": [
+            "The payment line",
+            "The penalty line",
+            "The termination line",
+            "None: they are all clear"
+          ],
+          "answer": 1,
+          "why": "The penalty line has no clause number and no quote, so it may be Claude’s own conclusion. A point about money with no source shown is the first one to check in the file.",
+          "optionWhy": [
+            "This line has a clause number and an exact quote: you can find it in the file quickly.",
+            "Right: no clause number, no quote, and it is about money.",
+            "This line has clause 7.1 and a quote, so it is easy to check.",
+            "The penalty line rests on nothing; sounding precise doesn’t make it right."
+          ]
+        },
+        {
           "kind": "lab",
           "q": "Write a precise request for a document you often work with.",
           "steps": [
@@ -489,12 +584,41 @@
                 "ro‘yxat",
                 "xulosa"
               ]
+            },
+            {
+              "label": "whose side you are on or your role",
+              "any": [
+                "tomondan",
+                "tomondaman",
+                "tomonda",
+                "buyurtmachi",
+                "ijrochi",
+                "sotuvchi",
+                "xaridor",
+                "rahbar",
+                "menejer",
+                "yurist",
+                "side",
+                "client",
+                "supplier",
+                "buyer",
+                "seller",
+                "manager",
+                "lawyer",
+                "role"
+              ]
             }
           ],
           "minChars": 180,
           "why": "A request that describes the file, asks precise questions, wants quotes and says up front what to do when the file is silent gets an answer you can check.",
           "who": "learner",
           "patterns": [
+            {
+              "label": "at least 2 numbered questions",
+              "re": "(?:^|\\n)[ \\t]*\\d+[.)][ \\t]*\\S",
+              "flags": "u",
+              "min": 2
+            },
             {
               "label": "asks for quotes, clause or page numbers",
               "re": "iqtibos|sitata|quote|cite|band\\s*raqam|sahifa\\s*raqam|clause\\s*number|page\\s*number",
@@ -506,7 +630,17 @@
               "flags": "iu"
             }
           ],
-          "minWords": 40
+          "minWords": 40,
+          "exemplar": "The attached file is a draft service contract for 2027 with the Media Plus advertising agency (12 pages). I’m on the client side: before signing I want to see the risks and give our lawyer precise questions.\n\nI need 3 things:\n1) payment terms and late-payment penalties;\n2) the terms for ending the contract early;\n3) what the agency owes us if an ad isn’t placed or is placed late.\n\nGive the result as a table “clause number | exact quote | why it matters to us”, then a 3-sentence summary. Quote the contract word for word for every point. If something isn’t in the contract, write “not stated” and don’t guess.",
+          "claudeCheck": {
+            "criteria": [
+              "The brief says which document it is and whose side or role the reader is in.",
+              "It lists 2–3 precise questions to answer from the document.",
+              "It sets the output format (for example, table columns) and asks for a quote or clause/page number for every point.",
+              "It says what to do when something isn’t in the file."
+            ],
+            "minScore": 7
+          }
         }
       ]
     }

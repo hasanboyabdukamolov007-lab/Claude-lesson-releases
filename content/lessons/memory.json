@@ -53,7 +53,7 @@
           "items": [
             "Eslab qolsin: ishlash uslubingiz, doimiy loyihalar, formatga oid afzalliklar, atamalar.",
             "Eslab qolmasin: vaqtinchalik maʼlumotlar, bir martalik raqamlar, boshqalarning shaxsiy maʼlumotlari.",
-            "Sogʻliq kabi shaxsiy va nozik mavzular standart holatda saqlanmaydi (buni faqat siz alohida sozlama bilan yoqishingiz mumkin). Davlat ID raqamlari, moliyaviy hisob raqamlari, sudlanganlik va migratsiya holati hech qachon saqlanmaydi."
+            "Sogʻliq kabi shaxsiy va nozik mavzular odatiy holatda saqlanmaydi (buni faqat siz alohida sozlama bilan yoqishingiz mumkin). Davlat ID raqamlari, moliyaviy hisob raqamlari, sudlanganlik va migratsiya holati hech qachon saqlanmaydi."
           ]
         },
         {
@@ -65,7 +65,7 @@
           "items": [
             "Koʻrish va tahrirlash: Settings → Your Claude → “Claudeʼs memory” yonidagi Open (eski koʻrinishda: Settings → Memory).",
             "Pauza: Claude xotiradan foydalanmaydi va yangisini yozmaydi, lekin mavjudlari saqlanadi. Reset esa hammasini butunlay oʻchiradi.",
-            "Bitta chatda oʻchirish: yangi chatda birinchi xabardan oldin “+” orqali Memoryʼni oʻchiring.",
+            "Bitta chatda oʻchirish: yangi chatda birinchi xabardan oldin “+” orqali “Memory” bandini oʻchiring.",
             "Inkognito chat: oʻng yuqoridagi arvoh belgisi. Tarixga ham, xotiraga ham tushmaydi.",
             "Chatda: “buni unut” yoki “buni oʻzgartir” deb ayting."
           ]
@@ -156,13 +156,13 @@
           "options": [
             "Projectʼni oʻchirib, qaytadan ochaman",
             "Hamma ishni inkognito chatda qilaman",
-            "Project sahifasidagi Memory boʻlimida “Use account memory”ni oʻchiraman",
+            "Project sahifasidagi “Memory” boʻlimida “Use account memory” sozlamasini oʻchiraman",
             "Butun xotirani Reset qilaman"
           ],
           "answer": 2,
-          "why": "Project ichida akkaunt xotirasi ham ishlaydi. “Use account memory”ni oʻchirsangiz, Project faqat oʻz xotirasiga tayanadi.",
+          "why": "Project ichida akkaunt xotirasi ham ishlaydi. “Use account memory” sozlamasini oʻchirsangiz, Project faqat oʻz xotirasiga tayanadi.",
           "optionWhy": [
-            "Yangi Project ham standart holatda akkaunt xotirasidan foydalanadi.",
+            "Yangi Project ham odatiy holatda akkaunt xotirasidan foydalanadi.",
             "Inkognitoda Project fayllari va koʻrsatmalari boʻlmaydi.",
             "Toʻgʻri: bu sozlama aynan shu Projectʼni umumiy xotiradan ajratadi.",
             "Reset hamma xotirani butunlay oʻchiradi va qaytarib boʻlmaydi; bu ortiqcha."

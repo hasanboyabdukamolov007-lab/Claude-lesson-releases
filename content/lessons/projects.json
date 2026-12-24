@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Project — bitta ish yoʻnalishi uchun alohida ish xonasi. Uning ichidagi ish siz yozgan doimiy koʻrsatmalarni va yuklagan fayllaringizni avtomatik biladi. Har bir Projectʼning oʻz xotirasi bor va boshqa Projectʼlarning xotirasini koʻrmaydi. Lekin Project ichida Claude umumiy (akkaunt) xotirangizdan ham foydalanadi; buni xohlamasangiz, Project sahifasidagi Memory boʻlimida “Use account memory”ni oʻchiring."
+          "text": "Project — bitta ish yoʻnalishi uchun alohida ish xonasi. Uning ichidagi ish siz yozgan doimiy koʻrsatmalarni va yuklagan fayllaringizni avtomatik biladi. Har bir Projectʼning oʻz xotirasi bor va boshqa Projectʼlarning xotirasini koʻrmaydi. Lekin Project ichida Claude umumiy (akkaunt) xotirangizdan ham foydalanadi; buni xohlamasangiz, Project sahifasidagi “Memory” boʻlimida “Use account memory” sozlamasini oʻchiring."
         },
         {
           "type": "heading",

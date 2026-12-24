@@ -45,7 +45,7 @@
         },
         {
           "type": "paragraph",
-          "text": "claude.aiʼda skill, connector va pluginlarni chap paneldagi Plugins sahifasida (ilgari Customize deb atalgan) qoʻshasiz va boshqarasiz; bu sahifa veb va kompyuter ilovasida bor. Skillni Claude tavsifiga qarab oʻzi tanlaydi, xohlasangiz chatda “+” tugmasi yoki “/” orqali oʻzingiz chaqirasiz. Skill ishlashi uchun fayl yaratish va kod ishlatish sozlamasi yoqilgan boʻlishi kerak; Team va Enterprise tariflarida buni administrator yoqadi."
+          "text": "claude.aiʼda skill, connector va pluginlarni chap paneldagi “Plugins” sahifasida (ilgari “Customize” deb atalgan) qoʻshasiz va boshqarasiz; bu sahifa veb va kompyuter ilovasida bor. Skillni Claude tavsifiga qarab oʻzi tanlaydi, xohlasangiz chatda “+” tugmasi yoki “/” orqali oʻzingiz chaqirasiz. Skill ishlashi uchun fayl yaratish va kod ishlatish sozlamasi yoqilgan boʻlishi kerak; Team va Enterprise tariflarida buni administrator yoqadi."
         },
         {
           "type": "heading",
@@ -81,7 +81,7 @@
           "focus": 1
         },
         {
-          "say": "Hammasi chap paneldagi Plugins sahifasida boshqariladi. Skillni Claude tavsifiga qarab oʻzi tanlaydi.",
+          "say": "Hammasi chap paneldagi “Plugins” sahifasida boshqariladi. Skillni Claude tavsifiga qarab oʻzi tanlaydi.",
           "focus": 4
         },
         {
@@ -159,7 +159,7 @@
             "Telefon ilovasini qayta oʻrnatish kerakmi",
             "Tavsif (description) skill qachon ishlatilishini aniq aytadimi",
             "Skill papkasi nomi katta harflardami",
-            "Skill Plugins sahifasida yoqilganmi",
+            "Skill “Plugins” sahifasida yoqilganmi",
             "Fayl yaratish va kod ishlatish sozlamasi yoqilganmi"
           ],
           "answers": [
@@ -172,7 +172,7 @@
             "Ilovani qayta oʻrnatish skill tanlanishiga taʼsir qilmaydi.",
             "Buni tekshirish kerak: Claude skillni tavsifga qarab tanlaydi, noaniq tavsifli skill ishga tushmaydi.",
             "Katta harflar sabab emas; muhimi papka nomi skill nomi bilan bir xil boʻlishi.",
-            "Buni tekshirish kerak: oʻchiq skillni Claude ishlatmaydi.",
+            "Buni tekshirish kerak: oʻchirilgan skillni Claude ishlatmaydi.",
             "Buni tekshirish kerak: skill fayl yaratish va kod ishlatish sozlamasisiz ishlamaydi."
           ]
         },

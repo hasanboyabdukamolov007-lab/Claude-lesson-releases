@@ -55,6 +55,12 @@
           ]
         },
         {
+          "type": "code",
+          "lang": "text",
+          "code": "Rol: Sen [kim]san, natijani [kim] oʻqiydi.\nKontekst: [vaziyat]. Bu [nima uchun] kerak.\nVazifa: [bitta aniq feʼl bilan nima qilish].\nFormat: [N soʻz / band / qator], [tuzilma], [til].\nCheklov: [nima qilmaslik]; faqat [qaysi maʼlumotga] tayan.\nNamuna yoki mezon: [yaxshi natija namunasi yoki baholash mezoni].",
+          "caption": "Olti qismli shablon. Nusxa oling va har bir qatorni oʻz vazifangiz bilan toʻldiring."
+        },
+        {
           "type": "heading",
           "text": "Uchta kuchaytiruvchi usul"
         },
@@ -93,25 +99,25 @@
         },
         {
           "say": "Yana uchta kuchaytiruvchi usul: savol berishga ruxsat, murakkab ishda puxta oʻylash va uzun maʼlumotni teglarga oʻrash.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Misolga qarashdan oldin sinab koʻring: zaif “Shu hisobotni tahlil qil” topshirigʻida olti qismdan qaysilari yoʻq? Sanab chiqing.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "Deyarli hammasi yoʻq. Kuchli variantda rol, kim oʻqishi, teg ichidagi maʼlumot, aniq maqsad, format va cheklov bor.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "Natija yoqmasa, “yaxshiroq qil” demang — nimasi yoqmaganini aniq ayting. Endi formulani mashqda sinab koʻring.",
-          "focus": 6
+          "focus": 7
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Topshiriq: “Sen tajribali HR mutaxassisisan. Yangi filialimiz uchun sotuv menejeri vakansiyasi matnini yoz. Maoshni yozma.” Olti qismdan qaysi biri aniq yetishmayapti?",
+          "q": "Quyidagi topshiriqda olti qismdan qaysi biri aniq yetishmayapti?",
           "options": [
             "Rol",
             "Vazifa",
@@ -125,7 +131,11 @@
             "Vazifa bor: sotuv menejeri vakansiyasi matnini yozish.",
             "Toʻgʻri: uzunlik, boʻlimlar va koʻrinish aytilmagan.",
             "Cheklov bor: “Maoshni yozma.”"
-          ]
+          ],
+          "snippet": {
+            "lang": "text",
+            "code": "Sen tajribali HR mutaxassisisan. Yangi filialimiz uchun sotuv menejeri vakansiyasi matnini yoz. Maoshni yozma."
+          }
         },
         {
           "kind": "choice",
@@ -193,6 +203,27 @@
           ],
           "expect": [
             {
+              "label": "natijani kim oʻqiydi yoki ishlatadi",
+              "any": [
+                "oʻqiydi",
+                "auditoriya",
+                "mijoz",
+                "rahbar",
+                "direktor",
+                "nomzod",
+                "xaridor",
+                "oʻquvchi",
+                "reader",
+                "read by",
+                "audience",
+                "client",
+                "customer",
+                "director",
+                "manager",
+                "candidate"
+              ]
+            },
+            {
               "label": "vazifa feʼli",
               "any": [
                 "yoz",
@@ -248,7 +279,17 @@
               "flags": "iu"
             }
           ],
-          "minWords": 50
+          "minWords": 50,
+          "exemplar": "Rol: Sen tajribali HR mutaxassisisan, eʼlonni Toshkentdagi 2–5 yillik tajribasi bor sotuv mutaxassislari oʻqiydi.\nKontekst: biz “Alfa Print” bosmaxonasimiz, Chilonzorda yangi filial ochyapmiz va fevralgacha 2 ta sotuv menejeri kerak. Eʼlon hh.uz va Telegram kanalimizda chiqadi; maqsad — tajribali nomzodlardan kamida 20 ta ariza olish.\nVazifa: vakansiya eʼlonini yoz.\nFormat: 150 soʻzdan oshmasin, 3 boʻlim: “Vazifalar”, “Talablar”, “Biz taklif qilamiz”; har boʻlimda 3–4 band; oxirida ariza uchun Telegram manzili.\nCheklov: maosh miqdorini yozma, “stressga chidamli” kabi qolip iboralarni ishlatma, faqat men bergan maʼlumotga tayan.\nMezon: nomzod eʼlonni 30 soniyada oʻqib, ish nimadan iboratini va unga mos-mos emasligini tushunsin.",
+          "claudeCheck": {
+            "criteria": [
+              "Rol va natijani kim oʻqishi yoki ishlatishi aniq aytilgan.",
+              "Kontekst vaziyatni va natija nima uchun kerakligini tushuntiradi.",
+              "Format raqam bilan (soʻz, band yoki qator soni) va tuzilma bilan berilgan.",
+              "Kamida bitta aniq cheklov hamda namuna yoki baholash mezoni bor, va topshiriq haqiqiy ish vazifasiga tegishli."
+            ],
+            "minScore": 7
+          }
         }
       ]
     },
@@ -302,6 +343,12 @@
           ]
         },
         {
+          "type": "code",
+          "lang": "text",
+          "code": "Role: You are [who]; the result will be read by [whom].\nContext: [the situation]. This is needed because [why].\nTask: [one clear verb: what to do].\nFormat: [N words / points / lines], [structure], [language].\nConstraint: [what not to do]; rely only on [which data].\nExample or criterion: [a sample of a good result, or how it will be judged].",
+          "caption": "The six-part template. Copy it and fill each line with your own task."
+        },
+        {
           "type": "heading",
           "text": "Three boosters"
         },
@@ -340,25 +387,25 @@
         },
         {
           "say": "Three boosters: let it ask questions, ask it to think hard tasks through, and wrap long material in tags.",
-          "focus": 4
+          "focus": 5
         },
         {
           "say": "Before you look at the example, try this: which of the six parts are missing from the weak “Analyse this report”? Count them.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "Nearly all of them. The strong version has a role, who will read it, the data in a tag, a clear goal, a format and a constraint.",
-          "focus": 5
+          "focus": 6
         },
         {
           "say": "When you don't like a result, don't say “make it better”; say exactly what's wrong. Now try the formula in the practice.",
-          "focus": 6
+          "focus": 7
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "The brief: “You’re an experienced recruiter. Write a sales manager job ad for our new branch. Leave out the salary.” Which of the six parts is clearly missing?",
+          "q": "Which of the six parts is clearly missing from this brief?",
           "options": [
             "Role",
             "Task",
@@ -372,7 +419,11 @@
             "The task is there: write a sales manager job ad.",
             "Right: length, sections and layout aren’t given.",
             "The constraint is there: “Leave out the salary.”"
-          ]
+          ],
+          "snippet": {
+            "lang": "text",
+            "code": "You’re an experienced recruiter. Write a sales manager job ad for our new branch. Leave out the salary."
+          }
         },
         {
           "kind": "choice",
@@ -440,6 +491,27 @@
           ],
           "expect": [
             {
+              "label": "who reads or uses the result",
+              "any": [
+                "oʻqiydi",
+                "auditoriya",
+                "mijoz",
+                "rahbar",
+                "direktor",
+                "nomzod",
+                "xaridor",
+                "oʻquvchi",
+                "reader",
+                "read by",
+                "audience",
+                "client",
+                "customer",
+                "director",
+                "manager",
+                "candidate"
+              ]
+            },
+            {
               "label": "a task verb",
               "any": [
                 "write",
@@ -493,7 +565,17 @@
               "flags": "iu"
             }
           ],
-          "minWords": 50
+          "minWords": 50,
+          "exemplar": "Role: You are an experienced recruiter; the ad will be read by sales people in Tashkent with 2–5 years of experience.\nContext: we are Alfa Print, a print shop opening a new branch in Chilanzar, and we need 2 sales managers by February. The ad goes on hh.uz and our Telegram channel; the goal is at least 20 applications from experienced candidates.\nTask: write the job ad.\nFormat: no more than 150 words, 3 sections: “What you’ll do”, “What we need”, “What we offer”; 3–4 bullets each; end with the Telegram handle for applications.\nConstraint: leave out the salary, avoid stock phrases like “works well under pressure”, and use only the facts I gave.\nCriterion: a candidate should understand the job and whether it fits them within 30 seconds of reading.",
+          "claudeCheck": {
+            "criteria": [
+              "The role and who will read or use the result are clear.",
+              "The context explains the situation and why the result is needed.",
+              "The format is given with a number (words, points or lines) and a structure.",
+              "There is at least one concrete constraint and an example or criterion, and the brief is for a real work task."
+            ],
+            "minScore": 7
+          }
         }
       ]
     }

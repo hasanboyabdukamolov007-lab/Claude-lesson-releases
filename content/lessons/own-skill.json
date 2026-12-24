@@ -31,7 +31,7 @@
             },
             {
               "title": "ZIP → yuklash",
-              "note": "Plugins sahifasida yoqish"
+              "note": "“Plugins” sahifasida yoqish"
             }
           ]
         },
@@ -61,7 +61,7 @@
           "items": [
             "Raqamlangan qadamlar: 1) mijoz turini aniqla, 2) shablonni ol, 3) narxni faqat narxlar.md faylidan ol…",
             "Bitta yaxshi namuna yoki shablon fayli.",
-            "Chekka holatlar: “narx faylda boʻlmasa, oʻylab topma: menejer bilan aniqlashni yoz”.",
+            "Istisno holatlar: “narx faylda boʻlmasa, oʻylab topma: menejer bilan aniqlashni yoz”.",
             "Parol, API kalit va boshqa maxfiy maʼlumotni skill ichiga hech qachon yozmang."
           ]
         },
@@ -74,7 +74,7 @@
           "items": [
             "Sozlamalarda fayl yaratish va kod ishlatish (“Create and edit files”) yoqilgan boʻlsin: skill shusiz ishlamaydi. Team va Enterpriseʼda buni administrator yoqadi.",
             "Papkani ZIP qiling: ZIP ichida birinchi boʻlib papkaning oʻzi tursin, fayllar sochilib emas.",
-            "Chap paneldagi Plugins sahifasida (ilgari Customize) skillni yuklang va yoqing. Menyu nomlari oʻzgarsa, “skill” soʻzini qidiring.",
+            "Chap paneldagi “Plugins” sahifasida (ilgari “Customize”) skillni yuklang va yoqing. Menyu nomlari oʻzgarsa, “skill” soʻzini qidiring.",
             "3–5 xil soʻrov bilan sinang va bittasi skill ishlamasligi kerak boʻlgan soʻrov boʻlsin.",
             "Ishga tushmasa yoki keraksiz joyda tushsa, avval tavsifni tuzating. Har katta oʻzgarishdan keyin qayta sinang."
           ]
@@ -84,7 +84,7 @@
           "text": "Eng oson yoʻl: ishni Claude bilan bir marta yaxshi bajaring, keyin “shu jarayonni skillga aylantir” deng va natijani oʻzingiz tekshirib tahrirlang. Bitta skill — bitta ish jarayoni."
         }
       ],
-      "practice": "Haftada kamida 2 marta qiladigan ishingizni tanlang. Unga skill qoralamasini yozing: name, description (nima qiladi va qachon ishlatiladi), 4–6 qadamli koʻrsatma, bitta chekka holat qoidasi va uni sinash uchun 3 ta soʻrov.",
+      "practice": "Haftada kamida 2 marta qiladigan ishingizni tanlang. Unga skill qoralamasini yozing: name, description (nima qiladi va qachon ishlatiladi), 4–6 qadamli koʻrsatma, bitta istisno holat qoidasi va uni sinash uchun 3 ta soʻrov.",
       "status": "reviewed",
       "teach": [
         {
@@ -104,11 +104,11 @@
           "focus": 5
         },
         {
-          "say": "Koʻrsatmada raqamlangan qadamlar, bitta namuna va chekka holatlar boʻlsin. Parol va kalitlarni hech qachon yozmang.",
+          "say": "Koʻrsatmada raqamlangan qadamlar, bitta namuna va istisno holatlar boʻlsin. Parol va kalitlarni hech qachon yozmang.",
           "focus": 7
         },
         {
-          "say": "ZIP qiling, Plugins sahifasida yuklab yoqing va bir nechta soʻrov bilan sinang. Endi mashqqa oʻting.",
+          "say": "ZIP qiling, “Plugins” sahifasida yuklab yoqing va bir nechta soʻrov bilan sinang. Endi mashqqa oʻting.",
           "focus": 9
         }
       ],
@@ -164,13 +164,13 @@
             2,
             4
           ],
-          "why": "Qadamlar, yaxshi namuna va chekka holat qoidasi skillni ishonchli qiladi. Parol, kalit va boshqa maxfiy maʼlumot skillga hech qachon yozilmaydi.",
+          "why": "Qadamlar, yaxshi namuna va istisno holat qoidasi skillni ishonchli qiladi. Parol, kalit va boshqa maxfiy maʼlumot skillga hech qachon yozilmaydi.",
           "optionWhy": [
             "Toʻgʻri: qadamlar Claudeʼga ishni sizning tartibingizda bajartiradi.",
             "Notoʻgʻri: skill fayllari ochiq matn; parol u yerga yozilmaydi.",
             "Toʻgʻri: bitta yaxshi namuna uzun tushuntirishdan koʻproq foyda beradi.",
             "Notoʻgʻri: API kalit maxfiy, uni skillga yozmang.",
-            "Toʻgʻri: chekka holat qoidasi Claudeʼni taxmin qilishdan saqlaydi."
+            "Toʻgʻri: istisno holat qoidasi Claudeʼni taxmin qilishdan saqlaydi."
           ]
         },
         {
@@ -197,7 +197,7 @@
           "items": [
             "Ishni Claude bilan bir marta yaxshi bajarish",
             "SKILL.md yozish: name, description va koʻrsatma",
-            "Papkani ZIP qilib, Plugins sahifasida yuklash va yoqish",
+            "Papkani ZIP qilib, “Plugins” sahifasida yuklash va yoqish",
             "3–5 xil soʻrov bilan sinash",
             "Tavsif yoki koʻrsatmani tuzatib, qayta sinash"
           ],
@@ -209,7 +209,7 @@
           "steps": [
             "Haftada kamida 2 marta qiladigan bitta ishingizni tanlang.",
             "Faylning boshini yozing: --- qatori, name: (kichik harf va chiziqcha bilan), description: (nima qiladi va qachon ishlatiladi), yana --- qatori.",
-            "Ostiga kamida 4 ta raqamlangan qadam va bitta chekka holat qoidasini yozing (“agar ... boʻlmasa, ...”).",
+            "Ostiga kamida 4 ta raqamlangan qadam va bitta istisno holat qoidasini yozing (“agar ... boʻlmasa, ...”).",
             "Oxirida skillni sinash uchun 3 ta soʻrov yozing, ulardan biri skill ishlamasligi kerak boʻlgan soʻrov boʻlsin.",
             "Shu yerga butun qoralamangizni joylang."
           ],
@@ -226,7 +226,7 @@
             }
           ],
           "minChars": 300,
-          "why": "Aniq nomi, nima qilishi va qachon ishlatilishi yozilgan tavsifi, qadamlari va chekka holat qoidasi bor skill toʻgʻri paytda ishga tushadi va bir xil natija beradi.",
+          "why": "Aniq nomi, nima qilishi va qachon ishlatilishi yozilgan tavsifi, qadamlari va istisno holat qoidasi bor skill toʻgʻri paytda ishga tushadi va bir xil natija beradi.",
           "who": "learner",
           "patterns": [
             {
@@ -256,7 +256,7 @@
               "min": 4
             },
             {
-              "label": "chekka holat qoidasi",
+              "label": "istisno holat qoidasi",
               "re": "agar|bo[ʻʼ‘’'`]?lmasa|yo[ʻʼ‘’'`]?q\\s*bo[ʻʼ‘’'`]?lsa|\\bif\\b|unless|missing",
               "flags": "iu"
             }

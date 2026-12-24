@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Artifact — chat yonidagi alohida oynada ochiladigan tayyor ish: hujjat, taqdimot, jadval, kod, diagramma yoki ishlaydigan kichik ilova. Uni tahrirlash va yangi versiyasini soʻrash mumkin, artifact maʼlumotlarni oʻzida saqlay ham oladi. Har bir artifact avval faqat sizga koʻrinadi: kim ochishini Share orqali oʻzingiz tanlaysiz. Baʼzi artifactlar ichida Claude ishlaydi; ulashganingizda bu qismlar ochgan odamning oʻz tarif limiti hisobidan ishlaydi, sizniki emas."
+          "text": "Artifact — chat yonidagi alohida oynada ochiladigan tayyor ish: hujjat, taqdimot, jadval, kod, diagramma yoki ishlaydigan kichik ilova. Uni tahrirlash va yangi versiyasini soʻrash mumkin, artifact maʼlumotlarni oʻzida saqlay ham oladi. Har bir artifact avval faqat sizga koʻrinadi: kim ochishini “Share” tugmasi orqali oʻzingiz tanlaysiz. Baʼzi artifactlar ichida Claude ishlaydi; ulashganingizda bu qismlar ochgan odamning oʻz tarif limiti hisobidan ishlaydi, sizniki emas."
         },
         {
           "type": "heading",
@@ -58,7 +58,7 @@
             "Avval eng oddiy ishlaydigan versiyani soʻrang.",
             "Sinab koʻring va bitta-bitta oʻzgartirish soʻrang: “maydon 1 m²dan kam boʻlsa, ogohlantirish chiqarsin”.",
             "Haqiqiy maʼlumot bilan tekshiring: bitta natijani qoʻlda hisoblab, kalkulyator bilan solishtiring.",
-            "Ishlasa, Share orqali kim ochishini tanlang: havola, taklif yoki tashkilot ichida."
+            "Ishlasa, “Share” tugmasi orqali kim ochishini tanlang: havola, taklif yoki tashkilot ichida."
           ]
         },
         {
@@ -82,7 +82,7 @@
           "focus": -1
         },
         {
-          "say": "Artifact — chat yonida ochiladigan tayyor ish. U avval faqat sizga koʻrinadi; kim ochishini Share orqali siz tanlaysiz.",
+          "say": "Artifact — chat yonida ochiladigan tayyor ish. U avval faqat sizga koʻrinadi; kim ochishini “Share” tugmasi orqali siz tanlaysiz.",
           "focus": 2
         },
         {
@@ -132,13 +132,13 @@
             "Eng oddiy ishlaydigan versiyani soʻrash",
             "Bir vaqtda bitta narsani oʻzgartirish",
             "Qoʻlda hisoblangan natija bilan solishtirish",
-            "Share orqali kim ochishini tanlab ulashish"
+            "“Share” tugmasi orqali kim ochishini tanlab ulashish"
           ],
           "why": "Kichikdan boshlang, bittadan oʻzgartiring, oʻzingiz hisoblagan natija bilan solishtiring va shundan keyingina ulashing."
         },
         {
           "kind": "choice",
-          "q": "Ichki narxlar bilan kalkulyator yasadingiz, lekin hali Shareʼni bosmadingiz. Hamkasbingiz uni koʻra oladimi?",
+          "q": "Ichki narxlar bilan kalkulyator yasadingiz, lekin hali “Share” tugmasini bosmadingiz. Hamkasbingiz uni koʻra oladimi?",
           "options": [
             "Ha, hamma artifactlar avtomatik ochiq",
             "Yoʻq: artifact siz ulashmaguningizcha faqat sizga koʻrinadi",
@@ -146,10 +146,10 @@
             "U internet qidiruvida chiqadi"
           ],
           "answer": 1,
-          "why": "Artifactlar avval faqat sizga koʻrinadi. Share orqali havola, taklif yoki tashkilot ichida ulashganingizdan keyingina boshqalar ochadi.",
+          "why": "Artifactlar avval faqat sizga koʻrinadi. “Share” tugmasi orqali havola, taklif yoki tashkilot ichida ulashganingizdan keyingina boshqalar ochadi.",
           "optionWhy": [
             "Artifact oʻzi ochiq boʻlmaydi; ulashishni siz yoqasiz.",
-            "Toʻgʻri: Share bosilmaguncha artifact faqat sizniki.",
+            "Toʻgʻri: “Share” bosilmaguncha artifact faqat sizniki.",
             "Tashkilot ichida ulashish ham faqat siz tanlaganingizda boʻladi.",
             "Ulashilmagan artifact qidiruvda chiqmaydi."
           ]

@@ -33,7 +33,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude — Anthropic kompaniyasi yaratgan til modellari oilasi. Uni claude.ai saytida, kompyuter va telefon ilovalarida, Claude Code va API orqali ishlatish mumkin. 2026-yil dekabr holatiga koʻra oilada toʻrt yoʻnalish bor: Fable — eng kuchlisi, eng qiyin texnik va tahliliy ishlar uchun (faqat pullik tariflarda; limitni tezroq sarflaydi yoki alohida foydalanish kreditlari hisobidan ishlaydi); Opus — murakkab va uzoq vazifalar uchun; Sonnet — tezlik va sifat muvozanati, kundalik ish uchun; Haiku — eng tezkori, koʻp takrorlanadigan oddiy ishlar uchun: saralash, maʼlumot ajratib olish. Kuchliroq model sekinroq va qimmatroq ishlaydi. Nomlar va versiyalar tez-tez yangilanadi, shuning uchun hozirgi roʻyxatni chatdagi model tanlagichdan koʻring."
+          "text": "Claude — Anthropic kompaniyasi yaratgan til modellari oilasi. Uni claude.ai saytida, kompyuter va telefon ilovalarida, Claude Code va API orqali ishlatish mumkin. Pro, Max va Ultra tariflarida chat va Cowork bosqichma-bosqich bitta xabar oynasiga birlashtirilmoqda: rejim tanlamaysiz, vazifani shu oynaga yozasiz. 2026-yil dekabr holatiga koʻra oilada toʻrt model turi bor: Fable — eng kuchlisi, eng qiyin texnik va tahliliy ishlar uchun (faqat pullik tariflarda; limitni tezroq sarflaydi yoki alohida foydalanish kreditlari hisobidan ishlaydi); Opus — murakkab va uzoq vazifalar uchun; Sonnet — tezlik va sifat muvozanati, kundalik ish uchun; Haiku — eng tezkori, koʻp takrorlanadigan oddiy ishlar uchun: saralash, maʼlumot ajratib olish. Kuchliroq model sekinroq va qimmatroq ishlaydi. Nomlar va versiyalar tez-tez yangilanadi, shuning uchun hozirgi roʻyxatni chatdagi model tanlagichdan koʻring."
         },
         {
           "type": "heading",
@@ -44,7 +44,7 @@
           "items": [
             "Har safar butun suhbatni boshidan oʻqiydi. Suhbat choʻzilgani sari eski tafsilotlar xiralashadi. Yangi mavzu — yangi chat.",
             "Kompaniyangiz, mijozlaringiz va ichki qoidalaringizni bilmaydi — siz aytmaguningizcha yoki Project, xotira va connector orqali bermaguningizcha.",
-            "Bilimi maʼlum sanagacha. Yangi narx, qonun yoki yangilik kerak boʻlsa, manbani oʻzingiz bering yoki veb-qidiruvdan foydalaning (yangi interfeysda Claude kerak boʻlganda oʻzi qidiradi).",
+            "Bilimi maʼlum sanagacha. Yangi narx, qonun yoki yangilik kerak boʻlsa, manbani oʻzingiz bering yoki veb-qidiruvdan foydalaning (yangi birlashgan Claudeʼda alohida tugma yoʻq: Claude foydali boʻlganda oʻzi qidiradi).",
             "Ishonch bilan xato qilishi mumkin. Raqam, iqtibos va havolalarni tekshiring."
           ]
         },
@@ -60,6 +60,12 @@
           "type": "compare",
           "weak": "Reklama matni yozib ber.",
           "strong": "Biz Toshkentdagi bosmaxonamiz, korporativ mijozlarga katta formatli banner bosamiz. Instagram uchun 3 ta qisqa reklama matni yoz: har biri 40 soʻzdan oshmasin, ohang ishonchli va professional boʻlsin, oxirida “Narxni Telegramʼda soʻrang” chaqirigʻi tursin. Auditoriya — restoran va doʻkon egalari."
+        },
+        {
+          "type": "code",
+          "lang": "text",
+          "code": "Biz [kompaniya: kimmiz va nima qilamiz].\n[Kimga] uchun [nechta] [matn turi] yoz.\nHar biri [N] soʻzdan oshmasin.\nOhang: [qanday].\nOxirida: [oʻquvchi nima qilishi kerak].\nAuditoriya: [kimlar, qayerda oʻqiydi].",
+          "caption": "Shablon: kvadrat qavslarni oʻz ishingiz bilan almashtiring. Boʻsh qolgan joy — yangi xodim beradigan savol."
         },
         {
           "type": "tip",
@@ -95,7 +101,7 @@
         },
         {
           "say": "Test oddiy: yangi xodim savol berishga majbur boʻlsa, javobni topshiriqqa yozing. Endi pastda oʻzingiz sinab koʻring.",
-          "focus": 8
+          "focus": 9
         }
       ],
       "checks": [
@@ -132,18 +138,18 @@
             3,
             4
           ],
-          "why": "Claude maʼlum sanagacha boʻlgan umumiy bilimni biladi. Kompaniyangiz maʼlumotlari, mijozlaringiz va yangi maʼlumotlarni faqat siz aytsangiz, ulasangiz yoki veb-qidiruv ishlatilsa biladi.",
+          "why": "Claude maʼlum sanagacha boʻlgan umumiy bilimni biladi. Kompaniyangiz maʼlumotlarini, mijozlaringizni va yangi maʼlumotlarni esa faqat siz aytsangiz, ulasangiz yoki veb-qidiruv ishlatilsa biladi.",
           "optionWhy": [
             "Grammatika — umumiy bilim, Claude uni oʻqitilgan matnlardan biladi.",
             "Narxlaringiz ichki maʼlumot: ularni siz bermaguningizcha Claude bilmaydi va taxmin qilib yozishi mumkin.",
             "Muloyim xat yozish — umumiy koʻnikma, buni Claude allaqachon biladi.",
             "Mijozingiz haqidagi maʼlumot faqat sizda: uni topshiriqqa yozing yoki Projectʼga qoʻying.",
-            "Bugungi kurs bilim sanasidan keyin paydo boʻlgan; manba yoki veb-qidiruv kerak."
+            "Bugungi valyuta kursi bilim sanasidan keyin paydo boʻlgan; manba yoki veb-qidiruv kerak."
           ]
         },
         {
           "kind": "choice",
-          "q": "API orqali kuniga 50 000 ta qisqa murojaatni mavzusi boʻyicha saralash kerak. Javob tez va arzon boʻlishi muhim. Qaysi yoʻnalish mos?",
+          "q": "API orqali kuniga 50 000 ta qisqa murojaatni mavzusi boʻyicha saralash kerak. Javob tez va arzon boʻlishi muhim. Qaysi model mos?",
           "options": [
             "Haiku",
             "Sonnet",
@@ -151,7 +157,7 @@
             "Fable"
           ],
           "answer": 0,
-          "why": "Haiku — eng tezkor va eng arzon yoʻnalish, koʻp takrorlanadigan oddiy ishlar (saralash, maʼlumot ajratish) uchun. Kuchliroq model bu yerda faqat sekinroq va qimmatroq boʻladi.",
+          "why": "Haiku — eng tezkor va eng arzon model, koʻp takrorlanadigan oddiy ishlar (saralash, maʼlumot ajratish) uchun. Kuchliroq model bu yerda faqat sekinroq va qimmatroq boʻladi.",
           "optionWhy": [
             "Toʻgʻri: oddiy, koʻp takrorlanadigan va tezlik muhim ish — Haikuʼning vazifasi.",
             "Sonnet ham ishlaydi, lekin 50 000 ta oddiy saralashda Haikuʼdan sekinroq va qimmatroq.",
@@ -196,6 +202,28 @@
           ]
         },
         {
+          "kind": "choice",
+          "q": "Yangi hamkasb shu topshiriqni oldi. U sizga birinchi navbatda qaysi savolni beradi?",
+          "snippet": {
+            "lang": "text",
+            "code": "Biz Fargʻonadagi mebel doʻkonimiz. Mijozlarimizga yangi yil aksiyasi haqida xabar yoz. Ohang samimiy boʻlsin."
+          },
+          "options": [
+            "Xabar qancha uzun boʻlsin, qayerga yuboriladi va mijoz oʻqib nima qilishi kerak?",
+            "Doʻkoningiz qaysi shaharda?",
+            "Ohang qanday boʻlsin?",
+            "Xabarni kim yozyapti?"
+          ],
+          "answer": 0,
+          "why": "Topshiriqda kim yozayotgani, shahar va ohang bor. Uzunlik, kanal (SMS, Telegram, Instagram) va mijozdan kutilgan harakat yoʻq — Claude ularni taxmin qiladi.",
+          "optionWhy": [
+            "Toʻgʻri: uzunlik, kanal va mijozdan kutilgan harakat aytilmagan, aynan shularni taxmin qilishga toʻgʻri keladi.",
+            "Shahar yozilgan: Fargʻona.",
+            "Ohang yozilgan: samimiy.",
+            "Kim yozayotgani aytilgan: mebel doʻkoni."
+          ]
+        },
+        {
           "kind": "lab",
           "q": "Zaif topshiriqni kuchli qilib, Claudeʼda sinab koʻring.",
           "steps": [
@@ -218,6 +246,22 @@
                 "iʼm",
                 "our ",
                 "company"
+              ]
+            },
+            {
+              "label": "kimga yozilayotgani",
+              "any": [
+                "mijoz",
+                "xaridor",
+                "hamkor",
+                "buyurtmachi",
+                "menejer",
+                "direktor",
+                "client",
+                "customer",
+                "partner",
+                "buyer",
+                "manager"
               ]
             },
             {
@@ -260,9 +304,24 @@
               "label": "uzunlik raqam bilan (masalan, 120 soʻz yoki 5 gap)",
               "re": "\\d+\\s*(?:ta\\s*)?(?:so[ʻʼ‘’'`]?z|gap|jumla|qator|xatboshi|abzats|words?|sentences?|lines?|paragraphs?)",
               "flags": "iu"
+            },
+            {
+              "label": "mijozdan kutilgan harakat",
+              "re": "javob\\s*(?:yoz|ber|qayt)|tasdiqla|qo[ʻʼ‘’'`]?ng[ʻʼ‘’'`]?iroq|to[ʻʼ‘’'`]?lov\\s*qil|to[ʻʼ‘’'`]?lasin|bog[ʻʼ‘’'`]?lan|buyurtma\\s*ber|ro[ʻʼ‘’'`]?yxatdan|imzola|kelsin|yozsin|reply|confirm|call\\s|pay\\s|book|sign\\s|respond|get\\s*back|let\\s*us\\s*know|order\\s|visit",
+              "flags": "iu"
             }
           ],
-          "minWords": 35
+          "minWords": 35,
+          "exemplar": "Men Toshkentdagi “Rang Print” bosmaxonasining mijozlar bilan ishlash menejeriman. Mijozimiz — “Oqtepa Lavash” tarmogʻining marketing menejeri Dilnoza Karimova. Sabab: ularning 500 ta menyu bukleti qogʻoz yetkazib beruvchi kechikkani uchun 12-mart oʻrniga 15-martda tayyor boʻladi.\n\nDilnozaga xat yoz: kechikish uchun uzr soʻra, sababini bir gapda tushuntir, yangi sanani ayt va keyingi buyurtmaga 10% chegirma taklif qil. Xatni oʻqib, Dilnoza yangi sanani tasdiqlab javob yozishi kerak.\n\nUzunligi: 100–120 soʻz, 3 ta qisqa xatboshi. Ohang: rasmiy, lekin samimiy; “siz” deb murojaat qil. Bahona qidirma va chegirmadan boshqa vaʼda berma.",
+          "claudeCheck": {
+            "criteria": [
+              "Topshiriq kim yozayotganini va xat kimga (aniq mijoz yoki mijoz turi) yozilayotganini aytadi.",
+              "Xat sababi va mijoz xatni oʻqib nima qilishi kerakligi aniq yozilgan.",
+              "Uzunlik raqam bilan (soʻz yoki gap soni), ohang esa aniq soʻz bilan berilgan.",
+              "Matn haqiqatan mijozga xat uchun yozilgan topshiriq: boshqa mavzudagi matn yoki Claude yozgan xatning oʻzi emas."
+            ],
+            "minScore": 7
+          }
         }
       ]
     },
@@ -294,7 +353,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude is a family of language models made by Anthropic. You can use it on claude.ai, in the desktop and mobile apps, in Claude Code and through the API. As of December 2026 the family has four lines: Fable, the most capable, for the hardest technical and analytical work (paid plans only; it uses your limits faster or runs on separate usage credits); Opus, for complex and long tasks; Sonnet, the balance of speed and quality for everyday work; and Haiku, the fastest, for simple jobs repeated at volume such as sorting and extracting data. A more capable model is slower and costs more. Names and versions change often, so check the current list in the model picker in your chat."
+          "text": "Claude is a family of language models made by Anthropic. You can use it on claude.ai, in the desktop and mobile apps, in Claude Code and through the API. On Pro, Max and Ultra plans, chat and Cowork are being merged, account by account, into one message box: you don’t pick a mode, you just describe the task there. As of December 2026 the family has four model lines: Fable, the most capable, for the hardest technical and analytical work (paid plans only; it uses your limits faster or runs on separate usage credits); Opus, for complex and long tasks; Sonnet, the balance of speed and quality for everyday work; and Haiku, the fastest, for simple jobs repeated at volume such as sorting and extracting data. A more capable model is slower and costs more. Names and versions change often, so check the current list in the model picker in your chat."
         },
         {
           "type": "heading",
@@ -305,7 +364,7 @@
           "items": [
             "It rereads the whole conversation every time. As a chat grows, older details blur. New topic, new chat.",
             "It doesn’t know your company, clients or internal rules until you tell it, or give them through a Project, memory or a connector.",
-            "Its knowledge stops at a certain date. For current prices, laws or news, give it the source yourself or use web search (in the new interface Claude searches on its own when it helps).",
+            "Its knowledge stops at a certain date. For current prices, laws or news, give it the source yourself or use web search (the new unified Claude has no switch for it: Claude searches when it helps).",
             "It can be wrong with confidence. Check numbers, quotes and links."
           ]
         },
@@ -321,6 +380,12 @@
           "type": "compare",
           "weak": "Write an ad.",
           "strong": "We’re a print shop in Tashkent that prints large-format banners for business clients. Write 3 short Instagram ads, each under 40 words, in a confident, professional tone, ending with “Ask for a price on Telegram”. The audience is restaurant and shop owners."
+        },
+        {
+          "type": "code",
+          "lang": "text",
+          "code": "We are [company: who we are and what we do].\nWrite [how many] [type of text] for [whom].\nEach one no more than [N] words.\nTone: [what].\nAt the end: [what the reader should do].\nAudience: [who, and where they read it].",
+          "caption": "Template: replace the square brackets with your own work. Any gap you leave is a question a new hire would ask."
         },
         {
           "type": "tip",
@@ -356,7 +421,7 @@
         },
         {
           "say": "The test is simple: if a new hire would have to ask, put the answer in the brief. Now try it yourself below.",
-          "focus": 8
+          "focus": 9
         }
       ],
       "checks": [
@@ -404,7 +469,7 @@
         },
         {
           "kind": "choice",
-          "q": "Through the API you need to sort 50,000 short messages a day by topic. Speed and low cost matter. Which line fits?",
+          "q": "Through the API you need to sort 50,000 short messages a day by topic. Speed and low cost matter. Which model fits?",
           "options": [
             "Haiku",
             "Sonnet",
@@ -457,6 +522,28 @@
           ]
         },
         {
+          "kind": "choice",
+          "q": "A new colleague got this brief. What would they ask you first?",
+          "snippet": {
+            "lang": "text",
+            "code": "We are a furniture shop in Fergana. Write our customers a message about the New Year sale. Make the tone warm."
+          },
+          "options": [
+            "How long should it be, where will it be sent, and what should the customer do after reading?",
+            "Which city is your shop in?",
+            "What tone should it have?",
+            "Who is writing the message?"
+          ],
+          "answer": 0,
+          "why": "The brief gives the writer, the city and the tone. Length, channel (SMS, Telegram, Instagram) and what the customer should do are missing, so Claude would guess them.",
+          "optionWhy": [
+            "Right: length, channel and the action expected from the customer aren’t given, and those are exactly what would be guessed.",
+            "The city is there: Fergana.",
+            "The tone is there: warm.",
+            "The writer is there: a furniture shop."
+          ]
+        },
+        {
           "kind": "lab",
           "q": "Turn a weak request into a strong one and test it in Claude.",
           "steps": [
@@ -478,6 +565,22 @@
                 "men ",
                 "kompaniya",
                 "firma"
+              ]
+            },
+            {
+              "label": "who it is written to",
+              "any": [
+                "mijoz",
+                "xaridor",
+                "hamkor",
+                "buyurtmachi",
+                "menejer",
+                "direktor",
+                "client",
+                "customer",
+                "partner",
+                "buyer",
+                "manager"
               ]
             },
             {
@@ -516,9 +619,24 @@
               "label": "length as a number (e.g. 120 words or 5 sentences)",
               "re": "\\d+\\s*(?:ta\\s*)?(?:so[ʻʼ‘’'`]?z|gap|jumla|qator|xatboshi|abzats|words?|sentences?|lines?|paragraphs?)",
               "flags": "iu"
+            },
+            {
+              "label": "what the reader should do next",
+              "re": "javob\\s*(?:yoz|ber|qayt)|tasdiqla|qo[ʻʼ‘’'`]?ng[ʻʼ‘’'`]?iroq|to[ʻʼ‘’'`]?lov\\s*qil|to[ʻʼ‘’'`]?lasin|bog[ʻʼ‘’'`]?lan|buyurtma\\s*ber|ro[ʻʼ‘’'`]?yxatdan|imzola|kelsin|yozsin|reply|confirm|call\\s|pay\\s|book|sign\\s|respond|get\\s*back|let\\s*us\\s*know|order\\s|visit",
+              "flags": "iu"
             }
           ],
-          "minWords": 35
+          "minWords": 35,
+          "exemplar": "I’m the account manager at Rang Print, a print shop in Tashkent. The client is Dilnoza Karimova, marketing manager of the Oqtepa Lavash restaurant chain. The reason: their 500 menu booklets will be ready on 15 March instead of 12 March because our paper supplier is late.\n\nWrite Dilnoza a letter: apologise for the delay, explain the reason in one sentence, give the new date and offer 10% off their next order. After reading, Dilnoza should reply to confirm the new date.\n\nLength: 100–120 words, 3 short paragraphs. Tone: formal but warm. Don’t make excuses and don’t promise anything beyond the discount.",
+          "claudeCheck": {
+            "criteria": [
+              "The brief says who is writing and who the letter is for (a specific client or type of client).",
+              "The reason for the letter and what the client should do after reading it are stated clearly.",
+              "Length is given as a number (words or sentences) and the tone in concrete words.",
+              "The text really is a brief for a letter to a client, not text on another subject and not the letter Claude wrote."
+            ],
+            "minScore": 7
+          }
         }
       ]
     }
