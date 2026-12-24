@@ -31,7 +31,7 @@
             },
             {
               "title": "Siz boshqarasiz",
-              "note": "ko‘rish, tahrir, o‘chirish"
+              "note": "koʻrish, tahrir, oʻchirish"
             }
           ]
         },
@@ -46,14 +46,14 @@
         {
           "type": "compare",
           "weak": "Hamma narsani eslab qol.",
-          "strong": "Eslab qol: men tijorat takliflarini o‘zbek tilida, 1 sahifadan oshirmay yozaman; mijozga “siz” deb murojaat qilaman; narxlarni so‘mda, QQS bilan ko‘rsataman; jadvalni matndan afzal ko‘raman."
+          "strong": "Eslab qol: men tijorat takliflarini oʻzbek tilida, 1 sahifadan oshirmay yozaman; mijozga “siz” deb murojaat qilaman; narxlarni soʻmda, QQS bilan koʻrsataman; jadvalni matndan afzal koʻraman."
         },
         {
           "type": "list",
           "items": [
             "Eslab qolsin: ishlash uslubingiz, doimiy loyihalar, formatga oid afzalliklar, atamalar.",
             "Eslab qolmasin: vaqtinchalik maʼlumotlar, bir martalik raqamlar, boshqalarning shaxsiy maʼlumotlari.",
-            "Sogʻliq, din, siyosat kabi nozik mavzular standart holatda saqlanmaydi (buni faqat siz alohida sozlama bilan yoqasiz). Davlat ID raqamlari, moliyaviy hisob raqamlari, sudlanganlik va migratsiya holati hech qachon saqlanmaydi."
+            "Sogʻliq kabi shaxsiy va nozik mavzular standart holatda saqlanmaydi (buni faqat siz alohida sozlama bilan yoqishingiz mumkin). Davlat ID raqamlari, moliyaviy hisob raqamlari, sudlanganlik va migratsiya holati hech qachon saqlanmaydi."
           ]
         },
         {
@@ -72,10 +72,10 @@
         },
         {
           "type": "tip",
-          "text": "Har oy bir marta xotirangizni ochib ko‘ring. Eskirgan narsani o‘chirsangiz, javoblar aniqroq bo‘ladi."
+          "text": "Har oy bir marta xotirangizni ochib koʻring. Eskirgan narsani oʻchirsangiz, javoblar aniqroq boʻladi."
         }
       ],
-      "practice": "Claude siz haqingizda eslab qolishi kerak bo‘lgan 5 ta aniq narsani va eslab qolmasligi kerak bo‘lgan 3 ta narsani yozing. Har biri uchun sababini qisqa izohlang.",
+      "practice": "Claude siz haqingizda eslab qolishi kerak boʻlgan 5 ta aniq narsani va eslab qolmasligi kerak boʻlgan 3 ta narsani yozing. Har biri uchun sababini qisqa izohlang.",
       "status": "reviewed",
       "teach": [
         {
@@ -299,7 +299,7 @@
           "items": [
             "Worth remembering: how you work, ongoing projects, format preferences, your terminology.",
             "Not worth it: temporary details, one-off numbers, other people’s private information.",
-            "Sensitive topics such as health, religion and politics aren’t stored by default (only you can turn that on with a separate setting). Government ID numbers, financial account numbers, criminal history and immigration status are never stored."
+            "Personal and sensitive topics such as your health aren’t stored by default (only you can turn that on with a separate setting). Government ID numbers, financial account numbers, criminal history and immigration status are never stored."
           ]
         },
         {

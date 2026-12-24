@@ -6,8 +6,8 @@
   "rubric": "Did the learner design a useful Project? Look for: one clear area of work, standing instructions that state role, audience, tone, format and hard rules, a short list of knowledge files that actually change answers, and at least one rule about what to do when information is missing. Penalise instructions that only say 'be helpful and professional' or a Project that mixes unrelated work.",
   "locales": {
     "uz": {
-      "title": "Projects va doimiy ko‘rsatmalar",
-      "goal": "Bir ish yo‘nalishi uchun Project ochib, unga doimiy ko‘rsatma va kerakli fayllarni berishni o‘rganasiz, shunda har chatda o‘zingizni qayta tanishtirmaysiz.",
+      "title": "Projects va doimiy koʻrsatmalar",
+      "goal": "Bir ish yoʻnalishi uchun Project ochib, unga doimiy koʻrsatma va kerakli fayllarni berishni oʻrganasiz, shunda har chatda oʻzingizni qayta tanishtirmaysiz.",
       "blocks": [
         {
           "type": "heading",
@@ -18,7 +18,7 @@
           "layout": "grid",
           "items": [
             {
-              "title": "Ko‘rsatmalar",
+              "title": "Koʻrsatmalar",
               "note": "har chatda amal qiladi"
             },
             {
@@ -31,7 +31,7 @@
             },
             {
               "title": "Alohida xotira",
-              "note": "boshqa Project’larga aralashmaydi"
+              "note": "boshqa Projectʼlarga aralashmaydi"
             }
           ]
         },
@@ -47,18 +47,18 @@
           "type": "list",
           "items": [
             "Bir xil kontekstni har safar qayta yozayotganingizda: kompaniya haqida, mijozlar, narxlar.",
-            "Bir mavzuda ko‘p chat bo‘lganda: masalan “Tijorat takliflari” yoki “Instagram kontent”.",
+            "Bir mavzuda koʻp chat boʻlganda: masalan “Tijorat takliflari” yoki “Instagram kontent”.",
             "Jamoa bir xil qoidalar bilan ishlashi kerak boʻlganda (Team va Enterprise tariflarida klassik Projectʼlarni hamkasblarga ulashish mumkin)."
           ]
         },
         {
           "type": "heading",
-          "text": "Yaxshi doimiy ko‘rsatma"
+          "text": "Yaxshi doimiy koʻrsatma"
         },
         {
           "type": "compare",
           "weak": "Sen yordamchisan. Yaxshi va professional javob ber.",
-          "strong": "Sen bosmaxonamizning sotuv bo‘limi uchun ishlaysan. Mijozlarimiz — restoran, do‘kon va ishlab chiqarish korxonalari egalari. Javoblar o‘zbek tilida, qisqa va aniq bo‘lsin. Narxni faqat “Narxlar 2027” faylidan ol, faylda yo‘q narxni o‘ylab topma, “menejerdan aniqlang” deb yoz. Har bir tijorat taklifi: muammo, yechim, muddat, narx, keyingi qadam."
+          "strong": "Sen bosmaxonamizning sotuv boʻlimi uchun ishlaysan. Mijozlarimiz — restoran, doʻkon va ishlab chiqarish korxonalari egalari. Javoblar oʻzbek tilida, qisqa va aniq boʻlsin. Narxni faqat “Narxlar 2027” faylidan ol, faylda yoʻq narxni oʻylab topma, “menejerdan aniqlang” deb yoz. Har bir tijorat taklifi: muammo, yechim, muddat, narx, keyingi qadam."
         },
         {
           "type": "heading",
@@ -66,14 +66,14 @@
         },
         {
           "type": "paragraph",
-          "text": "Faqat javobni o‘zgartiradigan fayllarni qo‘ying: narx ro‘yxati, xizmatlar tavsifi, eng yaxshi 3 ta taklif namunasi, tez-tez beriladigan savollar. Ortiqcha va eskirgan fayl Claude’ni chalg‘itadi. Narx yoki qoida o‘zgarsa, faylni yangilang."
+          "text": "Faqat javobni oʻzgartiradigan fayllarni qoʻying: narx roʻyxati, xizmatlar tavsifi, eng yaxshi 3 ta taklif namunasi, tez-tez beriladigan savollar. Ortiqcha va eskirgan fayl Claudeʼni chalgʻitadi. Narx yoki qoida oʻzgarsa, faylni yangilang."
         },
         {
           "type": "tip",
-          "text": "Project’ni “bitta ish — bitta Project” qoidasi bilan oching. Hamma narsa bitta Project’da bo‘lsa, ko‘rsatmalar bir-biriga zid bo‘lib qoladi."
+          "text": "Projectʼni “bitta ish — bitta Project” qoidasi bilan oching. Hamma narsa bitta Projectʼda boʻlsa, koʻrsatmalar bir-biriga zid boʻlib qoladi."
         }
       ],
-      "practice": "Ishingizdagi eng ko‘p vaqt oladigan yo‘nalish uchun Project rejasini yozing: nomi, doimiy ko‘rsatmalar (rol, auditoriya, ohang, format, qat’iy qoidalar) va qo‘yiladigan 3–5 ta fayl ro‘yxati.",
+      "practice": "Ishingizdagi eng koʻp vaqt oladigan yoʻnalish uchun Project rejasini yozing: nomi, doimiy koʻrsatmalar (rol, auditoriya, ohang, format, qatʼiy qoidalar) va qoʻyiladigan 3–5 ta fayl roʻyxati.",
       "status": "reviewed",
       "teach": [
         {

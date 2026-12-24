@@ -7,11 +7,11 @@
   "locales": {
     "uz": {
       "title": "Namunalar, XML teglar va uzun hujjatlar",
-      "goal": "Claude’ga kerakli uslubni namunalar bilan ko‘rsatishni, topshiriqni teglar bilan tartiblashni va uzun hujjatlar bilan to‘g‘ri ishlashni o‘rganasiz.",
+      "goal": "Claudeʼga kerakli uslubni namunalar bilan koʻrsatishni, topshiriqni teglar bilan tartiblashni va uzun hujjatlar bilan toʻgʻri ishlashni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
-          "text": "Namuna — eng kuchli ko‘rsatma"
+          "text": "Namuna — eng kuchli koʻrsatma"
         },
         {
           "type": "diagram",
@@ -49,7 +49,7 @@
         },
         {
           "type": "compare",
-          "weak": "Mana bizning postlarimiz, shunga o‘xshash yangi post yoz: [3 ta post aralash matnda]",
+          "weak": "Mana bizning postlarimiz, shunga oʻxshash yangi post yoz: [3 ta post aralash matnda]",
           "strong": "<offer>Dekabr oxirigacha banner bosishda 15% chegirma, minimal buyurtma 10 m².</offer>\n<instructions>Shu aksiya uchun Instagram post yoz. Uslub namunalardagidek boʻlsin, mazmunini takrorlama.</instructions>\n<examples><example>…</example><example>…</example><example>…</example></examples>"
         },
         {
@@ -67,7 +67,7 @@
         },
         {
           "type": "tip",
-          "text": "Yaxshi natija bergan namunalaringizni alohida faylda saqlang. Keyin ularni skillga aylantirish oson bo‘ladi."
+          "text": "Yaxshi natija bergan namunalaringizni alohida faylda saqlang. Keyin ularni skillga aylantirish oson boʻladi."
         }
       ],
       "practice": "Ishingizdagi takrorlanadigan matn turini oling (post, javob xati, tijorat taklifi). Yangi material, koʻrsatma va kamida 2 ta har xil namuna alohida teglarga ajratilgan topshiriq yozing.",

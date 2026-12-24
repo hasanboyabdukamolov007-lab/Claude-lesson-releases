@@ -7,7 +7,7 @@
   "locales": {
     "uz": {
       "title": "Natijani bosqichma-bosqich yaxshilash",
-      "goal": "Birinchi javobdan to‘xtamay, aniq izohlar bilan natijani kerakli darajaga yetkazishni va yaxshi topshiriqni saqlab qolishni o‘rganasiz.",
+      "goal": "Birinchi javobdan toʻxtamay, aniq izohlar bilan natijani kerakli darajaga yetkazishni va yaxshi topshiriqni saqlab qolishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -23,11 +23,11 @@
             },
             {
               "title": "Aniq izoh",
-              "note": "nima noto‘g‘ri, nima qolsin"
+              "note": "nima notoʻgʻri, nima qolsin"
             },
             {
               "title": "Variantlar",
-              "note": "2–3 yo‘nalish"
+              "note": "2–3 yoʻnalish"
             },
             {
               "title": "Saqlash",
@@ -37,24 +37,24 @@
         },
         {
           "type": "paragraph",
-          "text": "Professionallar Claude’dan bir urinishda mukammal natija kutmaydi. Ular birinchi javobni qoralama deb biladi va 2–3 aniq izoh bilan uni kerakli holga keltiradi."
+          "text": "Professionallar Claudeʼdan bir urinishda mukammal natija kutmaydi. Ular birinchi javobni qoralama deb biladi va 2–3 aniq izoh bilan uni kerakli holga keltiradi."
         },
         {
           "type": "heading",
-          "text": "Yaxshi izoh qanday bo‘ladi"
+          "text": "Yaxshi izoh qanday boʻladi"
         },
         {
           "type": "compare",
-          "weak": "Yaxshiroq qil. Professionalroq bo‘lsin.",
-          "strong": "Tuzilishi yaxshi, uni saqla. Ikkita narsani o‘zgartir: 1) kirish 3 gapdan 1 gapga qisqarsin, 2) “innovatsion yechim” kabi umumiy so‘zlar o‘rniga aniq raqam yoz: bosish muddati 24 soat, kafolat 1 yil. Ohang restoran egasiga do‘stona, lekin rasmiy."
+          "weak": "Yaxshiroq qil. Professionalroq boʻlsin.",
+          "strong": "Tuzilishi yaxshi, uni saqla. Ikkita narsani oʻzgartir: 1) kirish 3 gapdan 1 gapga qisqarsin, 2) “innovatsion yechim” kabi umumiy soʻzlar oʻrniga aniq raqam yoz: bosish muddati 24 soat, kafolat 1 yil. Ohang restoran egasiga doʻstona, lekin rasmiy."
         },
         {
           "type": "list",
           "items": [
             "Nima yoqqanini ayting: Claude uni saqlab qoladi.",
             "Muammoni aniq nomlang: uzunlik, ohang, tuzilish, auditoriya, dalil.",
-            "O‘lchab bo‘ladigan maqsad bering: “150 so‘zdan oshmasin”, “3 ta band”.",
-            "Yo‘nalish noaniq bo‘lsa, 2–3 xil variant so‘rang va yaxshisini tanlang."
+            "Oʻlchab boʻladigan maqsad bering: “150 soʻzdan oshmasin”, “3 ta band”.",
+            "Yoʻnalish noaniq boʻlsa, 2–3 xil variant soʻrang va yaxshisini tanlang."
           ]
         },
         {
@@ -63,22 +63,22 @@
         },
         {
           "type": "paragraph",
-          "text": "Izohlar ko‘payib, suhbat chalkashsa, Claude eski va yangi talablarni aralashtira boshlaydi. Bunda xabaringizni tahrirlang (u suhbatning yangi tarmog‘ini ochadi) yoki yangi chat oching va barcha talablarni bitta toza topshiriqqa jamlang."
+          "text": "Izohlar koʻpayib, suhbat chalkashsa, Claude eski va yangi talablarni aralashtira boshlaydi. Bunda xabaringizni tahrirlang (u suhbatning yangi tarmogʻini ochadi) yoki yangi chat oching va barcha talablarni bitta toza topshiriqqa jamlang."
         },
         {
           "type": "heading",
-          "text": "Topshiriqni saqlab qo‘ying"
+          "text": "Topshiriqni saqlab qoʻying"
         },
         {
           "type": "paragraph",
-          "text": "Oxirida Claude’dan so‘rang: “Shu natijani birinchi urinishda olish uchun boshlang‘ich topshiriqni qayta yoz”. Olingan topshiriqni saqlang. Keyingi safar vaqtni tejaysiz va natija barqaror bo‘ladi."
+          "text": "Oxirida Claudeʼdan soʻrang: “Shu natijani birinchi urinishda olish uchun boshlangʻich topshiriqni qayta yoz”. Olingan topshiriqni saqlang. Keyingi safar vaqtni tejaysiz va natija barqaror boʻladi."
         },
         {
           "type": "tip",
-          "text": "Claude o‘zi ham savol bersin: topshiriq oxiriga “boshlashdan oldin menga 3 ta aniqlashtiruvchi savol ber” deb qo‘shing."
+          "text": "Claude oʻzi ham savol bersin: topshiriq oxiriga “boshlashdan oldin menga 3 ta aniqlashtiruvchi savol ber” deb qoʻshing."
         }
       ],
-      "practice": "Claude bergan biror javobni oling (yoki tasavvur qiling) va unga aniq izoh yozing: nimani saqlash, nimani va qanday o‘zgartirish kerak, natija qanday o‘lchanadi.",
+      "practice": "Claude bergan biror javobni oling (yoki tasavvur qiling) va unga aniq izoh yozing: nimani saqlash, nimani va qanday oʻzgartirish kerak, natija qanday oʻlchanadi.",
       "status": "reviewed",
       "teach": [
         {

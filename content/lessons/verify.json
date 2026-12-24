@@ -7,22 +7,22 @@
   "locales": {
     "uz": {
       "title": "Claude qachon xato qiladi va qanday tekshirish kerak",
-      "goal": "Claude qaysi holatlarda xato qilishini bilasiz va javobni tekshiriladigan qilib so‘rashni o‘rganasiz.",
+      "goal": "Claude qaysi holatlarda xato qilishini bilasiz va javobni tekshiriladigan qilib soʻrashni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
-          "text": "Xato qayerda ko‘proq uchraydi"
+          "text": "Xato qayerda koʻproq uchraydi"
         },
         {
           "type": "diagram",
           "layout": "flow",
           "items": [
             {
-              "title": "So‘rang",
+              "title": "Soʻrang",
               "note": "manba va iqtibos bilan"
             },
             {
-              "title": "Ko‘ring",
+              "title": "Koʻring",
               "note": "fakt va taxmin ajratilganmi"
             },
             {
@@ -38,15 +38,15 @@
         {
           "type": "list",
           "items": [
-            "Aniq raqamlar, sanalar, ismlar va iqtiboslar: Claude ishonchli ohangda noto‘g‘ri yozishi mumkin.",
-            "Juda yangi voqealar va narxlar: veb-qidiruvsiz u eski ma’lumotga tayanadi.",
-            "Kam ma’lum mavzular: mahalliy qonunlar, kichik kompaniyalar, tor soha atamalari.",
-            "Uzun hisob-kitoblar: kod ishlatmasa, oraliq xato bo‘lishi mumkin."
+            "Aniq raqamlar, sanalar, ismlar va iqtiboslar: Claude ishonchli ohangda notoʻgʻri yozishi mumkin.",
+            "Juda yangi voqealar va narxlar: veb-qidiruvsiz u eski maʼlumotga tayanadi.",
+            "Kam maʼlum mavzular: mahalliy qonunlar, kichik kompaniyalar, tor soha atamalari.",
+            "Uzun hisob-kitoblar: kod ishlatmasa, oraliq xato boʻlishi mumkin."
           ]
         },
         {
           "type": "heading",
-          "text": "Claude’ga “bilmayman” deyishga ruxsat bering"
+          "text": "Claudeʼga “bilmayman” deyishga ruxsat bering"
         },
         {
           "type": "paragraph",
@@ -54,8 +54,8 @@
         },
         {
           "type": "compare",
-          "weak": "O‘zbekistonda tashqi reklama uchun qanday ruxsatnomalar kerak?",
-          "strong": "O‘zbekistonda tashqi reklama o‘rnatish uchun qanday ruxsatnomalar kerakligini veb-qidiruv orqali aniqla. Har bir talab uchun rasmiy manba havolasini ber. Rasmiy manbada topolmagan narsani alohida “tasdiqlanmagan” deb belgila. Oxirida men yuristdan aniq nimani so‘rashim kerakligini yoz."
+          "weak": "Oʻzbekistonda tashqi reklama uchun qanday ruxsatnomalar kerak?",
+          "strong": "Oʻzbekistonda tashqi reklama oʻrnatish uchun qanday ruxsatnomalar kerakligini veb-qidiruv orqali aniqla. Har bir talab uchun rasmiy manba havolasini ber. Rasmiy manbada topolmagan narsani alohida “tasdiqlanmagan” deb belgila. Oxirida men yuristdan aniq nimani soʻrashim kerakligini yoz."
         },
         {
           "type": "heading",
@@ -74,10 +74,10 @@
         },
         {
           "type": "tip",
-          "text": "Qoida: qanchalik ko‘p narsa javobga bog‘liq bo‘lsa (pul, shartnoma, sog‘liq, mijoz), shunchalik ko‘p tekshiring. Yakuniy qaror va mas’uliyat doim sizda."
+          "text": "Qoida: qanchalik koʻp narsa javobga bogʻliq boʻlsa (pul, shartnoma, sogʻliq, mijoz), shunchalik koʻp tekshiring. Yakuniy qaror va masʼuliyat doim sizda."
         }
       ],
-      "practice": "Ishingizdagi bitta faktga oid savolni oling (narx, qonun talabi, bozor hajmi). Uni Claude javobini tekshirib bo‘ladigan qilib qayta yozing: manba, “bilmayman” ruxsati, fakt va taxmin ajratilishi.",
+      "practice": "Ishingizdagi bitta faktga oid savolni oling (narx, qonun talabi, bozor hajmi). Uni Claude javobini tekshirib boʻladigan qilib qayta yozing: manba, “bilmayman” ruxsati, fakt va taxmin ajratilishi.",
       "status": "reviewed",
       "teach": [
         {

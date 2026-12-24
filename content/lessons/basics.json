@@ -22,12 +22,12 @@
               "note": "topshiriq va kontekst"
             },
             {
-              "title": "Claude butun suhbatni o‘qiydi",
+              "title": "Claude butun suhbatni oʻqiydi",
               "note": "kontekst oynasi"
             },
             {
               "title": "Javob",
-              "note": "faqat berilgan ma’lumotga tayanadi"
+              "note": "faqat berilgan maʼlumotga tayanadi"
             }
           ]
         },
@@ -37,7 +37,7 @@
         },
         {
           "type": "heading",
-          "text": "U qanday “o‘ylaydi”"
+          "text": "U qanday “oʻylaydi”"
         },
         {
           "type": "list",
@@ -54,16 +54,16 @@
         },
         {
           "type": "paragraph",
-          "text": "Claude’ni birinchi kuni ishga kelgan juda bilimdon xodim deb tasavvur qiling. U tez o‘qiydi, yaxshi yozadi va mantiqli fikrlaydi, lekin sizning ishingiz haqida hech narsa bilmaydi. Unga “reklama matni yoz” deyish — yangi xodimga hech qanday tushuntirishsiz topshiriq berish bilan barobar."
+          "text": "Claudeʼni birinchi kuni ishga kelgan juda bilimdon xodim deb tasavvur qiling. U tez oʻqiydi, yaxshi yozadi va mantiqli fikrlaydi, lekin sizning ishingiz haqida hech narsa bilmaydi. Unga “reklama matni yoz” deyish — yangi xodimga hech qanday tushuntirishsiz topshiriq berish bilan barobar."
         },
         {
           "type": "compare",
           "weak": "Reklama matni yozib ber.",
-          "strong": "Biz Toshkentdagi bosmaxonamiz, korporativ mijozlarga katta formatli banner bosamiz. Instagram uchun 3 ta qisqa reklama matni yoz: har biri 40 so‘zdan oshmasin, ohang ishonchli va professional bo‘lsin, oxirida “Narxni Telegram’da so‘rang” chaqirig‘i tursin. Auditoriya — restoran va do‘kon egalari."
+          "strong": "Biz Toshkentdagi bosmaxonamiz, korporativ mijozlarga katta formatli banner bosamiz. Instagram uchun 3 ta qisqa reklama matni yoz: har biri 40 soʻzdan oshmasin, ohang ishonchli va professional boʻlsin, oxirida “Narxni Telegramʼda soʻrang” chaqirigʻi tursin. Auditoriya — restoran va doʻkon egalari."
         },
         {
           "type": "tip",
-          "text": "Oddiy test: shu topshiriqni yangi xodimga bersangiz, u sizdan savol so‘rashga majbur bo‘ladimi? Agar ha bo‘lsa, javobni oldindan topshiriqqa yozing."
+          "text": "Oddiy test: shu topshiriqni yangi xodimga bersangiz, u sizdan savol soʻrashga majbur boʻladimi? Agar ha boʻlsa, javobni oldindan topshiriqqa yozing."
         }
       ],
       "practice": "Quyidagi zaif topshiriqni yangi hamkasb savolsiz bajara oladigan holga keltiring: “Mijozga xat yoz.” Kim yozayotgani, mijoz kimligi, nega yozilayotgani, mijoz oʻqib nima qilishi kerakligi, uzunligi va ohangini yozing.",

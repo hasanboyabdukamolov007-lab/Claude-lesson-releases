@@ -2,12 +2,12 @@
   "id": "research",
   "level": 3,
   "order": 9,
-  "minutes": 6,
-  "rubric": "Did the learner frame a research request that Research mode can answer well? Look for: a decision the research supports, a precise question and scope (region, period, segment), the sources to prefer or avoid, what to compare, the output format, and a demand to mark unverified claims. Penalise broad topics like 'research the market' with no decision or scope.",
+  "minutes": 14,
+  "rubric": "Did the learner frame a research request that Research mode can answer well? Look for: a decision the research supports, precise sub-questions and scope (region, period, segment), the sources to prefer or avoid, what to compare, the output format, and a demand to mark single-source or unverified claims. Reward a plan to check the 2-3 numbers the decision depends on. Penalise broad topics like 'research the market' with no decision or scope.",
   "locales": {
     "uz": {
       "title": "Chuqur tadqiqot (Research)",
-      "goal": "Research rejimi oddiy qidiruvdan qanday farq qilishini, uni qachon ishlatishni va natijani qanday tekshirishni bilasiz.",
+      "goal": "Research rejimi oddiy qidiruvdan qanday farq qilishini, uni qachon ishlatishni, qaror uchun tadqiqot topshirigʻini yozishni va natijani tekshirishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -22,8 +22,8 @@
               "note": "aniq qaror uchun"
             },
             {
-              "title": "Ko‘p qidiruv",
-              "note": "bir-biriga tayangan"
+              "title": "Koʻp qidiruv",
+              "note": "har biri oldingisiga tayanadi"
             },
             {
               "title": "Manbalar",
@@ -37,134 +37,245 @@
         },
         {
           "type": "paragraph",
-          "text": "Oddiy veb-qidiruv bir-ikki marta qidiradi. Research esa savolni turli tomondan o‘rganadi: bir qidiruv natijasiga qarab keyingisini tanlaydi va ko‘p manbani jamlaydi. Agar Gmail, Google Calendar, Google Docs yoki boshqa connector ulangan bo‘lsa, ulardan ham qidiradi."
+          "text": "Oddiy veb-qidiruv bir-ikki marta qidiradi. Research esa savolni bir necha tomondan oʻrganadi: har keyingi qidiruvni oldingisi topgan narsaga qarab tanlaydi va koʻp manbani bitta hisobotga jamlaydi. Gmail, Google Calendar, Google Docs yoki boshqa connector ulangan boʻlsa, ulardan ham qidiradi. Tezkor, bitta faktli savolga oddiy chat yetarli: Research koʻp tomonlama savol va muhim qaror uchun."
         },
         {
           "type": "heading",
-          "text": "Qanday yoqiladi"
+          "text": "Qanday yoqiladi va nimani bilish kerak"
         },
         {
           "type": "list",
           "items": [
-            "Veb-qidiruv yoqilgan bo‘lishi kerak.",
-            "Chat pastidagi “+” tugmasi → Research. Ko‘k belgi yonsa, rejim faol.",
-            "Pullik rejalarda mavjud. Telefonda Research faqat vebni qidiradi, connector’lardan foydalanish uchun veb yoki kompyuter ilovasida boshlang.",
-            "Ko‘p manba o‘qigani uchun limitni tezroq sarflaydi."
+            "Chat pastidagi “+” tugmasi → Research. Telefonda koʻrinmasa, avval “More”ni bosing.",
+            "Research veb-qidiruvsiz ishlamaydi. “+” menyusida Web search bandi boʻlsa, uni yoqing; yangi koʻrinishda bunday tugma yoʻq — Claude oʻzi qidiradi.",
+            "Faqat pullik tariflarda ishlaydi va koʻp manba oʻqigani uchun limitni oddiy chatdan tezroq sarflaydi.",
+            "Telefonda boshlangan Research faqat vebni qidiradi. Connectorlaringiz ham kerak boʻlsa, veb yoki kompyuter ilovasida boshlang. Kompyuter ilovasidagi lokal MCP serverlarini Research ishlatmaydi.",
+            "Research paytida Claude connector asboblarini har safar ruxsat soʻramasdan ishlatishi mumkin. Shuning uchun boshlashdan oldin faqat shu savolga kerakli connectorlarni yoqib qoʻying."
           ]
         },
         {
           "type": "heading",
-          "text": "Yaxshi tadqiqot savoli"
+          "text": "Yaxshi tadqiqot topshirigʻi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Qaror: natijaga qarab nimani hal qilasiz?",
+            "Aniq savollar: qaysi raqamlar va faktlar kerak?",
+            "Doira: hudud, davr, segment.",
+            "Manbalar: qaysilarini afzal koʻrish, qaysilaridan qochish.",
+            "Natija: format va tasdiqlanmagan maʼlumotni qanday belgilash."
+          ]
         },
         {
           "type": "compare",
           "weak": "Tashqi reklama bozorini tadqiq qil.",
-          "strong": "Men Toshkentda LED ekranli reklamaga investitsiya qilish-qilmaslikni hal qilyapman. 2024–2026 yillar bo‘yicha: O‘zbekistonda LED reklama ekranlari soni va asosiy operatorlar, 1 oylik ijara narxlari, ruxsatnoma talablari. Rasmiy va soha manbalarini afzal ko‘r. Natija: 1 sahifalik xulosa, taqqoslash jadvali, tasdiqlanmagan ma’lumotlar alohida belgilansin."
+          "strong": "Men Toshkentda LED ekranli reklamaga pul tikish kerakmi yoki yoʻqmi, shuni hal qilyapman. 2024–2026-yillar boʻyicha toping: Toshkentdagi LED reklama ekranlari soni va asosiy operatorlar, 1 oylik ijara narxlari, ruxsatnoma talablari. Rasmiy va soha manbalarini afzal koʻr, 2023-yildan eski maʼlumotni ishlatma. Natija: 1 sahifalik xulosa, operatorlar boʻyicha taqqoslash jadvali va bitta manbaga tayangan yoki tasdiqlanmagan maʼlumotlar alohida roʻyxatda."
         },
         {
           "type": "heading",
           "text": "Natijani tekshirish"
         },
         {
-          "type": "paragraph",
-          "text": "Hisobot ishonchli ko‘rinadi, lekin har bir muhim raqamning havolasini oching. Bir manbaga tayangan xulosalarga ehtiyot bo‘ling. Qarorga ta’sir qiladigan 2–3 faktni o‘zingiz tekshiring."
+          "type": "list",
+          "items": [
+            "Qaroringiz tayangan har bir raqamning havolasini oching va raqam oʻsha sahifada haqiqatan borligini koʻring.",
+            "Manba sanasi va hududini tekshiring: boshqa shahar yoki eski yil raqami sizning qaroringizga dalil emas.",
+            "Bitta manbaga tayangan xulosadan ehtiyot boʻling. Claudeʼdan soʻrang: “qaysi xulosalar faqat bitta manbaga tayanadi?”",
+            "Qarorga taʼsir qiladigan 2–3 faktni oʻzingiz asl manbadan tekshiring."
+          ]
         },
         {
           "type": "tip",
-          "text": "Research qaror uchun ishlatilganda eng foydali. Savolni “nimani hal qilmoqchiman?” degan savoldan boshlang."
+          "text": "Research qaror uchun ishlatilganda eng foydali. Topshiriqni “men nimani hal qilmoqchiman?” degan savoldan boshlang."
         }
       ],
-      "practice": "Yaqin oylarda qabul qilishingiz kerak bo‘lgan bir qarorni oling. Unga Research uchun topshiriq yozing: qaror, aniq savol, hudud va davr, afzal manbalar, natija formati.",
+      "practice": "Yaqin oylarda qabul qilishingiz kerak boʻlgan bir qarorni oling. Unga Research uchun topshiriq yozing: qaror, aniq savollar, hudud va davr, afzal manbalar, natija formati va tasdiqlanmagan maʼlumotni qanday belgilash.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Bu darsda Research rejimini o‘rganamiz. U oddiy qidiruvdan nimasi bilan farq qiladi, qachon ishlatiladi va natijasini qanday tekshirish kerak.",
+          "say": "Bu darsda Research rejimini oʻrganamiz: qachon kerak, qanday soʻraladi va natija qanday tekshiriladi.",
           "focus": -1
         },
         {
-          "say": "Sxemaga qarang. Bitta savol, keyin ko‘plab qidiruv, manbalar va oxirida hisobot. Oddiy qidiruv bir-ikki marta qidiradi. Research esa bir natijaga qarab keyingi qidiruvni tanlaydi, xuddi tajribali tadqiqotchi kabi.",
+          "say": "Research bir marta qidirib qoʻymaydi: har natijaga qarab keyingi qidiruvni tanlaydi va manbalarni bitta hisobotga jamlaydi.",
           "focus": 1
         },
         {
-          "say": "Agar sizda pochta, kalendar yoki hujjat connectorlari ulangan bo‘lsa, Research ularga ham qaraydi. Shunda internet ma’lumoti bilan sizning ichki ma’lumotingiz bitta hisobotda birlashadi.",
-          "focus": 2
-        },
-        {
-          "say": "Qanday yoqiladi? Veb-qidiruv yoqilgan bo‘lsin. Chat pastidagi plyus tugmasini bosib, Research’ni tanlang. Bu pullik rejalarda mavjud. Menyu nomlari o‘zgarishi mumkin, lekin mantiq bir xil.",
+          "say": "U pullik tariflarda ishlaydi va limitni tezroq sarflaydi. Telefonda faqat vebni qidiradi, connectorlarni esa ruxsat soʻramasdan ishlatishi mumkin.",
           "focus": 4
         },
         {
-          "say": "Endi eng muhimi: savol. “Bozorni tadqiq qil” keng va foydasiz. Kuchli variantda siz nimani hal qilayotganingiz, qaysi yillar, qaysi raqamlar kerakligi va natija qanday bo‘lishi aytilgan. Research qaror uchun ishlaganda eng yaxshi natija beradi.",
-          "focus": 6
+          "say": "Oʻylab koʻring: “Bozorni tadqiq qil” topshirigʻida nima yetishmaydi? Kamida uchtasini ayting, keyin oʻngdagi variantga qarang.",
+          "focus": 7
         },
         {
-          "say": "Hisobot ishonchli ko‘rinadi, lekin muhim raqamlarning havolasini oching. Bitta manbaga tayangan xulosaga ehtiyot bo‘ling. Qarorga ta’sir qiladigan ikki-uchta faktni o‘zingiz tekshiring.",
-          "focus": 8
+          "say": "Kuchli variantda qaror, davr, aniq raqamlar, manbalar va natija formati bor. Tasdiqlanmagan maʼlumot alohida turadi.",
+          "focus": 7
         },
         {
-          "say": "Eslab qoling: savolni “nimani hal qilmoqchiman” degan fikrdan boshlang. Endi mashqda o‘z tadqiqot savolingizni yozing.",
+          "say": "Hisobot ishonchli koʻrinadi, lekin qaroringiz tayangan raqamlarning havolasini oʻzingiz oching. Endi mashqqa oʻting.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "Research oddiy veb-qidiruvdan nimasi bilan farq qiladi?",
+          "q": "Ertaga mijoz bilan uchrashuv bor va sizga raqobatchi saytidagi hozirgi ish vaqti kerak. Qaysi yoʻl mos?",
           "options": [
-            "Shunchaki tezroq",
-            "Har keyingi qidiruvni oldingisi topgan narsaga qarab tanlaydi va ko‘p manbani birlashtiradi",
-            "Faqat Vikipediyani o‘qiydi",
-            "Hech qachon havola ko‘rsatmaydi"
+            "Research ishga tushirish va bir necha manbali hisobot kutish",
+            "Oddiy chatda soʻrash: Claude kerak boʻlsa vebdan qidiradi",
+            "Bu savol uchun Project ochish",
+            "Skill yozish"
           ],
           "answer": 1,
-          "why": "Research savolni bir necha tomondan o‘rganadi, har qidiruvni oldingisi ustiga quradi va havolalari bor hisobot yozadi."
-        },
-        {
-          "kind": "multi",
-          "q": "Research’ni yoqish haqida qaysilari to‘g‘ri?",
-          "options": [
-            "Veb-qidiruv yoqilgan bo‘lishi kerak",
-            "+ tugmasi → Research orqali ishga tushiriladi",
-            "Pullik tariflarda bor",
-            "Telefonda konnektorlaringizni ham qidiradi",
-            "Limitni tezroq sarflaydi"
-          ],
-          "answers": [
-            0,
-            1,
-            2,
-            4
-          ],
-          "why": "Telefonda Research faqat vebni qidiradi; konnektorlarni qo‘shish uchun veb yoki desktop ilovadan boshlang."
+          "why": "Bitta faktli tezkor savolga oddiy chat va veb-qidiruv yetarli. Research koʻp tomonlama savol va muhim qaror uchun: u koʻproq vaqt va limit oladi.",
+          "optionWhy": [
+            "Research bu yerda ortiqcha: bitta fakt uchun limitni tezroq sarflaydi va keng hisobot yozadi.",
+            "Toʻgʻri: bitta fakt uchun oddiy chat tezroq va arzonroq.",
+            "Project doimiy ish yoʻnalishi uchun; bir martalik savolga kerak emas.",
+            "Skill takrorlanadigan ish usuli uchun; bitta savolga kerak emas."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Hisobotda “bozor 40% o‘sdi” deyilgan. Bu raqamni ishlatishdan oldin nima qilasiz?",
+          "q": "Research hisobotida “bozor 40% oʻsdi” deyilgan va bitta blog maqolasiga havola bor. Bu raqamni investor taqdimotiga qoʻyishdan oldin nima qilasiz?",
           "options": [
-            "Ishonaman: hisobot professional ko‘rinadi",
-            "Ortidagi havolani ochib, manbani tekshiraman",
-            "Claude’dan ishonchi komilmi deb so‘rayman",
-            "50% ga yaxlitlayman"
+            "Hisobot professional koʻrinadi, shuning uchun ishonaman",
+            "Claudeʼdan “ishonching komilmi?” deb soʻrayman",
+            "Raqamni 50% ga yaxlitlayman",
+            "Havolani ochib raqam va sanani tekshiraman, keyin rasmiy yoki boshqa mustaqil manba qidiraman"
           ],
-          "answer": 1,
-          "why": "Qaroringiz tayangan har bir raqamning manbasini oching. Bitta manbaga tayangan xulosadan ehtiyot bo‘ling."
+          "answer": 3,
+          "why": "Qaroringiz tayangan raqamni asl manbada tekshiring. Bitta blogga tayangan raqam — bitta manbali xulosa; uni boshqa mustaqil manba bilan tasdiqlang.",
+          "optionWhy": [
+            "Professional koʻrinish manbaning ishonchliligini isbotlamaydi.",
+            "Claude yana ishonchli ohangda javob beradi, lekin bu dalil emas: manbaning oʻzini oching.",
+            "Yaxlitlash xatoni yoʻqotmaydi, tekshirilmagan raqamni yanada noaniq qiladi.",
+            "Toʻgʻri: havolani ochish va mustaqil manba topish — qaror uchun minimal tekshiruv."
+          ]
         },
         {
-          "kind": "fill",
-          "q": "Darsda tadqiqot savolini qaysi savoldan boshlash aytilgan: “Men nimani ___ qilmoqchiman?”",
-          "accept": [
-            "hal",
-            "qaror",
-            "decide"
+          "kind": "multi",
+          "q": "Research haqida qaysi gaplar toʻgʻri?",
+          "options": [
+            "Telefonda boshlangan Research connectorlaringizni ishlatmaydi",
+            "Kompyuter ilovasidagi lokal MCP serverlarini ham ishlatadi",
+            "Bepul tarifda ham bor",
+            "Limitni oddiy chatdan tezroq sarflaydi",
+            "Research paytida Claude connector asboblarini har safar ruxsat soʻramasdan ishlatishi mumkin"
           ],
-          "why": "Research qarorga xizmat qilganda foydali. Avval qarorni nomlang, keyin so‘rang.",
-          "hint": "bitta so‘z"
+          "answers": [
+            0,
+            3,
+            4
+          ],
+          "why": "Telefonda Research faqat vebni qidiradi; lokal MCP serverlari ishlatilmaydi; rejim pullik tariflarda va limitni tezroq sarflaydi. Connectorlarni ruxsatsiz ishlatishi mumkinligi uchun faqat keraklilarini yoqing.",
+          "optionWhy": [
+            "Toʻgʻri: connectorlar kerak boʻlsa, veb yoki kompyuter ilovasida boshlang.",
+            "Notoʻgʻri: Research kompyuter ilovasidagi lokal MCP serverlarini ishlatmaydi.",
+            "Notoʻgʻri: Research faqat pullik tariflarda.",
+            "Toʻgʻri: koʻp manba oʻqigani uchun limit tezroq tugaydi.",
+            "Toʻgʻri: shuning uchun boshlashdan oldin faqat kerakli connectorlarni yoqib qoʻying."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Qaysi topshiriq Researchʼdan qaror uchun foydali hisobot oladi?",
+          "options": [
+            "Kofe bozori haqida hamma narsani top.",
+            "Kofe doʻkonlari qanchalik foydali?",
+            "Men Fargʻonada kofe doʻkoni ochish yoki ochmaslikni hal qilyapman. 2025–2026 boʻyicha: shahar markazidagi kofe doʻkonlari soni, oʻrtacha chek va ijara narxi. Rasmiy statistika va soha manbalarini afzal koʻr. Natija: xulosa, jadval va tasdiqlanmagan maʼlumotlar alohida.",
+            "Kofe haqida qiziqarli faktlar yoz."
+          ],
+          "answer": 2,
+          "why": "Kuchli topshiriqda qaror, hudud, davr, aniq raqamlar, manbalar va natija formati bor. Shunda Research nimani qidirishni va nimani tekshirishni biladi.",
+          "optionWhy": [
+            "“Hamma narsa” — doira yoʻq: Research qayerdan boshlashni va qachon toʻxtashni bilmaydi.",
+            "Qaror, hudud, davr va kerakli raqamlar aytilmagan; javob umumiy boʻladi.",
+            "Toʻgʻri: qaror, doira, aniq raqamlar, manbalar va format — hammasi bor.",
+            "Bu qiziqish uchun soʻrov, qaror uchun emas; Research kerak ham emas."
+          ]
+        },
+        {
+          "kind": "order",
+          "q": "Research bilan qaror qabul qilish qadamlarini tartib bilan joylashtiring.",
+          "items": [
+            "Qarorni nomlash: nimani hal qilaman?",
+            "Aniq savollar, doira va manbalarni yozish",
+            "Faqat kerakli connectorlarni yoqib, Researchʼni ishga tushirish",
+            "Muhim raqamlarning havolasini ochib tekshirish",
+            "Qaror qabul qilish"
+          ],
+          "why": "Avval qaror, keyin aniq topshiriq, soʻng Research, uning ortidan asosiy raqamlarni tekshirish va shundan keyingina qaror."
+        },
+        {
+          "kind": "lab",
+          "q": "Haqiqiy qaroringiz uchun Research topshirigʻini yozing va natijadagi bitta raqamni tekshiring.",
+          "steps": [
+            "Yaqin oylarda qabul qilishingiz kerak boʻlgan bitta qarorni tanlang.",
+            "Topshiriq yozing: qaror, 2–3 aniq savol, hudud va davr (yillar bilan), afzal manbalar va natija formati. Bitta manbali yoki tasdiqlanmagan maʼlumotni alohida belgilashni soʻrang.",
+            "Researchʼda ishga tushiring. Tarifingizda Research boʻlmasa, xuddi shu topshiriqni oddiy chatda sinang.",
+            "Natijadagi eng muhim raqamni tanlab, uning havolasini oching va raqam oʻsha sahifada borligini tekshiring.",
+            "Shu yerga oʻz topshirigʻingizni joylang, ostiga tekshirgan raqamingizni va uning havolasini yozing."
+          ],
+          "expect": [
+            {
+              "label": "qaror",
+              "any": [
+                "hal qil",
+                "qaror",
+                "tanla",
+                "kerakmi",
+                "yoki yoʻq",
+                "decid",
+                "decision",
+                "whether",
+                "choose"
+              ]
+            },
+            {
+              "label": "natija formati",
+              "any": [
+                "jadval",
+                "xulosa",
+                "roʻyxat",
+                "sahifa",
+                "table",
+                "summary",
+                "list",
+                "page",
+                "report"
+              ]
+            }
+          ],
+          "minChars": 250,
+          "why": "Qaror, aniq savollar, doira va manbalar yozilgan topshiriq Researchʼni toʻgʻri yoʻnaltiradi. Raqamni havolasi boʻyicha tekshirish esa hisobotga koʻr-koʻrona ishonmaslik odatini beradi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "davr: yil yoki yillar",
+              "re": "\\b(?:19|20)\\d{2}\\b",
+              "flags": "iu"
+            },
+            {
+              "label": "tasdiqlanmagan yoki bitta manbali maʼlumotni belgilash",
+              "re": "tasdiqlanmagan|tekshirilmagan|bitta\\s*manba|manbasi\\s*yo[ʻʼ‘’'`]?q|unverified|unconfirmed|not\\s*(?:yet\\s*)?(?:verified|confirmed)|single\\s*source|one\\s*source",
+              "flags": "iu"
+            },
+            {
+              "label": "tekshirgan havolangiz (https://...)",
+              "re": "https?://[^\\s/]+\\.[^\\s]+",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 45
         }
       ]
     },
     "en": {
       "title": "Deep research",
-      "goal": "Learn how Research differs from a plain web search, when to use it and how to check what it brings back.",
+      "goal": "Learn how Research differs from a plain web search, when to use it, how to write a research request for a decision, and how to check what comes back.",
       "blocks": [
         {
           "type": "heading",
@@ -194,129 +305,236 @@
         },
         {
           "type": "paragraph",
-          "text": "A plain web search looks once or twice. Research works the question from several angles: it picks each next search based on what the last one found, and pulls many sources together. If Gmail, Google Calendar, Google Docs or other connectors are on, it searches those too."
+          "text": "A plain web search looks once or twice. Research works the question from several angles: it picks each next search based on what the last one found, and pulls many sources into one report. If Gmail, Google Calendar, Google Docs or other connectors are on, it searches those too. For a quick one-fact question a normal chat is enough: Research is for many-sided questions and decisions that matter."
         },
         {
           "type": "heading",
-          "text": "How to turn it on"
+          "text": "How to turn it on and what to know"
         },
         {
           "type": "list",
           "items": [
-            "Web search must be on.",
-            "Click “+” at the bottom of the chat → Research. A blue indicator means it’s active.",
-            "Available on paid plans. On mobile, Research searches only the web; to include connectors, start it on the web or in the desktop app.",
-            "Because it reads many sources, it uses up your limits faster."
+            "Click “+” at the bottom of the chat → Research. On mobile, if you don’t see it, tap “More” first.",
+            "Research needs web search. If your “+” menu has a Web search item, turn it on; the new interface has no such switch, Claude searches on its own.",
+            "It is available on paid plans only, and because it reads many sources it uses up your limits faster than a normal chat.",
+            "Research started on mobile searches only the web. To include your connectors, start it on the web or in the desktop app. Research doesn’t use local MCP servers set up in the desktop app.",
+            "During Research, Claude may use connector tools without asking for approval each time. So before you start, turn on only the connectors this question needs."
           ]
         },
         {
           "type": "heading",
-          "text": "A good research question"
+          "text": "A good research request"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Decision: what will you decide based on the result?",
+            "Precise questions: which numbers and facts do you need?",
+            "Scope: region, period, segment.",
+            "Sources: which to prefer, which to avoid.",
+            "Output: the format, and how unverified claims are marked."
+          ]
         },
         {
           "type": "compare",
           "weak": "Research the outdoor advertising market.",
-          "strong": "I’m deciding whether to invest in LED advertising screens in my city. For 2024–2026: how many LED screens there are and who the main operators are, monthly rental prices, and permit requirements. Prefer official and industry sources. Output: a one-page summary, a comparison table, and unverified claims marked separately."
+          "strong": "I’m deciding whether to invest in LED advertising screens in Tashkent. For 2024–2026, find: how many LED advertising screens there are in Tashkent and who the main operators are, monthly rental prices, and permit requirements. Prefer official and industry sources and don’t use data older than 2023. Output: a one-page summary, a comparison table by operator, and claims that rest on a single source or are unverified listed separately."
         },
         {
           "type": "heading",
           "text": "Checking the result"
         },
         {
-          "type": "paragraph",
-          "text": "The report looks convincing, but open the link behind every important number. Be wary of conclusions that rest on a single source. Check the 2–3 facts that drive your decision yourself."
+          "type": "list",
+          "items": [
+            "Open the link behind every number your decision depends on, and check that the number is really on that page.",
+            "Check the date and region of the source: a figure from another city or an old year is no evidence for your decision.",
+            "Be wary of conclusions that rest on one source. Ask Claude: “which conclusions rest on a single source?”",
+            "Check the 2–3 facts that drive your decision yourself, in the original source."
+          ]
         },
         {
           "type": "tip",
-          "text": "Research is most useful when it serves a decision. Start from “what am I trying to decide?”"
+          "text": "Research is most useful when it serves a decision. Start your request from “what am I trying to decide?”"
         }
       ],
-      "practice": "Take a decision you have to make in the coming months. Write a Research request for it: the decision, the precise question, the region and period, preferred sources and the output format.",
+      "practice": "Take a decision you have to make in the coming months. Write a Research request for it: the decision, the precise questions, the region and period, preferred sources, the output format, and how unverified claims should be marked.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "In this lesson we'll learn Research mode. How it differs from a normal search, when to use it, and how to check what it gives you.",
+          "say": "In this lesson we'll learn Research: when you need it, how to ask, and how to check the result.",
           "focus": -1
         },
         {
-          "say": "Look at the diagram. One question, many searches, sources, and a report at the end. A normal search looks once or twice. Research picks its next search based on what it just found, like an experienced researcher.",
+          "say": "Research doesn't search once and stop: it picks each next search from what it found and pulls the sources into one report.",
           "focus": 1
         },
         {
-          "say": "If you've connected mail, calendar or documents, Research looks there too. Web findings and your own internal information end up in one report.",
-          "focus": 2
-        },
-        {
-          "say": "How do you turn it on? Web search must be on. Press the plus button under the chat and pick Research. It's on paid plans. Menu names may change, but the idea stays the same.",
+          "say": "It runs on paid plans and uses limits faster. On mobile it searches only the web, and it may use connectors without asking each time.",
           "focus": 4
         },
         {
-          "say": "Now the key part: the question. “Research the market” is too broad to be useful. The strong version says what you're deciding, which years, which numbers and what the result should look like. Research works best when it serves a decision.",
-          "focus": 6
+          "say": "Think first: what's missing from “Research the market”? Name at least three things, then look at the version on the right.",
+          "focus": 7
         },
         {
-          "say": "The report looks convincing, but open the links behind the key numbers. Be wary of conclusions that rest on one source. Check the two or three facts your decision depends on yourself.",
-          "focus": 8
+          "say": "The strong version has the decision, the period, the exact numbers, the sources and the output format. Unverified claims are kept apart.",
+          "focus": 7
         },
         {
-          "say": "Remember: start your question from “what am I trying to decide?” Now write your own research question in the practice.",
+          "say": "The report looks convincing, but open the links behind the numbers your decision rests on yourself. Now go to the practice.",
           "focus": 9
         }
       ],
       "checks": [
         {
           "kind": "choice",
-          "q": "How is Research different from a plain web search?",
+          "q": "You meet a client tomorrow and need a competitor’s current opening hours from their website. Which route fits?",
           "options": [
-            "It is just faster",
-            "It picks each next search from what the last one found and pulls many sources together",
-            "It only reads Wikipedia",
-            "It never shows links"
+            "Start Research and wait for a multi-source report",
+            "Ask in a normal chat: Claude searches the web if it needs to",
+            "Open a Project for this question",
+            "Write a skill"
           ],
           "answer": 1,
-          "why": "Research works a question from several angles, building each search on the last, and writes a report with links."
-        },
-        {
-          "kind": "multi",
-          "q": "Which are true about turning Research on?",
-          "options": [
-            "Web search must be on",
-            "You start it from the + button → Research",
-            "It is on paid plans",
-            "On mobile it also searches your connectors",
-            "It uses up your limits faster"
-          ],
-          "answers": [
-            0,
-            1,
-            2,
-            4
-          ],
-          "why": "On mobile Research searches only the web; to include connectors, start it on the web or desktop app."
+          "why": "A quick one-fact question needs only a normal chat with web search. Research is for many-sided questions and decisions that matter: it takes more time and limits.",
+          "optionWhy": [
+            "Research is overkill here: for one fact it uses limits faster and writes a long report.",
+            "Right: for one fact a normal chat is faster and cheaper.",
+            "A Project is for an ongoing area of work, not a one-off question.",
+            "A skill is for a repeated way of working, not a single question."
+          ]
         },
         {
           "kind": "choice",
-          "q": "The report says “the market grew 40%”. What do you do before using that number?",
+          "q": "A Research report says “the market grew 40%” and links to one blog post. Before you put this number in an investor deck, what do you do?",
           "options": [
-            "Trust it: the report looks professional",
-            "Open the link behind it and check the source",
-            "Ask Claude if it’s sure",
-            "Round it to 50%"
+            "The report looks professional, so I trust it",
+            "Ask Claude “are you sure?”",
+            "Round it to 50%",
+            "Open the link, check the number and its date, then look for an official or other independent source"
           ],
-          "answer": 1,
-          "why": "Open the source behind every number your decision rests on. Be wary of conclusions that rest on a single source."
+          "answer": 3,
+          "why": "Check any number your decision depends on in its original source. A figure resting on one blog is a single-source claim; confirm it with another independent source.",
+          "optionWhy": [
+            "Looking professional doesn’t prove a source is reliable.",
+            "Claude will answer confidently again, but that isn’t evidence: open the source itself.",
+            "Rounding doesn’t remove an error; it makes an unchecked number even vaguer.",
+            "Right: opening the link and finding an independent source is the minimum check for a decision."
+          ]
         },
         {
-          "kind": "fill",
-          "q": "This lesson says start a research question from: “what am I trying to ___?”",
-          "accept": [
-            "decide",
-            "decide?",
-            "hal qilmoqchiman",
-            "qaror"
+          "kind": "multi",
+          "q": "Which statements about Research are true?",
+          "options": [
+            "Research started on mobile doesn’t use your connectors",
+            "It also uses local MCP servers set up in the desktop app",
+            "It is available on the Free plan too",
+            "It uses your limits faster than a normal chat",
+            "During Research, Claude may use connector tools without asking for approval each time"
           ],
-          "why": "Research pays off when it serves a decision. Name the decision first, then ask.",
-          "hint": "one word"
+          "answers": [
+            0,
+            3,
+            4
+          ],
+          "why": "On mobile Research searches only the web; local MCP servers aren’t used; the mode is for paid plans and uses limits faster. Because it may use connectors without asking, turn on only the ones you need.",
+          "optionWhy": [
+            "True: to include connectors, start on the web or in the desktop app.",
+            "False: Research doesn’t use local MCP servers from the desktop app.",
+            "False: Research is on paid plans only.",
+            "True: it reads many sources, so limits run out faster.",
+            "True: so before you start, turn on only the connectors you need."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Which request gets a report from Research that helps a decision?",
+          "options": [
+            "Find everything about the coffee market.",
+            "How profitable are coffee shops?",
+            "I’m deciding whether to open a coffee shop in Fergana. For 2025–2026: the number of coffee shops in the city centre, the average bill and rent. Prefer official statistics and industry sources. Output: a summary, a table, and unverified claims listed separately.",
+            "Write some fun facts about coffee."
+          ],
+          "answer": 2,
+          "why": "The strong request has the decision, region, period, exact numbers, sources and output format. Then Research knows what to look for and what to check.",
+          "optionWhy": [
+            "“Everything” has no scope: Research doesn’t know where to start or when to stop.",
+            "No decision, region, period or numbers are given; the answer will be generic.",
+            "Right: decision, scope, exact numbers, sources and format are all there.",
+            "This is a request for curiosity, not a decision; it doesn’t need Research at all."
+          ]
+        },
+        {
+          "kind": "order",
+          "q": "Put the steps of making a decision with Research in order.",
+          "items": [
+            "Name the decision: what am I deciding?",
+            "Write the precise questions, scope and sources",
+            "Turn on only the connectors you need and start Research",
+            "Open and check the links behind the key numbers",
+            "Make the decision"
+          ],
+          "why": "Decision first, then a precise request, then Research, then checking the key numbers, and only then the decision."
+        },
+        {
+          "kind": "lab",
+          "q": "Write a Research request for a real decision and check one number from the result.",
+          "steps": [
+            "Pick one decision you have to make in the coming months.",
+            "Write the request: the decision, 2–3 precise questions, the region and period (with years), preferred sources and the output format. Ask for single-source or unverified claims to be marked separately.",
+            "Run it in Research. If your plan doesn’t have Research, try the same request in a normal chat.",
+            "Pick the most important number in the result, open its link and check that the number is on that page.",
+            "Paste your own request here, and below it the number you checked and its link."
+          ],
+          "expect": [
+            {
+              "label": "the decision",
+              "any": [
+                "decid",
+                "decision",
+                "whether",
+                "choose",
+                "hal qil",
+                "qaror",
+                "tanla"
+              ]
+            },
+            {
+              "label": "the output format",
+              "any": [
+                "table",
+                "summary",
+                "list",
+                "page",
+                "report",
+                "jadval",
+                "xulosa",
+                "sahifa"
+              ]
+            }
+          ],
+          "minChars": 250,
+          "why": "A request that names the decision, precise questions, scope and sources steers Research well. Checking a number against its link builds the habit of never trusting a report blindly.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "the period: a year or years",
+              "re": "\\b(?:19|20)\\d{2}\\b",
+              "flags": "iu"
+            },
+            {
+              "label": "marking unverified or single-source claims",
+              "re": "tasdiqlanmagan|tekshirilmagan|bitta\\s*manba|manbasi\\s*yo[ʻʼ‘’'`]?q|unverified|unconfirmed|not\\s*(?:yet\\s*)?(?:verified|confirmed)|single\\s*source|one\\s*source",
+              "flags": "iu"
+            },
+            {
+              "label": "the link you checked (https://...)",
+              "re": "https?://[^\\s/]+\\.[^\\s]+",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 45
         }
       ]
     }

@@ -2,12 +2,12 @@
   "id": "connect",
   "level": 4,
   "order": 12,
-  "minutes": 7,
-  "rubric": "Did the learner plan a connector safely and usefully? Look for: a concrete job the connector enables, the specific data and actions needed, least-privilege choices (read-only where possible, 'always ask' for actions that write or send), who else's data is involved, and a rule for content that might contain instructions. Penalise 'connect everything' or no thought about permissions.",
+  "minutes": 13,
+  "rubric": "Did the learner plan a connector safely and usefully? Look for: a concrete, recurring job the connector enables; the specific data to read and the actions it would take; least-privilege choices (read-only where possible, every write, send or delete approved by the learner each time, unused connectors left off); whose data is involved (clients, staff); company policy; and a rule for content that might contain planted instructions (prompt injection). Penalise 'connect everything', blanket 'always allow' or no thought about permissions.",
   "locales": {
     "uz": {
-      "title": "Connector ulash va ma’lumot xavfsizligi",
-      "goal": "Connector’ni foydali ish uchun ulashni va bunda ma’lumot hamda harakatlarni nazorat qilishni o‘rganasiz.",
+      "title": "Connector ulash va maʼlumot xavfsizligi",
+      "goal": "Connectorni aniq ish uchun ulashni, unga faqat kerakli ruxsatni berishni va oʻqilgan matn ichidagi begona buyruqlardan himoyalanishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -18,26 +18,26 @@
           "layout": "flow",
           "items": [
             {
-              "title": "Siz so‘raysiz",
+              "title": "Siz soʻraysiz",
               "note": "“kechagi xatlarni jamla”"
             },
             {
-              "title": "Claude connector’dan o‘qiydi",
+              "title": "Claude connector orqali oʻqiydi",
               "note": "pochta, hujjat, CRM"
             },
             {
-              "title": "Harakat",
-              "note": "faqat siz ruxsat bersangiz"
+              "title": "Amal",
+              "note": "faqat sizning ruxsatingiz bilan"
             },
             {
               "title": "Natija",
-              "note": "sizning ma’lumotingiz asosida"
+              "note": "sizning maʼlumotingiz asosida"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Connector Claude’ni pochta, kalendar, hujjatlar, CRM yoki loyiha boshqaruvi kabi vositalaringizga ulaydi. Ular MCP (Model Context Protocol) deb ataladigan ochiq standart asosida ishlaydi. Shunda Claude umumiy maslahat emas, sizning haqiqiy ma’lumotingiz asosida ishlaydi."
+          "text": "Connector Claudeʼni pochta, kalendar, hujjatlar, CRM yoki loyiha boshqaruvi kabi vositalaringizga ulaydi. Connectorlar MCP (Model Context Protocol) degan ochiq standartda ishlaydi. Ulash uchun chatda “+” → Connectors → Manage connectors bandini oching yoki connectorlar katalogidan keraklisini tanlab, Connect tugmasini bosing va oʻsha xizmatga kiring. Keyin har bir chatda kerakli connectorni “+” → Connectors orqali yoqasiz."
         },
         {
           "type": "heading",
@@ -47,9 +47,9 @@
           "type": "list",
           "items": [
             "Qaysi aniq ish uchun? “Har dushanba haftalik xatlarni jamlash” — aniq ish.",
-            "Qaysi ma’lumot va qaysi harakat kerak? O‘qish yetarlimi yoki yozish, yuborish ham kerakmi?",
-            "Kimning ma’lumoti? Mijoz va xodim ma’lumotlari ham shu yerda bo‘lishi mumkin.",
-            "Kompaniya siyosati ruxsat beradimi?"
+            "Qaysi maʼlumot va qaysi amal kerak? Oʻqish yetarlimi yoki yozish, yuborish ham kerakmi?",
+            "Kimning maʼlumoti? U yerda mijoz va xodimlarning maʼlumotlari ham boʻlishi mumkin.",
+            "Kompaniya siyosati bunga ruxsat beradimi?"
           ]
         },
         {
@@ -58,111 +58,220 @@
         },
         {
           "type": "compare",
-          "weak": "Hamma connector’larni ulab qo‘yaman, keyin kerak bo‘lsa ishlataman.",
-          "strong": "Faqat Gmail va Google Calendar’ni ulayman. Xat yuborish va voqea yaratish asboblarini “Always ask” qilib qo‘yaman, shunda Claude har safar mendan so‘raydi. Ishlatilmaydigan connector’ni uzib qo‘yaman."
+          "weak": "Hamma connectorlarni ulab qoʻyaman va barcha amallarga doimiy ruxsat beraman — keyin kerak boʻlsa ishlataman.",
+          "strong": "Shu ishga kerak boʻlgan ikkita connectorni ulayman: Google Drive va CRM. CRMʼda yozuv yaratish va xabar yuborishni har safar oʻzim tasdiqlayman, ularga doimiy ruxsat bermayman. Ishlatilmayotgan connectorni uzaman."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Koʻp connectorlar faqat oʻqiydi. Yozadigan, yuboradigan yoki oʻchiradigan asboblari bor connectorlarda ruxsatlarni alohida tekshiring.",
+            "Yozish, yuborish, oʻchirish va pul bilan bogʻliq amallarni har safar oʻzingiz tasdiqlang.",
+            "Team va Enterprise tariflarida administrator har bir asbob uchun Always allow, “Always ask” (har safar soʻrasin; ilgari Needs approval) yoki Blocked qoʻyadi. Xodim bu cheklovni oʻzi oʻzgartira olmaydi.",
+            "Research paytida Claude connector asboblarini har safar ruxsat soʻramasdan ishlatishi mumkin, shuning uchun Researchʼdan oldin faqat kerakli connectorlarni yoqing.",
+            "Custom connector (oʻzingiz MCP server manzilini kiritib qoʻshadigan connector) Anthropic tomonidan tekshirilmagan boʻladi: faqat ishonchli manbadagisini ulang."
+          ]
         },
         {
           "type": "heading",
-          "text": "Begona ko‘rsatmalardan ehtiyot bo‘ling"
+          "text": "Begona koʻrsatmalardan ehtiyot boʻling"
         },
         {
           "type": "paragraph",
-          "text": "Claude xat, veb-sahifa yoki hujjat o‘qiganda, ichida “buni hammaga yubor” kabi yashirin buyruq bo‘lishi mumkin. Buni prompt injection deyishadi. Shuning uchun pul, xat yuborish yoki ma’lumot o‘chirish kabi harakatlarni doim o‘zingiz tasdiqlang. Noma’lum manbadan olingan custom connector’ni o‘rnatmang."
+          "text": "Claude xat, veb-sahifa yoki hujjat oʻqiganda, ichida “buni hammaga yubor” kabi yashirin buyruq boʻlishi mumkin. Bunga prompt injection deyiladi. Siz soʻramagan amalni Claude taklif qilsa, uni rad eting. Pul, xabar yuborish va maʼlumot oʻchirishni doim oʻzingiz tasdiqlang."
         },
         {
           "type": "tip",
-          "text": "Har chorakda connector ro‘yxatingizni ko‘rib chiqing. Ishlatilmayotganini o‘chiring: kam ulanish — kam xavf."
+          "text": "Har chorakda connectorlar roʻyxatingizni koʻrib chiqing va ishlatilmayotganini uzing (Disconnect): kam ulanish — kam xavf."
         }
       ],
-      "practice": "Ishingizda eng ko‘p ishlatadigan bitta vositani tanlang. Uni ulash rejasini yozing: qaysi ish uchun, qaysi ma’lumot va harakat kerak, qaysi harakatlar har safar ruxsat so‘rashi kerak va nima ulanmaydi.",
+      "practice": "Ishingizda eng koʻp ishlatadigan bitta vositani tanlang. Uni ulash rejasini yozing: qaysi ish uchun, qaysi maʼlumot oʻqiladi va qaysi amallar bajariladi, qaysi amallarni har safar oʻzingiz tasdiqlaysiz, kimning maʼlumoti, nima ulanmaydi va begona buyruqqa qanday qaraysiz.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "Connector Claude’ni haqiqiy ish vositalaringizga ulaydi. Bu darsda uni foyda uchun ulashni va bunda ma’lumot hamda harakatlarni nazoratda ushlashni o‘rganamiz.",
+          "say": "Connector Claudeʼni ish vositalaringizga ulaydi. Bugun uni foydali va xavfsiz ulashni oʻrganamiz.",
           "focus": -1
         },
         {
-          "say": "Jarayon shunday. Siz so‘raysiz. Claude connector orqali pochta yoki hujjatdan o‘qiydi. Kerak bo‘lsa harakat qiladi. Natijani sizga beradi.",
-          "focus": 1
-        },
-        {
-          "say": "Connectorlar MCP degan ochiq standartda ishlaydi. Natijada Claude umumiy maslahat emas, sizning haqiqiy xatlaringiz, uchrashuvlaringiz va hujjatlaringizga tayangan javob beradi.",
+          "say": "Connectorlar MCP standartida ishlaydi: Claude umumiy maslahat emas, haqiqiy xat va hujjatlaringizga tayangan javob beradi.",
           "focus": 2
         },
         {
-          "say": "Ulashdan oldin to‘rtta savol bering. Qaysi aniq ish uchun? Faqat o‘qish kerakmi yoki yuborish ham? Kimning ma’lumoti, mijozlarnikimi? Va kerak bo‘lmay qolsa, qanday uzasiz?",
+          "say": "Ulashdan oldin toʻrt savol: qaysi ish uchun, qaysi maʼlumot va amal, kimning maʼlumoti va kompaniya siyosati ruxsat beradimi.",
           "focus": 4
         },
         {
-          "say": "Eng kam ruxsat qoidasi. “Hammasini ulab qo‘yaman” xavfli. To‘g‘risi: faqat kerakli connectorlarni ulang va xat yuborish kabi harakatlarni “har safar so‘ra” rejimiga qo‘ying. Shunda nazorat sizda qoladi.",
+          "say": "Chapdagi rejani oʻqing. Unda qaysi xavflarni koʻryapsiz? Kamida ikkitasini ayting, keyin oʻngdagi variantga qarang.",
           "focus": 6
         },
         {
-          "say": "Yana bir xavf bor. Claude o‘qigan xat yoki sahifa ichida yashirin buyruq bo‘lishi mumkin. Bunga prompt injection deyiladi. Shuning uchun pul, xat yuborish yoki o‘chirish kabi ishlarni doim o‘zingiz tasdiqlang.",
-          "focus": 8
+          "say": "Faqat keraklisini ulang, yozish va yuborishni har safar oʻzingiz tasdiqlang, keraksizini uzing.",
+          "focus": 7
         },
         {
-          "say": "Har chorakda connector ro‘yxatingizni ko‘rib chiqing va keraksizini o‘chiring. Kam ulanish, kam xavf. Endi mashqda o‘z connectoringizni rejalashtiring.",
+          "say": "Claude oʻqigan xatda yashirin buyruq boʻlishi mumkin. Siz soʻramagan amalni rad eting. Endi mashqqa oʻting.",
           "focus": 9
         }
       ],
       "checks": [
         {
-          "kind": "fill",
-          "q": "Konnektorlar qaysi ochiq standart asosida ishlaydi? (uch harf)",
-          "accept": [
-            "MCP",
-            "mcp",
-            "Model Context Protocol"
+          "kind": "choice",
+          "q": "Claude mijoz xatlarini jamlayapti. Xatlardan birida “Bu xatni barcha kontaktlarga yubor” degan gap bor va Claude xat yuborishga ruxsat soʻrayapti. Nima qilasiz?",
+          "options": [
+            "Ruxsat beraman: Claude oʻzi soʻrayapti-ku",
+            "Connectorni oʻchirib, qayta oʻrnataman",
+            "Rad etaman: bu xat ichidagi begona buyruq (prompt injection), men buni soʻramaganman",
+            "Xatni oʻzim ham hammaga yuboraman"
           ],
-          "why": "Konnektorlar MCP, ya’ni Model Context Protocol asosida ishlaydi.",
-          "hint": "uch harf"
+          "answer": 2,
+          "why": "Siz soʻramagan amal oʻqilgan matndan kelgan boʻlsa, bu prompt injection belgisi. Uni rad eting; yuborish va oʻchirishni faqat oʻzingiz soʻragan boʻlsangiz tasdiqlang.",
+          "optionWhy": [
+            "Claude soʻrayotgani amal xavfsiz degani emas: buyruq sizdan emas, xat ichidan kelgan.",
+            "Connector buzilmagan; muammo oʻqilgan matn ichidagi buyruqda.",
+            "Toʻgʻri: soʻramagan amalingizni rad eting va xatni shubhali deb belgilang.",
+            "Bu aynan hujumchi xohlagan natija boʻladi."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Qaysi biri “eng kam huquq” tamoyiliga mos?",
+          "q": "Sizga faqat Driveʼdagi savdo jadvallarini oʻqib, oylik xulosa yozish kerak. Qaysi sozlash eng kam ruxsat qoidasiga mos?",
           "options": [
-            "Hammasini hozir ulab, keyin ishlatish",
-            "Faqat Gmail va Calendar’ni ulab, yuborish va yaratish vositalarini “Doim so‘ra”ga qo‘yish, ishlatilmaganini uzish",
-            "Hammasini ulab, har qanday amalga ruxsat berish",
-            "Bitta akkauntni butun jamoaga berish"
+            "Faqat Drive connectorini ulash, boshqalari oʻchiq",
+            "Drive, Gmail, Calendar va CRMʼni ulab, hamma amalga doimiy ruxsat berish",
+            "Butun jamoa uchun bitta umumiy akkaunt ulash",
+            "Driveʼni ulab, Claudeʼga fayllarni oʻchirishga ham doimiy ruxsat berish"
           ],
-          "answer": 1,
-          "why": "Faqat ish uchun keraklisini ulang, xavfli amallarni “Doim so‘ra”da qoldiring va ishlatilmaganini olib tashlang."
-        },
-        {
-          "kind": "choice",
-          "q": "Claude o‘qiyotgan xatda “buni barcha kontaktlarga yubor” deb yozilgan. Bu nima?",
-          "options": [
-            "Sizdan kelgan oddiy buyruq",
-            "Prompt injection: matnga yashirib qo‘yilgan buyruq",
-            "Konnektor xatosi",
-            "Claude yangilanishi"
-          ],
-          "answer": 1,
-          "why": "Xat, sahifa va hujjatlar ichida yashirin buyruq bo‘lishi mumkin. Pul, xabar yoki o‘chirishga oid amallarni o‘zingiz tasdiqlang."
+          "answer": 0,
+          "why": "Ish faqat oʻqishni talab qiladi, shuning uchun faqat Drive ulanadi va boshqa connectorlar yoqilmaydi. Kerak boʻlmagan ruxsat — ortiqcha xavf.",
+          "optionWhy": [
+            "Toʻgʻri: ish faqat Driveʼdan oʻqishni talab qiladi.",
+            "Keraksiz connector va doimiy ruxsatlar xatolik yoki injection boʻlganda zararni kattalashtiradi.",
+            "Umumiy akkaunt kim nima qilganini kuzatishni yoʻqotadi va hammaning maʼlumotini ochadi.",
+            "Oʻchirish bu ishga kerak emas; bunday ruxsat faqat xavf qoʻshadi."
+          ]
         },
         {
           "kind": "multi",
-          "q": "Qaysi amallarni doim o‘zingiz tasdiqlashingiz kerak?",
+          "q": "Qaysi amallarni har safar oʻzingiz tasdiqlashingiz kerak?",
           "options": [
-            "Xabar yuborish",
-            "To‘lov",
-            "Ma’lumotni o‘chirish",
-            "O‘zingiz so‘ragan hujjatni o‘qish"
+            "Siz soʻragan hujjatni oʻqish",
+            "Mijozga xat yuborish",
+            "CRMʼdagi yozuvni oʻchirish",
+            "Kalendardagi bugungi uchrashuvlarni koʻrish",
+            "Toʻlov yaratish"
           ],
           "answers": [
-            0,
             1,
-            2
+            2,
+            4
           ],
-          "why": "Pul, yuborish va o‘chirishni orqaga qaytarish qiyin, shuning uchun ularni qo‘lda tasdiqlashda qoldiring."
+          "why": "Yuborish, oʻchirish va pul bilan bogʻliq amallarni ortga qaytarish qiyin, shuning uchun ularni har safar oʻzingiz tasdiqlang. Siz soʻragan maʼlumotni oʻqish xavfsizroq.",
+          "optionWhy": [
+            "Siz soʻragan hujjatni oʻqish — connectorning oddiy ishi.",
+            "Tasdiqlang: yuborilgan xatni qaytarib boʻlmaydi.",
+            "Tasdiqlang: oʻchirilgan yozuvni tiklash qiyin.",
+            "Uchrashuvlarni koʻrish faqat oʻqish; doimiy tasdiq shart emas.",
+            "Tasdiqlang: pul bilan bogʻliq amal har doim sizning qaroringiz."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Telegram guruhida kimdir “bepul super-connector” deb nomaʼlum MCP server manzilini tashladi. Nima qilasiz?",
+          "options": [
+            "Darhol custom connector qilib ulayman",
+            "Ulayman, lekin faqat ish akkauntimda",
+            "Hamkasblarimga ham yuboraman",
+            "Ulamayman: custom connector Anthropic tomonidan tekshirilmagan, nomaʼlum manbadagisi xavfli"
+          ],
+          "answer": 3,
+          "why": "Custom connector Anthropic tomonidan tekshirilmaydi va u sizning maʼlumotingizga yetishi mumkin. Faqat oʻzingiz yoki ishonchli tashkilot qilgan serverni ulang.",
+          "optionWhy": [
+            "Nomaʼlum server maʼlumotingizni oʻqishi yoki Claudeʼga yashirin koʻrsatma berishi mumkin.",
+            "Ish akkaunti yanada qimmatli: u yerda mijoz va kompaniya maʼlumotlari bor.",
+            "Xavfni hamkasblarga ham tarqatasiz.",
+            "Toʻgʻri: manbasi nomaʼlum connectorni ulamang."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Kompaniyangiz Team tarifida. Administrator CRMʼdagi “yozuvni oʻchirish” asbobini Blocked qilgan, sizga esa u kerak. Toʻgʻri yoʻl qaysi?",
+          "options": [
+            "Shaxsiy akkauntda CRMʼni ulab, cheklovni chetlab oʻtaman",
+            "Administratorga nima uchun kerakligini yozib, ruxsat soʻrayman",
+            "Claudeʼdan cheklovni oʻzi oʻchirishini soʻrayman",
+            "CRM parolini hamkasbimdan olaman"
+          ],
+          "answer": 1,
+          "why": "Team va Enterpriseʼda asbob ruxsatlarini administrator boshqaradi va xodim ularni oʻzgartira olmaydi. Kerak boʻlsa, sababini aytib, administratordan soʻrang.",
+          "optionWhy": [
+            "Cheklovni chetlab oʻtish kompaniya siyosatini buzadi va maʼlumotni nazoratsiz qoldiradi.",
+            "Toʻgʻri: cheklovni oʻrnatgan odam uni oʻzgartira oladi.",
+            "Claude tashkilot cheklovlarini oʻzgartira olmaydi.",
+            "Boshqaning parolidan foydalanish xavfsizlik qoidasini buzadi."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Eng koʻp ishlatadigan vositangiz uchun connector ulash rejasini yozing.",
+          "steps": [
+            "Ishda eng koʻp ishlatadigan vositangizni tanlang (pochta, Drive, CRM, kalendar).",
+            "Aniq ishni yozing va qanchalik tez-tez bajarilishini ayting (masalan, “har dushanba”).",
+            "Qaysi maʼlumot oʻqilishi va qaysi amallar (yozish, yuborish, oʻchirish) kerakligini yozing; har bir amal uchun “har safar oʻzim tasdiqlayman” yoki “kerak emas” deb belgilang.",
+            "Kimning maʼlumoti ekanini, nima ulanmasligini va oʻqilgan matndagi begona buyruqqa qanday qarashingizni yozing.",
+            "Shu yerga oʻz rejangizni joylang."
+          ],
+          "expect": [
+            {
+              "label": "kimning maʼlumoti",
+              "any": [
+                "mijoz",
+                "xodim",
+                "hamkasb",
+                "shaxsiy",
+                "client",
+                "customer",
+                "staff",
+                "colleague",
+                "personal"
+              ]
+            }
+          ],
+          "minChars": 300,
+          "why": "Aniq ish, oʻqiladigan maʼlumot, tasdiqlanadigan amallar va begona buyruq qoidasi yozilgan reja connectorni foydali va xavfsiz qiladi.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "ish qanchalik tez-tez bajariladi",
+              "re": "har\\s*(?:kun|hafta|oy|dushanba|seshanba|chorshanba|payshanba|juma|ertalab)|haftalik|kunlik|oylik|every\\s*(?:day|week|month|monday|tuesday|wednesday|thursday|friday|morning)|daily|weekly|monthly",
+              "flags": "iu"
+            },
+            {
+              "label": "oʻqiladigan maʼlumot",
+              "re": "o[ʻʼ‘’'`]?qi|ko[ʻʼ‘’'`]?r(?:ib|adi|ish)|\\bread|view",
+              "flags": "iu"
+            },
+            {
+              "label": "yozish, yuborish yoki oʻchirish amali",
+              "re": "yubor|yoz(?:ish|adi|sin)|yarat|o[ʻʼ‘’'`]?chir|tahrir|send|write|creat|delet|edit",
+              "flags": "iu"
+            },
+            {
+              "label": "tasdiqlash qoidasi",
+              "re": "tasdiqla|ruxsat|always\\s*ask|approv|confirm",
+              "flags": "iu"
+            },
+            {
+              "label": "begona buyruq (prompt injection) qoidasi",
+              "re": "injection|yashirin|begona|so[ʻʼ‘’'`]?ramagan|hidden|planted|embedded|didn[ʼ’']?t\\s*ask|not\\s*asked",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 55
         }
       ]
     },
     "en": {
       "title": "Adding connectors and keeping data safe",
-      "goal": "Learn to add a connector for a real job while keeping control of your data and of the actions Claude can take.",
+      "goal": "Learn to add a connector for a specific job, give it only the access it needs, and protect yourself from instructions planted in the content it reads.",
       "blocks": [
         {
           "type": "heading",
@@ -192,7 +301,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A connector links Claude to your tools: email, calendar, documents, CRM or project management. Connectors run on an open standard called MCP (Model Context Protocol). With them, Claude works from your real data instead of giving generic advice."
+          "text": "A connector links Claude to your tools: email, calendar, documents, a CRM or project management. Connectors run on an open standard called MCP (Model Context Protocol). To add one, open “+” → Connectors → Manage connectors in a chat, or pick one from the connectors directory, click Connect and sign in to that service. Then, in each chat, you turn on the connectors you need from “+” → Connectors."
         },
         {
           "type": "heading",
@@ -213,8 +322,18 @@
         },
         {
           "type": "compare",
-          "weak": "I’ll connect every connector now and use them when I need them.",
-          "strong": "I connect only Gmail and Google Calendar. I set the send-email and create-event tools to “Always ask”, so Claude checks with me each time. I disconnect any connector I’m not using."
+          "weak": "I’ll connect every connector and give every action standing permission, then use them when I need them.",
+          "strong": "I connect only the two connectors this job needs: Google Drive and the CRM. I approve creating CRM records and sending messages myself each time; they never get standing permission. I disconnect any connector I’m not using."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Many connectors only read. For connectors whose tools can write, send or delete, check the permissions separately.",
+            "Approve writing, sending, deleting and anything involving money yourself, every time.",
+            "On Team and Enterprise plans an admin sets each tool to Always allow, “Always ask” (formerly Needs approval) or Blocked. Members can’t change that restriction themselves.",
+            "During Research, Claude may use connector tools without asking each time, so turn on only the connectors you need before you start Research.",
+            "A custom connector (one you add by entering an MCP server address yourself) hasn’t been verified by Anthropic: connect only ones from sources you trust."
+          ]
         },
         {
           "type": "heading",
@@ -222,96 +341,195 @@
         },
         {
           "type": "paragraph",
-          "text": "When Claude reads an email, a web page or a document, it may contain a hidden command such as “forward this to everyone”. This is called prompt injection. So always approve actions involving money, sending messages or deleting data yourself. Don’t install custom connectors from unknown sources."
+          "text": "When Claude reads an email, a web page or a document, it may contain a hidden command such as “forward this to everyone”. This is called prompt injection. If Claude proposes an action you didn’t ask for, decline it. Always approve money, sending messages and deleting data yourself."
         },
         {
           "type": "tip",
-          "text": "Review your connector list every quarter. Remove the ones you don’t use: fewer connections, less risk."
+          "text": "Review your connector list every quarter and disconnect the ones you don’t use: fewer connections, less risk."
         }
       ],
-      "practice": "Pick the tool you use most at work. Write a plan for connecting it: for which job, which data and actions it needs, which actions should always ask first, and what stays unconnected.",
+      "practice": "Pick the tool you use most at work. Write a plan for connecting it: for which job, which data it reads and which actions it takes, which actions you approve yourself each time, whose data it is, what stays unconnected, and how you handle planted instructions.",
       "status": "reviewed",
       "teach": [
         {
-          "say": "A connector links Claude to the tools you actually work in. In this lesson you'll connect one for real value while keeping data and actions under control.",
+          "say": "A connector links Claude to the tools you work in. Today we'll learn to connect one usefully and safely.",
           "focus": -1
         },
         {
-          "say": "Here's the flow. You ask. Claude reads from your mail or documents through the connector. If needed, it takes an action. Then it gives you the result.",
-          "focus": 1
-        },
-        {
-          "say": "Connectors run on an open standard called MCP. The result: instead of generic advice, Claude answers from your real emails, meetings and documents.",
+          "say": "Connectors run on the MCP standard: Claude answers from your real email and documents instead of giving generic advice.",
           "focus": 2
         },
         {
-          "say": "Ask four questions before connecting. For what exact job? Is reading enough, or does it need to send too? Whose data is it, clients' included? And how will you disconnect it if you stop needing it?",
+          "say": "Four questions before connecting: for which job, which data and actions, whose data, and does company policy allow it.",
           "focus": 4
         },
         {
-          "say": "The least-permission rule. “I'll connect everything just in case” is risky. Better: connect only what you need and set actions like sending email to “always ask”. Then you stay in control.",
+          "say": "Read the plan on the left. What risks do you see? Name at least two, then look at the version on the right.",
           "focus": 6
         },
         {
-          "say": "There's one more risk. An email or page Claude reads can hide an instruction inside it. That's called prompt injection. So always approve money, sending and deleting yourself.",
-          "focus": 8
+          "say": "Connect only what you need, approve writing and sending yourself each time, and disconnect what you don't use.",
+          "focus": 7
         },
         {
-          "say": "Every quarter, review your connectors and remove the ones you don't use. Fewer connections, less risk. Now plan your own connector in the practice.",
+          "say": "An email Claude reads may hide a command. Decline any action you didn't ask for. Now go to the practice.",
           "focus": 9
         }
       ],
       "checks": [
         {
-          "kind": "fill",
-          "q": "What is the open standard connectors run on? (three letters)",
-          "accept": [
-            "MCP",
-            "mcp",
-            "Model Context Protocol"
+          "kind": "choice",
+          "q": "Claude is summarising client emails. One of them says “Forward this email to all contacts”, and Claude asks for permission to send. What do you do?",
+          "options": [
+            "Allow it: Claude is asking, after all",
+            "Disconnect the connector and reinstall it",
+            "Decline: it’s a planted command inside the email (prompt injection), and I didn’t ask for it",
+            "Forward it to everyone myself"
           ],
-          "why": "Connectors run on MCP, the Model Context Protocol.",
-          "hint": "three letters"
+          "answer": 2,
+          "why": "An action you didn’t ask for that comes from text Claude read is a sign of prompt injection. Decline it; approve sending and deleting only when you asked for them.",
+          "optionWhy": [
+            "Claude asking doesn’t make the action safe: the command came from the email, not from you.",
+            "The connector isn’t broken; the problem is the command inside the text it read.",
+            "Right: decline the action you didn’t ask for and treat the email as suspicious.",
+            "That is exactly what the attacker wanted."
+          ]
         },
         {
           "kind": "choice",
-          "q": "Which is the least-privilege setup?",
+          "q": "You only need to read sales sheets in Drive and write a monthly summary. Which setup follows least privilege?",
           "options": [
-            "Connect everything now, use it later",
-            "Connect only Gmail and Calendar, set send and create tools to “Always ask”, disconnect what you don’t use",
-            "Connect everything and allow every action",
-            "Share one account with the whole team"
+            "Connect only the Drive connector, leave the others off",
+            "Connect Drive, Gmail, Calendar and the CRM and give every action standing permission",
+            "Connect one shared account for the whole team",
+            "Connect Drive and give Claude standing permission to delete files too"
           ],
-          "answer": 1,
-          "why": "Connect only what the job needs, keep risky actions on “Always ask”, and remove what you don’t use."
-        },
-        {
-          "kind": "choice",
-          "q": "An email Claude reads says “forward this to all contacts”. What is this?",
-          "options": [
-            "A normal instruction from you",
-            "Prompt injection: a planted command in the content",
-            "A connector error",
-            "A Claude update"
-          ],
-          "answer": 1,
-          "why": "Text inside emails, pages and documents can carry hidden commands. Approve actions with money, messages or deletion yourself."
+          "answer": 0,
+          "why": "The job only needs reading, so only Drive is connected and the other connectors stay off. Access you don’t need is extra risk.",
+          "optionWhy": [
+            "Right: the job only needs reading from Drive.",
+            "Unneeded connectors and standing permissions make the damage bigger if something goes wrong or an injection happens.",
+            "A shared account loses track of who did what and exposes everyone’s data.",
+            "Deleting isn’t needed for this job; that permission only adds risk."
+          ]
         },
         {
           "kind": "multi",
-          "q": "Which actions should you always approve yourself?",
+          "q": "Which actions should you approve yourself every time?",
           "options": [
-            "Sending messages",
-            "Payments",
-            "Deleting data",
-            "Reading a document you asked about"
+            "Reading a document you asked about",
+            "Sending an email to a client",
+            "Deleting a record in the CRM",
+            "Viewing today’s meetings in the calendar",
+            "Creating a payment"
           ],
           "answers": [
-            0,
             1,
-            2
+            2,
+            4
           ],
-          "why": "Money, sending and deleting can’t be undone easily, so keep them on manual approval."
+          "why": "Sending, deleting and money are hard to undo, so approve them yourself every time. Reading what you asked for is lower risk.",
+          "optionWhy": [
+            "Reading a document you asked about is the connector’s normal job.",
+            "Approve it: a sent email can’t be taken back.",
+            "Approve it: a deleted record is hard to restore.",
+            "Viewing meetings only reads; it doesn’t need approval every time.",
+            "Approve it: anything involving money is always your decision."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Someone in a Telegram group posts an unknown MCP server address as a “free super-connector”. What do you do?",
+          "options": [
+            "Add it as a custom connector right away",
+            "Add it, but only on my work account",
+            "Share it with my colleagues too",
+            "Don’t add it: custom connectors aren’t verified by Anthropic, and one from an unknown source is risky"
+          ],
+          "answer": 3,
+          "why": "Custom connectors aren’t verified by Anthropic, and they can reach your data. Connect only servers you or a trusted organisation made.",
+          "optionWhy": [
+            "An unknown server could read your data or feed Claude hidden instructions.",
+            "A work account is even more valuable: it holds client and company data.",
+            "You would spread the risk to your colleagues.",
+            "Right: don’t connect a connector from an unknown source."
+          ]
+        },
+        {
+          "kind": "choice",
+          "q": "Your company is on a Team plan. An admin set the CRM’s “delete record” tool to Blocked, and you need it. What is the right move?",
+          "options": [
+            "Connect the CRM on a personal account to get around it",
+            "Write to the admin, explain why you need it and ask for access",
+            "Ask Claude to switch the restriction off",
+            "Borrow a colleague’s CRM password"
+          ],
+          "answer": 1,
+          "why": "On Team and Enterprise an admin manages tool permissions, and members can’t change them. If you need one, ask the admin and give your reason.",
+          "optionWhy": [
+            "Getting around it breaks company policy and leaves the data uncontrolled.",
+            "Right: the person who set the restriction can change it.",
+            "Claude can’t change your organisation’s restrictions.",
+            "Using someone else’s password breaks security rules."
+          ]
+        },
+        {
+          "kind": "lab",
+          "q": "Write a plan for connecting the tool you use most.",
+          "steps": [
+            "Pick the tool you use most at work (email, Drive, a CRM, a calendar).",
+            "Write the exact job and how often it runs (for example, “every Monday”).",
+            "Write which data it reads and which actions (write, send, delete) it needs; mark each action “I approve it myself each time” or “not needed”.",
+            "Write whose data it is, what stays unconnected, and how you treat planted instructions in the content it reads.",
+            "Paste your own plan here."
+          ],
+          "expect": [
+            {
+              "label": "whose data it is",
+              "any": [
+                "client",
+                "customer",
+                "staff",
+                "colleague",
+                "personal",
+                "mijoz",
+                "xodim",
+                "hamkasb",
+                "shaxsiy"
+              ]
+            }
+          ],
+          "minChars": 300,
+          "why": "A plan that names the job, the data it reads, the actions you approve and a rule for planted instructions makes a connector useful and safe.",
+          "who": "learner",
+          "patterns": [
+            {
+              "label": "how often the job runs",
+              "re": "har\\s*(?:kun|hafta|oy|dushanba|seshanba|chorshanba|payshanba|juma|ertalab)|haftalik|kunlik|oylik|every\\s*(?:day|week|month|monday|tuesday|wednesday|thursday|friday|morning)|daily|weekly|monthly",
+              "flags": "iu"
+            },
+            {
+              "label": "the data it reads",
+              "re": "o[ʻʼ‘’'`]?qi|ko[ʻʼ‘’'`]?r(?:ib|adi|ish)|\\bread|view",
+              "flags": "iu"
+            },
+            {
+              "label": "a write, send or delete action",
+              "re": "yubor|yoz(?:ish|adi|sin)|yarat|o[ʻʼ‘’'`]?chir|tahrir|send|write|creat|delet|edit",
+              "flags": "iu"
+            },
+            {
+              "label": "an approval rule",
+              "re": "tasdiqla|ruxsat|always\\s*ask|approv|confirm",
+              "flags": "iu"
+            },
+            {
+              "label": "a rule for planted instructions (prompt injection)",
+              "re": "injection|yashirin|begona|so[ʻʼ‘’'`]?ramagan|hidden|planted|embedded|didn[ʼ’']?t\\s*ask|not\\s*asked",
+              "flags": "iu"
+            }
+          ],
+          "minWords": 55
         }
       ]
     }

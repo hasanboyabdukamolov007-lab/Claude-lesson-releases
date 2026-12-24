@@ -7,7 +7,7 @@
   "locales": {
     "uz": {
       "title": "Artifactlar: hujjat, jadval va kichik ilovalar",
-      "goal": "Claude’dan alohida oynada ochiladigan hujjat, kalkulyator yoki kichik ilova yasashni va uni aniq tavsiflashni o‘rganasiz.",
+      "goal": "Claudeʼdan alohida oynada ochiladigan hujjat, kalkulyator yoki kichik ilova yasashni va uni aniq tavsiflashni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -74,7 +74,7 @@
           "text": "Ichki narx yoki mijoz maʼlumotini qoʻyishdan oldin ulashish sozlamasini tekshiring: kim ochishi mumkin?"
         }
       ],
-      "practice": "Ishingizda Excel yoki qog‘ozda qiladigan bitta hisob-kitob yoki ro‘yxatni tanlang. Uni artifact sifatida tavsiflang: kim ishlatadi, nima kiritiladi, nima chiqadi, qanday ko‘rinishda.",
+      "practice": "Ishingizda Excel yoki qogʻozda qiladigan bitta hisob-kitob yoki roʻyxatni tanlang. Uni artifact sifatida tavsiflang: kim ishlatadi, nima kiritiladi, nima chiqadi, qanday koʻrinishda.",
       "status": "reviewed",
       "teach": [
         {
@@ -117,7 +117,7 @@
             "Ular hech qachon Claude qismidan foydalana olmaydi"
           ],
           "answer": 2,
-          "why": "Ichida Claude bor artifact ochgan odamning oʻz tarifi hisobidan ishlaydi, shuning uchun ulashish sizning limitingizni sarflamaydi. Tizimga kirmagan odamlarda bu qismlar ishlamasligi mumkin.",
+          "why": "Ichida Claude bor artifact ochgan odamning oʻz tarifi hisobidan ishlaydi, shuning uchun ulashish sizning limitingizni sarflamaydi.",
           "optionWhy": [
             "Artifactni yaratgan odam ulashgani uchun pul toʻlamaydi; foydalanish ochgan odam hisobidan.",
             "Claude qismi limitdan tashqari emas: foydalanuvchining oʻz tarifi sarflanadi.",
@@ -233,8 +233,8 @@
           "who": "learner",
           "patterns": [
             {
-              "label": "tekshiruv misoli: oʻlcham yoki koʻpaytma (masalan, 2 × 3)",
-              "re": "\\d+(?:[.,]\\d+)?\\s*(?:m|metr|см|sm)?\\s*[x×*]\\s*\\d",
+              "label": "raqamli tekshiruv misoli (masalan, 2 × 3 m)",
+              "re": "\\d+(?:[.,]\\d+)?\\s*(?:m|metr|см|sm)?\\s*[x×*]\\s*\\d|(?:tekshiruv|sinov|misol|test|check|example)[^\\n]{0,80}\\d",
               "flags": "iu"
             },
             {
@@ -359,7 +359,7 @@
             "They can never use the Claude part"
           ],
           "answer": 2,
-          "why": "An artifact with Claude built in runs on the plan of whoever opens it, so sharing doesn’t spend your limits. For people who aren’t signed in, those parts may not work.",
+          "why": "An artifact with Claude built in runs on the plan of whoever opens it, so sharing doesn’t spend your limits.",
           "optionWhy": [
             "The creator pays nothing to share; usage counts against the person who opens it.",
             "The Claude part isn’t outside the limits: the viewer’s own plan is used.",
@@ -469,8 +469,8 @@
           "who": "learner",
           "patterns": [
             {
-              "label": "a test case: a size or multiplication (e.g. 2 × 3)",
-              "re": "\\d+(?:[.,]\\d+)?\\s*(?:m|metr|см|sm)?\\s*[x×*]\\s*\\d",
+              "label": "a test case with numbers (e.g. 2 × 3 m)",
+              "re": "\\d+(?:[.,]\\d+)?\\s*(?:m|metr|см|sm)?\\s*[x×*]\\s*\\d|(?:tekshiruv|sinov|misol|test|check|example)[^\\n]{0,80}\\d",
               "flags": "iu"
             },
             {

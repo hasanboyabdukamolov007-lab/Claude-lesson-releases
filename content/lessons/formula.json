@@ -7,7 +7,7 @@
   "locales": {
     "uz": {
       "title": "Kuchli topshiriq formulasi",
-      "goal": "Har qanday vazifa uchun birinchi urinishdayoq yaxshi natija beradigan 6 qismli topshiriq yozishni o‘rganasiz.",
+      "goal": "Har qanday vazifa uchun birinchi urinishdayoq yaxshi natija beradigan 6 qismli topshiriq yozishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
@@ -31,7 +31,7 @@
             },
             {
               "title": "Format",
-              "note": "150 so‘z, 3 bo‘lim"
+              "note": "150 soʻz, 3 boʻlim"
             },
             {
               "title": "Cheklov",
@@ -39,19 +39,19 @@
             },
             {
               "title": "Namuna",
-              "note": "Mana bizning eski e’lonimiz"
+              "note": "Mana bizning eski eʼlonimiz"
             }
           ]
         },
         {
           "type": "list",
           "items": [
-            "Rol va auditoriya: kim nomidan va kim uchun. “Sen tajribali moliyaviy tahlilchisan, javobni rahbar o‘qiydi.”",
+            "Rol va auditoriya: kim nomidan va kim uchun. “Sen tajribali moliyaviy tahlilchisan, javobni rahbar oʻqiydi.”",
             "Kontekst: vaziyat, maqsad va bu nima uchun kerakligi. Claude sababini bilsa, yaxshiroq qaror qiladi.",
-            "Vazifa: bitta aniq fe’l bilan. “Tahlil qil”, “3 variant taklif qil”, “jadvalga solib ber”.",
+            "Vazifa: bitta aniq feʼl bilan. “Tahlil qil”, “3 variant taklif qil”, “jadvalga solib ber”.",
             "Natija formati: uzunlik, tuzilma, til, jadval yoki matn.",
-            "Cheklovlar: nima qilmaslik kerak, qaysi raqamlarga tayanish, qaysi so‘zlardan qochish.",
-            "Namuna yoki mezon: yaxshi natija qanday ko‘rinishini ko‘rsating yoki baholash mezonini yozing."
+            "Cheklovlar: nima qilmaslik kerak, qaysi raqamlarga tayanish, qaysi soʻzlardan qochish.",
+            "Namuna yoki mezon: yaxshi natija qanday koʻrinishini koʻrsating yoki baholash mezonini yozing."
           ]
         },
         {
@@ -69,7 +69,7 @@
         {
           "type": "compare",
           "weak": "Shu hisobotni tahlil qil.",
-          "strong": "Sen moliyaviy tahlilchisan, xulosani kompaniya direktori o‘qiydi. <hisobot> ichidagi yanvar–iyun savdo hisobotini tahlil qil. Maqsad: qaysi mahsulot guruhi foyda bermayotganini topish. Natija: 5 qatordan oshmaydigan xulosa, keyin “guruh | daromad | marja | tavsiya” jadvali. Faqat hisobotdagi raqamlarga tayan; taxmin qilsang, buni aniq yoz."
+          "strong": "Sen moliyaviy tahlilchisan, xulosani kompaniya direktori oʻqiydi. <hisobot> ichidagi yanvar–iyun savdo hisobotini tahlil qil. Maqsad: qaysi mahsulot guruhi foyda bermayotganini topish. Natija: 5 qatordan oshmaydigan xulosa, keyin “guruh | daromad | marja | tavsiya” jadvali. Faqat hisobotdagi raqamlarga tayan; taxmin qilsang, buni aniq yoz."
         },
         {
           "type": "tip",

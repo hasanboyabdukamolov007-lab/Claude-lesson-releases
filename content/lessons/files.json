@@ -7,11 +7,11 @@
   "locales": {
     "uz": {
       "title": "Fayl, rasm va veb-qidiruv bilan ishlash",
-      "goal": "Claude’ga fayl, rasm va internetdan olingan ma’lumotni to‘g‘ri berishni va javob qayerdan kelganini ko‘rishni o‘rganasiz.",
+      "goal": "Claudeʼga fayl, rasm va internetdan olingan maʼlumotni toʻgʻri berishni va javob qayerdan kelganini koʻrishni oʻrganasiz.",
       "blocks": [
         {
           "type": "heading",
-          "text": "Claude nimalarni o‘qiy oladi"
+          "text": "Claude nimalarni oʻqiy oladi"
         },
         {
           "type": "diagram",
@@ -27,7 +27,7 @@
             },
             {
               "title": "Rasmlar",
-              "note": "skrinshot, grafik, qo‘lyozma, chek"
+              "note": "skrinshot, grafik, qoʻlyozma, chek"
             },
             {
               "title": "Veb",
@@ -41,15 +41,15 @@
         },
         {
           "type": "heading",
-          "text": "Faylni yuklashning o‘zi yetmaydi"
+          "text": "Faylni yuklashning oʻzi yetmaydi"
         },
         {
           "type": "paragraph",
-          "text": "“Shu faylni tahlil qil” degan topshiriq natijasi umumiy xulosa bo‘ladi. Claude’ga fayl nima ekanini, sizga undan nima kerakligini va natija qanday ko‘rinishda bo‘lishini ayting."
+          "text": "“Shu faylni tahlil qil” degan topshiriq natijasi umumiy xulosa boʻladi. Claudeʼga fayl nima ekanini, sizga undan nima kerakligini va natija qanday koʻrinishda boʻlishini ayting."
         },
         {
           "type": "compare",
-          "weak": "Shu shartnomani ko‘rib chiq.",
+          "weak": "Shu shartnomani koʻrib chiq.",
           "strong": "Biriktirilgan fayl — reklama agentligi bilan 2027-yilga tuziladigan shartnoma loyihasi. Men buyurtmachi tomondanman. Menga 3 narsa kerak: 1) toʻlov muddatlari va jarimalar, 2) shartnomani bekor qilish shartlari, 3) bizga xavfli boʻlgan bandlar. Natijani “band raqami | aniq iqtibos | nega muhim” jadvali qilib ber. Agar biror narsa shartnomada yozilmagan boʻlsa, “yozilmagan” deb ayt."
         },
         {
@@ -60,8 +60,8 @@
           "type": "list",
           "items": [
             "Xato oynasining skrinshotini bering: “bu xato nimani anglatadi va nima qilay?”.",
-            "Sotuv grafigini bering: “qaysi oyda pasayish bo‘lgan va ehtimoliy sabablarini ayt”.",
-            "Qog‘ozdagi jadval suratini bering: “buni Excel’ga ko‘chirish uchun jadval qilib ber”, keyin raqamlarni asl bilan solishtiring."
+            "Sotuv grafigini bering: “qaysi oyda pasayish boʻlgan va ehtimoliy sabablarini ayt”.",
+            "Qogʻozdagi jadval suratini bering: “buni Excelʼga koʻchirish uchun jadval qilib ber”, keyin raqamlarni asl bilan solishtiring."
           ]
         },
         {
@@ -74,10 +74,10 @@
         },
         {
           "type": "tip",
-          "text": "Muhim hujjatlarda doim “har bir fikr uchun fayldan iqtibos keltir” deb yozing. Iqtibos yo‘q joyda ehtiyot bo‘ling."
+          "text": "Muhim hujjatlarda doim “har bir fikr uchun fayldan iqtibos keltir” deb yozing. Iqtibos yoʻq joyda ehtiyot boʻling."
         }
       ],
-      "practice": "Ishingizda tez-tez uchraydigan bir hujjat turini tanlang (shartnoma, hisobot, taklif). Unga Claude’dan aniq natija oladigan topshiriq yozing: hujjat nima, sizga nima kerak, qaysi qismlar muhim va javob qanday ko‘rinishda bo‘lsin.",
+      "practice": "Ishingizda tez-tez uchraydigan bir hujjat turini tanlang (shartnoma, hisobot, taklif). Unga Claudeʼdan aniq natija oladigan topshiriq yozing: hujjat nima, sizga nima kerak, qaysi qismlar muhim va javob qanday koʻrinishda boʻlsin.",
       "status": "reviewed",
       "teach": [
         {
