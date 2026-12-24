@@ -12,11 +12,13 @@ import { BrandMark } from "@/components/BrandMark";
 import { Icon } from "@/components/Icon";
 import { logoutAction } from "./actions";
 import { isDesktop } from "@/lib/desktop";
+import { NavLinks } from "@/components/NavLinks";
+import { legalLinks, seller } from "@/components/store";
 
-export const metadata: Metadata = {
-  title: { default: "Mahorat", template: "%s | Mahorat" },
-  description: "Learn to use Claude professionally in your own field, with a 3D teacher who explains every lesson.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await pageContext();
+  return { title: { default: `Mahorat — ${t("brand_desc")}`, template: "%s | Mahorat" }, description: t("meta_desc") };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -29,6 +31,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { user, locale, t } = await pageContext();
   // In the Windows app there is one learner and no signing out.
   const desktop = isDesktop();
+  const docs = legalLinks(locale);
+  const support = seller().supportUrl;
   const nav = [
     { href: "/learn", label: t("nav_learn") },
     { href: "/assistant", label: t("nav_assistant") },
@@ -46,12 +50,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <BrandMark />
               <b>Mahorat</b>
             </Link>
-            <nav className="main" aria-label="Mahorat">
-              {nav.map((n) => (
-                <Link key={n.href} href={n.href}>
-                  {n.label}
-                </Link>
-              ))}
+            <nav className="main" aria-label={t("nav_main")}>
+              <NavLinks items={nav} />
             </nav>
             <div className="hd-end">
               <LangSelect value={locale} label={t("lang")} options={languages()} />
@@ -82,11 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Icon name="menu" size={22} />
                 </summary>
                 <div className="pop-body menu-body">
-                  {nav.map((n) => (
-                    <Link key={n.href} href={n.href}>
-                      {n.label}
-                    </Link>
-                  ))}
+                  <NavLinks items={nav} />
                   <hr />
                   {user ? (
                     <>
@@ -116,10 +112,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <BrandMark />
             <b>Mahorat</b>
           </Link>
-          <div>
+          <div className="foot-text">
             <p>{t("disc")}</p>
             <p>{t("foot_trade")}</p>
           </div>
+          {(docs.length > 0 || support) && (
+            <nav className="foot-links" aria-label={t("foot_links")}>
+              {docs.map((d) => (
+                <Link key={d} href={`/legal/${d}`}>
+                  {t(`legal_${d}`)}
+                </Link>
+              ))}
+              {support && (
+                <a href={support} target="_blank" rel="noopener noreferrer">
+                  {t("support")}
+                </a>
+              )}
+            </nav>
+          )}
         </footer>
       </body>
     </html>

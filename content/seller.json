@@ -1,0 +1,15 @@
+{
+  "_note": "Seller, support and legal texts. Every field is empty until the owner fills it in; the app hides whatever is empty. Legal texts are plain text: a blank line starts a new paragraph, a line starting with '## ' is a heading. Write each text in uz and en.",
+  "sellerName": "",
+  "legalForm": "",
+  "taxId": "",
+  "address": "",
+  "email": "",
+  "phone": "",
+  "supportUrl": "",
+  "docs": {
+    "offer": { "uz": "", "en": "" },
+    "privacy": { "uz": "", "en": "" },
+    "refund": { "uz": "", "en": "" }
+  }
+}

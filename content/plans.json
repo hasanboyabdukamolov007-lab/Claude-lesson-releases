@@ -1,5 +1,5 @@
 {
-  "_note": "Prices are placeholders until the owner decides them. Amounts are in minor units (tiyin for UZS, cents for USD).",
+  "_note": "Prices are placeholders until the owner decides them. Amounts are in minor units (tiyin for UZS, cents for USD). Nothing in 'store' is shown until the owner fills it in.",
   "plans": [
     { "id": "free", "levels": [1, 2], "prices": [] },
     {
@@ -12,5 +12,13 @@
         { "period": "year", "currency": "USD", "amount": 9000 }
       ]
     }
-  ]
+  ],
+  "store": {
+    "_note": "purchaseUrl: an https page (shop, payment page or Telegram bot) where a learner buys a Pro license; empty hides every buy button. pricing: 'subscription' (the monthly and yearly prices above) or 'one-time' (the oneTime prices, paid once, e.g. { \"currency\": \"UZS\", \"amount\": 49900000 }). pricesConfirmed: false hides every price until the owner confirms them. updatesMonths: with one-time pricing, how many months of new lessons and updates the payment includes (0 hides that line).",
+    "purchaseUrl": "",
+    "pricing": "subscription",
+    "pricesConfirmed": false,
+    "oneTime": [],
+    "updatesMonths": 0
+  }
 }

@@ -1,20 +1,25 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { pageContext } from "@/lib/page";
-import { allLessons, courseCounts } from "@/lib/content";
+import { allLessons, courseCounts, FREE_LEVELS, localize } from "@/lib/content";
 import { progressFor } from "@/lib/progress";
 import { hasPro } from "@/lib/billing";
-import { Catalog } from "@/components/Catalog";
-import { TutorStatic } from "@/components/tutor/TutorStatic";
+import { UstozMark } from "@/components/Ustoz";
 import { Icon } from "@/components/Icon";
+import { needsWelcome } from "@/components/welcome-state";
 
 export default async function Home() {
   const { user, locale, t } = await pageContext();
   const [done, pro] = await Promise.all([progressFor(user?.id), hasPro(user?.id)]);
+  if (await needsWelcome(user, done.size)) redirect("/welcome");
   const lessons = allLessons();
   const finished = lessons.filter((l) => done.get(l.id)?.done).length;
   const nextLesson = lessons.find((l) => !done.get(l.id)?.done) ?? lessons[0];
+  const next = localize(nextLesson, locale);
   const levels = [...new Set(lessons.map((l) => l.level))].sort((a, b) => a - b);
-  const currentLevel = nextLesson.level;
+  const counts = courseCounts();
+  const started = finished > 0;
+  const complete = finished === lessons.length && lessons.length > 0;
   const how = [
     { icon: "tutor", n: 1 },
     { icon: "chat", n: 2 },
@@ -23,38 +28,102 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <div>
+        <div className="hero-copy">
+          <span className="kicker">{t("home_kicker")}</span>
           <h1>{t("hero_t")}</h1>
-          <p className="lead">{t("hero_s", courseCounts())}</p>
+          <p className="lead">{t("hero_s", counts)}</p>
           <div className="row">
-            <Link className="btn pri" href={`/learn/${nextLesson.id}`}>
-              <Icon name="play" size={18} />
-              {finished ? t("cont") : t("start")}
-            </Link>
+            {complete ? (
+              <Link className="btn pri lg" href="/certificate">
+                <Icon name="award" size={18} />
+                {t("cert_open")}
+              </Link>
+            ) : (
+              <Link className="btn pri lg" href={`/learn/${nextLesson.id}`}>
+                <Icon name="play" size={18} />
+                {started ? t("cont") : t("home_start")}
+              </Link>
+            )}
             <Link className="btn ghost" href="/learn">
               {t("cat_all")}
             </Link>
           </div>
-          {user && (
-            <div className="pg">
-              <span>{t("prog", { n: finished, m: lessons.length })}</span>
-              <span className="bar">
-                <i style={{ width: `${Math.round((finished / lessons.length) * 100)}%` }} />
-              </span>
-            </div>
-          )}
-        </div>
-        <div className="hero-stage">
-          <TutorStatic label={t("cl_label")} />
-          <p className="bubble">
-            <b>{t("home_hello_t")}</b>
-            {t("home_hello")}
+          <p className="hero-free">
+            <Icon name="check" size={16} />
+            {t("home_free")}
           </p>
+        </div>
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hv-plate">
+            <UstozMark size="lg" />
+          </div>
+          <div className="hv-card">
+            <span className="hv-who">
+              <i />
+              {t("cl_tutor")}
+            </span>
+            <p>
+              <b>{t("home_hello_t")}</b> {t("home_hello")}
+            </p>
+            <span className="hv-steps">
+              <i className="past" />
+              <i className="past" />
+              <i className="now" />
+              <i />
+              <i />
+            </span>
+          </div>
         </div>
       </section>
 
+      {complete ? (
+        <section className="next-card done" aria-labelledby="next-t">
+          <div className="nc-text">
+            <span className="kicker">{t("cert_done_k")}</span>
+            <h2 id="next-t">{t("home_done_t")}</h2>
+            <p>{t("home_done_s", counts)}</p>
+          </div>
+          <div className="nc-side">
+            <Link className="btn pri" href="/certificate">
+              <Icon name="award" size={18} />
+              {t("cert_open")}
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <section className="next-card" aria-labelledby="next-t">
+          <div className="nc-text">
+            <span className="kicker">{started ? t("home_next_k") : t("home_first_k")}</span>
+            <h2 id="next-t">{next.title}</h2>
+            <p>{next.goal}</p>
+            <span className="nc-meta">
+              <span className="badge">{t("lv_n", { n: nextLesson.level })}</span>
+              <span className="badge">
+                <Icon name="clock" size={14} />
+                {t("min", { n: nextLesson.minutes })}
+              </span>
+              {FREE_LEVELS.has(nextLesson.level) && <span className="badge free">{t("free_badge")}</span>}
+            </span>
+          </div>
+          <div className="nc-side">
+            {user && (
+              <div className="pg">
+                <span>{t("prog", { n: finished, m: lessons.length })}</span>
+                <span className="bar">
+                  <i style={{ width: `${Math.round((finished / lessons.length) * 100)}%` }} />
+                </span>
+              </div>
+            )}
+            <Link className="btn pri" href={`/learn/${nextLesson.id}`}>
+              {started ? t("cont") : t("home_start")}
+              <Icon name="right" size={18} />
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section className="how" aria-labelledby="how-t">
-        <div className="sec-h" style={{ marginTop: 16 }}>
+        <div className="sec-h">
           <h2 id="how-t">{t("how_t")}</h2>
           <p>{t("how_s")}</p>
         </div>
@@ -81,11 +150,11 @@ export default async function Home() {
             const list = lessons.filter((l) => l.level === lv);
             const n = list.filter((l) => done.get(l.id)?.done).length;
             return (
-              <li key={lv} className={user && lv === currentLevel ? "now" : undefined}>
-                <a href={`#lv${lv}`}>
+              <li key={lv} className={user && lv === nextLesson.level ? "now" : undefined}>
+                <Link href={`/learn#lv${lv}`}>
                   <span className="lvn">
                     {t("lv_n", { n: lv })}
-                    {lv > 2 && !pro && <Icon name="lock" size={14} label={t("lock_pro")} />}
+                    {FREE_LEVELS.has(lv) ? <span className="badge free">{t("free_badge")}</span> : !pro && <Icon name="lock" size={14} label={t("lock_pro")} />}
                   </span>
                   <b>{t(`lv${lv}`)}</b>
                   <small>{user ? t("prog", { n, m: list.length }) : t("lessons_n", { n: list.length })}</small>
@@ -94,14 +163,18 @@ export default async function Home() {
                       <i style={{ width: `${list.length ? Math.round((n / list.length) * 100) : 0}%` }} />
                     </span>
                   )}
-                </a>
+                </Link>
               </li>
             );
           })}
         </ol>
+        <p className="track-more">
+          <Link href="/learn">
+            {t("home_all_lessons", counts)}
+            <Icon name="right" size={16} />
+          </Link>
+        </p>
       </section>
-
-      <Catalog locale={locale} t={t} done={done} pro={pro} user={user} />
 
       <section className="band">
         <span className="band-ic">

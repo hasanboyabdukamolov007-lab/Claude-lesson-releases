@@ -12,6 +12,8 @@ import { Checks } from "@/components/Checks";
 import { CHECK_STRING_KEYS } from "@/lib/check-view";
 import { checkViews, lessonChecks, viewerOf, viewId } from "@/lib/check-server";
 import { Icon } from "@/components/Icon";
+import { ProOffer } from "@/components/ProOffer";
+import { claudeReady } from "@/components/key-state";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -37,6 +39,7 @@ export default async function LessonPage({ params }: Props) {
   // The browser gets the questions only, shuffled for this learner; answers are graded on the server (/api/check).
   const checks = lessonChecks(lesson, locale);
   const viewer = viewerOf(user?.id);
+  const keyReady = open ? await claudeReady(user?.id) : true;
 
   return (
     <article className="lesson">
@@ -48,7 +51,7 @@ export default async function LessonPage({ params }: Props) {
           </Link>
         </nav>
         <div className="meta">
-          <span className="badge">{t("lv_n", { n: lesson.level })}: {t(`lv${lesson.level}`)}</span>
+          <span className="badge">{t("lv_n", { n: lesson.level })} · {t(`lv${lesson.level}`)}</span>
           <span className="badge">
             <Icon name="clock" size={14} />
             {t("min", { n: lesson.minutes })}
@@ -85,6 +88,7 @@ export default async function LessonPage({ params }: Props) {
             steps={steps}
             locale={loc.locale}
             signedIn={Boolean(user)}
+            keyReady={keyReady}
             s={{
               ...keys(
                 "cl_with", "txt", "sl", "goal", "bad", "good", "tip", "prev", "next",
@@ -92,6 +96,8 @@ export default async function LessonPage({ params }: Props) {
                 "cl_end", "cl_silent", "cl_ask_ph", "cl_ask", "cl_thinking", "cl_continue", "cl_ask_login", "cl_tutor",
                 "cl_label", "cl_sound_on", "cl_sound_off", "cl_on_screen", "cl_modes", "cl_steps",
                 "err", "limit", "a_needs_key", "a_daily_limit", "a_not_configured", "a_refused", "to_account",
+                "cl_speaking", "cl_ready", "sl_keys", "sl_end_t", "sl_end_s", "sl_to_checks", "sl_full", "sl_slide",
+                "key_need_t", "key_need_s", "key_need_tag", "key_add",
               ),
               cl_start_s: t("cl_start_s", { n: steps.length }),
             }}
@@ -111,7 +117,11 @@ export default async function LessonPage({ params }: Props) {
             <Practice
               lessonId={lesson.id}
               task={loc.practice}
-              s={keys("practice", "prac_s", "your", "check", "checking", "score", "strong", "fix", "better", "copy", "copied", "err", "to_account", "a_needs_key", "a_daily_limit", "a_not_configured", "a_refused", "limit")}
+              keyReady={keyReady}
+              s={{
+                ...keys("practice", "prac_s", "your", "check", "checking", "score", "strong", "fix", "better", "copy", "copied", "err", "to_account", "a_needs_key", "a_daily_limit", "a_not_configured", "a_refused", "limit"),
+                ...keys("prac_key_t", "prac_key_s", "key_add", "prac_short"),
+              }}
             />
           ) : (
             <section className="prac">
@@ -157,25 +167,34 @@ export default async function LessonPage({ params }: Props) {
               <p>{loc.goal}</p>
             </div>
           </div>
+          {loc.blocks.some((b) => b.type === "heading") && (
+            <div className="lock-preview">
+              <em>{t("lock_inside")}</em>
+              <ol>
+                {loc.blocks
+                  .filter((b): b is Extract<typeof b, { type: "heading" }> => b.type === "heading")
+                  .slice(0, 6)
+                  .map((b, i) => (
+                    <li key={i}>{b.text}</li>
+                  ))}
+              </ol>
+            </div>
+          )}
           <div className="lock-h">
             <span className="goal-ic">
               <Icon name="lock" />
             </span>
-            <h2>{t("lock_t")}</h2>
+            <div>
+              <h2>{t("lock_t")}</h2>
+              <p>{process.env.MAHORAT_DESKTOP === "1" ? t("lock_s_desk") : t("lock_s")}</p>
+            </div>
           </div>
-          <p>{t("lock_s")}</p>
-          <div className="row">
-            {process.env.MAHORAT_DESKTOP === "1" ? (
-              <Link className="btn pri" href="/account#license">
-                {t("lock_lic")}
-              </Link>
-            ) : (
-              <Link className="btn pri" href="/pricing">
-                {t("acc_upgrade")}
-              </Link>
-            )}
-            {!user && <Link href={`/login?next=/learn/${lesson.id}`}>{t("lock_login")}</Link>}
-          </div>
+          <ProOffer t={t} locale={locale} desktop={process.env.MAHORAT_DESKTOP === "1"} compact />
+          {!user && (
+            <p className="muted">
+              <Link href={`/login?next=/learn/${lesson.id}`}>{t("lock_login")}</Link>
+            </p>
+          )}
         </div>
       )}
     </article>
