@@ -42,6 +42,8 @@ export const subscriptions = pgTable(
     status: text("status").notNull(), // active | canceled | past_due
     provider: text("provider").notNull(), // stripe | payme | click | manual
     providerRef: text("provider_ref"),
+    // For a license key: the buyer's name from the signed license, shown on the Account page.
+    holder: text("holder"),
     currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

@@ -35,6 +35,8 @@ export async function createSession(userId: string): Promise<string> {
 }
 
 export async function signUp(input: unknown, locale: Locale, clientKey: string): Promise<AuthResult> {
+  // The Windows app has one local learner, opened by its launcher: no accounts are made or signed in to there.
+  if (process.env.MAHORAT_DESKTOP === "1") return { ok: false, error: "invalid_input" };
   const parsed = SignupInput.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid_input" };
   if (!(await hit(`signup:${clientKey}`, 10, 3600))) return { ok: false, error: "too_many_attempts" };
@@ -52,6 +54,7 @@ export async function signUp(input: unknown, locale: Locale, clientKey: string):
 }
 
 export async function signIn(emailRaw: unknown, password: unknown, clientKey: string): Promise<AuthResult> {
+  if (process.env.MAHORAT_DESKTOP === "1") return { ok: false, error: "invalid_input" };
   if (typeof emailRaw !== "string" || typeof password !== "string" || !password) return { ok: false, error: "invalid_input" };
   const email = emailRaw.trim().toLowerCase();
   if (!(await hit(`signin:${clientKey}`, 20, 900)) || !(await hit(`signin:${email}`, 8, 900))) {

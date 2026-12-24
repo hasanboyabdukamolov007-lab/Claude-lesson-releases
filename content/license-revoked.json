@@ -1,0 +1,4 @@
+{
+  "about": "License ids (lic_...) revoked by the owner. Bundled into the app at build time; each update ships the current list. See README, License keys.",
+  "revoked": []
+}

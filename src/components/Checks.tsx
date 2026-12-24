@@ -1,28 +1,23 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { Check } from "@/lib/content-schema";
-import { grade, gradeLab, shuffled, type Answer } from "@/lib/checks";
+import type { CheckFeedback, CheckStrings, CheckView, ViewAnswer } from "@/lib/check-view";
 import { Icon } from "./Icon";
 
-export type CheckStrings = Record<
-  | "ch_title" | "ch_sub" | "ch_check" | "ch_right" | "ch_wrong" | "ch_retry" | "ch_why" | "ch_up" | "ch_down"
-  | "ch_fill_ph" | "ch_lab_paste" | "ch_lab_steps" | "ch_lab_missing" | "ch_lab_short" | "ch_multi" | "ch_order"
-  | "ch_finish" | "ch_need" | "ch_login" | "ch_saved" | "done" | "done_btn" | "err" | "ch_lab_found",
-  string
->;
 
-type State = { answer?: Answer; tries: number; ok: boolean };
+type State = { answer: ViewAnswer; tries: number; ok: boolean; fb?: CheckFeedback };
 
-function emptyAnswer(c: Check, seed: string): Answer {
+const fill = (template: string, vars: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+
+function emptyAnswer(c: CheckView): ViewAnswer {
   switch (c.kind) {
     case "choice":
       return { kind: "choice", pick: -1 };
     case "multi":
       return { kind: "multi", picks: [] };
     case "order":
-      return { kind: "order", items: shuffled(c.items, seed) };
+      return { kind: "order", items: c.items };
     case "fill":
       return { kind: "fill", text: "" };
     case "lab":
@@ -30,9 +25,24 @@ function emptyAnswer(c: Check, seed: string): Answer {
   }
 }
 
+/** A saved answer still fits this view (same kind, same options): otherwise it is dropped. */
+function fits(c: CheckView, a: unknown): a is ViewAnswer {
+  if (!a || typeof a !== "object" || (a as ViewAnswer).kind !== c.kind) return false;
+  const x = a as Record<string, unknown>;
+  if (c.kind === "choice") return typeof x.pick === "number" && x.pick < c.options.length;
+  if (c.kind === "multi") return Array.isArray(x.picks) && x.picks.every((p) => typeof p === "number" && p < c.options.length);
+  if (c.kind === "order") return Array.isArray(x.items) && x.items.length === c.items.length && c.items.every((i) => (x.items as unknown[]).includes(i));
+  return typeof x.text === "string";
+}
+
+/**
+ * The checks at the end of a lesson. The page sends questions only; each answer is graded by POST /api/check,
+ * and finishing the lesson grades every answer again on the server.
+ */
 export function Checks({
   lessonId,
   locale,
+  viewId,
   checks,
   signedIn,
   done,
@@ -40,14 +50,15 @@ export function Checks({
 }: {
   lessonId: string;
   locale: string;
-  checks: Check[];
+  viewId: string;
+  checks: CheckView[];
   signedIn: boolean;
   done: boolean;
   s: CheckStrings;
 }) {
-  const key = `mh_checks:${lessonId}:${locale}`;
-  const initial = useMemo(() => checks.map((c, i) => ({ answer: emptyAnswer(c, `${lessonId}:${i}`), tries: 0, ok: false }) as State), [checks, lessonId]);
-  const [state, setState] = useState<State[]>(initial);
+  const key = `mh_checks2:${lessonId}:${locale}:${viewId}`;
+  const [state, setState] = useState<State[]>(() => checks.map((c) => ({ answer: emptyAnswer(c), tries: 0, ok: false })));
+  const [pending, setPending] = useState<number | null>(null);
   const [finished, setFinished] = useState(done);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -56,27 +67,47 @@ export function Checks({
   // pick up where the learner left off on this device
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(key) ?? "null") as State[] | null;
+      const saved = JSON.parse(localStorage.getItem(key) ?? "null") as Partial<State>[] | null;
       if (Array.isArray(saved) && saved.length === checks.length)
-        setState(saved.map((x, i) => ({ answer: x.answer?.kind === checks[i].kind ? x.answer : initial[i].answer, tries: x.tries ?? 0, ok: Boolean(x.ok && grade(checks[i], x.answer)) })));
+        setState(
+          checks.map((c, i) => {
+            const x = saved[i] ?? {};
+            if (!fits(c, x.answer)) return { answer: emptyAnswer(c), tries: 0, ok: false };
+            return { answer: x.answer, tries: Number(x.tries) || 0, ok: Boolean(x.ok), fb: x.fb };
+          }),
+        );
     } catch {
       /* a broken save is ignored */
     }
-  }, [key, checks, initial]);
+  }, [key, checks]);
 
-  const save = (next: State[]) => {
-    setState(next);
+  const store = (next: State[]) => {
     try {
       localStorage.setItem(key, JSON.stringify(next));
     } catch {
       /* private mode: progress lives only on the page */
     }
+    return next;
   };
 
-  const set = (i: number, answer: Answer) => save(state.map((x, j) => (j === i ? { ...x, answer, ok: false } : x)));
-  const submit = (i: number) => {
-    const ok = grade(checks[i], state[i].answer);
-    save(state.map((x, j) => (j === i ? { ...x, ok, tries: x.tries + 1 } : x)));
+  const set = (i: number, answer: ViewAnswer) => setState((cur) => store(cur.map((x, j) => (j === i ? { ...x, answer, ok: false } : x))));
+
+  const submit = async (i: number) => {
+    setPending(i);
+    setError("");
+    const attempt = state[i].tries + 1;
+    const res = await fetch("/api/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ lessonId, index: i, answer: state[i].answer, attempt }),
+    }).catch(() => null);
+    const fb = res?.ok ? ((await res.json().catch(() => null)) as CheckFeedback | null) : null;
+    setPending(null);
+    if (!fb || typeof fb.ok !== "boolean") {
+      setError(res?.status === 429 ? s.limit : s.err);
+      return;
+    }
+    setState((cur) => store(cur.map((x, j) => (j === i ? { ...x, ok: fb.ok, tries: attempt, fb } : x))));
   };
 
   const passed = state.filter((x) => x.ok).length;
@@ -94,6 +125,14 @@ export function Checks({
     if (res?.ok) {
       setFinished(true);
       router.refresh();
+      return;
+    }
+    const data = ((await res?.json().catch(() => null)) ?? {}) as { error?: string; failed?: number[] };
+    if (data.error === "checks" && Array.isArray(data.failed)) {
+      // The server's grading is the one that counts: reopen the checks it did not accept.
+      const failed = data.failed;
+      setState((cur) => store(cur.map((x, j) => (failed.includes(j) ? { ...x, ok: false, fb: undefined } : x))));
+      setError(s.ch_recheck);
     } else setError(s.err);
   };
 
@@ -117,7 +156,7 @@ export function Checks({
       <ol className="ch-list">
         {checks.map((c, i) => (
           <li key={i} className={`ch${state[i].ok ? " ok" : state[i].tries ? " no" : ""}`}>
-            <CheckItem c={c} i={i} st={state[i]} s={s} onChange={(a) => set(i, a)} onSubmit={() => submit(i)} />
+            <CheckItem c={c} i={i} st={state[i]} s={s} busy={pending === i} onChange={(a) => set(i, a)} onSubmit={() => submit(i)} />
           </li>
         ))}
       </ol>
@@ -147,37 +186,75 @@ export function Checks({
   );
 }
 
-function Feedback({ st, why, s, extra }: { st: State; why: string; s: CheckStrings; extra?: React.ReactNode }) {
-  if (!st.tries) return null;
+function labMessage(c: Extract<CheckView, { kind: "lab" }>, fb: CheckFeedback, s: CheckStrings): string {
+  const own = c.who === "learner";
+  switch (fb.lab?.issue) {
+    case "short":
+      return own ? s.ch_lab_short_own : s.ch_lab_short;
+    case "long":
+      return s.ch_lab_long;
+    case "words":
+      return fill(s.ch_lab_words, { n: fb.lab.needWords, have: fb.lab.words });
+    case "filler":
+      return s.ch_lab_filler;
+    case "stuffed":
+      return s.ch_lab_stuffed;
+    default:
+      return own ? s.ch_lab_missing_own : s.ch_lab_missing;
+  }
+}
+
+function Feedback({ st, s, detail }: { st: State; s: CheckStrings; detail?: React.ReactNode }) {
+  const fb = st.fb;
+  if (!st.tries || !fb) return null;
   return (
-    <div className={`ch-fb ${st.ok ? "ok" : "no"}`} role="status">
+    <div className={`ch-fb ${fb.ok ? "ok" : "no"}`} role="status">
       <b>
-        <Icon name={st.ok ? "check" : "x"} size={18} />
-        {st.ok ? s.ch_right : s.ch_wrong}
+        <Icon name={fb.ok ? "check" : "x"} size={18} />
+        {fb.ok ? s.ch_right : s.ch_wrong}
       </b>
-      {extra}
-      {/* the explanation shows once it is right, or after two tries so nobody is stuck */}
-      {(st.ok || st.tries >= 2) && (
+      {!fb.ok && detail}
+      {!fb.ok && fb.wrong !== undefined && <p>{fill(s.ch_multi_count, { w: fb.wrong, m: fb.missed ?? 0 })}</p>}
+      {!fb.ok && fb.firstWrong !== undefined && <p>{fill(s.ch_order_first, { n: fb.firstWrong })}</p>}
+      {!fb.ok && fb.notes?.map((n, j) => <p key={j}>{n}</p>)}
+      {!fb.ok && st.tries >= 3 && <p className="muted">{s.ch_reread}</p>}
+      {fb.ok && fb.why && (
         <p>
           <em>{s.ch_why}: </em>
-          {why}
+          {fb.why}
         </p>
       )}
     </div>
   );
 }
 
-function CheckItem({ c, i, st, s, onChange, onSubmit }: { c: Check; i: number; st: State; s: CheckStrings; onChange: (a: Answer) => void; onSubmit: () => void }) {
+function CheckItem({
+  c,
+  i,
+  st,
+  s,
+  busy,
+  onChange,
+  onSubmit,
+}: {
+  c: CheckView;
+  i: number;
+  st: State;
+  s: CheckStrings;
+  busy: boolean;
+  onChange: (a: ViewAnswer) => void;
+  onSubmit: () => void;
+}) {
   const a = st.answer;
   const id = `ch${i}`;
   const button = (ready: boolean) =>
     !st.ok && (
-      <button className="btn sm" disabled={!ready} onClick={onSubmit}>
-        {st.tries ? s.ch_retry : s.ch_check}
+      <button className="btn sm" disabled={!ready || busy} onClick={onSubmit} aria-busy={busy}>
+        {busy ? s.ch_checking : st.tries ? s.ch_retry : s.ch_check}
       </button>
     );
 
-  if (c.kind === "choice" && a?.kind === "choice")
+  if (c.kind === "choice" && a.kind === "choice")
     return (
       <fieldset disabled={st.ok}>
         <legend>{c.q}</legend>
@@ -190,11 +267,11 @@ function CheckItem({ c, i, st, s, onChange, onSubmit }: { c: Check; i: number; s
           ))}
         </div>
         {button(a.pick >= 0)}
-        <Feedback st={st} why={c.why} s={s} />
+        <Feedback st={st} s={s} />
       </fieldset>
     );
 
-  if (c.kind === "multi" && a?.kind === "multi")
+  if (c.kind === "multi" && a.kind === "multi")
     return (
       <fieldset disabled={st.ok}>
         <legend>
@@ -205,18 +282,22 @@ function CheckItem({ c, i, st, s, onChange, onSubmit }: { c: Check; i: number; s
             const on = a.picks.includes(j);
             return (
               <label key={j} className={`opt${on ? " on" : ""}`}>
-                <input type="checkbox" checked={on} onChange={() => onChange({ kind: "multi", picks: on ? a.picks.filter((x) => x !== j) : [...a.picks, j].sort() })} />
+                <input
+                  type="checkbox"
+                  checked={on}
+                  onChange={() => onChange({ kind: "multi", picks: on ? a.picks.filter((x) => x !== j) : [...a.picks, j].sort((x, y) => x - y) })}
+                />
                 <span>{o}</span>
               </label>
             );
           })}
         </div>
         {button(a.picks.length > 0)}
-        <Feedback st={st} why={c.why} s={s} />
+        <Feedback st={st} s={s} />
       </fieldset>
     );
 
-  if (c.kind === "order" && a?.kind === "order") {
+  if (c.kind === "order" && a.kind === "order") {
     const move = (j: number, d: number) => {
       const items = a.items.slice();
       [items[j], items[j + d]] = [items[j + d], items[j]];
@@ -244,12 +325,12 @@ function CheckItem({ c, i, st, s, onChange, onSubmit }: { c: Check; i: number; s
           ))}
         </ol>
         {button(true)}
-        <Feedback st={st} why={c.why} s={s} />
+        <Feedback st={st} s={s} />
       </fieldset>
     );
   }
 
-  if (c.kind === "fill" && a?.kind === "fill")
+  if (c.kind === "fill" && a.kind === "fill")
     return (
       <fieldset disabled={st.ok}>
         <legend>
@@ -263,16 +344,20 @@ function CheckItem({ c, i, st, s, onChange, onSubmit }: { c: Check; i: number; s
             autoComplete="off"
             placeholder={c.hint ?? s.ch_fill_ph}
             onChange={(e) => onChange({ kind: "fill", text: e.target.value })}
-            onKeyDown={(e) => e.key === "Enter" && a.text.trim() && !st.ok && onSubmit()}
+            onKeyDown={(e) => e.key === "Enter" && a.text.trim() && !st.ok && !busy && onSubmit()}
           />
           {button(a.text.trim().length > 0)}
         </div>
-        <Feedback st={st} why={c.why} s={s} />
+        <Feedback st={st} s={s} />
       </fieldset>
     );
 
-  if (c.kind === "lab" && a?.kind === "lab") {
-    const r = gradeLab(c, a.text);
+  if (c.kind === "lab" && a.kind === "lab") {
+    const lab = st.fb?.lab;
+    const labels = [
+      ...c.expect.map((label, j) => ({ label, ok: Boolean(lab?.found[j]) })),
+      ...c.patterns.map((label, j) => ({ label, ok: Boolean(lab?.matched[j]) })),
+    ];
     return (
       <fieldset disabled={st.ok}>
         <legend>{c.q}</legend>
@@ -283,24 +368,24 @@ function CheckItem({ c, i, st, s, onChange, onSubmit }: { c: Check; i: number; s
           ))}
         </ol>
         <label htmlFor={id} className="muted">
-          {s.ch_lab_paste}
+          {c.who === "learner" ? s.ch_lab_paste_own : s.ch_lab_paste}
         </label>
         <textarea id={id} rows={6} maxLength={20000} value={a.text} onChange={(e) => onChange({ kind: "lab", text: e.target.value })} />
-        <ul className="ch-expect" aria-label={s.ch_lab_found}>
-          {c.expect.map((e, j) => (
-            <li key={j} className={r.found[j] ? "ok" : ""}>
-              <Icon name={r.found[j] ? "check" : "dot"} size={16} />
-              {e.label}
-            </li>
-          ))}
-        </ul>
+        {/* The checklist appears only after the first check, so it cannot be ticked off by typing its words. */}
+        {st.tries > 0 && lab ? (
+          <ul className="ch-expect" aria-label={s.ch_lab_found}>
+            {labels.map((l, j) => (
+              <li key={j} className={l.ok ? "ok" : ""}>
+                <Icon name={l.ok ? "check" : "dot"} size={16} />
+                {l.label}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">{s.ch_lab_after}</p>
+        )}
         {button(a.text.trim().length > 0)}
-        <Feedback
-          st={st}
-          why={c.why}
-          s={s}
-          extra={!st.ok && <p>{r.tooShort ? s.ch_lab_short : s.ch_lab_missing}</p>}
-        />
+        <Feedback st={st} s={s} detail={st.fb && <p>{labMessage(c, st.fb, s)}</p>} />
       </fieldset>
     );
   }

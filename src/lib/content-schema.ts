@@ -21,34 +21,57 @@ export const BlockSchema = z.discriminatedUnion("type", [
 ]);
 export type Block = z.infer<typeof BlockSchema>;
 
-const why = z.string().min(1); // shown after an answer: why the right answer is right
+const why = z.string().min(1); // shown once the learner's answer is right: why the right answer is right
+// One short note per option, same order as options, shown when a learner picks that option wrongly
+// (for multi: also when they miss a right one). Never shown before an answer is submitted.
+const optionWhy = z.array(z.string().min(1)).optional();
+
+/** A regular expression the learner's pasted text must match, for evidence keywords cannot prove. */
+export const LabPatternSchema = z.object({
+  label: z.string().min(1), // shown to the learner as one line of the checklist, so it must not give the answer away
+  re: z.string().min(1),
+  flags: z.string().regex(/^[imsu]*$/).optional(), // "g" is added by the grader to count matches
+  min: z.number().int().min(1).max(500).optional(), // how many matches are needed (default 1)
+});
+export type LabPattern = z.infer<typeof LabPatternSchema>;
 
 /**
- * Interactive checks at the end of a lesson. Each one is graded on the device and again on the server
- * when the learner finishes the lesson, so a lesson counts as done only once every check is passed.
+ * Interactive checks at the end of a lesson. The browser only ever gets the questions (see lib/check-view.ts):
+ * every answer is graded on the server, per check and again when the learner finishes the lesson,
+ * so a lesson counts as done only once every check is passed.
  */
 export const CheckSchema = z.discriminatedUnion("kind", [
-  // one right option
-  z.object({ kind: z.literal("choice"), q: z.string().min(1), options: z.array(z.string().min(1)).min(2).max(6), answer: z.number().int().min(0), why }),
-  // tick every right option
+  // one right option; options are shuffled per learner on screen
+  z.object({ kind: z.literal("choice"), q: z.string().min(1), options: z.array(z.string().min(1)).min(2).max(6), answer: z.number().int().min(0), why, optionWhy }),
+  // tick every right option; options are shuffled per learner on screen
   z.object({
     kind: z.literal("multi"),
     q: z.string().min(1),
     options: z.array(z.string().min(1)).min(3).max(7),
     answers: z.array(z.number().int().min(0)).min(1),
     why,
+    optionWhy,
   }),
   // put the steps in order; items are stored in the right order and shuffled on screen
   z.object({ kind: z.literal("order"), q: z.string().min(1), items: z.array(z.string().min(1)).min(3).max(7), why }),
   // type a short answer; any of accept counts, compared without case, spaces or punctuation
   z.object({ kind: z.literal("fill"), q: z.string().min(1), accept: z.array(z.string().min(1)).min(1), hint: z.string().optional(), why }),
-  // do it for real in Claude, paste what came back; each part must show at least one of its words
+  // do it for real, paste the result. Graded in lib/checks.ts gradeLab: length, word count, keyword groups
+  // (each word matched from the start of a word, `min` of them per group), regex evidence, and a guard
+  // against texts that are mostly the expected keywords.
   z.object({
     kind: z.literal("lab"),
     q: z.string().min(1),
     steps: z.array(z.string().min(1)).min(1).max(8),
-    expect: z.array(z.object({ label: z.string().min(1), any: z.array(z.string().min(1)).min(1) })).min(1).max(6),
+    expect: z
+      .array(z.object({ label: z.string().min(1), any: z.array(z.string().min(1)).min(1), min: z.number().int().min(1).max(20).optional() }))
+      .min(1)
+      .max(8),
+    patterns: z.array(LabPatternSchema).max(8).optional(),
     minChars: z.number().int().min(0).default(80),
+    minWords: z.number().int().min(1).max(5000).optional(),
+    // whose text is pasted: the learner's own work (a prompt, a spec, a log) or Claude's answer
+    who: z.enum(["learner", "claude"]).optional(),
     why,
   }),
 ]);

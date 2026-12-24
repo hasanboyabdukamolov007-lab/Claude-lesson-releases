@@ -59,3 +59,19 @@ export function decrypt(sealed: string): string {
   decipher.setAuthTag(Buffer.from(tag, "base64url"));
   return Buffer.concat([decipher.update(Buffer.from(body, "base64url")), decipher.final()]).toString("utf8");
 }
+
+let processSecret: Buffer | null = null;
+/**
+ * HMAC-SHA256 under APP_SECRET, as hex. Used where a value must be stable for a learner but unguessable,
+ * such as the order a quiz shows its options in. Without APP_SECRET (local development) a per-process secret is used.
+ */
+export function hmacHex(text: string): string {
+  let key: Buffer;
+  try {
+    key = secretKey();
+  } catch {
+    processSecret ??= crypto.randomBytes(32);
+    key = processSecret;
+  }
+  return crypto.createHmac("sha256", key).update(text).digest("hex");
+}
