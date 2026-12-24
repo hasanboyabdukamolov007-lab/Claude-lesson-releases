@@ -2,6 +2,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, SESSION_DAYS, userForToken, type PublicUser } from "./auth";
 import { LOCALE_COOKIE, negotiate, type Locale } from "./i18n";
+import { SHARED_VISITOR_KEY, VISITOR_COOKIE, visitorId } from "./visitor";
 
 export async function currentUser(): Promise<PublicUser | null> {
   const jar = await cookies();
@@ -56,11 +57,36 @@ export function forwardedClient(xff: string | null, hops = trustedProxyHops()): 
   return list.length >= hops ? list[list.length - hops] : null;
 }
 
-/** A key for rate limits: the client address reported by a trusted proxy, or one shared key when there is none. */
+let warnedNoProxy = false;
+
+/**
+ * A key for rate limits, from the most trustworthy source available:
+ *  - behind a configured proxy (TRUST_PROXY_HOPS): the client address the proxy reports;
+ *  - in the Windows app: one key, because it has one learner;
+ *  - otherwise (a website with no proxy configured): the browser's signed visitor cookie ("vid:<id>"), so one
+ *    visitor's attempts never lock everyone else out. A request without a valid cookie (a script that drops
+ *    cookies) shares the key "nocookie"; real browsers always have the cookie from the page that holds the form, so
+ *    only such scripts share it. Routes that matter (sign-up) also keep a site-wide ceiling in this mode.
+ * Production websites should still set TRUST_PROXY_HOPS: a script can mint new cookies, but not new addresses.
+ */
 export async function clientKey(): Promise<string> {
   const h = await headers();
-  return forwardedClient(h.get("x-forwarded-for")) ?? (trustedProxyHops() ? h.get("x-real-ip")?.trim() : null) ?? "direct";
+  if (trustedProxyHops()) {
+    const ip = forwardedClient(h.get("x-forwarded-for")) ?? h.get("x-real-ip")?.trim();
+    if (ip) return `ip:${ip}`;
+  }
+  if (process.env.MAHORAT_DESKTOP === "1") return "desktop";
+  if (!warnedNoProxy && process.env.NODE_ENV === "production") {
+    warnedNoProxy = true;
+    console.warn("TRUST_PROXY_HOPS is not set: rate limits fall back to per-browser cookies. Set it to the number of proxies in front of the site.");
+  }
+  const jar = await cookies();
+  const id = visitorId(jar.get(VISITOR_COOKIE)?.value);
+  return id ? `vid:${id}` : SHARED_VISITOR_KEY;
 }
+
+/** True when rate-limit keys come only from cookies (a website with no trusted proxy configured). */
+export const cookieKeyedLimits = () => !trustedProxyHops() && process.env.MAHORAT_DESKTOP !== "1";
 
 /** Only accept a redirect target that stays on this site. */
 export function safeNext(next: unknown, fallback = "/learn"): string {

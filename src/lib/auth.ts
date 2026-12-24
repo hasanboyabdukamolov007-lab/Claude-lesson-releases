@@ -34,12 +34,18 @@ export async function createSession(userId: string): Promise<string> {
   return token;
 }
 
+/** Sign-ups an hour for the whole site when no trusted proxy is configured (SIGNUP_SITE_LIMIT, default 200). */
+export const SIGNUP_SITE_LIMIT = () => Number(process.env.SIGNUP_SITE_LIMIT || 200);
+const siteWideCeiling = () => !(Number(process.env.TRUST_PROXY_HOPS || 0) > 0);
+
 export async function signUp(input: unknown, locale: Locale, clientKey: string): Promise<AuthResult> {
   // The Windows app has one local learner, opened by its launcher: no accounts are made or signed in to there.
   if (process.env.MAHORAT_DESKTOP === "1") return { ok: false, error: "invalid_input" };
   const parsed = SignupInput.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid_input" };
   if (!(await hit(`signup:${clientKey}`, 10, 3600))) return { ok: false, error: "too_many_attempts" };
+  // Without a trusted proxy, per-browser keys come from cookies a script can mint: a site-wide ceiling stops floods.
+  if (siteWideCeiling() && !(await hit("signup:site", SIGNUP_SITE_LIMIT(), 3600))) return { ok: false, error: "too_many_attempts" };
   const d = await db();
   const { name, email, password } = parsed.data;
   const existing = await d.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, email));

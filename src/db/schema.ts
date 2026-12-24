@@ -44,6 +44,9 @@ export const subscriptions = pgTable(
     providerRef: text("provider_ref"),
     // For a license key: the buyer's name from the signed license, shown on the Account page.
     holder: text("holder"),
+    // For a license key: the whole signed key as the learner pasted it. hasPro verifies it again (signature, expiry,
+    // revocation) on every check, so a row added to the local database by hand unlocks nothing.
+    licenseKey: text("license_key"),
     currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -141,3 +144,42 @@ export const reviewItems = pgTable(
   },
   (t) => [index("review_items_status_idx").on(t.status)],
 );
+
+/** How many times a learner has submitted each check: counted here, never taken from the browser. */
+export const checkAttempts = pgTable(
+  "check_attempts",
+  {
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").notNull(),
+    idx: integer("idx").notNull(),
+    count: integer("count").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonId, t.idx] })],
+);
+
+/**
+ * Claude's verdict on a pasted lab text, by the SHA-256 of the text and the lab's criteria: the same text is never
+ * paid for twice, and finishing a lesson reuses the verdict the learner already saw.
+ */
+export const labReviews = pgTable(
+  "lab_reviews",
+  {
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").notNull(),
+    idx: integer("idx").notNull(),
+    textHash: text("text_hash").notNull(),
+    score: integer("score").notNull(), // 0-100
+    passed: integer("passed").notNull(), // 1 or 0
+    feedback: text("feedback").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonId, t.idx, t.textHash] })],
+);
+
+/** Stripe event ids already applied: Stripe resends events, and a resent one must change nothing. */
+export const stripeEvents = pgTable("stripe_events", {
+  id: text("id").primaryKey(),
+  type: text("type").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

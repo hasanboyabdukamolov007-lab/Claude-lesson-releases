@@ -307,5 +307,13 @@
   "a_pro_only": "The general assistant is part of Pro. In free lessons you can ask Ustoz about the lesson.",
   "a_unparsed": "Claude’s answer could not be read. Try again.",
   "ch_lab_long": "That is too long: paste the part that matters (up to 20,000 characters).",
-  "lv_tracks_note": "The tracks in this level are optional: pick the 1–2 that fit your field. One is enough to finish the course."
+  "lv_tracks_note": "The tracks in this level are optional: pick the 1–2 that fit your field. One is enough to finish the course.",
+  "ch_lab_struct_ok": "All the required parts are there. Claude did not check the content itself: compare your work with the sample answer below.",
+  "ch_claude_checked": "Checked by Claude: {score}/100",
+  "ch_claude_low": "Claude did not find the content good enough ({score}/100). Read the note, improve your work and check again.",
+  "ch_claude_no_key": "Claude did not check the content. Add your Claude API key on the Account page and Claude will check tasks like this too.",
+  "ch_claude_limit": "Today’s Claude checks are used up, so the content was not checked. You can try again tomorrow.",
+  "ch_claude_error": "Claude could not check it just now, so the content was not checked. Try checking again in a moment.",
+  "ch_exemplar": "Sample answer",
+  "err_body": "The request is too large. Shorten the text and try again."
 }

@@ -1,38 +1,18 @@
 import type { NextConfig } from "next";
 
-const dev = process.env.NODE_ENV === "development";
-
 /**
- * Content-Security-Policy for every page. Everything loads from the app itself: scripts, styles, fonts (bundled
- * with @fontsource), images (plus data: URLs used by the stylesheet's patterns) and every fetch (connect-src 'self',
- * so nothing on a page can send data elsewhere; Claude is called by the server, never by the browser). Lesson
- * videos and their caption tracks may come from https hosts (<video>, never an iframe, so frames stay blocked).
- * 'unsafe-inline' for scripts is needed for Next's inline bootstrap scripts without per-request nonces; external
- * scripts, plugins (object-src), <base> tricks and framing stay blocked. Development also needs 'unsafe-eval'.
+ * Security headers for every response. The Content-Security-Policy is not here: it carries a fresh nonce per request,
+ * so src/proxy.ts sets it (see src/lib/csp.ts). HSTS only on the website in production: the Windows app serves plain
+ * http on 127.0.0.1.
  */
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
-  "media-src 'self' blob: https:",
-  "worker-src 'self'",
-  "frame-src 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' https:",
-  "frame-ancestors 'none'",
-].join("; ");
-
+const website = process.env.MAHORAT_STANDALONE !== "1" && process.env.MAHORAT_DESKTOP !== "1" && process.env.NODE_ENV === "production";
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  ...(website ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] : []),
 ];
 
 const config: NextConfig = {

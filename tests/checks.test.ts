@@ -242,7 +242,10 @@ describe("feedback after a submit", () => {
   });
 
   it("points to the first step out of place", () => {
-    expect(feedback(order, { kind: "order", items: ["one", "three", "two"] })).toEqual({ ok: false, firstWrong: 2 });
+    // The position of the first wrong step comes only from the third try on, so the hint cannot solve the order.
+    expect(feedback(order, { kind: "order", items: ["one", "three", "two"] })).toEqual({ ok: false });
+    expect(feedback(order, { kind: "order", items: ["one", "three", "two"] }, 2)).toEqual({ ok: false });
+    expect(feedback(order, { kind: "order", items: ["one", "three", "two"] }, 3)).toEqual({ ok: false, firstWrong: 2 });
   });
 
   it("never gives a fill answer away", () => {

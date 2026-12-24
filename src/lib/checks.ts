@@ -216,12 +216,26 @@ export type CheckFeedback = {
   /** multi: how many ticked options are wrong, and how many right ones are not ticked. */
   wrong?: number;
   missed?: number;
-  /** order: the 1-based position of the first step that is out of place. */
+  /** order: the 1-based position of the first step that is out of place (from the ORDER_HINT_FROM-th try on). */
   firstWrong?: number;
   lab?: Pick<LabResult, "issue" | "found" | "matched" | "words" | "needWords">;
+  /** lab: a strong sample answer, only once the learner's own text has passed. */
+  exemplar?: string;
+  /**
+   * lab with claudeCheck: whether Claude checked the content. checked with score (0–100) and feedback in the
+   * learner's language; or not checked, with the reason (no key, the daily limit, an error), when the structural
+   * checks alone decided.
+   */
+  claude?: { checked: boolean; score?: number; feedback?: string; reason?: "no_key" | "error" | "limit" };
 };
 
-/** Grades one answer (in the lesson file's order) and explains the result. attempt counts from 1. */
+/**
+ * From which try an order check says where the first wrong step is. Before that it says only "wrong", so the
+ * steps cannot be solved by moving one at a time and reading the hint.
+ */
+export const ORDER_HINT_FROM = 3;
+
+/** Grades one answer (in the lesson file's order) and explains the result. attempt counts from 1, on the server. */
 export function feedback(check: Check, answer: unknown, attempt = 1): CheckFeedback {
   const ok = grade(check, answer);
   const a = (answer && typeof answer === "object" ? answer : {}) as Record<string, unknown>;
@@ -245,7 +259,7 @@ export function feedback(check: Check, answer: unknown, attempt = 1): CheckFeedb
       break;
     }
     case "order": {
-      if (ok || !Array.isArray(a.items)) break;
+      if (ok || !Array.isArray(a.items) || attempt < ORDER_HINT_FROM) break;
       const items = a.items as unknown[];
       const i = check.items.findIndex((x, j) => items[j] !== x);
       if (i >= 0) out.firstWrong = i + 1;

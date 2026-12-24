@@ -307,5 +307,13 @@
   "a_pro_only": "Umumiy yordamchi Pro tarifida ochiq. Bepul darslarda Ustozdan dars boʻyicha soʻrashingiz mumkin.",
   "a_unparsed": "Claude javobini oʻqib boʻlmadi. Qayta urinib koʻring.",
   "ch_lab_long": "Matn juda uzun: eng muhim qismini (20 000 belgigacha) joylang.",
-  "lv_tracks_note": "Bu darajadagi yoʻnalishlar ixtiyoriy: oʻz sohangizga mosini 1–2 tasini tanlang. Kursni yakunlash uchun bittasi yetarli."
+  "lv_tracks_note": "Bu darajadagi yoʻnalishlar ixtiyoriy: oʻz sohangizga mosini 1–2 tasini tanlang. Kursni yakunlash uchun bittasi yetarli.",
+  "ch_lab_struct_ok": "Barcha kerakli qismlar joyida. Matn mazmunini Claude tekshirmadi: ishingizni pastdagi namuna javob bilan solishtirib koʻring.",
+  "ch_claude_checked": "Claude tekshirdi: {score}/100",
+  "ch_claude_low": "Claude mazmunni yetarli deb hisoblamadi ({score}/100). Izohni oʻqing, ishingizni tuzating va qayta tekshiring.",
+  "ch_claude_no_key": "Mazmunni Claude tekshirmadi. Akkaunt sahifasida Claude API kalitingizni qoʻshsangiz, bunday topshiriqlarni Claude ham tekshiradi.",
+  "ch_claude_limit": "Bugungi Claude tekshiruvlari tugadi, shuning uchun mazmun tekshirilmadi. Ertaga qayta urinib koʻrishingiz mumkin.",
+  "ch_claude_error": "Claude hozir tekshira olmadi, shuning uchun mazmun tekshirilmadi. Birozdan keyin qayta tekshirib koʻring.",
+  "ch_exemplar": "Namuna javob",
+  "err_body": "Soʻrov juda katta. Matnni qisqartirib, qayta urinib koʻring."
 }

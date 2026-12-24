@@ -35,3 +35,21 @@ export async function isDone(userId: string, lessonId: string): Promise<boolean>
   const [r] = await d.select().from(schema.progress).where(and(eq(schema.progress.userId, userId), eq(schema.progress.lessonId, lessonId)));
   return Boolean(r?.completedAt);
 }
+
+/**
+ * Counts one more submission of a check and returns the new count (1 for the first try). The count lives on the
+ * server: the browser cannot claim a later try to unlock the hints that come with it.
+ */
+export async function countAttempt(userId: string, lessonId: string, idx: number): Promise<number> {
+  const d = await db();
+  const now = new Date();
+  const [row] = await d
+    .insert(schema.checkAttempts)
+    .values({ userId, lessonId, idx, count: 1, updatedAt: now })
+    .onConflictDoUpdate({
+      target: [schema.checkAttempts.userId, schema.checkAttempts.lessonId, schema.checkAttempts.idx],
+      set: { count: sql`${schema.checkAttempts.count} + 1`, updatedAt: now },
+    })
+    .returning({ count: schema.checkAttempts.count });
+  return row?.count ?? 1;
+}
