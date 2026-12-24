@@ -53,7 +53,7 @@ export async function desktopUser(locale: Locale): Promise<string> {
   if (found) return found.id;
   const id = newId();
   // Nobody signs in with this password: the launcher opens the session itself.
-  await d.insert(schema.users).values({ id, email: DESKTOP_EMAIL, name: locale === "uz" ? "O‘quvchi" : "Learner", passwordHash: hashPassword(randomToken()), locale, createdAt: new Date() });
+  await d.insert(schema.users).values({ id, email: DESKTOP_EMAIL, name: locale === "uz" ? "Oʻquvchi" : "Learner", passwordHash: hashPassword(randomToken()), locale, createdAt: new Date() });
   return id;
 }
 

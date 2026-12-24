@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { allLessons, FREE_LEVELS, isFree, localize } from "@/lib/content";
+import { allLessons, FREE_LEVELS, isFree, localize, TRACK_LEVEL } from "@/lib/content";
 import type { PublicUser } from "@/lib/auth";
 import { Icon } from "./Icon";
 
@@ -28,6 +28,7 @@ export function Catalog({ locale, t, done, pro, levels }: { locale: string; t: T
                 {t("lessons_n", { n: list.length })}
               </span>
             </div>
+            {lv === TRACK_LEVEL && <p className="lv-note">{t("lv_tracks_note")}</p>}
             <div className="cards">
               {list.map((l) => {
                 const loc = localize(l, locale);

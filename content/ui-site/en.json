@@ -306,5 +306,6 @@
   "a_retention": "Your Claude account uses zero data retention, and this model needs 30-day retention. Check the data retention setting in the Claude Console.",
   "a_pro_only": "The general assistant is part of Pro. In free lessons you can ask Ustoz about the lesson.",
   "a_unparsed": "Claude’s answer could not be read. Try again.",
-  "ch_lab_long": "That is too long: paste the part that matters (up to 20,000 characters)."
+  "ch_lab_long": "That is too long: paste the part that matters (up to 20,000 characters).",
+  "lv_tracks_note": "The tracks in this level are optional: pick the 1–2 that fit your field. One is enough to finish the course."
 }

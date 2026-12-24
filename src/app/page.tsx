@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { pageContext } from "@/lib/page";
-import { allLessons, courseCounts, FREE_LEVELS, localize } from "@/lib/content";
+import { allLessons, courseCounts, FREE_LEVELS, localize, courseProgress, isTrack } from "@/lib/content";
 import { progressFor } from "@/lib/progress";
 import { hasPro } from "@/lib/billing";
 import { UstozMark } from "@/components/Ustoz";
@@ -13,13 +13,14 @@ export default async function Home() {
   const [done, pro] = await Promise.all([progressFor(user?.id), hasPro(user?.id)]);
   if (await needsWelcome(user, done.size)) redirect("/welcome");
   const lessons = allLessons();
-  const finished = lessons.filter((l) => done.get(l.id)?.done).length;
-  const nextLesson = lessons.find((l) => !done.get(l.id)?.done) ?? lessons[0];
+  const { finished, total, complete } = courseProgress(done);
+  // Once one field track is done, the others are optional extras, so "next" skips them.
+  const trackDone = lessons.some((l) => isTrack(l) && done.get(l.id)?.done);
+  const nextLesson = lessons.find((l) => !done.get(l.id)?.done && !(trackDone && isTrack(l))) ?? lessons[0];
   const next = localize(nextLesson, locale);
   const levels = [...new Set(lessons.map((l) => l.level))].sort((a, b) => a - b);
   const counts = courseCounts();
   const started = finished > 0;
-  const complete = finished === lessons.length && lessons.length > 0;
   const how = [
     { icon: "tutor", n: 1 },
     { icon: "chat", n: 2 },
@@ -108,9 +109,9 @@ export default async function Home() {
           <div className="nc-side">
             {user && (
               <div className="pg">
-                <span>{t("prog", { n: finished, m: lessons.length })}</span>
+                <span>{t("prog", { n: finished, m: total })}</span>
                 <span className="bar">
-                  <i style={{ width: `${Math.round((finished / lessons.length) * 100)}%` }} />
+                  <i style={{ width: `${Math.round((finished / total) * 100)}%` }} />
                 </span>
               </div>
             )}

@@ -306,5 +306,6 @@
   "a_retention": "Claude hisobingiz maʼlumotlarni saqlamaslik (ZDR) rejimida, bu model esa 30 kunlik saqlashni talab qiladi. Claude Consoleʼdagi maʼlumot saqlash sozlamasini tekshiring.",
   "a_pro_only": "Umumiy yordamchi Pro tarifida ochiq. Bepul darslarda Ustozdan dars boʻyicha soʻrashingiz mumkin.",
   "a_unparsed": "Claude javobini oʻqib boʻlmadi. Qayta urinib koʻring.",
-  "ch_lab_long": "Matn juda uzun: eng muhim qismini (20 000 belgigacha) joylang."
+  "ch_lab_long": "Matn juda uzun: eng muhim qismini (20 000 belgigacha) joylang.",
+  "lv_tracks_note": "Bu darajadagi yoʻnalishlar ixtiyoriy: oʻz sohangizga mosini 1–2 tasini tanlang. Kursni yakunlash uchun bittasi yetarli."
 }

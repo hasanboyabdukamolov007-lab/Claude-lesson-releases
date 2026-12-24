@@ -126,11 +126,11 @@ It prints the key to send to the buyer and adds a line (id, name, issued, expire
 **Revoking a license** (for example, a key posted in a public group):
 
 ```bash
-npx tsx scripts/license.ts revoke --id lic_0123456789abcdef   # id from issued-licenses.csv
+npm run license:revoke -- --id lic_0123456789abcdef   # id from issued-licenses.csv
 git add content/license-revoked.json                           # commit, then release an update
 ```
 
-The revocation list ships inside every update: once a learner's app updates, a revoked key can no longer be activated, and Pro ends on the next start for a copy that already used it. To see what a key says and whether it is valid: `npx tsx scripts/license.ts show MH1....`.
+The revocation list ships inside every update: once a learner's app updates, a revoked key can no longer be activated, and Pro ends on the next start for a copy that already used it. To see what a key says and whether it is valid: `npm run license:show -- MH1....`.
 
 Limits to know: a license is not tied to one computer, revocation reaches only apps that update, and the check uses the computer's clock. Online activation with a seat count would need a server, which Mahorat does not have yet.
 
@@ -144,7 +144,7 @@ The installer is not code-signed yet, so Windows SmartScreen shows a warning on 
 - `byok`: each learner adds their own Claude API key on the Account page.
 - `platform`: the site's key is used for everyone, with the same daily limit.
 
-Model: `CLAUDE_MODEL` (default `claude-opus-5-5`). Depth: `CLAUDE_EFFORT` (default `medium`).
+Model: `CLAUDE_MODEL` (default `claude-opus-5-6`; accounts with zero data retention fall back to `claude-opus-5-5`, because Opus 5.6 needs 30-day retention). Depth: `CLAUDE_EFFORT` for chat (default `medium`) and `CLAUDE_GRADE_EFFORT` for grading (default `high`). Without Pro, a learner on the site's key gets `FREE_DAILY_LIMIT` requests a day (default 10). Behind a reverse proxy, set `TRUST_PROXY_HOPS` to the number of proxies so rate limits read the real client address; without it, forwarding headers are ignored.
 
 ## Scripts
 

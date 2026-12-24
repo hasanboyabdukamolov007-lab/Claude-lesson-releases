@@ -101,3 +101,23 @@ export function courseCounts(): { n: number; l: number } {
   const all = allLessons();
   return { n: all.length, l: new Set(all.map((x) => x.level)).size };
 }
+
+/** The level 6 field tracks (t-biz, t-dev, …) are optional: the course asks for at least one of them. */
+export const TRACK_LEVEL = 6;
+export function isTrack(lesson: Lesson): boolean {
+  return lesson.level === TRACK_LEVEL && lesson.id.startsWith("t-");
+}
+
+/**
+ * How far the learner is through the course: every lesson that is not a field track, plus one field track.
+ * `complete` is what unlocks the certificate.
+ */
+export function courseProgress(done: Map<string, { done: boolean }>): { finished: number; total: number; complete: boolean } {
+  const all = allLessons();
+  const required = all.filter((l) => !isTrack(l));
+  const hasTracks = all.some(isTrack);
+  const total = required.length + (hasTracks ? 1 : 0);
+  const finished =
+    required.filter((l) => done.get(l.id)?.done).length + (hasTracks && all.some((l) => isTrack(l) && done.get(l.id)?.done) ? 1 : 0);
+  return { finished, total, complete: total > 0 && finished === total };
+}

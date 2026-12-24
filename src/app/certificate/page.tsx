@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { and, eq, isNotNull, max } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { allLessons, courseCounts } from "@/lib/content";
+import { allLessons, courseCounts, courseProgress, isTrack } from "@/lib/content";
 import { pageContext } from "@/lib/page";
 import { progressFor } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
@@ -18,24 +18,25 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("cert_t") };
 }
 
-/** The completion certificate: printable once every lesson of the course is finished. */
+/** The completion certificate: printable once the course is finished (every lesson, and at least one field track). */
 export default async function Certificate() {
   const user = await requireUser("/certificate");
   const { locale, t } = await pageContext();
   const lessons = allLessons();
   const done = await progressFor(user.id);
-  const finished = lessons.filter((l) => done.get(l.id)?.done).length;
+  const { finished, total, complete } = courseProgress(done);
   const counts = courseCounts();
 
-  if (finished < lessons.length) {
-    const next = lessons.find((l) => !done.get(l.id)?.done);
+  if (!complete) {
+    const trackDone = lessons.some((l) => isTrack(l) && done.get(l.id)?.done);
+    const next = lessons.find((l) => !done.get(l.id)?.done && !(trackDone && isTrack(l)));
     return (
       <section className="narrow cert-wait">
         <Icon name="award" size={36} />
         <h1>{t("cert_t")}</h1>
-        <p>{t("cert_wait", { n: finished, m: lessons.length })}</p>
+        <p>{t("cert_wait", { n: finished, m: total })}</p>
         <span className="bar">
-          <i style={{ width: `${Math.round((finished / lessons.length) * 100)}%` }} />
+          <i style={{ width: `${Math.round((finished / total) * 100)}%` }} />
         </span>
         {next && (
           <Link className="btn pri" href={`/learn/${next.id}`}>

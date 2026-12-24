@@ -205,6 +205,7 @@ footer.foot .brand .mark { width: 24px; height: 24px; }
 .lv { margin-top: 48px; scroll-margin-top: 90px; }
 .lv-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 16px; }
 .lv-h h2 { margin: 0; font-size: clamp(20px, 2.2vw, 24px); }
+.lv-note { margin: -6px 0 16px; color: var(--ink-2, inherit); max-width: 70ch; }
 .lv-n { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--cobalt-solid); color: #fff; font: 600 15px/1 var(--display); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .card { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 132px; padding: 18px 18px 16px; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color 0.15s, box-shadow 0.15s; }

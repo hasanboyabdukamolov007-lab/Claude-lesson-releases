@@ -22,12 +22,12 @@ export function findPrice(period: string, currency: string): Price | undefined {
   return plans().find((p) => p.id === "pro")?.prices.find((x) => x.period === period && x.currency === currency);
 }
 
-/** "99 000 so‘m" / "$9": both currencies are stored in minor units. */
+/** "99 000 soʻm" / "$9": both currencies are stored in minor units. */
 export function formatPrice(p: Price, locale: string): string {
   const major = p.amount / 100;
   if (p.currency === "UZS") {
     const n = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(major).replace(/\s/g, "\u00a0");
-    return `${n}\u00a0${locale === "uz" ? "so‘m" : "UZS"}`;
+    return `${n}\u00a0${locale === "uz" ? "soʻm" : "UZS"}`;
   }
   return new Intl.NumberFormat(locale === "uz" ? "en-US" : locale, {
     style: "currency",
@@ -37,7 +37,7 @@ export function formatPrice(p: Price, locale: string): string {
   }).format(major);
 }
 
-/** Uzbek readers see so‘m; everyone else sees dollars. */
+/** Uzbek readers see soʻm; everyone else sees dollars. */
 export function currencyFor(locale: string): Price["currency"] {
   return locale === "uz" ? "UZS" : "USD";
 }

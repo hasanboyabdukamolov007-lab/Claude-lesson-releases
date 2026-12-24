@@ -35,18 +35,26 @@ export type Speaker = {
   setMuted: (m: boolean) => void;
 };
 
-/** Splits text into sentences, keeping each sentence's offset in the original. */
+/**
+ * Splits text into sentences, keeping each sentence's offset in the original. A sentence ends at . ! ? or …
+ * followed by a space or the end, so "Opus 5.6", "claude.ai" and ".env" stay inside their sentence.
+ */
 export function sentences(text: string): { text: string; at: number }[] {
   const out: { text: string; at: number }[] = [];
-  const re = /[^.!?…]+(?:[.!?…]+["»”’)]*|$)\s*/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text)) && m[0]) {
-    const raw = m[0];
+  const end = /[.!?…]+["»”’)]*(?=\s|$)/g;
+  let start = 0;
+  const push = (from: number, to: number) => {
+    const raw = text.slice(from, to);
     const lead = raw.length - raw.trimStart().length;
     const body = raw.trim();
-    if (body) out.push({ text: body, at: m.index + lead });
-    if (re.lastIndex >= text.length) break;
+    if (body) out.push({ text: body, at: from + lead });
+  };
+  let m: RegExpExecArray | null;
+  while ((m = end.exec(text))) {
+    push(start, m.index + m[0].length);
+    start = m.index + m[0].length;
   }
+  push(start, text.length);
   return out.length ? out : [{ text, at: 0 }];
 }
 

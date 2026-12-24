@@ -15,7 +15,9 @@
     "sources:check": "tsx scripts/check-sources.ts",
     "license:keygen": "tsx scripts/license.ts keygen",
     "license:issue": "tsx scripts/license.ts issue",
-    "build:standalone": "node desktop/build-standalone.mjs"
+    "build:standalone": "node desktop/build-standalone.mjs",
+    "license:revoke": "tsx scripts/license.ts revoke",
+    "license:show": "tsx scripts/license.ts show"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
