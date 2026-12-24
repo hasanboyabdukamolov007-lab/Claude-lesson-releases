@@ -85,120 +85,7 @@ function saveState() {
 
 /* ---------- Words the launcher shows (Uzbek first, English when the learner picked another language) ---------- */
 
-const TEXT = {
-  uz: {
-    serverDied: "Mahoratning ichki serveri toʻxtab qoldi.",
-    serverDiedDetail: "Darslar va natijalaringiz joyida. “Qayta ishga tushirish”ni bosing.\n\nMuammo takrorlansa, jurnal fayli shu yerda:\n{log}",
-    serverLoop: "Mahoratning ichki serveri qayta-qayta toʻxtamoqda.",
-    serverLoopDetail: "Kompyuterni oʻchirib yoqing, keyin Mahoratni yana oching. Yordam bermasa, ilovani qayta oʻrnating: natijalaringiz saqlanib qoladi.\n\nJurnal fayli: {log}",
-    startFailed: "Mahoratni ishga tushirib boʻlmadi.",
-    startFailedDetail: "{error}\n\nJurnal fayli: {log}",
-    staleServer: "Oldingi ishga tushirishdan qolgan Mahorat jarayoni toʻxtamadi.",
-    staleServerDetail: "Kompyuterni oʻchirib yoqing, keyin Mahoratni oching.",
-    restoreAsk: "Oxirgi zaxira nusxadan tiklansinmi?",
-    restoreAskDetail: "Natijalaringiz {date} holatiga qaytadi (versiya {v}). Hozirgi maʼlumotlar oʻchirilmaydi, ular shu papkada qoladi:\n{dir}",
-    restoreFailed: "Zaxira nusxadan tiklab boʻlmadi.",
-    btnRestart: "Qayta ishga tushirish",
-    btnRetry: "Qayta urinish",
-    btnRestore: "Zaxiradan tiklash",
-    btnLogs: "Jurnal papkasini ochish",
-    btnClose: "Yopish",
-    btnCancel: "Bekor qilish",
-    btnDownload: "Yuklab olish",
-    btnLater: "Keyinroq",
-    btnInstallNow: "Qayta ishga tushirib yangilash",
-    upLatest: "Sizda eng soʻnggi versiya oʻrnatilgan.",
-    upLatestDetail: "Versiya {v}. Yangi versiya chiqsa, Mahorat oʻzi xabar beradi.",
-    upOffline: "Yangilanishni tekshirib boʻlmadi.",
-    upOfflineDetail: "Internetga ulanganingizni tekshirib, keyinroq urinib koʻring.",
-    upFailed: "Yangilanishni tekshirib boʻlmadi.",
-    upFailedDetail: "Keyinroq urinib koʻring. Jurnal fayli: {log}",
-    upAvailable: "Yangi versiya chiqdi: {v}",
-    upAvailableDetail: "Hajmi taxminan {mb} MB. Yuklab olish fonda boradi, darslarni davom ettiravering. Natijalaringiz saqlanib qoladi.",
-    upAvailableDetailNoSize: "Yuklab olish fonda boradi, darslarni davom ettiravering. Natijalaringiz saqlanib qoladi.",
-    upDownloading: "Mahorat — yangilanish yuklanmoqda: {p}%",
-    upDownloadFailed: "Yangilanishni yuklab boʻlmadi.",
-    upDownloadFailedDetail: "Internet aloqasini tekshiring. Keyingi tekshiruvda yana urinib koʻramiz.",
-    upReady: "Yangi versiya tayyor: {v}",
-    upReadyDetail: "Hozir qayta ishga tushirsangiz, yangilanish bir daqiqa ichida oʻrnatiladi va Mahorat yana ochiladi. “Keyinroq” desangiz, ilovani yopganingizda oʻrnatiladi. Natijalaringiz saqlanib qoladi.",
-    upDev: "Bu nusxa yangilanishlarni tekshirmaydi (ishlab chiquvchi nusxasi).",
-    mApp: "Mahorat",
-    mCheck: "Yangilanishni tekshirish",
-    mData: "Maʼlumotlar papkasini ochish",
-    mLogs: "Jurnal papkasini ochish",
-    mVersion: "Versiya {v}",
-    mQuit: "Chiqish",
-    mView: "Koʻrinish",
-    mReload: "Qayta yuklash",
-    mZoomIn: "Kattalashtirish",
-    mZoomOut: "Kichraytirish",
-    mZoomReset: "Asl oʻlcham",
-    mFullscreen: "Toʻliq ekran",
-    mEdit: "Tahrirlash",
-    mUndo: "Bekor qilish",
-    mRedo: "Qaytarish",
-    mCut: "Kesib olish",
-    mCopy: "Nusxa olish",
-    mPaste: "Joylash",
-    mSelectAll: "Hammasini belgilash",
-  },
-  en: {
-    serverDied: "Mahorat's local server stopped.",
-    serverDiedDetail: "Your lessons and progress are safe. Press “Restart”.\n\nIf this keeps happening, the log file is here:\n{log}",
-    serverLoop: "Mahorat's local server keeps stopping.",
-    serverLoopDetail: "Restart your computer, then open Mahorat again. If that does not help, reinstall the app: your progress is kept.\n\nLog file: {log}",
-    startFailed: "Mahorat could not start.",
-    startFailedDetail: "{error}\n\nLog file: {log}",
-    staleServer: "A Mahorat process from an earlier run did not stop.",
-    staleServerDetail: "Restart your computer, then open Mahorat.",
-    restoreAsk: "Restore from the latest backup?",
-    restoreAskDetail: "Your progress goes back to {date} (version {v}). Your current data is not deleted; it stays in this folder:\n{dir}",
-    restoreFailed: "The backup could not be restored.",
-    btnRestart: "Restart",
-    btnRetry: "Try again",
-    btnRestore: "Restore backup",
-    btnLogs: "Open log folder",
-    btnClose: "Close",
-    btnCancel: "Cancel",
-    btnDownload: "Download",
-    btnLater: "Later",
-    btnInstallNow: "Restart and update",
-    upLatest: "You have the latest version.",
-    upLatestDetail: "Version {v}. Mahorat tells you when a new version is out.",
-    upOffline: "Could not check for updates.",
-    upOfflineDetail: "Check that you are online and try again later.",
-    upFailed: "Could not check for updates.",
-    upFailedDetail: "Try again later. Log file: {log}",
-    upAvailable: "A new version is out: {v}",
-    upAvailableDetail: "About {mb} MB. It downloads in the background, so you can keep learning. Your progress is kept.",
-    upAvailableDetailNoSize: "It downloads in the background, so you can keep learning. Your progress is kept.",
-    upDownloading: "Mahorat — downloading update: {p}%",
-    upDownloadFailed: "The update could not be downloaded.",
-    upDownloadFailedDetail: "Check your internet connection. Mahorat tries again at the next check.",
-    upReady: "The new version is ready: {v}",
-    upReadyDetail: "Restart now and the update installs within a minute, then Mahorat opens again. Choose “Later” and it installs when you close the app. Your progress is kept.",
-    upDev: "This copy does not check for updates (developer copy).",
-    mApp: "Mahorat",
-    mCheck: "Check for updates",
-    mData: "Open data folder",
-    mLogs: "Open log folder",
-    mVersion: "Version {v}",
-    mQuit: "Quit",
-    mView: "View",
-    mReload: "Reload",
-    mZoomIn: "Zoom in",
-    mZoomOut: "Zoom out",
-    mZoomReset: "Actual size",
-    mFullscreen: "Full screen",
-    mEdit: "Edit",
-    mUndo: "Undo",
-    mRedo: "Redo",
-    mCut: "Cut",
-    mCopy: "Copy",
-    mPaste: "Paste",
-    mSelectAll: "Select all",
-  },
-};
+const TEXT = require("./text.cjs");
 
 function t(key, vars = {}) {
   const s = TEXT[lang]?.[key] ?? TEXT.uz[key] ?? key;
@@ -228,20 +115,60 @@ async function refreshLang() {
  */
 const validSecret = (s) => typeof s === "string" && Buffer.from(s, "base64").length >= 32;
 
+/** Electron's sealing (DPAPI on Windows), through the asynchronous API where this Electron has it. */
+const seal = {
+  async available() {
+    try {
+      return typeof safeStorage.isAsyncEncryptionAvailable === "function" ? await safeStorage.isAsyncEncryptionAvailable() : safeStorage.isEncryptionAvailable();
+    } catch {
+      return false;
+    }
+  },
+  async encrypt(text) {
+    return typeof safeStorage.encryptStringAsync === "function" ? safeStorage.encryptStringAsync(text) : safeStorage.encryptString(text);
+  },
+  /** Resolves with { text, reseal }: reseal is true when the OS asks for the data to be sealed again. */
+  async decrypt(buf) {
+    if (typeof safeStorage.decryptStringAsync === "function") {
+      const r = await safeStorage.decryptStringAsync(buf);
+      return { text: r.result, reseal: Boolean(r.shouldReEncrypt) };
+    }
+    return { text: safeStorage.decryptString(buf), reseal: false };
+  },
+};
+
+let secretOnce = null;
 function appSecret() {
+  secretOnce ??= loadSecret().catch((e) => {
+    secretOnce = null;
+    throw e;
+  });
+  return secretOnce;
+}
+
+async function loadSecret() {
   const plain = path.join(userDir(), "secret.key");
   const sealed = path.join(userDir(), "secret.key.enc");
-  let canSeal = false;
-  try {
-    canSeal = safeStorage.isEncryptionAvailable();
-  } catch {
-    canSeal = false;
-  }
+  const canSeal = await seal.available();
 
-  if (canSeal && fs.existsSync(sealed)) {
+  if (fs.existsSync(sealed)) {
+    if (!canSeal) {
+      // Never replace a sealed secret just because sealing is unavailable this time (the stored API key would be lost).
+      const err = new Error("The operating system's data protection is not available, so the saved API key cannot be read.");
+      err.detail = t("startFailedDetail", { error: err.message, log: logFile() });
+      throw err;
+    }
     try {
-      const s = safeStorage.decryptString(fs.readFileSync(sealed)).trim();
+      const { text, reseal } = await seal.decrypt(fs.readFileSync(sealed));
+      const s = text.trim();
       if (validSecret(s)) {
+        if (reseal) {
+          try {
+            writeAtomic(sealed, await seal.encrypt(s));
+          } catch (e) {
+            log("secret: could not seal again", e?.message ?? e);
+          }
+        }
         if (fs.existsSync(plain)) rmQuiet(plain);
         return s;
       }
@@ -266,8 +193,8 @@ function appSecret() {
 
   if (canSeal) {
     try {
-      writeAtomic(sealed, safeStorage.encryptString(secret));
-      if (safeStorage.decryptString(fs.readFileSync(sealed)) === secret) {
+      writeAtomic(sealed, await seal.encrypt(secret));
+      if ((await seal.decrypt(fs.readFileSync(sealed))).text === secret) {
         if (fs.existsSync(plain)) {
           rmQuiet(plain);
           log("secret: moved the plain secret.key into secret.key.enc (sealed by the OS)");
@@ -278,7 +205,9 @@ function appSecret() {
     } catch (e) {
       log("secret: sealing failed, keeping the plain file", e?.message ?? e);
     }
+    rmQuiet(sealed);
   }
+  // No OS sealing (some Linux desktops): the 0.2.0 behaviour, a file readable by this user only.
   if (!fs.existsSync(plain) || fs.readFileSync(plain, "utf8").trim() !== secret) writeAtomic(plain, secret, 0o600);
   return secret;
 }
@@ -417,12 +346,14 @@ function backupOnUpgrade() {
   const st = loadState();
   const current = app.getVersion();
   const db = path.join(dataDir(), "pglite");
-  if (st.lastVersion && st.lastVersion !== current && fs.existsSync(db)) {
+  // No lastVersion with a database present means an upgrade from 0.2.0, which kept no state file.
+  if (st.lastVersion !== current && fs.existsSync(db)) {
+    const from = String(st.lastVersion ?? "old").replace(/[^\w.]/g, "") || "old";
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    const dest = path.join(backupsDir(), `pglite-${String(st.lastVersion).replace(/[^\w.]/g, "")}-${stamp}`);
+    const dest = path.join(backupsDir(), `pglite-${from}-${stamp}`);
     try {
       fs.cpSync(db, dest, { recursive: true });
-      log(`backed up the database before ${st.lastVersion} -> ${current}: ${dest}`);
+      log(`backed up the database before ${from} -> ${current}: ${dest}`);
       for (const old of listBackups().slice(KEEP_BACKUPS)) rmQuiet(old.dir);
     } catch (e) {
       log("backup failed", e?.message ?? e);
@@ -496,7 +427,7 @@ function serverDir() {
 }
 
 /** Only what the server needs. The user's own variables (DATABASE_URL, API keys) must not leak in. */
-function serverEnv(port, token) {
+async function serverEnv(port, token) {
   const keep = ["PATH", "Path", "SystemRoot", "SYSTEMROOT", "TEMP", "TMP", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "LANG"];
   // An office proxy must keep working for Claude calls.
   const proxy = ["HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "https_proxy", "http_proxy", "no_proxy"];
@@ -515,7 +446,7 @@ function serverEnv(port, token) {
     MAHORAT_DATA_DIR: dataDir(),
     MAHORAT_VERSION: app.getVersion(),
     MAHORAT_PARENT_PID: String(process.pid),
-    APP_SECRET: appSecret(),
+    APP_SECRET: await appSecret(),
   };
 }
 
@@ -562,9 +493,10 @@ async function startServer() {
 
   const port = await pickPort();
   const token = crypto.randomBytes(32).toString("base64url");
+  const env = await serverEnv(port, token);
   const child = spawn(process.execPath, ["-e", SERVER_GUARD, entry], {
     cwd: dir,
-    env: serverEnv(port, token),
+    env,
     stdio: ["pipe", "pipe", "pipe"],
     windowsHide: true,
   });
@@ -735,7 +667,7 @@ function createWindow() {
     minWidth: 380,
     minHeight: 560,
     show: false,
-    title: "Mahorat",
+    title: t("title"),
     backgroundColor: nativeTheme.shouldUseDarkColors ? "#12142A" : "#F6F7FB",
     webPreferences: {
       contextIsolation: true,
@@ -765,6 +697,10 @@ function createWindow() {
   };
   win.webContents.on("will-navigate", keepInside);
   win.webContents.on("will-redirect", keepInside);
+  // While an update downloads, the window title shows its progress; the page must not overwrite it.
+  win.on("page-title-updated", (e) => {
+    if (upd.phase === "downloading") e.preventDefault();
+  });
   win.webContents.on("did-navigate", () => refreshLang());
   win.webContents.on("did-navigate-in-page", () => refreshLang());
 
@@ -792,15 +728,54 @@ function createWindow() {
   return win;
 }
 
+/* ---------- The owner's links ----------
+ * The buy page and the support contact come from the course's own settings (content/plans.json "store",
+ * content/seller.json), which the owner fills in. An empty or non-https value hides its menu item.
+ */
+function httpsUrl(v) {
+  try {
+    const u = new URL(String(v ?? ""));
+    return u.protocol === "https:" ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function ownerLinks() {
+  const read = (name) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(serverDir(), "content", name), "utf8")) ?? {};
+    } catch {
+      return {};
+    }
+  };
+  const plans = read("plans.json");
+  const seller = read("seller.json");
+  const email = typeof seller.email === "string" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(seller.email.trim()) ? seller.email.trim() : null;
+  return { buy: httpsUrl(plans?.store?.purchaseUrl), support: httpsUrl(seller.supportUrl), email };
+}
+
+function showInApp(pathname) {
+  if (!win || win.isDestroyed() || !origin) return;
+  if (win.isMinimized()) win.restore();
+  win.focus();
+  win.loadURL(`${origin}${pathname}`);
+}
+
+function about() {
+  info(t("mAbout"), t("aboutDetail", { v: app.getVersion(), dir: userDir() }));
+}
+
 function buildMenu() {
+  const links = ownerLinks();
   const template = [
     {
       label: t("mApp"),
       submenu: [
-        { label: t("mCheck"), click: () => checkForUpdates(true) },
-        { label: t("mData"), click: () => shell.openPath(userDir()) },
-        { label: t("mLogs"), click: () => shell.showItemInFolder(logFile()) },
+        { label: t("mAccount"), click: () => showInApp("/account") },
+        ...(links.buy ? [{ label: t("mBuy"), click: () => openOutside(links.buy) }] : []),
         { type: "separator" },
+        { label: t("mCheck"), click: () => checkForUpdates(true) },
         { label: t("mVersion", { v: app.getVersion() }), enabled: false },
         { type: "separator" },
         { role: "quit", label: t("mQuit") },
@@ -827,6 +802,18 @@ function buildMenu() {
         { role: "copy", label: t("mCopy") },
         { role: "paste", label: t("mPaste") },
         { role: "selectAll", label: t("mSelectAll") },
+      ],
+    },
+    {
+      label: t("mHelp"),
+      submenu: [
+        ...(links.support ? [{ label: t("mContact"), click: () => openOutside(links.support) }] : []),
+        ...(links.email ? [{ label: t("mEmail"), click: () => openOutside(`mailto:${links.email}`) }] : []),
+        ...(links.support || links.email ? [{ type: "separator" }] : []),
+        { label: t("mData"), click: () => shell.openPath(userDir()) },
+        { label: t("mLogs"), click: () => shell.showItemInFolder(logFile()) },
+        { type: "separator" },
+        { label: t("mAbout"), click: about },
       ],
     },
   ];
@@ -867,7 +854,7 @@ function setDownloadProgress(p) {
   if (!win || win.isDestroyed()) return;
   if (p === null) {
     win.setProgressBar(-1);
-    win.setTitle("Mahorat");
+    win.setTitle(win.webContents.getTitle() || t("title"));
   } else {
     win.setProgressBar(Math.max(0, Math.min(1, p / 100)));
     win.setTitle(t("upDownloading", { p: Math.floor(p) }));
@@ -1006,12 +993,28 @@ async function smoke() {
     result.checks.push({ name, got, want });
     if (got !== want) throw new Error(`${name}: HTTP ${got}, expected ${want}`);
   };
+  let windowUrlForSmoke = null;
   try {
     const { token } = await startServer();
+    windowUrlForSmoke = async () => {
+      // The launch token above was already used once; a fresh start gives the window its own.
+      await stopServer();
+      return startServer();
+    };
     result.port = Number(new URL(origin).port);
     await expect("learn", `${origin}/learn`, 200);
     await expect("sign-in with the launch token", `${origin}/desktop/start?t=${encodeURIComponent(token)}`, 303);
     await expect("sign-in with a wrong token", `${origin}/desktop/start?t=wrong`, 404);
+    // The window the learner sees, hidden: the loading page from the app archive, then the lessons.
+    const { url } = await windowUrlForSmoke();
+    const w = new BrowserWindow({ show: false, webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false } });
+    await w.loadFile(path.join(__dirname, "loading.html"), { hash: "uz" });
+    result.checks.push({ name: "loading page", got: w.webContents.getTitle(), want: "Mahorat" });
+    await w.loadURL(url);
+    const landed = new URL(w.webContents.getURL()).pathname;
+    result.checks.push({ name: "window lands on the lessons", got: landed, want: "/learn" });
+    w.destroy();
+    if (landed !== "/learn") throw new Error(`the window landed on ${landed}, expected /learn`);
     const pid = server?.pid;
     await stopServer();
     if (pid && alive(pid)) throw new Error("the server is still running after stop");

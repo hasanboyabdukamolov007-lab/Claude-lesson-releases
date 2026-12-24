@@ -30,6 +30,7 @@
     },
     "files": [
       "main.cjs",
+      "text.cjs",
       "loading.html",
       "package.json"
     ],
@@ -44,8 +45,7 @@
       "enableNodeOptionsEnvironmentVariable": false,
       "enableNodeCliInspectArguments": false,
       "enableEmbeddedAsarIntegrityValidation": true,
-      "onlyLoadAppFromAsar": true,
-      "grantFileProtocolExtraPrivileges": false
+      "onlyLoadAppFromAsar": true
     },
     "win": {
       "target": [
@@ -66,10 +66,11 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Mahorat",
-      "uninstallDisplayName": "Mahorat",
+      "uninstallDisplayName": "Mahorat — Claude kursi",
       "installerLanguages": [
-        "en_US",
-        "ru_RU"
+        "uz_UZ",
+        "ru_RU",
+        "en_US"
       ],
       "multiLanguageInstaller": true,
       "displayLanguageSelector": false,
