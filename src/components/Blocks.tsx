@@ -102,5 +102,8 @@ export function blockText(b: Block): string {
       return b.items.map((i) => `${i.title}: ${i.note}`).join(". ");
     case "video":
       return b.title;
+    case "code":
+      // Code is read on screen, not aloud: narration names it and its caption.
+      return [b.file, b.caption].filter(Boolean).join(". ");
   }
 }

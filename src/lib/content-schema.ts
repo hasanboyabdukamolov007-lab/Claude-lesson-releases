@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+/** Languages a code block or snippet can be shown in (monospace, with a Copy button). */
+export const CODE_LANGS = ["bash", "powershell", "json", "js", "ts", "py", "http", "yaml", "md", "text"] as const;
+export const SnippetSchema = z.object({ lang: z.enum(CODE_LANGS), code: z.string().min(1).max(12000) });
+export type Snippet = z.infer<typeof SnippetSchema>;
+
 export const BlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("heading"), text: z.string().min(1) }),
   z.object({ type: z.literal("paragraph"), text: z.string().min(1) }),
@@ -11,6 +16,9 @@ export const BlockSchema = z.discriminatedUnion("type", [
     layout: z.enum(["flow", "grid"]),
     items: z.array(z.object({ title: z.string().min(1), note: z.string() })).min(2),
   }),
+  // Code, a command or a payload, shown in monospace with a Copy button. file names a whole reference file
+  // ("agent.ts"); caption says what to notice. Use it for every command, code sample and JSON in a lesson.
+  z.object({ type: z.literal("code"), lang: z.enum(CODE_LANGS), code: z.string().min(1).max(12000), file: z.string().min(1).max(80).optional(), caption: z.string().min(1).optional() }),
   z.object({
     type: z.literal("video"),
     // A hosted video file or an embeddable player address, added once the video format is decided.
@@ -42,11 +50,12 @@ export type LabPattern = z.infer<typeof LabPatternSchema>;
  */
 export const CheckSchema = z.discriminatedUnion("kind", [
   // one right option; options are shuffled per learner on screen
-  z.object({ kind: z.literal("choice"), q: z.string().min(1), options: z.array(z.string().min(1)).min(2).max(6), answer: z.number().int().min(0), why, optionWhy }),
+  z.object({ kind: z.literal("choice"), q: z.string().min(1), snippet: SnippetSchema.optional(), options: z.array(z.string().min(1)).min(2).max(6), answer: z.number().int().min(0), why, optionWhy }),
   // tick every right option; options are shuffled per learner on screen
   z.object({
     kind: z.literal("multi"),
     q: z.string().min(1),
+    snippet: SnippetSchema.optional(), // code the question is about ("which line is the bug?")
     options: z.array(z.string().min(1)).min(3).max(7),
     answers: z.array(z.number().int().min(0)).min(1),
     why,
@@ -55,7 +64,7 @@ export const CheckSchema = z.discriminatedUnion("kind", [
   // put the steps in order; items are stored in the right order and shuffled on screen
   z.object({ kind: z.literal("order"), q: z.string().min(1), items: z.array(z.string().min(1)).min(3).max(7), why }),
   // type a short answer; any of accept counts, compared without case, spaces or punctuation
-  z.object({ kind: z.literal("fill"), q: z.string().min(1), accept: z.array(z.string().min(1)).min(1), hint: z.string().optional(), why }),
+  z.object({ kind: z.literal("fill"), q: z.string().min(1), snippet: SnippetSchema.optional(), accept: z.array(z.string().min(1)).min(1), hint: z.string().optional(), why }),
   // do it for real, paste the result. Graded in lib/checks.ts gradeLab: length, word count, keyword groups
   // (each word matched from the start of a word, `min` of them per group), regex evidence, and a guard
   // against texts that are mostly the expected keywords.
@@ -72,6 +81,12 @@ export const CheckSchema = z.discriminatedUnion("kind", [
     minWords: z.number().int().min(1).max(5000).optional(),
     // whose text is pasted: the learner's own work (a prompt, a spec, a log) or Claude's answer
     who: z.enum(["learner", "claude"]).optional(),
+    // A strong sample answer, shown to the learner only after their own attempt has passed the structural checks.
+    exemplar: z.string().min(1).max(6000).optional(),
+    // When the learner has a Claude API key, Claude also grades the pasted text against these criteria (0–10 each,
+    // averaged); below minScore the lab is not passed and the learner gets Claude's feedback. Without a key the
+    // structural checks decide and the learner is told that Claude did not check the content.
+    claudeCheck: z.object({ criteria: z.array(z.string().min(1)).min(1).max(6), minScore: z.number().min(1).max(10) }).optional(),
     why,
   }),
 ]);
