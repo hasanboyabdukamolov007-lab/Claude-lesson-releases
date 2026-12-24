@@ -17,7 +17,7 @@ export function UstozMark({
   talking?: boolean;
   /** changes on every spoken word; each change sends one ripple */
   beat?: number;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }) {
   const id = useId().replace(/:/g, "");
@@ -30,9 +30,10 @@ export function UstozMark({
       <svg className="ustoz-svg" viewBox="-64 -64 128 128">
         <defs>
           <radialGradient id={`${id}p`} cx="0.36" cy="0.3" r="0.78">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset="0.55" stopColor="#f3f5fb" />
-            <stop offset="1" stopColor="#dfe4f1" />
+            {/* the plate's glaze: classes let dark mode use a deeper glaze (see .ustoz .pl* in globals.css) */}
+            <stop className="pl0" offset="0" stopColor="#ffffff" />
+            <stop className="pl1" offset="0.55" stopColor="#f3f5fb" />
+            <stop className="pl2" offset="1" stopColor="#dfe4f1" />
           </radialGradient>
           <linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#4a63e0" />
@@ -67,12 +68,12 @@ export function UstozMark({
               <path d="M0-39c3.6 6.4 4 12.6 0 19.6" fill="none" stroke="#ffffff" strokeOpacity=".35" strokeWidth="1.3" strokeLinecap="round" />
             </g>
           ))}
-          <circle r="11" fill="#f6f7fb" />
+          <circle className="pl-core" r="11" fill="#f6f7fb" />
           <circle r="11" fill="none" stroke="#1b2d8f" strokeOpacity=".2" strokeWidth=".8" />
           <circle className="ustoz-core" r="6.6" fill={`url(#${id}s)`} />
         </g>
         {/* glaze highlight */}
-        <ellipse cx="-20" cy="-30" rx="24" ry="11" transform="rotate(-32 -20 -30)" fill="#ffffff" opacity=".42" />
+        <ellipse className="pl-hi" cx="-20" cy="-30" rx="24" ry="11" transform="rotate(-32 -20 -30)" fill="#ffffff" opacity=".42" />
       </svg>
     </div>
   );

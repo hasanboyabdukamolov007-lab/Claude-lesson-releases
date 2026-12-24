@@ -3,10 +3,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Block } from "@/lib/content-schema";
 import { createSpeaker, wordStarts, type Speaker } from "@/lib/speech";
-import { BlockView } from "./Blocks";
+import { BlockView, Rich, type L } from "./Blocks";
 import { UstozMark } from "./Ustoz";
-import { toDeck, type Slide } from "./deck";
+import { toDeck, type Aside, type Slide } from "./deck";
 import { Icon } from "./Icon";
+import { useFit } from "./fit";
 
 export type TeachStep = { say: string; focus?: number };
 
@@ -19,7 +20,8 @@ type Keys =
 /** Strings added later; each has an English fallback so an older page still renders. */
 type NewKeys =
   | "cl_speaking" | "cl_ready" | "sl_keys" | "sl_end_t" | "sl_end_s" | "sl_to_checks" | "sl_full" | "sl_slide"
-  | "key_need_t" | "key_need_s" | "key_need_tag" | "key_add";
+  | "key_need_t" | "key_need_s" | "key_need_tag" | "key_add"
+  | "toc_t" | "toc_n" | "cl_read_text" | "copy" | "copied" | "code_lbl";
 type S = Record<Keys, string> & Partial<Record<NewKeys, string>>;
 
 const FALLBACK: Record<NewKeys, string> = {
@@ -35,6 +37,12 @@ const FALLBACK: Record<NewKeys, string> = {
   key_need_s: "The lesson, Ustoz’s explanation and the checks work without one. To ask Ustoz your own questions, add your key on the Account page.",
   key_need_tag: "API key needed",
   key_add: "Add a key",
+  toc_t: "In this lesson",
+  toc_n: "{n} sections",
+  cl_read_text: "Read the lesson text",
+  copy: "Copy",
+  copied: "Copied",
+  code_lbl: "Code",
 };
 const str = (s: S, k: NewKeys) => s[k] || FALLBACK[k];
 
@@ -60,7 +68,35 @@ export function LessonView(props: {
   // a mouse or touch click on "Slides" hands the keyboard to the deck, so ← and → turn slides right away
   const [deckFocus, setDeckFocus] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const l = { bad: s.bad, good: s.good, tip: s.tip };
+  const bar = useRef<HTMLDivElement>(null);
+  const l: L = { bad: s.bad, good: s.good, tip: s.tip, copy: str(s, "copy"), copied: str(s, "copied"), code: str(s, "code_lbl") };
+  const sections = useMemo(() => blocks.flatMap((b, i) => (b.type === "heading" ? [{ i, text: b.text }] : [])), [blocks]);
+  const [jump, setJump] = useState<number | null>(null);
+
+  // Opening the slides brings the tabs up under the header, so the whole deck and the tabs stay in view.
+  useEffect(() => {
+    if (mode !== "sl") return;
+    const el = bar.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top > 96 || r.top < 60) el.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [mode]);
+
+  // A section picked in the outline: on a narrow screen the text lives in the Text tab, so open it first.
+  const goTo = (i: number) => {
+    const narrow = window.innerWidth < 1024;
+    if (mode === "sl" || (mode === "teach" && narrow)) setMode("txt");
+    setJump(i);
+  };
+  useEffect(() => {
+    if (jump === null) return;
+    const el = document.getElementById(`sec-${jump}`);
+    if (el) {
+      el.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      el.focus({ preventScroll: true });
+    }
+    setJump(null);
+  }, [jump, mode]);
   const labels: Record<Mode, [string, string]> = { teach: [s.cl_with, "tutor"], txt: [s.txt, "text"], sl: [s.sl, "slides"] };
 
   // ARIA tabs: only the selected tab is in the Tab order; arrow keys move between tabs.
@@ -75,6 +111,7 @@ export function LessonView(props: {
 
   return (
     <>
+      <div className="modes-row" ref={bar}>
       <div className="modes" role="tablist" aria-label={s.cl_modes}>
         {MODES.map((m, i) => (
           <button
@@ -98,16 +135,102 @@ export function LessonView(props: {
           </button>
         ))}
       </div>
+        {sections.length >= 3 && <Outline sections={sections} s={s} onPick={goTo} />}
+      </div>
       <div role="tabpanel" id={`panel-${mode}`} aria-labelledby={`tab-${mode}`}>
-        {mode === "teach" && <Classroom {...{ lessonId, goal, blocks, steps, locale, signedIn, keyReady, s, l }} />}
-        {mode === "txt" && <Reading goal={goal} blocks={blocks} s={s} l={l} />}
+        {mode === "teach" && <Classroom {...{ lessonId, goal, blocks, steps, locale, signedIn, keyReady, s, l }} onReadText={() => setMode("txt")} />}
+        {mode === "txt" &&
+          (sections.length >= 3 ? (
+            <div className="reading">
+              <Reading goal={goal} blocks={blocks} s={s} l={l} />
+              <Rail sections={sections} s={s} />
+            </div>
+          ) : (
+            <Reading goal={goal} blocks={blocks} s={s} l={l} />
+          ))}
         {mode === "sl" && <Slides title={title} goal={goal} blocks={blocks} s={s} l={l} takeFocus={deckFocus} />}
       </div>
     </>
   );
 }
 
-function Reading({ goal, blocks, s, l, focus }: { goal: string; blocks: Block[]; s: S; l: { bad: string; good: string; tip: string }; focus?: number }) {
+type Section = { i: number; text: string };
+
+/** "In this lesson": the lesson's sections as a menu beside the tabs, for long lessons. */
+function Outline({ sections, s, onPick }: { sections: Section[]; s: S; onPick: (i: number) => void }) {
+  const box = useRef<HTMLDetailsElement>(null);
+  return (
+    <details className="pop toc-pop" ref={box}>
+      <summary className="btn sm ghost">
+        <Icon name="toc" size={18} />
+        <span>{str(s, "toc_t")}</span>
+        <small>{str(s, "toc_n").replace("{n}", String(sections.length))}</small>
+      </summary>
+      <div className="pop-body toc-body">
+        <ol>
+          {sections.map((x, k) => (
+            <li key={x.i}>
+              <button
+                type="button"
+                onClick={() => {
+                  if (box.current) box.current.open = false;
+                  onPick(x.i);
+                }}
+              >
+                <span className="toc-n">{k + 1}</span>
+                <span>{x.text}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </details>
+  );
+}
+
+/** The same outline as a sticky rail beside the text on wide screens, marking the section being read. */
+function Rail({ sections, s }: { sections: Section[]; s: S }) {
+  const [active, setActive] = useState(sections[0]?.i ?? -1);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      // the last section heading that has reached the top third of the window
+      let cur = sections[0]?.i ?? -1;
+      for (const x of sections) {
+        const el = document.getElementById(`sec-${x.i}`);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.33) cur = x.i;
+      }
+      setActive(cur);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [sections]);
+  return (
+    <nav className="rail" aria-label={str(s, "toc_t")}>
+      <b>{str(s, "toc_t")}</b>
+      <ol>
+        {sections.map((x, k) => (
+          <li key={x.i} className={x.i === active ? "on" : undefined}>
+            <a href={`#sec-${x.i}`} aria-current={x.i === active ? "location" : undefined}>
+              <span className="toc-n">{k + 1}</span>
+              <span>{x.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function Reading({ goal, blocks, s, l, focus }: { goal: string; blocks: Block[]; s: S; l: L; focus?: number }) {
   return (
     <div className="lbody">
       <div className={`goal blk${focus === -1 ? " on" : ""}`} data-b={-1}>
@@ -116,11 +239,13 @@ function Reading({ goal, blocks, s, l, focus }: { goal: string; blocks: Block[];
         </span>
         <div>
           <em>{s.goal}</em>
-          <p>{goal}</p>
+          <p>
+            <Rich text={goal} />
+          </p>
         </div>
       </div>
       {blocks.map((b, i) => (
-        <div key={i} className={`blk${focus === i ? " on" : ""}`} data-b={i}>
+        <div key={i} className={`blk${focus === i ? " on" : ""}`} data-b={i} id={b.type === "heading" ? `sec-${i}` : undefined} tabIndex={b.type === "heading" ? -1 : undefined}>
           <BlockView b={b} l={l} />
         </div>
       ))}
@@ -130,22 +255,16 @@ function Reading({ goal, blocks, s, l, focus }: { goal: string; blocks: Block[];
 
 const editable = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
-function Slides({ title, goal, blocks, s, l, takeFocus }: { title: string; goal: string; blocks: Block[]; s: S; l: { bad: string; good: string; tip: string }; takeFocus?: boolean }) {
+function Slides({ title, goal, blocks, s, l, takeFocus }: { title: string; goal: string; blocks: Block[]; s: S; l: L; takeFocus?: boolean }) {
   const deck = useMemo(() => toDeck(title, goal, blocks, str(s, "sl_end_t")), [title, goal, blocks, s]);
   const [i, setI] = useState(0);
   const frame = useRef<HTMLDivElement>(null);
   const last = deck.length - 1;
   const go = useCallback((to: number) => setI(Math.max(0, Math.min(last, to))), [last]);
 
-  // When the deck opens, bring the whole frame into view (it is sized to fit the window under the header).
+  // A click on the Slides tab hands the keyboard to the deck (LessonView scrolls the tabs and deck into view).
   useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
-    if (takeFocus) el.focus({ preventScroll: true });
-    const r = el.getBoundingClientRect();
-    if (r.bottom > window.innerHeight - 8) {
-      el.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }
+    if (takeFocus) frame.current?.focus({ preventScroll: true });
     // only when the deck first opens
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -179,9 +298,7 @@ function Slides({ title, goal, blocks, s, l, takeFocus }: { title: string; goal:
   return (
     <div className="deckw">
       <div className="deck" ref={frame} tabIndex={0} role="group" aria-roledescription="slide deck" aria-label={title}>
-        <section key={i} className={`slide k-${slide.kind}`} aria-roledescription="slide" aria-label={label}>
-          <SlideBody slide={slide} l={l} s={s} />
-        </section>
+        <SlideFrame key={i} slide={slide} label={label} l={l} s={s} />
         <div className="dbar">
           <span className="dcount" aria-hidden="true">
             {i + 1} <span>/ {deck.length}</span>
@@ -211,7 +328,35 @@ function Slides({ title, goal, blocks, s, l, takeFocus }: { title: string; goal:
   );
 }
 
-function SlideBody({ slide, l, s }: { slide: Slide; l: { bad: string; good: string; tip: string }; s: S }) {
+/** One slide. Its text shrinks to fit (see useFit), so a slide never scrolls. */
+function SlideFrame({ slide, label, l, s }: { slide: Slide; label: string; l: L; s: S }) {
+  const box = useRef<HTMLElement>(null);
+  useFit(box, [slide], 0.6);
+  const aside = slide.kind === "body" ? slide.aside : undefined;
+  return (
+    <section ref={box} className={`slide k-${slide.kind}${aside ? ` has-aside a-${aside.kind}` : ""}`} aria-roledescription="slide" aria-label={label}>
+      <SlideBody slide={slide} l={l} s={s} />
+    </section>
+  );
+}
+
+function AsideView({ a, l }: { a: Aside; l: L }) {
+  if (a.kind === "block") return <BlockView b={a.block} l={l} />;
+  if (a.kind === "num")
+    return (
+      <div className="s-num">
+        <b>{a.value}</b>
+        <span>{a.label}</span>
+      </div>
+    );
+  return (
+    <div className="s-mark-tile" aria-hidden="true">
+      <span>{a.n > 0 ? String(a.n).padStart(2, "0") : ""}</span>
+    </div>
+  );
+}
+
+function SlideBody({ slide, l, s }: { slide: Slide; l: L; s: S }) {
   if (slide.kind === "cover")
     return (
       <>
@@ -239,6 +384,18 @@ function SlideBody({ slide, l, s }: { slide: Slide; l: { bad: string; good: stri
         </a>
       </>
     );
+  const body = (
+    <div className="s-body">
+      {slide.lead && (
+        <p className="s-lead">
+          <Rich text={slide.lead} />
+        </p>
+      )}
+      {slide.blocks.map((b, j) => (
+        <BlockView key={j} b={b} l={l} />
+      ))}
+    </div>
+  );
   return (
     <>
       <h2>
@@ -249,12 +406,16 @@ function SlideBody({ slide, l, s }: { slide: Slide; l: { bad: string; good: stri
           </span>
         )}
       </h2>
-      <div className="s-body">
-        {slide.lead && <p className="s-lead">{slide.lead}</p>}
-        {slide.blocks.map((b, j) => (
-          <BlockView key={j} b={b} l={l} />
-        ))}
-      </div>
+      {slide.aside ? (
+        <div className="s-cols">
+          {body}
+          <div className="s-aside">
+            <AsideView a={slide.aside} l={l} />
+          </div>
+        </div>
+      ) : (
+        body
+      )}
     </>
   );
 }
@@ -269,6 +430,7 @@ function Classroom({
   keyReady,
   s,
   l,
+  onReadText,
 }: {
   lessonId: string;
   goal: string;
@@ -278,7 +440,8 @@ function Classroom({
   signedIn: boolean;
   keyReady: boolean;
   s: S;
-  l: { bad: string; good: string; tip: string };
+  l: L;
+  onReadText: () => void;
 }) {
   const speaker = useRef<Speaker | null>(null);
   const [silent, setSilent] = useState(false);
@@ -442,6 +605,15 @@ function Classroom({
     }
   }
 
+  // What Ustoz's screen shows: the block of this step, or of the last step that named one (the goal to begin with).
+  const shown = useMemo(() => {
+    if (step < 0) return undefined;
+    for (let k = step; k >= 0; k--) if (steps[k]?.focus !== undefined) return steps[k].focus;
+    return -1;
+  }, [step, steps]);
+  const screen = useRef<HTMLDivElement>(null);
+  useFit(screen, [shown], 0.58);
+
   const current = step >= 0 ? steps[step] : null;
   const words = useMemo(() => (current ? wordStarts(current.say) : []), [current]);
   const wordIndex = current ? words.filter((w) => w <= char).length - 1 : -1;
@@ -453,18 +625,49 @@ function Classroom({
     <div className="class">
       <div className="stage-col">
         <section className="stage" aria-label={s.cl_label}>
-          <div className={`presence${talking ? " live" : ""}`}>
-            <span className="pr-name">
-              <i aria-hidden="true" />
-              {s.cl_tutor}
-              <small>{talking ? str(s, "cl_speaking") : str(s, "cl_ready")}</small>
-            </span>
-            {step >= 0 && (
-              <span className="pr-step" aria-hidden="true">
-                {step + 1} / {steps.length}
+          <div className={`screen${talking ? " live" : ""}${step < 0 ? " is-intro" : ""}`}>
+            <div className="scr-top">
+              <span className="who-chip">
+                <UstozMark size="xs" talking={talking} beat={beat} />
+                <span>
+                  <b>{s.cl_tutor}</b>
+                  <small>
+                    <i aria-hidden="true" />
+                    {talking ? str(s, "cl_speaking") : str(s, "cl_ready")}
+                  </small>
+                </span>
               </span>
+              {step >= 0 && (
+                <span className="pr-step" aria-hidden="true">
+                  {step + 1} / {steps.length}
+                </span>
+              )}
+            </div>
+            {step < 0 ? (
+              <div className="scr-intro">
+                <UstozMark talking={talking} beat={beat} />
+              </div>
+            ) : (
+              <div className="scr-body" ref={screen} role="region" aria-label={s.cl_on_screen}>
+                <div key={shown} className="scr-in">
+                  {shown === -1 ? (
+                    <div className="goal">
+                      <span className="goal-ic">
+                        <Icon name="target" />
+                      </span>
+                      <div>
+                        <em>{s.goal}</em>
+                        <p>
+                          <Rich text={goal} />
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    shown !== undefined && blocks[shown] && <BlockView b={blocks[shown]} l={l} />
+                  )}
+                </div>
+              </div>
             )}
-            <UstozMark talking={talking} beat={beat} />
           </div>
           <div className="caption" aria-live="polite">
             {current ? (
@@ -532,24 +735,10 @@ function Classroom({
           )}
         </section>
 
-        {focus !== undefined && (
-          <div className="focus-inline" aria-hidden="true">
-            <span className="fi-label">{s.cl_on_screen}</span>
-            {focus === -1 ? (
-              <div className="goal">
-                <span className="goal-ic">
-                  <Icon name="target" />
-                </span>
-                <div>
-                  <em>{s.goal}</em>
-                  <p>{goal}</p>
-                </div>
-              </div>
-            ) : (
-              blocks[focus] && <BlockView b={blocks[focus]} l={l} />
-            )}
-          </div>
-        )}
+        <button type="button" className="btn read-text" onClick={onReadText}>
+          <Icon name="text" size={18} />
+          {str(s, "cl_read_text")}
+        </button>
 
         <section className="ask">
           {last && !(last.error === "needs_key" && !last.a) && (

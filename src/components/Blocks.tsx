@@ -1,19 +1,35 @@
 import type { Block } from "@/lib/content-schema";
 import { Icon } from "./Icon";
+import { CodeBlock } from "./Code";
 
-type L = { bad: string; good: string; tip: string };
+/**
+ * Text with inline code: a short run between backticks (`npm i`, `.env`, `stop_reason`) is shown in monospace.
+ * Lesson and question text use it for file names, commands and field names inside a sentence.
+ */
+export function Rich({ text }: { text: string }) {
+  if (!text.includes("`")) return <>{text}</>;
+  const parts = text.split(/`([^`\n]{1,120})`/);
+  return (
+    <>
+      {parts.map((p, i) => (i % 2 ? <code key={i}>{p}</code> : p))}
+    </>
+  );
+}
+
+/** Labels the blocks need; copy/copied/code are for code panels and fall back to English. */
+export type L = { bad: string; good: string; tip: string; copy?: string; copied?: string; code?: string };
 
 export function BlockView({ b, l }: { b: Block; l: L }) {
   switch (b.type) {
     case "heading":
-      return <h3>{b.text}</h3>;
+      return <h3><Rich text={b.text} /></h3>;
     case "paragraph":
-      return <p>{b.text}</p>;
+      return <p><Rich text={b.text} /></p>;
     case "list":
       return (
         <ul>
           {b.items.map((x, i) => (
-            <li key={i}>{x}</li>
+            <li key={i}><Rich text={x} /></li>
           ))}
         </ul>
       );
@@ -44,7 +60,7 @@ export function BlockView({ b, l }: { b: Block; l: L }) {
           </span>
           <div>
             <em>{l.tip}</em>
-            <p>{b.text}</p>
+            <p><Rich text={b.text} /></p>
           </div>
         </div>
       );
@@ -75,6 +91,8 @@ export function BlockView({ b, l }: { b: Block; l: L }) {
           )}
         </figure>
       );
+    case "code":
+      return <CodeBlock code={b.code} lang={b.lang} file={b.file} caption={b.caption} s={l} />;
     case "video":
       return (
         <figure>
