@@ -125,9 +125,11 @@ export function Chat({ s, keyReady = true, starters = [] }: { s: S; keyReady?: b
         <button className="btn pri icon" disabled={noKey || busy || !text.trim()} aria-label={s.send}>
           <Icon name="send" size={20} />
         </button>
-        <button type="button" className="btn ghost" onClick={() => setMsgs([])} disabled={busy}>
-          {s.clear}
-        </button>
+        {msgs.length > 0 && (
+          <button type="button" className="btn ghost" onClick={() => setMsgs([])} disabled={busy}>
+            {s.clear}
+          </button>
+        )}
       </form>
     </div>
   );

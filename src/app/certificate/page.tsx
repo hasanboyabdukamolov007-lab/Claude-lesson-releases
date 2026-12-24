@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/session";
 import { BrandMark } from "@/components/BrandMark";
 import { Icon } from "@/components/Icon";
 import { PrintButton } from "@/components/PrintButton";
-import { longDate } from "@/components/format";
+import { certNumber, longDate } from "@/components/format";
 import { hasOwnName } from "@/components/welcome-state";
 import { setNameAction } from "../welcome/actions";
 
@@ -69,6 +69,7 @@ export default async function Certificate() {
     .from(schema.progress)
     .where(and(eq(schema.progress.userId, user.id), isNotNull(schema.progress.completedAt)));
   const when = row?.at ? new Date(row.at) : new Date();
+  const number = certNumber(user.id, when);
 
   return (
     <section className="cert-page">
@@ -104,6 +105,10 @@ export default async function Certificate() {
               <span>{t("cert_course")}</span>
               <b>{t("cert_course_v")}</b>
             </div>
+            <div>
+              <span>{t("cert_no")}</span>
+              <b className="cert-no">{number}</b>
+            </div>
           </div>
           <p className="cert-disc">{t("disc")}</p>
         </div>
@@ -111,3 +116,4 @@ export default async function Certificate() {
     </section>
   );
 }
+

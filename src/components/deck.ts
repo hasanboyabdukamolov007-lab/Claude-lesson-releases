@@ -9,6 +9,16 @@ export type Slide =
 export const MAX_BULLETS = 4;
 /** A paragraph this short reads as the lead line of the list that follows it. */
 const LEAD_CHARS = 220;
+/** A paragraph longer than this is a wall of text on a slide: it is shown as one bullet per sentence. */
+export const WALL_CHARS = 240;
+
+/** Splits text into sentences at ". ", "! ", "? " or "… " before a capital letter, so "claude.ai" or "Opus 5.5" stay whole. */
+export function sentences(text: string): string[] {
+  return text
+    .split(/(?<=[.!?…])\s+(?=[\p{Lu}“"«(])/u)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
 
 /**
  * Turns a lesson into a real slide deck: a cover with the goal, then one idea per slide
@@ -33,6 +43,13 @@ export function toDeck(title: string, goal: string, blocks: Block[], endTitle: s
     if (b.type === "list") {
       pushList(deck, section, b.items);
       continue;
+    }
+    if (b.type === "paragraph" && b.text.length > WALL_CHARS) {
+      const parts = sentences(b.text);
+      if (parts.length > 1) {
+        pushList(deck, section, parts);
+        continue;
+      }
     }
     deck.push({ kind: "body", title: section, blocks: [b] });
   }

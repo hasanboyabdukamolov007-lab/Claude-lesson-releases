@@ -58,7 +58,6 @@ export default async function Welcome() {
           </button>
         </div>
       </form>
-      <p className="wl-disc">{t("disc")}</p>
     </section>
   );
 }

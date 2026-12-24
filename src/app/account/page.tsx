@@ -11,14 +11,20 @@ import { Icon } from "@/components/Icon";
 import { isOpenEnded, longDate } from "@/components/format";
 import { hasOwnName } from "@/components/welcome-state";
 import { activateLicenseAction, removeKeyAction, saveKeyAction } from "./actions";
-import { licenseView } from "./license-info";
+import { licenseView, RENEW_DAYS } from "./license-info";
+import { store } from "@/components/store";
 
 export async function generateMetadata() {
   const { t } = await pageContext();
   return { title: t("acc_t") };
 }
 
-/** Where learners create a Claude API key (Claude Console). Checked against platform.claude.com/docs/en/get-api-key, 2026-12-23. */
+/**
+ * Claude Console pages for learners. Checked on 2026-12-24 against platform.claude.com/docs/en/get-api-key
+ * (keys page) and platform.claude.com/docs/en/about-claude/pricing (Billing page, $5 minimum, no free tier, USD).
+ */
+const CONSOLE_URL = "https://platform.claude.com/";
+const BILLING_URL = "https://platform.claude.com/spending/billing";
 const KEYS_URL = "https://platform.claude.com/keys/api-keys";
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ k?: string; l?: string }> }) {
@@ -39,7 +45,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   };
   const date = (d: Date) => longDate(d, locale);
   const end = lic ? lic.expires : (sub?.currentPeriodEnd ?? null);
-  const licMsg = l === "ok" || l === "invalid" || l === "expired" || l === "not_configured" ? l : l ? "invalid" : null;
+  const licMsg = l === "ok" || l === "invalid" || l === "expired" || l === "not_configured" || l === "revoked" ? l : l ? "invalid" : null;
+  const renewSoon = lic?.daysLeft != null && lic.daysLeft <= RENEW_DAYS;
+  const buyUrl = store().purchaseUrl;
   const keyWorks = [t("key_free_1"), t("key_free_2"), t("key_free_3")];
   const keyNeeds = [t("key_need_1"), t("key_need_2"), t("key_need_3")];
 
@@ -70,7 +78,24 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <span className="badge pro">{t("lock_pro")}</span>
               {isOpenEnded(end) ? t("acc_plan_pro_open") : t("acc_plan_pro", { date: date(end!) })}
             </p>
-            {lic?.name && <p className="lic-owner">{t("lic_owner", { name: lic.name })}</p>}
+            {lic?.holder && <p className="lic-owner">{t("lic_owner", { name: lic.holder })}</p>}
+            {renewSoon && (
+              <div className="info-card renew" role="status">
+                <span className="info-ic">
+                  <Icon name="clock" size={18} />
+                </span>
+                <div>
+                  <b>{t("renew_t", { n: lic!.daysLeft! })}</b>
+                  <p>{t("renew_s")}</p>
+                  {buyUrl && (
+                    <a className="btn sm pri" href={buyUrl} target="_blank" rel="noopener noreferrer">
+                      {t("renew_btn")}
+                      <Icon name="out" size={16} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
           </>
         ) : (
           <>
@@ -95,6 +120,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           {sub ? (
             <>
               <p className="muted">{isOpenEnded(end) ? t("lic_no_end") : t("lic_until", { date: date(end!) })}</p>
+              {lic?.id && <p className="muted lic-id">{t("lic_id", { id: lic.id })}</p>}
               <details className="more">
                 <summary>{t("lic_other")}</summary>
                 <LicenseForm t={t} />
@@ -149,13 +175,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <ol className="key-steps">
               <li>
                 {t("key_step_1")}{" "}
-                <a href={KEYS_URL} target="_blank" rel="noopener noreferrer">
-                  platform.claude.com
-                  <Icon name="out" size={14} />
-                </a>
+                <ExtLink href={CONSOLE_URL}>platform.claude.com</ExtLink>
               </li>
-              <li>{t("key_step_2")}</li>
-              <li>{t("key_step_3")}</li>
+              <li>
+                {t("key_step_2")} <ExtLink href={BILLING_URL}>Billing</ExtLink>
+              </li>
+              <li>
+                {t("key_step_3")} <ExtLink href={KEYS_URL}>API keys</ExtLink>
+              </li>
               <li>{t("key_step_4")}</li>
             </ol>
             <div className="key-facts">
@@ -206,6 +233,15 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </p>
       )}
     </section>
+  );
+}
+
+function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a className="ext" href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <Icon name="out" size={14} />
+    </a>
   );
 }
 

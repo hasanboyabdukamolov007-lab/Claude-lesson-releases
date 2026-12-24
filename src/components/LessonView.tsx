@@ -57,6 +57,8 @@ export function LessonView(props: {
   const { lessonId, title, goal, blocks, steps, locale, signedIn, s } = props;
   const keyReady = props.keyReady ?? true;
   const [mode, setMode] = useState<Mode>("teach");
+  // a mouse or touch click on "Slides" hands the keyboard to the deck, so ← and → turn slides right away
+  const [deckFocus, setDeckFocus] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const l = { bad: s.bad, good: s.good, tip: s.tip };
   const labels: Record<Mode, [string, string]> = { teach: [s.cl_with, "tutor"], txt: [s.txt, "text"], sl: [s.sl, "slides"] };
@@ -85,7 +87,10 @@ export function LessonView(props: {
             aria-selected={mode === m}
             aria-controls={`panel-${m}`}
             tabIndex={mode === m ? 0 : -1}
-            onClick={() => setMode(m)}
+            onClick={(e) => {
+              setMode(m);
+              setDeckFocus(m === "sl" && e.detail > 0);
+            }}
             onKeyDown={(e) => onTabKey(e, i)}
           >
             <Icon name={labels[m][1]} />
@@ -96,7 +101,7 @@ export function LessonView(props: {
       <div role="tabpanel" id={`panel-${mode}`} aria-labelledby={`tab-${mode}`}>
         {mode === "teach" && <Classroom {...{ lessonId, goal, blocks, steps, locale, signedIn, keyReady, s, l }} />}
         {mode === "txt" && <Reading goal={goal} blocks={blocks} s={s} l={l} />}
-        {mode === "sl" && <Slides title={title} goal={goal} blocks={blocks} s={s} l={l} />}
+        {mode === "sl" && <Slides title={title} goal={goal} blocks={blocks} s={s} l={l} takeFocus={deckFocus} />}
       </div>
     </>
   );
@@ -125,12 +130,25 @@ function Reading({ goal, blocks, s, l, focus }: { goal: string; blocks: Block[];
 
 const editable = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
-function Slides({ title, goal, blocks, s, l }: { title: string; goal: string; blocks: Block[]; s: S; l: { bad: string; good: string; tip: string } }) {
+function Slides({ title, goal, blocks, s, l, takeFocus }: { title: string; goal: string; blocks: Block[]; s: S; l: { bad: string; good: string; tip: string }; takeFocus?: boolean }) {
   const deck = useMemo(() => toDeck(title, goal, blocks, str(s, "sl_end_t")), [title, goal, blocks, s]);
   const [i, setI] = useState(0);
   const frame = useRef<HTMLDivElement>(null);
   const last = deck.length - 1;
   const go = useCallback((to: number) => setI(Math.max(0, Math.min(last, to))), [last]);
+
+  // When the deck opens, bring the whole frame into view (it is sized to fit the window under the header).
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    if (takeFocus) el.focus({ preventScroll: true });
+    const r = el.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 8) {
+      el.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    // only when the deck first opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Arrow keys work anywhere on the page while the deck is open, except while typing.
   useEffect(() => {
@@ -506,7 +524,12 @@ function Classroom({
               </li>
             ))}
           </ol>
-          {silent && <p className="silent-note">{s.cl_silent}</p>}
+          {silent && (
+            <p className="silent-note">
+              <Icon name="cc" size={16} />
+              {s.cl_silent}
+            </p>
+          )}
         </section>
 
         {focus !== undefined && (

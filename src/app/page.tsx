@@ -19,6 +19,7 @@ export default async function Home() {
   const levels = [...new Set(lessons.map((l) => l.level))].sort((a, b) => a - b);
   const counts = courseCounts();
   const started = finished > 0;
+  const complete = finished === lessons.length && lessons.length > 0;
   const how = [
     { icon: "tutor", n: 1 },
     { icon: "chat", n: 2 },
@@ -32,10 +33,17 @@ export default async function Home() {
           <h1>{t("hero_t")}</h1>
           <p className="lead">{t("hero_s", counts)}</p>
           <div className="row">
-            <Link className="btn pri lg" href={`/learn/${nextLesson.id}`}>
-              <Icon name="play" size={18} />
-              {started ? t("cont") : t("home_start")}
-            </Link>
+            {complete ? (
+              <Link className="btn pri lg" href="/certificate">
+                <Icon name="award" size={18} />
+                {t("cert_open")}
+              </Link>
+            ) : (
+              <Link className="btn pri lg" href={`/learn/${nextLesson.id}`}>
+                <Icon name="play" size={18} />
+                {started ? t("cont") : t("home_start")}
+              </Link>
+            )}
             <Link className="btn ghost" href="/learn">
               {t("cat_all")}
             </Link>
@@ -68,35 +76,51 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="next-card" aria-labelledby="next-t">
-        <div className="nc-text">
-          <span className="kicker">{started ? t("home_next_k") : t("home_first_k")}</span>
-          <h2 id="next-t">{next.title}</h2>
-          <p>{next.goal}</p>
-          <span className="nc-meta">
-            <span className="badge">{t("lv_n", { n: nextLesson.level })}</span>
-            <span className="badge">
-              <Icon name="clock" size={14} />
-              {t("min", { n: nextLesson.minutes })}
-            </span>
-            {FREE_LEVELS.has(nextLesson.level) && <span className="badge free">{t("free_badge")}</span>}
-          </span>
-        </div>
-        <div className="nc-side">
-          {user && (
-            <div className="pg">
-              <span>{t("prog", { n: finished, m: lessons.length })}</span>
-              <span className="bar">
-                <i style={{ width: `${Math.round((finished / lessons.length) * 100)}%` }} />
+      {complete ? (
+        <section className="next-card done" aria-labelledby="next-t">
+          <div className="nc-text">
+            <span className="kicker">{t("cert_done_k")}</span>
+            <h2 id="next-t">{t("home_done_t")}</h2>
+            <p>{t("home_done_s", counts)}</p>
+          </div>
+          <div className="nc-side">
+            <Link className="btn pri" href="/certificate">
+              <Icon name="award" size={18} />
+              {t("cert_open")}
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <section className="next-card" aria-labelledby="next-t">
+          <div className="nc-text">
+            <span className="kicker">{started ? t("home_next_k") : t("home_first_k")}</span>
+            <h2 id="next-t">{next.title}</h2>
+            <p>{next.goal}</p>
+            <span className="nc-meta">
+              <span className="badge">{t("lv_n", { n: nextLesson.level })}</span>
+              <span className="badge">
+                <Icon name="clock" size={14} />
+                {t("min", { n: nextLesson.minutes })}
               </span>
-            </div>
-          )}
-          <Link className="btn pri" href={`/learn/${nextLesson.id}`}>
-            {started ? t("cont") : t("home_start")}
-            <Icon name="right" size={18} />
-          </Link>
-        </div>
-      </section>
+              {FREE_LEVELS.has(nextLesson.level) && <span className="badge free">{t("free_badge")}</span>}
+            </span>
+          </div>
+          <div className="nc-side">
+            {user && (
+              <div className="pg">
+                <span>{t("prog", { n: finished, m: lessons.length })}</span>
+                <span className="bar">
+                  <i style={{ width: `${Math.round((finished / lessons.length) * 100)}%` }} />
+                </span>
+              </div>
+            )}
+            <Link className="btn pri" href={`/learn/${nextLesson.id}`}>
+              {started ? t("cont") : t("home_start")}
+              <Icon name="right" size={18} />
+            </Link>
+          </div>
+        </section>
+      )}
 
       <section className="how" aria-labelledby="how-t">
         <div className="sec-h">

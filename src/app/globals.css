@@ -32,6 +32,7 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 * { min-width: 0; }
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 html { accent-color: var(--cobalt); }
@@ -146,7 +147,7 @@ footer.foot .brand .mark { width: 24px; height: 24px; }
 /* Home */
 .kicker { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1.2 var(--body); text-transform: uppercase; letter-spacing: 0.09em; color: var(--cobalt); margin-bottom: 14px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 5vw, 64px) 0 clamp(20px, 3vw, 36px); }
-.hero h1 { font-size: clamp(32px, 4.1vw, 50px); max-width: 15ch; }
+.hero h1 { font-size: clamp(31px, 3.5vw, 44px); line-height: 1.1; max-width: 17ch; }
 .hero .lead { margin-top: 18px; }
 .hero .row { margin-top: 26px; }
 .btn.lg { min-height: 52px; padding: 12px 26px; font-size: 17px; }
@@ -285,12 +286,13 @@ a.card:hover { border-color: var(--cobalt); box-shadow: var(--shadow); color: in
 .ctrl .play { min-width: 150px; }
 .steps { list-style: none; display: flex; gap: 5px; margin: 0; padding: 4px 20px 16px; }
 .steps li { flex: 1; margin: 0; }
-.steps button { display: block; width: 100%; height: 22px; padding: 9px 0; border: 0; background: transparent; cursor: pointer; }
-.steps button::before { content: ""; display: block; height: 4px; border-radius: 99px; background: var(--field-line); opacity: 0.55; transition: background 0.2s, opacity 0.2s; }
+.steps button { display: block; width: 100%; height: 24px; padding: 10px 0; border: 0; background: transparent; cursor: pointer; }
+.steps button::before { content: ""; display: block; height: 4px; border-radius: 99px; background: var(--field-line); opacity: 1; transition: background 0.2s, opacity 0.2s; }
 .steps .past button::before, .steps .now button::before { opacity: 1; }
 .steps .past button::before { background: var(--ishqor); }
 .steps .now button::before { background: var(--saffron); }
-.silent-note { margin: 0; padding: 10px 20px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); max-width: none; }
+.silent-note { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 20px 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.4; color: var(--ink-2); max-width: none; }
+.silent-note .ic { flex: none; color: var(--cobalt); }
 
 .focus-inline { display: none; }
 .ask { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 14px; box-shadow: var(--shadow); }
@@ -341,7 +343,7 @@ figure { margin: 18px 0; }
 figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
 
 /* Slides: a real 16:9 deck that fits the window. Text scales with the frame (container units). */
-.deckw { margin: 0 auto 20px; width: min(100%, calc((100svh - 230px) * 16 / 9)); min-width: min(100%, 560px); }
+.deckw { margin: 0 auto 20px; width: min(100%, calc((100svh - 176px) * 16 / 9)); min-width: min(100%, 560px); }
 .deck { position: relative; aspect-ratio: 16 / 9; container-type: size; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(22, 32, 58, 0.06), 0 24px 48px -28px rgba(22, 32, 58, 0.35); }
 .deck:focus-visible { outline-offset: 4px; }
 .deck:fullscreen { border-radius: 0; border: 0; width: 100vw; height: 100vh; aspect-ratio: auto; }
@@ -582,7 +584,6 @@ fieldset:disabled .opt { cursor: default; }
 .wl-n { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--panel-2); color: var(--cobalt); }
 .wl-form { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-stage); padding: clamp(18px, 3vw, 28px); box-shadow: var(--shadow); }
 .wl-form .field { margin-top: 0; max-width: 460px; }
-.wl-disc { font-size: 13px; color: var(--ink-2); margin-top: 18px; }
 
 /* Certificate */
 .cert-wait { text-align: left; }
@@ -695,3 +696,21 @@ fieldset:disabled .opt { cursor: default; }
   .cert-foot { flex-direction: column; margin-top: 24px; }
   .seller div { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Round 1 polish */
+.ain .btn { flex: none; }
+.ain .btn.icon { width: 52px; min-height: 52px; }
+.renew { margin-top: 14px; background: var(--saffron-soft); border-color: color-mix(in srgb, var(--saffron) 40%, var(--line)); }
+.renew .info-ic { color: var(--saffron-ink); }
+.lic-id { font-size: 14px; font-variant-numeric: tabular-nums; }
+/* the porcelain mark sits a little softer on the dark ground */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ustoz-svg { filter: brightness(0.9) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45)); } }
+:root[data-theme="dark"] .ustoz-svg { filter: brightness(0.9) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45)); }
+.cert-no { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.next-card.done { border-color: color-mix(in srgb, var(--ishqor) 45%, var(--line)); background: linear-gradient(120deg, var(--panel) 55%, var(--ishqor-soft)); }
+.lock-h { align-items: flex-start; }
+.lock-h .goal-ic { flex: none; }
+@media (max-width: 560px) {
+  .wl-form .row .btn { flex: 1 1 100%; }
+}
+.panel[id] { scroll-margin-top: 90px; }

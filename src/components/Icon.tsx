@@ -7,6 +7,12 @@ const P: Record<string, React.ReactNode> = {
       <circle cx="12" cy="12" r="1" fill="currentColor" />
     </>
   ),
+  cc: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M10.5 10.3a2.2 2.2 0 1 0 0 3.4M17 10.3a2.2 2.2 0 1 0 0 3.4" />
+    </>
+  ),
   expand: <path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15" />,
   keys: (
     <>

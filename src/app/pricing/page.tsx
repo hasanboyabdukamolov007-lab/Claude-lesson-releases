@@ -36,6 +36,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const prices = (["month", "year"] as const)
     .map((period) => pro.prices.find((p) => p.period === period && p.currency === currency) ?? pro.prices.find((p) => p.period === period))
     .filter((p) => p !== undefined);
+  // "N months free" follows from the two prices, so it can never promise more than they give
+  const [pm, py] = [prices.find((p) => p.period === "month"), prices.find((p) => p.period === "year")];
+  const freeMonths = pm && py && pm.amount > 0 ? Math.floor(12 - py.amount / pm.amount + 1e-9) : 0;
 
   const feature = (text: string) => (
     <li key={text}>
@@ -61,7 +64,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           <label>
             <input type="radio" name="per" id="per-y" />
             {t("pr_per_y")}
-            <span className="save">{t("pr_save")}</span>
+            {freeMonths >= 1 && <span className="save">{t("pr_save", { n: freeMonths })}</span>}
           </label>
         </fieldset>
         )}
