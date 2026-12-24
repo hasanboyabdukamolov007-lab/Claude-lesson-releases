@@ -11,16 +11,15 @@ import { desktopHostOk, desktopRedirect } from "@/lib/desktop-host";
  */
 export function proxy(req: NextRequest) {
   if (process.env.MAHORAT_DESKTOP !== "1") return NextResponse.next();
-  if (!desktopHostOk(req.headers.get("host"))) {
+  const host = req.headers.get("host");
+  if (!desktopHostOk(host)) {
     return new NextResponse("Forbidden", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
   const to = desktopRedirect(req.nextUrl.pathname);
   if (to) {
-    // An absolute URL is required here; the Host it is built from was checked just above.
-    const url = req.nextUrl.clone();
-    url.pathname = to;
-    url.search = "";
-    const res = NextResponse.redirect(url, 307);
+    // An absolute URL is required here. It is built from the Host header, checked just above, and not from
+    // req.nextUrl, which can rename 127.0.0.1 to localhost: the session cookie lives on the exact host.
+    const res = NextResponse.redirect(new URL(to, `http://${host}`), 307);
     res.headers.set("Cache-Control", "no-store");
     return res;
   }
