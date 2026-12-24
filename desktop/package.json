@@ -2,7 +2,7 @@
   "name": "mahorat-desktop",
   "productName": "Mahorat",
   "version": "0.2.0",
-  "description": "Mahorat: Claude bilan professional ishlashni o‘rgatuvchi interaktiv kurs",
+  "description": "Mahorat: Claude bilan professional ishlashni oʻrgatuvchi interaktiv kurs",
   "author": "Mahorat",
   "license": "UNLICENSED",
   "private": true,
@@ -10,7 +10,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64 --publish never",
-    "release": "electron-builder --win nsis --x64 --publish always"
+    "release": "electron-builder --win nsis --x64 --publish always",
+    "pack:linux": "electron-builder --linux dir --publish never"
   },
   "dependencies": {
     "electron-updater": "6.8.11"
@@ -22,17 +23,30 @@
   "build": {
     "appId": "uz.mahorat.desktop",
     "productName": "Mahorat",
-    "copyright": "Mahorat. Anthropic bilan bog‘liq emas.",
+    "copyright": "Mahorat. Anthropic bilan bogʻliq emas.",
     "directories": {
       "output": "dist",
       "buildResources": "build"
     },
     "files": [
       "main.cjs",
+      "text.cjs",
       "loading.html",
       "package.json"
     ],
     "asar": true,
+    "electronLanguages": [
+      "en-US",
+      "ru"
+    ],
+    "electronFuses": {
+      "runAsNode": true,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
     "win": {
       "target": [
         {
@@ -46,12 +60,21 @@
       "artifactName": "Mahorat-Setup-${version}.${ext}"
     },
     "nsis": {
-      "oneClick": false,
+      "oneClick": true,
       "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
+      "runAfterFinish": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Mahorat",
+      "uninstallDisplayName": "Mahorat — Claude kursi",
+      "installerLanguages": [
+        "uz_UZ",
+        "ru_RU",
+        "en_US"
+      ],
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": false,
+      "include": "build/installer.nsh",
       "deleteAppDataOnUninstall": false
     },
     "linux": {

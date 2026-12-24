@@ -33,7 +33,35 @@ To try buying Pro without real money, add `DEV_PAYMENTS=1` to `.env.local` (work
 
 ## Windows app
 
-The same site runs as an installable Windows app (`desktop/`). The app starts the site's server on the learner's own computer, signs them in as a single local learner, and keeps their progress in its own folder. There is no account, no payment page and no outside server: Pro opens with a license key, and Ustoz and grading use the learner's own Claude API key, stored encrypted on that computer.
+The same site runs as an installable Windows app (`desktop/`). The app starts the site's server on the learner's own computer (127.0.0.1 only), signs them in as a single local learner, and keeps their progress in its own folder. There is no account and no outside server: Pro opens with a license key, and Ustoz and grading use the learner's own Claude API key, stored encrypted on that computer (the encryption secret is sealed with Windows data protection, DPAPI).
+
+### Installing (for learners)
+
+**Oʻzbekcha**
+
+1. `Mahorat-Setup-<versiya>.exe` faylini yuklab oling va ishga tushiring. Administrator huquqi kerak emas: Mahorat faqat sizning Windows foydalanuvchingiz uchun oʻrnatiladi.
+2. Windows “Windows protected your PC” (“Компьютер защищен”) oynasini koʻrsatsa, **More info → Run anyway** (**Подробнее → Выполнить в любом случае**) ni bosing. Bu ogohlantirish ilova hali raqamli imzo bilan imzolanmagani uchun chiqadi.
+3. Oʻrnatish bir necha soniyada tugaydi va Mahorat oʻzi ochiladi. Ish stoli va Start menyusida “Mahorat” yorligʻi paydo boʻladi.
+4. Yangi versiya chiqsa, Mahorat yuklab olishdan oldin soʻraydi, yuklanishini vazifalar panelida koʻrsatadi va qayta ishga tushirishni taklif qiladi. Natijalaringiz saqlanib qoladi.
+5. Natijalar, sozlamalar va API kaliti `%APPDATA%\Mahorat` papkasida, dastur esa `%LOCALAPPDATA%\Programs\Mahorat` papkasida turadi. Oʻchirish: **Sozlamalar → Ilovalar → Mahorat → Oʻchirish**. Oʻchiruvchi natijalaringizni ham oʻchirish-oʻchirmasligini soʻraydi; “Yoʻq” desangiz, ular qoladi.
+
+**English**
+
+1. Download `Mahorat-Setup-<version>.exe` and run it. No administrator rights are needed: Mahorat installs for your Windows user only.
+2. If Windows shows “Windows protected your PC”, click **More info → Run anyway**. The warning appears because the app is not code-signed yet.
+3. Installing takes a few seconds and Mahorat opens by itself, with a “Mahorat” shortcut on the desktop and in the Start menu.
+4. When a new version is out, Mahorat asks before downloading it, shows the download on the taskbar, and offers to restart. Your progress is kept.
+5. Progress, settings and the API key live in `%APPDATA%\Mahorat`; the program lives in `%LOCALAPPDATA%\Programs\Mahorat`. To remove it: **Settings → Apps → Mahorat → Uninstall**. The uninstaller asks whether to delete your progress too; choose “No” to keep it.
+
+### How the app behaves
+
+- One server per install: a second start only brings the open window forward, and `data\server.lock` stops a second server from opening the same database. If the app is killed (Task Manager, a crash), its server stops by itself within a few seconds. If the server stops while the app is open, the app offers to restart it.
+- The local address keeps the same port between starts and updates (saved in `desktop-state.json`), so lesson drafts kept by the page survive.
+- Before a new version first opens the database, the app copies it to `data\backups` (the newest two are kept); if the app then cannot start, the error dialog offers to restore the backup.
+- The Mahorat menu has **License and account**, **Check for updates** and, when the course settings have one, **Buy Pro** (`content/plans.json` → `store.purchaseUrl`). The Help menu has the contact link and email when `content/seller.json` has them (`supportUrl`, `email`), the data and log folders, and **About**. Empty settings hide these items.
+- Log file: `%APPDATA%\Mahorat\logs\mahorat.log`.
+
+### Building
 
 Build the installer on Windows:
 
@@ -44,16 +72,33 @@ cd desktop && npm ci
 npm run dist                    # desktop/dist/Mahorat-Setup-<version>.exe
 ```
 
-GitHub Actions does the same on every pull request (`.github/workflows/desktop.yml`) and keeps the installer as a download on the run.
+GitHub Actions does the same on every pull request (`.github/workflows/desktop.yml`), then starts the packaged app on the Windows runner three ways: the server on its own (`/learn` must answer 200), the whole app without a window (`MAHORAT_SMOKE=1`: start, sign in, stop, and check that the secret is sealed), and a normal start killed like Task Manager does (its server must stop by itself). The installer is kept as a download on the run.
+
+To try the app on Linux: `npm run build:standalone`, then `cd desktop && npm run pack:linux` and run `dist/linux-unpacked/mahorat-desktop` (auto-update is Windows only).
 
 ### Releasing an update
 
-1. Raise `version` in `desktop/package.json`, for example to `0.3.0`, and merge.
-2. Push a tag with the same number: `git tag v0.3.0 && git push origin v0.3.0`.
-3. The workflow builds the installer and uploads it, with `latest.yml`, to a **draft** release.
-4. Publish the draft on GitHub. Installed apps check for updates on start and every 6 hours, download it in the background, and install it when the learner restarts.
+1. Run `npm run license:keygen` once and commit `content/license-public.pem` (see License keys). Tag builds set `MAHORAT_REQUIRE_LICENSE_KEY=1`, so they stop when the key is missing.
+2. Raise `version` in `desktop/package.json`, for example to `0.3.0`, and merge.
+3. Push a tag with the same number: `git tag v0.3.0 && git push origin v0.3.0`.
+4. The workflow builds and tests the installer, then a separate job (the only one allowed to write) puts `Mahorat-Setup-0.3.0.exe`, its `.blockmap` and `latest.yml` on a **draft** release.
+5. Check that the draft has those three files, then publish it as the **latest release** (not a pre-release). Installed apps check on start and every 6 hours.
 
 Auto-update reads releases from this repository, so the repository's releases must be public.
+
+### Checklist on a real Windows PC (owner)
+
+Before selling, on Windows 10 22H2 and Windows 11:
+
+1. Uninstall any earlier test build of Mahorat first (0.2.0 used a different installer that could install for all users).
+2. Install as a Windows user whose name has a space and Cyrillic letters; check the installer's language and that no administrator prompt appears.
+3. SmartScreen: **More info → Run anyway** works; Windows Defender (and Kaspersky, if you can) do not quarantine the app.
+4. The first start takes under 15 seconds; lessons open with the internet off.
+5. Do half a lab, close and reopen the app: the draft is still there.
+6. End **Mahorat** in Task Manager, then start it again: it opens normally and Task Manager shows no leftover Mahorat process.
+7. Save an API key, restart the app: the key still works.
+8. Publish a test update (for example 0.2.1): the app asks, shows progress, restarts into the new version, and progress, license and API key are kept.
+9. Uninstall and choose “No”: `%APPDATA%\Mahorat` stays; reinstall continues where you stopped. Uninstall and choose “Yes”: the folder is gone.
 
 ### License keys
 
