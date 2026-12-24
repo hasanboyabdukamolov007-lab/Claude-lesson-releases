@@ -64,12 +64,31 @@ const COMMON = new Set([
  *  - "filler": the text contains filler words such as "lorem ipsum" or "asdf";
  *  - "stuffed": more than half of the words are the lab's own keywords, or fewer than 10 different words are left
  *    once the keywords are taken out, or (in texts of 30+ words) fewer than 1 word in 5 is different from the rest
- *    (the same sentence pasted over and over).
+ *    (the same sentence pasted over and over), or more than half of its 6-word runs occur
+ *    more than once (a block of hints pasted several times).
  * A keyword is a word of 3+ letters from the lab's hints (not a common word such as "the" or "bilan"); words of
  * 4+ letters also match with an ending ("tasdiq" in "tasdiqlang"). A real prompt, spec or answer easily passes all
  * three; a list of the checklist's keywords does not, and the learner is told so (issue "stuffed").
  */
-export const STUFFING = { maxKeywordShare: 0.5, minOtherDistinct: 10, minDistinctRatio: 0.2, ratioFromWords: 30 } as const;
+export const STUFFING = { maxKeywordShare: 0.5, minOtherDistinct: 10, minDistinctRatio: 0.2, ratioFromWords: 30, maxRepeatShare: 0.5 } as const;
+
+/** Share of the text's 6-word runs that appear more than once: high when a block is pasted several times. */
+function repeatShare(tokens: string[]): number {
+  const n = 6;
+  if (tokens.length < n * 3) return 0;
+  const seen = new Map<string, number>();
+  for (let i = 0; i + n <= tokens.length; i++) {
+    const k = tokens.slice(i, i + n).join(" ");
+    seen.set(k, (seen.get(k) ?? 0) + 1);
+  }
+  let total = 0;
+  let repeated = 0;
+  for (const c of seen.values()) {
+    total += c;
+    if (c > 1) repeated += c;
+  }
+  return repeated / total;
+}
 
 export type LabIssue = "short" | "long" | "words" | "filler" | "stuffed" | "missing";
 
@@ -138,7 +157,8 @@ export function gradeLab(check: Lab, text: string): LabResult {
     tokens.length > 0 &&
     (kwCount / tokens.length > STUFFING.maxKeywordShare ||
       otherDistinct < STUFFING.minOtherDistinct ||
-      (tokens.length >= STUFFING.ratioFromWords && distinctRatio < STUFFING.minDistinctRatio));
+      (tokens.length >= STUFFING.ratioFromWords && distinctRatio < STUFFING.minDistinctRatio) ||
+      repeatShare(tokens) > STUFFING.maxRepeatShare);
 
   const missing = !found.every(Boolean) || !matched.every(Boolean);
   const issue: LabIssue | undefined = tooShort

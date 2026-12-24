@@ -18,6 +18,7 @@ import { newId } from "@/lib/security";
 import { isDone } from "@/lib/progress";
 import { POST as checkPOST } from "@/app/api/check/route";
 import { POST as progressPOST } from "@/app/api/progress/route";
+import labSamples from "./fixtures/lab-samples.json";
 
 const ORIGIN = "http://localhost:3000";
 const post = (body: unknown, origin: string | null = ORIGIN) =>
@@ -42,7 +43,8 @@ function rightAnswer(c: Check, viewer: string, lessonId: string, i: number): unk
     case "fill":
       return { kind: "fill", text: c.accept[0] };
     case "lab":
-      return { kind: "lab", text: "not used here" };
+      // A realistic learner answer for this lab, written when the lab was (tests/fixtures/lab-samples.json).
+      return { kind: "lab", text: (labSamples as Record<string, string>)[`${lessonId}.uz.${i}`] ?? "not used here" };
   }
 }
 

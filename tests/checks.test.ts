@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CheckSchema, type Check } from "@/lib/content-schema";
 import { allPassed, answerPositions, checkProblems, checkWarnings, feedback, grade, gradeLab, keywordTokens, LAB_MAX_CHARS, normalize, shuffled } from "@/lib/checks";
 import { allLessons } from "@/lib/content";
+import labSamples from "./fixtures/lab-samples.json";
 
 const choice: Check = { kind: "choice", q: "q", options: ["a", "b", "c"], answer: 1, why: "w" };
 const multi: Check = { kind: "multi", q: "q", options: ["a", "b", "c", "d"], answers: [0, 2], why: "w" };
@@ -249,23 +250,32 @@ describe("feedback after a submit", () => {
   });
 });
 
+describe("every lab in the course", () => {
+  const labs = allLessons().flatMap((l) =>
+    ["uz", "en"].flatMap((loc) =>
+      (l.locales[loc]?.checks ?? []).flatMap((c, i) => (c.kind === "lab" ? [{ key: `${l.id}.${loc}.${i}`, c }] : [])),
+    ),
+  );
+  it("has a realistic sample answer that passes", () => {
+    const missing = labs.filter((x) => !(x.key in (labSamples as Record<string, string>))).map((x) => x.key);
+    expect(missing).toEqual([]);
+  });
+  for (const { key, c } of labs)
+    it(`${key} fails for keyword junk`, () => {
+      const junk = c.expect.flatMap((e) => e.any).join(" ") + " " + (c.patterns ?? []).map((p) => p.label).join(" ");
+      expect(gradeLab(c, `${junk} ${junk} ${junk}`).ok).toBe(false);
+    });
+});
+
 describe("real answers to the course's labs still pass", () => {
-  const lab = (id: string, loc = "en") => {
-    const c = allLessons().find((l) => l.id === id)?.locales[loc].checks?.find((x) => x.kind === "lab");
-    if (!c || c.kind !== "lab") throw new Error(`no lab in ${id}`);
-    return c;
-  };
-  const samples: Record<string, string> = {
-    formula:
-      "You are an experienced HR manager at a printing company in Tashkent. Write a job post for a large-format print operator. Give it as a bulleted list under 150 words: duties, requirements, pay range and how to apply. Do not use clichés like 'dynamic team', and only mention benefits we actually offer.",
-    "own-skill":
-      "---\nname: weekly-sales-report\ndescription: Builds the Monday sales summary from the 1C export when someone asks for the weekly report.\n---\n1. Open the latest export in the shared folder.\n2. Total sales by manager and by product group.\n3. Compare with last week and flag any drop over 10%.\n4. Write five short bullet points and a table for the boss.",
-    basics:
-      "Dear Mr. Karimov,\nI am writing regarding your order of 200 banners for the March campaign. Because our supplier delayed the vinyl, we can deliver on 14 March instead of 10 March. We will add free installation to make up for the wait.\nPlease contact me if this date does not work for you.\nKind regards,\nAziza",
-  };
-  for (const [id, text] of Object.entries(samples))
-    it(id, () => {
-      const r = gradeLab(lab(id), text);
+  // Realistic learner answers, one per lab, written with the labs (tests/fixtures/lab-samples.json).
+  for (const [key, text] of Object.entries(labSamples as Record<string, string>)) {
+    const [id, loc, idx] = key.split(".");
+    it(key, () => {
+      const c = allLessons().find((l) => l.id === id)?.locales[loc]?.checks?.[Number(idx)];
+      if (!c || c.kind !== "lab") throw new Error(`no lab at ${key}`);
+      const r = gradeLab(c, text);
       expect(r.issue, JSON.stringify(r)).toBeUndefined();
     });
+  }
 });
