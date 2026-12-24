@@ -21,6 +21,7 @@ async function open(): Promise<DB> {
   const url = process.env.DATABASE_URL;
   if (url && url !== "memory") {
     const sql = postgres(url, { max: 10, prepare: false });
+    g.__mahoratDbClose = () => sql.end({ timeout: 5 });
     const db = drizzlePostgres(sql, { schema });
     await migratePostgres(db, { migrationsFolder });
     return db as unknown as DB;
@@ -35,12 +36,13 @@ async function open(): Promise<DB> {
     fs.mkdirSync(dir, { recursive: true });
     client = new PGlite(dir);
   }
+  g.__mahoratDbClose = () => client.close();
   const db = drizzlePglite(client, { schema });
   await migratePglite(db, { migrationsFolder });
   return db;
 }
 
-const g = globalThis as unknown as { __mahoratDb?: Promise<DB> };
+const g = globalThis as unknown as { __mahoratDb?: Promise<DB>; __mahoratDbClose?: () => Promise<void> };
 
 export function db(): Promise<DB> {
   g.__mahoratDb ??= open().catch((e) => {
@@ -48,6 +50,20 @@ export function db(): Promise<DB> {
     throw e;
   });
   return g.__mahoratDb;
+}
+
+/**
+ * Closes the database cleanly (PGlite writes its files and removes postmaster.pid), so the next start is not a
+ * crash recovery. Called on shutdown (src/instrumentation.ts); a later db() call opens it again.
+ */
+export async function closeDb(): Promise<void> {
+  const pending = g.__mahoratDb;
+  if (!pending) return;
+  await pending.catch(() => undefined);
+  const close = g.__mahoratDbClose;
+  g.__mahoratDb = undefined;
+  g.__mahoratDbClose = undefined;
+  await close?.();
 }
 
 /** Tests only: drop the cached connection so the next call opens a fresh database. */

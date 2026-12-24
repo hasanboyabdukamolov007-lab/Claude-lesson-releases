@@ -2,8 +2,8 @@
 // keeps exactly one local server per install, and updates itself from this repository's GitHub releases.
 "use strict";
 
-const { app, BrowserWindow, Menu, dialog, nativeTheme, safeStorage, screen, session, shell } = require("electron");
-const { spawn, execFileSync } = require("node:child_process");
+const { app, BrowserWindow, Menu, dialog, nativeTheme, safeStorage, screen, session, shell, utilityProcess } = require("electron");
+const { execFileSync } = require("node:child_process");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
@@ -13,7 +13,7 @@ const path = require("node:path");
 const APP_ID = "uz.mahorat.desktop";
 const UPDATE_EVERY_MS = 6 * 60 * 60 * 1000;
 const START_TIMEOUT_MS = 90_000;
-const STOP_GRACE_MS = 4000;
+const STOP_GRACE_MS = 7000; // the server itself gives up after 5 s (server-guard.cjs), so this only catches a hang
 const ASK_AGAIN_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
 const KEEP_BACKUPS = 2;
 // MAHORAT_SMOKE=1: start the server with no window, check that it answers, stop it, exit 0 or 1 (used by CI).
@@ -30,6 +30,16 @@ const crashes = [];
 
 if (SMOKE && process.env.MAHORAT_SMOKE_DIR) app.setPath("userData", path.resolve(process.env.MAHORAT_SMOKE_DIR));
 app.setAppUserModelId(APP_ID);
+// No spellchecker, set the moment each session exists: otherwise Chromium downloads dictionaries from Google's servers.
+app.on("session-created", (ses) => noSpellchecker(ses));
+function noSpellchecker(ses) {
+  try {
+    ses.setSpellCheckerEnabled(false);
+    ses.setSpellCheckerLanguages([]);
+  } catch (e) {
+    log("spellchecker settings", e?.message ?? e);
+  }
+}
 
 const userDir = () => app.getPath("userData");
 const dataDir = () => path.join(userDir(), "data");
@@ -110,7 +120,7 @@ async function refreshLang() {
 
 /* ---------- The secret that encrypts the learner's API key ----------
  * A random 32-byte key made once per install. It is sealed with Windows DPAPI (Electron safeStorage),
- * so a copy of the data folder alone cannot decrypt the stored API key. Version 0.2.0 kept it in
+ * so a copy of the data folder alone cannot decrypt the stored API key. The 0.2.0 test builds kept it in
  * plain text in secret.key: that file is sealed into secret.key.enc and removed on the first start.
  */
 const validSecret = (s) => typeof s === "string" && Buffer.from(s, "base64").length >= 32;
@@ -207,7 +217,7 @@ async function loadSecret() {
     }
     rmQuiet(sealed);
   }
-  // No OS sealing (some Linux desktops): the 0.2.0 behaviour, a file readable by this user only.
+  // No OS sealing (some Linux desktops): as the 0.2.0 test builds did, a file readable by this user only.
   if (!fs.existsSync(plain) || fs.readFileSync(plain, "utf8").trim() !== secret) writeAtomic(plain, secret, 0o600);
   return secret;
 }
@@ -282,14 +292,22 @@ function alive(pid) {
   }
 }
 
+/**
+ * True only for this install's own server process. Process ids are reused, so the image name alone is not enough
+ * (the app's own window and network processes are also Mahorat.exe): on Windows the command line must be a utility
+ * process running Node (node.mojom.NodeService) from this same executable; on Linux the process must carry this
+ * install's data folder in its environment.
+ */
 function looksLikeOurServer(pid) {
   try {
     if (process.platform === "win32") {
-      const out = execFileSync("tasklist", ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8", windowsHide: true, timeout: 5000 });
-      return out.toLowerCase().includes(`"${path.basename(process.execPath).toLowerCase()}"`);
+      const ps = `$p = Get-CimInstance Win32_Process -Filter "ProcessId=${Number(pid)}"; if ($p) { $p.ExecutablePath; $p.CommandLine }`;
+      const out = execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", ps], { encoding: "utf8", windowsHide: true, timeout: 15000 });
+      const [exe = "", cmd = ""] = out.split(/\r?\n/);
+      return exe.trim().toLowerCase() === process.execPath.toLowerCase() && cmd.includes("node.mojom.NodeService");
     }
-    if (process.platform === "linux") return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").includes("server.js");
-    return execFileSync("ps", ["-p", String(pid), "-o", "command="], { encoding: "utf8", timeout: 5000 }).includes("server.js");
+    if (process.platform === "linux") return fs.readFileSync(`/proc/${pid}/environ`, "utf8").split("\0").includes(`MAHORAT_DATA_DIR=${dataDir()}`);
+    return execFileSync("ps", ["-p", String(pid), "-o", "command="], { encoding: "utf8", timeout: 5000 }).includes("node.mojom.NodeService");
   } catch {
     return false;
   }
@@ -346,7 +364,7 @@ function backupOnUpgrade() {
   const st = loadState();
   const current = app.getVersion();
   const db = path.join(dataDir(), "pglite");
-  // No lastVersion with a database present means an upgrade from 0.2.0, which kept no state file.
+  // No lastVersion with a database present means an upgrade from a 0.2.0 test build, which kept no state file.
   if (st.lastVersion !== current && fs.existsSync(db)) {
     const from = String(st.lastVersion ?? "old").replace(/[^\w.]/g, "") || "old";
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -394,34 +412,12 @@ async function offerRestore() {
 }
 
 /* ---------- The local server ----------
- * The server runs as this same executable in Node mode (ELECTRON_RUN_AS_NODE). A small guard,
- * passed with -e, starts it and exits as soon as the launcher is gone: its stdin is a pipe from the
- * launcher, which the operating system closes when the launcher exits for any reason, including a
- * crash or a Task Manager kill. It also watches the launcher's process id. On a normal quit the
- * launcher closes the pipe, the guard lets Next shut down, and only a straggler is killed.
+ * The server runs in an Electron utility process (server-guard.cjs), not as a separate Node-mode copy of the
+ * executable, so the runAsNode fuse is off. Electron ends a utility process when the app's main process goes away,
+ * including a crash or a Task Manager kill; the guard also watches the app's process id. On a normal quit the app
+ * asks the server to stop, the server closes its database (no crash recovery on the next start) and exits, and
+ * only a straggler is killed.
  */
-const SERVER_GUARD = `
-const entry = process.argv[process.argv.length - 1];
-let stopping = false;
-const stop = () => {
-  if (stopping) return;
-  stopping = true;
-  setTimeout(() => process.exit(0), 3000).unref();
-  if (process.listenerCount("SIGTERM") > 0) process.emit("SIGTERM", "SIGTERM");
-  else process.exit(0);
-};
-process.stdin.on("end", stop);
-process.stdin.on("error", stop);
-process.stdin.resume();
-const parent = Number(process.env.MAHORAT_PARENT_PID);
-if (parent) {
-  setInterval(() => {
-    try { process.kill(parent, 0); } catch (e) { if (e.code === "ESRCH") stop(); }
-  }, 2000).unref();
-}
-import(require("node:url").pathToFileURL(entry).href).catch((e) => { console.error(e); process.exit(1); });
-`;
-
 function serverDir() {
   return app.isPackaged ? path.join(process.resourcesPath, "server") : path.join(__dirname, "..", ".next", "standalone");
 }
@@ -436,8 +432,9 @@ async function serverEnv(port, token) {
   if (proxy.some((k) => process.env[k])) env.NODE_USE_ENV_PROXY = "1";
   return {
     ...env,
-    ELECTRON_RUN_AS_NODE: "1",
     NODE_ENV: "production",
+    // Next's own SIGTERM handler exits without closing the database; src/instrumentation.ts takes over instead.
+    NEXT_MANUAL_SIG_HANDLE: "1",
     NEXT_TELEMETRY_DISABLED: "1",
     HOSTNAME: "127.0.0.1",
     PORT: String(port),
@@ -446,6 +443,7 @@ async function serverEnv(port, token) {
     MAHORAT_DATA_DIR: dataDir(),
     MAHORAT_VERSION: app.getVersion(),
     MAHORAT_PARENT_PID: String(process.pid),
+    MAHORAT_SERVER_ENTRY: path.join(serverDir(), "server.js"),
     APP_SECRET: await appSecret(),
   };
 }
@@ -494,33 +492,35 @@ async function startServer() {
   const port = await pickPort();
   const token = crypto.randomBytes(32).toString("base64url");
   const env = await serverEnv(port, token);
-  const child = spawn(process.execPath, ["-e", SERVER_GUARD, entry], {
+  const child = utilityProcess.fork(path.join(__dirname, "server-guard.cjs"), [], {
     cwd: dir,
     env,
-    stdio: ["pipe", "pipe", "pipe"],
-    windowsHide: true,
+    stdio: "pipe",
+    serviceName: "Mahorat server",
   });
+  child.exited = false;
   server = child;
   let tail = "";
-  child.stdout.on("data", (b) => log("server:", b.toString().trimEnd()));
-  child.stderr.on("data", (b) => {
+  child.stdout?.on("data", (b) => log("server:", b.toString().trimEnd()));
+  child.stderr?.on("data", (b) => {
     const s = b.toString();
     tail = (tail + s).slice(-1500);
     log("server!", s.trimEnd());
   });
-  child.stdin.on("error", () => {
-    /* the server is gone; its exit is handled below */
+  const spawned = new Promise((resolve) => {
+    child.once("spawn", resolve);
+    child.once("exit", resolve);
   });
   const exited = new Promise((resolve) => {
-    child.on("error", (e) => {
-      log("server could not start", e?.message ?? e);
-      resolve(`The local server could not start: ${e?.message ?? e}`);
+    child.on("error", (type, location) => {
+      log("server process error", type, location ?? "");
     });
-    child.on("exit", (code, signal) => {
-      log(`server exited code=${code} signal=${signal}${child.expected ? " (asked to stop)" : ""}`);
+    child.on("exit", (code) => {
+      child.exited = true;
+      log(`server exited code=${code}${child.expected ? " (asked to stop)" : ""}`);
       if (server === child) server = null;
       try {
-        if (JSON.parse(fs.readFileSync(lockFile(), "utf8")).pid === child.pid) rmQuiet(lockFile());
+        if (JSON.parse(fs.readFileSync(lockFile(), "utf8")).pid === child.lockPid) rmQuiet(lockFile());
       } catch {
         /* no lock to remove */
       }
@@ -528,6 +528,8 @@ async function startServer() {
       if (!quitting && !child.expected && child.started) onServerDied();
     });
   });
+  await spawned;
+  child.lockPid = child.pid;
   if (child.pid) writeAtomic(lockFile(), JSON.stringify({ pid: child.pid, port, launcherPid: process.pid, version: app.getVersion(), startedAt: new Date().toISOString() }));
 
   origin = `http://127.0.0.1:${port}`;
@@ -537,10 +539,10 @@ async function startServer() {
   return { url: `${origin}/desktop/start?t=${encodeURIComponent(token)}`, token };
 }
 
-/** Asks the server to finish its work, then makes sure it is gone. */
+/** Asks the server to finish its work (it closes the database), then makes sure it is gone. */
 function stopServer() {
   const child = server;
-  if (!child || child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
+  if (!child || child.exited) return Promise.resolve();
   child.expected = true;
   return new Promise((resolve) => {
     let finished = false;
@@ -553,9 +555,9 @@ function stopServer() {
     };
     child.once("exit", finish);
     try {
-      child.stdin.end();
+      child.postMessage({ type: "stop" });
     } catch {
-      /* already closed */
+      /* already gone */
     }
     timer = setTimeout(() => {
       log("server did not stop in time; ending it");
@@ -564,7 +566,7 @@ function stopServer() {
       } catch {
         /* already gone */
       }
-      setTimeout(finish, 1000);
+      setTimeout(finish, 1500);
     }, STOP_GRACE_MS);
   });
 }
@@ -641,13 +643,61 @@ function isOurs(url) {
   }
 }
 
+/** Links to other sites open in the learner's own browser, and only https ones; anything else is ignored. */
 function openOutside(url) {
   try {
     const u = new URL(url);
-    if (u.protocol === "https:" || u.protocol === "http:" || u.protocol === "mailto:") shell.openExternal(u.toString());
+    if (u.protocol === "https:" && !u.username && !u.password) shell.openExternal(u.toString());
+    else log("refused to open a non-https link outside the app:", u.protocol);
   } catch {
     /* ignore malformed links */
   }
+}
+
+/** The Help menu's email item: only the address from content/seller.json, already checked by ownerLinks(). */
+function openEmail(address) {
+  shell.openExternal(`mailto:${encodeURIComponent(address).replace(/%40/g, "@")}`);
+}
+
+/** The page's title with the app's name, so the taskbar always says which app this is. */
+function windowTitle(pageTitle) {
+  const tt = String(pageTitle ?? "").trim();
+  if (!tt || tt.startsWith("http") || tt === "loading.html") return t("title");
+  return /Mahorat/.test(tt) ? tt : `${tt} — Mahorat`;
+}
+
+/** Right-click menu: Cut, Copy, Paste and Select all, as the place clicked allows (Electron has none by default). */
+function showContextMenu(wc, params) {
+  const f = params.editFlags ?? {};
+  const hasText = Boolean(params.selectionText && params.selectionText.trim());
+  const items = [];
+  if (params.isEditable) {
+    items.push(
+      { role: "undo", label: t("mUndo"), enabled: f.canUndo !== false },
+      { role: "redo", label: t("mRedo"), enabled: f.canRedo !== false },
+      { type: "separator" },
+      { role: "cut", label: t("mCut"), enabled: hasText && f.canCut !== false },
+      { role: "copy", label: t("mCopy"), enabled: hasText && f.canCopy !== false },
+      { role: "paste", label: t("mPaste"), enabled: f.canPaste !== false },
+      { type: "separator" },
+      { role: "selectAll", label: t("mSelectAll") },
+    );
+  } else {
+    if (hasText) items.push({ role: "copy", label: t("mCopy") });
+    if (params.linkURL && /^https:/i.test(params.linkURL) && !isOurs(params.linkURL)) {
+      items.push({ label: t("mOpenLink"), click: () => openOutside(params.linkURL) });
+    }
+    if (items.length) items.push({ type: "separator" });
+    items.push({ role: "selectAll", label: t("mSelectAll") });
+  }
+  Menu.buildFromTemplate(items).popup({ window: BrowserWindow.fromWebContents(wc) ?? undefined });
+}
+
+/** Session-wide settings for the window's pages. */
+function secureSession(ses) {
+  // The lessons need no camera, microphone, location or notifications.
+  ses.setPermissionRequestHandler((_wc, permission, done) => done(permission === "clipboard-sanitized-write"));
+  noSpellchecker(ses);
 }
 
 function savedBounds() {
@@ -697,9 +747,17 @@ function createWindow() {
   };
   win.webContents.on("will-navigate", keepInside);
   win.webContents.on("will-redirect", keepInside);
-  // While an update downloads, the window title shows its progress; the page must not overwrite it.
-  win.on("page-title-updated", (e) => {
-    if (upd.phase === "downloading") e.preventDefault();
+  // The title is the page's own plus "Mahorat"; while an update downloads, it shows the progress instead.
+  win.on("page-title-updated", (e, title) => {
+    e.preventDefault();
+    if (upd.phase !== "downloading") win.setTitle(windowTitle(title));
+  });
+  win.webContents.on("context-menu", (_e, params) => showContextMenu(win.webContents, params));
+  // The mouse's Back and Forward buttons (and Alt+Left/Right on Windows) move through the pages.
+  win.on("app-command", (_e, cmd) => {
+    const nav = win.webContents.navigationHistory;
+    if (cmd === "browser-backward" && nav.canGoBack()) nav.goBack();
+    if (cmd === "browser-forward" && nav.canGoForward()) nav.goForward();
   });
   win.webContents.on("did-navigate", () => refreshLang());
   win.webContents.on("did-navigate-in-page", () => refreshLang());
@@ -712,6 +770,7 @@ function createWindow() {
     pageCrashes.push(now);
     while (pageCrashes.length && now - pageCrashes[0] > 60_000) pageCrashes.shift();
     if (pageCrashes.length <= 3 && origin) setTimeout(() => win && !win.isDestroyed() && win.loadURL(`${origin}/learn`), 500);
+    else if (pageCrashes.length === 4) pageKeepsCrashing();
   });
 
   win.on("close", () => {
@@ -726,6 +785,23 @@ function createWindow() {
     win = null;
   });
   return win;
+}
+
+/** After the page crashed four times in a minute: say so and let the learner reload, instead of a blank window. */
+async function pageKeepsCrashing() {
+  if (!win || win.isDestroyed()) return;
+  const { response } = await dialog.showMessageBox(win, {
+    type: "error",
+    title: "Mahorat",
+    message: t("pageCrashed"),
+    detail: t("pageCrashedDetail", { log: logFile() }),
+    buttons: [t("btnReload"), t("btnLogs"), t("btnClose")],
+    defaultId: 0,
+    cancelId: 2,
+  });
+  if (response === 0 && win && !win.isDestroyed() && origin) win.loadURL(`${origin}/learn`);
+  else if (response === 1) shell.showItemInFolder(logFile());
+  else if (response === 2) app.quit();
 }
 
 /* ---------- The owner's links ----------
@@ -786,6 +862,8 @@ function buildMenu() {
       submenu: [
         { role: "reload", label: t("mReload") },
         { role: "zoomIn", label: t("mZoomIn") },
+        // Ctrl+= as well as Ctrl+Shift+=, as in browsers; hidden from the menu.
+        { role: "zoomIn", accelerator: "CommandOrControl+=", visible: false, acceleratorWorksWhenHidden: true },
         { role: "zoomOut", label: t("mZoomOut") },
         { role: "resetZoom", label: t("mZoomReset") },
         { role: "togglefullscreen", label: t("mFullscreen") },
@@ -808,7 +886,7 @@ function buildMenu() {
       label: t("mHelp"),
       submenu: [
         ...(links.support ? [{ label: t("mContact"), click: () => openOutside(links.support) }] : []),
-        ...(links.email ? [{ label: t("mEmail"), click: () => openOutside(`mailto:${links.email}`) }] : []),
+        ...(links.email ? [{ label: t("mEmail"), click: () => openEmail(links.email) }] : []),
         ...(links.support || links.email ? [{ type: "separator" }] : []),
         { label: t("mData"), click: () => shell.openPath(userDir()) },
         { label: t("mLogs"), click: () => shell.showItemInFolder(logFile()) },
@@ -967,7 +1045,15 @@ function checkForUpdates(manual) {
     if (manual) askToInstall(upd.readyVersion);
     return;
   }
-  if (upd.phase !== "idle") return; // a check or a download is already running
+  if (upd.phase === "checking") {
+    // An automatic check is already running: show its result to the learner who asked.
+    if (manual) upd.manual = true;
+    return;
+  }
+  if (upd.phase === "downloading") {
+    if (manual) info(t("upInProgress"));
+    return;
+  }
   upd.phase = "checking";
   upd.manual = manual;
   updater.checkForUpdates().catch((e) => log("update check failed", e?.message ?? String(e)));
@@ -986,39 +1072,50 @@ function get(url) {
   });
 }
 
+const pidFile = () => path.join(dataDir(), "pglite", "postmaster.pid");
+
 async function smoke() {
   const result = { ok: false, version: app.getVersion(), checks: [] };
-  const expect = async (name, url, want) => {
-    const got = await get(url);
+  const check = (name, got, want) => {
     result.checks.push({ name, got, want });
-    if (got !== want) throw new Error(`${name}: HTTP ${got}, expected ${want}`);
+    if (got !== want) throw new Error(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
   };
-  let windowUrlForSmoke = null;
+  const expect = async (name, url, want) => check(name, await get(url), want);
   try {
+    secureSession(session.defaultSession);
+    check("spellchecker off (no dictionary downloads)", session.defaultSession.isSpellCheckerEnabled(), false);
     const { token } = await startServer();
-    windowUrlForSmoke = async () => {
-      // The launch token above was already used once; a fresh start gives the window its own.
-      await stopServer();
-      return startServer();
-    };
     result.port = Number(new URL(origin).port);
     await expect("learn", `${origin}/learn`, 200);
     await expect("sign-in with the launch token", `${origin}/desktop/start?t=${encodeURIComponent(token)}`, 303);
     await expect("sign-in with a wrong token", `${origin}/desktop/start?t=wrong`, 404);
-    // The window the learner sees, hidden: the loading page from the app archive, then the lessons.
-    const { url } = await windowUrlForSmoke();
-    const w = new BrowserWindow({ show: false, webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false } });
+
+    // A normal stop closes the database: no postmaster.pid is left, so the next start is not a crash recovery.
+    await stopServer();
+    check("database closed cleanly on stop (no postmaster.pid)", fs.existsSync(pidFile()), false);
+
+    // The launch token above was already used once; a fresh start gives the window its own.
+    const { url } = await startServer();
+    // The window the learner sees, hidden: the loading page from the app archive, then the course.
+    const w = new BrowserWindow({ show: false, webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } });
     await w.loadFile(path.join(__dirname, "loading.html"), { hash: "uz" });
-    result.checks.push({ name: "loading page", got: w.webContents.getTitle(), want: "Mahorat" });
+    check("loading page", w.webContents.getTitle(), "Mahorat");
+    // First run on a fresh profile: the welcome screen comes before the lessons.
     await w.loadURL(url);
-    const landed = new URL(w.webContents.getURL()).pathname;
-    result.checks.push({ name: "window lands on the lessons", got: landed, want: "/learn" });
+    check("first start lands on the welcome screen", new URL(w.webContents.getURL()).pathname, "/welcome");
+    // Once the welcome is done (the page sets this cookie), every start lands on the lessons.
+    await w.webContents.session.cookies.set({ url: origin, name: "mh_welcome", value: "1", sameSite: "lax" });
+    await w.loadURL(`${origin}/learn`);
+    check("later starts land on the lessons", new URL(w.webContents.getURL()).pathname, "/learn");
     w.destroy();
-    if (landed !== "/learn") throw new Error(`the window landed on ${landed}, expected /learn`);
+
     const pid = server?.pid;
     await stopServer();
-    if (pid && alive(pid)) throw new Error("the server is still running after stop");
-    if (fs.existsSync(lockFile())) throw new Error("the lock file was not removed");
+    // The exit event can come a moment before the operating system has fully removed the process.
+    for (let i = 0; i < 25 && pid && alive(pid); i++) await new Promise((r) => setTimeout(r, 200));
+    check("server stopped", Boolean(pid && alive(pid)), false);
+    check("lock file removed", fs.existsSync(lockFile()), false);
+    check("database closed cleanly on quit (no postmaster.pid)", fs.existsSync(pidFile()), false);
     result.sealedSecret = fs.existsSync(path.join(userDir(), "secret.key.enc"));
     result.ok = true;
   } catch (e) {
@@ -1054,8 +1151,7 @@ if (app.isPackaged && ["remote-debugging-port", "remote-debugging-pipe", "inspec
 
   app.whenReady().then(async () => {
     if (SMOKE) return smoke();
-    // The lessons need no camera, microphone, location or notifications.
-    session.defaultSession.setPermissionRequestHandler((_wc, permission, done) => done(permission === "clipboard-sanitized-write"));
+    secureSession(session.defaultSession);
     await refreshLang();
     buildMenu();
     createWindow();

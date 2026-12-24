@@ -1,7 +1,7 @@
 {
   "name": "mahorat-desktop",
   "productName": "Mahorat",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Mahorat: Claude bilan professional ishlashni oʻrgatuvchi interaktiv kurs",
   "author": "Mahorat",
   "license": "UNLICENSED",
@@ -30,6 +30,7 @@
     },
     "files": [
       "main.cjs",
+      "server-guard.cjs",
       "text.cjs",
       "loading.html",
       "package.json"
@@ -40,7 +41,7 @@
       "ru"
     ],
     "electronFuses": {
-      "runAsNode": true,
+      "runAsNode": false,
       "enableCookieEncryption": true,
       "enableNodeOptionsEnvironmentVariable": false,
       "enableNodeCliInspectArguments": false,
