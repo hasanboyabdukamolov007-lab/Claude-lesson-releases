@@ -2,17 +2,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { CheckFeedback, CheckView, ViewAnswer } from "@/lib/check-view";
+import type { CheckFeedback, CheckStrings, CheckView, ViewAnswer } from "@/lib/check-view";
 import { Icon } from "./Icon";
 
-export const CHECK_STRING_KEYS = [
-  "ch_title", "ch_sub", "ch_check", "ch_right", "ch_wrong", "ch_retry", "ch_why", "ch_up", "ch_down",
-  "ch_fill_ph", "ch_lab_paste", "ch_lab_steps", "ch_lab_missing", "ch_lab_short", "ch_multi", "ch_order",
-  "ch_finish", "ch_need", "ch_login", "ch_saved", "done", "done_btn", "err", "ch_lab_found", "limit",
-  "ch_lab_paste_own", "ch_lab_short_own", "ch_lab_missing_own", "ch_lab_words", "ch_lab_filler", "ch_lab_stuffed",
-  "ch_lab_after", "ch_lab_long", "ch_multi_count", "ch_order_first", "ch_reread", "ch_checking", "ch_recheck",
-] as const;
-export type CheckStrings = Record<(typeof CHECK_STRING_KEYS)[number], string>;
 
 type State = { answer: ViewAnswer; tries: number; ok: boolean; fb?: CheckFeedback };
 

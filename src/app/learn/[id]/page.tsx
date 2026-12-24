@@ -8,7 +8,8 @@ import { isDone } from "@/lib/progress";
 import { LessonView } from "@/components/LessonView";
 import { Practice } from "@/components/Practice";
 import { DoneButton } from "@/components/DoneButton";
-import { CHECK_STRING_KEYS, Checks } from "@/components/Checks";
+import { Checks } from "@/components/Checks";
+import { CHECK_STRING_KEYS } from "@/lib/check-view";
 import { checkViews, lessonChecks, viewerOf, viewId } from "@/lib/check-server";
 import { Icon } from "@/components/Icon";
 

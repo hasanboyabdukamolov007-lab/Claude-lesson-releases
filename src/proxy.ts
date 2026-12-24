@@ -15,6 +15,14 @@ export function proxy(req: NextRequest) {
     return new NextResponse("Forbidden", { status: 403, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
   const to = desktopRedirect(req.nextUrl.pathname);
-  if (to) return new NextResponse(null, { status: 307, headers: { Location: to, "Cache-Control": "no-store" } });
+  if (to) {
+    // An absolute URL is required here; the Host it is built from was checked just above.
+    const url = req.nextUrl.clone();
+    url.pathname = to;
+    url.search = "";
+    const res = NextResponse.redirect(url, 307);
+    res.headers.set("Cache-Control", "no-store");
+    return res;
+  }
   return NextResponse.next();
 }

@@ -136,7 +136,7 @@ describe("Host check and pages the app does not have", () => {
     expect(proxy(req("http://127.0.0.1:4123/learn", "127.0.0.1:4123")).status).toBe(200);
     const r = proxy(req("http://127.0.0.1:4123/signup", "127.0.0.1:4123"));
     expect(r.status).toBe(307);
-    expect(r.headers.get("location")).toBe("/learn");
+    expect(r.headers.get("location")).toBe("http://127.0.0.1:4123/learn");
     delete process.env.PORT;
   });
 
